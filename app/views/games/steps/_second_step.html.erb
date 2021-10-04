@@ -1,0 +1,534 @@
+<div class="col-lg-10">
+  <div class="category-item-content-holder playing-for-section h-100">
+    <div class="playing-for-content">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-lg-4 col-md-4 col">
+            <div class="playing-tabs-btn" id="btn-Fun" data-toggle="tab" href="#FUN" role="tab">
+              <div class="playing-tabs-holder">
+                <div class="playing-tab-img-div">
+                  <%= image_tag 'fireworks.png', width: '100%' %>
+                </div>
+                <h6>FUN</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-4 col">
+            <div class="playing-tabs-btn" id="btn-players-put-in" data-toggle="tab" href="#PLAYER_PUT" role="tab">
+              <div class="playing-tabs-holder">
+                <div class="playing-tab-img-div">
+                  <%= image_tag 'Money-Bag.png', width: '100%' %>
+                </div>
+                <h6>PLAYER PUT IN</h6>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-4 col">
+            <div class="playing-tabs-btn" id="btn-sponsored" data-toggle="tab" href="#sponsored_prize" role="tab">
+              <div class="playing-tabs-holder">
+                <div class="playing-tab-img-div">
+                  <%= image_tag 'megaphone.png', width: '100%' %>
+                </div>
+                <h6>sponsored <br>Prize </h6>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="playings-for-tabs-content">
+      <div class="tab-content">
+        <!-- -------- FUN Content Section--------- -->
+        <div class="fun-content-holder xyz" id="FUN">
+          <div class="container-fluid">
+            <div class="row d-flex justify-content-center">
+              <div class="col-lg-8">
+                <div class="fun-content-background-image" style='background-image: url("assets/img/fun-star.svg");object-fit: cover;background-repeat:no-repeat;background-position: center;background-size: 100% 100%;'>
+                </div>
+              </div>
+            </div>
+            <div class="row justify-content-center">
+              <div class="col-lg-10">
+                <div class="fun-paragraph-div">
+                  <h3>PHASELLUS QUIS MAURIS SIT</h3>
+                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla at lorem maximus ligula semper consectetur. Vivamus ut nibh ultricies, blandit orci vitae, euismod justo.</p>
+                  <div class="button-div-holder">
+                    <a href="#" class="fun-next-btn"> Next</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--//--- END FUN Section---// -->
+        <!---------- put in players contents ------------->
+        <div class="custom-put-in-holder">
+          <div class="players-put-in-section xyz" id="PLAYER_PUT">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="puts-in-form-section">
+                    <div class="form-group row">
+                      <label for="staticEmail" class="col-sm-3 col-form-label">Each Player Put in?</label>
+                      <div class="col-sm-9">
+                        <div class="btn-group">
+                          <a id="btn-cash" type="button" class="btn player-put-in-toggle-button put-in-toggle-active" data-toggle="tab" href="#cash" role="tab">
+                            <%= image_tag 'cash.png' %>
+                             <span class="toggle-text">Cash</span></a>
+                          <a id="btn-other" type="button" class="btn player-put-in-toggle-button" data-toggle="tab" href="#other" role="tab">
+                            <%= image_tag 'gift-box.png' %>
+                             <span class="toggle-text">Other</span></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="tab-content">
+                    <!-------- cash tab content---------------->
+                    <div class="puts-in-form-section tab-pane active" id="cash">
+                      <form>
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
+                          <div class="col-sm-5">
+                            <input type="text" class="form-control amount-indigit" placeholder="Enter the value here">
+                          </div>
+                        </div>
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-3 col-form-label">Choose Pay Option</label>
+                          <div class="col-sm-9">
+                            <div class="form-check players-label-checkbox">
+                              <input class="form-check-input" type="checkbox" name="checkbox-check" value="1" id="defaultCheck1">
+                              <label class="form-check-label label-clr" for="defaultCheck1">
+                              We're watching together and will settle in person
+                              </label>
+                            </div>
+                            <div class="form-check players-label-checkbox">
+                              <input class="form-check-input" type="checkbox" name="checkbox-check" value="1" id="defaultCheck2">
+                              <label class="form-check-label label-clr" for="defaultCheck2">
+                              Winner will be responsible to collect from players
+                              </label>
+                            </div>
+                            <div class="form-check players-label-checkbox">
+                              <input class="form-check-input" type="checkbox" name="checkbox-check" value="1" id="defaultCheck3">
+                              <label class="form-check-label label-clr" for="defaultCheck3">
+                              Players must pay into organizers bank account & organizer pays winner
+                              </label>
+                            </div>
+                            <div class="form-check players-label-checkbox">
+                              <input class="form-check-input " type="checkbox" name="checkbox-check" value="1" id="defaultCheck4">
+                              <label class="form-check-label label-clr" for="defaultCheck4">
+                              Players must pay online before they make prediction
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                    <!-------- other tab content---------------->
+                    <div class="puts-in-form-section tab-pane" id="other">
+                      <form>
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-3 col-form-label">Drinks / Chocolates</label>
+                          <div class="col-sm-5">
+                            <input type="text" class="form-control amount-indigit" placeholder="Bottle of Somethings">
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="div_defaultCheck3" class="banking-detail-section hideshowdiv">
+              <div class="banking-headding-row">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <div class="banking-detail-header-section">
+                      <h4>BANKING DETAIL</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="banking-content-form-section">
+                <div class="container-fluid">
+                  <div class="row">
+                    <div class="col-lg-6">
+                      <div class="banking-form">
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Account Number</label>
+                          <div class="col-sm-6">
+                            <input type="text" class="form-control amount-indigit banking-detail-input" placeholder="0000 12345678 00 000">
+                          </div>
+                        </div>
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-6 form-label-custom">Branch Name</label>
+                          <div class="col-sm-6">
+                            <input type="text" class="form-control banking-detail-input" placeholder="Maeceanas">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-6">
+                      <div class="banking-form">
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-6 form-label-custom ">Branch Name</label>
+                          <div class="col-sm-6">
+                            <input type="text" class="form-control banking-detail-input" placeholder="Consectetur Adipiscing">
+                          </div>
+                        </div>
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-6 form-label-custom ">Referrence</label>
+                          <div class="col-sm-6">
+                            <input type="text" class="form-control banking-detail-input" placeholder="Lorem Ipsum">
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="div_defaultCheck4" class="how-paid-detail-section hideshowdiv">
+              <div class="player-how-paid-row">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <div class="player-how-paid-header-section">
+                      <h4>HOW PAID?</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="player-how-paid-content-section">
+                <div class="container-fluid">
+                  <div class="row justify-content-center text-center">
+                    <div class="col-lg-10">
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input " type="radio" name="inlineRadioOptions" id="inlineRadio2">
+                        <label class="form-check-label label-how-paid-radio-btn">Calculate entry fee to include admin fee?</label>
+                      </div>
+                      <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="inlineRadioOptions" id="inlineRadio3">
+                        <label class="form-check-label label-how-paid-radio-btn">Deduct from prize pool</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row ">
+                    <div class="col-lg-4">
+                      <div class="form-group custom-paid-amount-option row">
+                        <label class="col-sm-3 col-form-label">Fee</label>
+                        <div class="col-sm-7">
+                          <input type="email" class="form-control">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="form-group custom-paid-amount-option row">
+                        <label class="col-sm-6 col-form-label">Deduct Fee</label>
+                        <div class="col-sm-5">
+                          <input type="email" class="form-control custom-input-clr" placeholder="-6%">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="form-group custom-paid-amount-option row">
+                        <label class="col-sm-6  col-form-label">Total Amount</label>
+                        <div class="col-sm-6">
+                          <input type="email" class="form-control">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="put-in-save-btn-holder justify-content-center">
+              <a href="#" class="put-in-save-btn">save & Next</a>
+            </div>
+          </div>
+        </div>
+        <!---------- sponsored in players contents ------------->
+        <div class="custom-sponsored-holder">
+          <div class="players-put-in-section xyz" id="sponsored_prize">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="puts-in-form-section">
+                    <div class="form-group row">
+                      <label for="staticEmail" class="col-sm-3 col-form-label">Each Player Put in?</label>
+                      <div class="col-sm-9">
+                        <div class="btn-group">
+                          <a id="btn-cash-sponsored" type="button" class="btn player-put-in-toggle-button sponsored-toggle-active" data-toggle="tab" href="#sponsored-cash" role="tab">
+                          <%= image_tag 'cash.png' %>
+                          <span class="toggle-text">Cash</span></a>
+                          <a id="btn-other-sponsored" type="button" class="btn player-put-in-toggle-button" data-toggle="tab" href="#sponsored-other" role="tab">
+                          <%= image_tag 'gift-box.png' %>
+                           <span class="toggle-text">Other</span></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-12">
+                  <div class="tab-content">
+                    <!-------- cash tab content---------------->
+                    <div class="puts-in-form-section tab-pane active" id="sponsored-cash">
+                      <form>
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
+                          <div class="col-sm-5">
+                            <input type="text" class="form-control amount-indigit" placeholder="Enter the value here">
+                          </div>
+                        </div>
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-3 col-form-label">Choose Pay Option</label>
+                          <div class="col-sm-9">
+                            <div class="form-check players-label-checkbox">
+                              <input class="form-check-input custom-sponsored-checkbox" type="checkbox" name="checkbox-check" value="1" id="sponsoredcheck1">
+                              <label class="form-check-label label-clr" for="defaultCheck3">
+                              Sponsor pays online and player withdraws winning from site
+                              </label>
+                            </div>
+                            <div class="form-check players-label-checkbox">
+                              <input class="form-check-input custom-sponsored-checkbox" type="checkbox" name="checkbox-check" value="1" id="sponsoredcheck2">
+                              <label class="form-check-label label-clr" for="defaultCheck4">
+                              Winners to collect from sponsor
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                    <!-------- other tab content---------------->
+                    <div class="puts-in-form-section tab-pane" id="sponsored-other">
+                      <form>
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-3 col-form-label">Drinks / Chocolates</label>
+                          <div class="col-sm-5">
+                            <input type="text" class="form-control amount-indigit" placeholder="Bottle of Somethings">
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="div_sponsoredcheck1" class="how-paid-detail-section hideshowdiv">
+              <div class="player-how-paid-row">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <div class="player-how-paid-header-section">
+                      <h4>HOW PAID?</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="player-how-paid-content-section">
+                <div class="container">
+                  <div class="adjust-cash-prize">
+                    <h5>Adjust cash prize</h5>
+                  </div>
+                  <div class="row ">
+                    <div class="col-lg-4">
+                      <div class="form-group custom-paid-amount-option row">
+                        <label class="col-sm-3 col-form-label">Fee</label>
+                        <div class="col-sm-7">
+                          <input type="email" class="form-control" placeholder="0000">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="form-group custom-paid-amount-option row">
+                        <label class="col-sm-6 col-form-label">Deduct Fee</label>
+                        <div class="col-sm-5">
+                          <input type="email" class="form-control custom-input-clr" placeholder="-6%">
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-lg-4">
+                      <div class="form-group custom-paid-amount-option row">
+                        <label class="col-sm-6  col-form-label">Total Amount</label>
+                        <div class="col-sm-6">
+                          <input type="email" class="form-control" placeholder="123456">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="div_sponsoredcheck2" class="banking-detail-section hideshowdiv">
+              <div class="banking-headding-row">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <div class="banking-detail-header-section">
+                      <h4>INSTRUCTIONS ON HOW TO COLLECT</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="banking-content-form-section">
+                <div class="container">
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <div class="banking-form">
+                        <div class="form-group">
+                          <label for="exampleFormControlTextarea1">This is What to do</label>
+                          <textarea class="form-control" rows="4"></textarea>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="put-in-save-btn-holder justify-content-center">
+              <a href="#" class="put-in-save-btn">save & Next</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+  $(function() {
+      $('.hideshowdiv').hide();
+      $('.xyz').hide();
+      $('#FUN').show();
+  
+      $('#btn-Fun').addClass('test-class-split-tabs');
+      $('#btn-sponsored').removeClass('test-class-split-tabs');
+      $('#btn-sponsored').removeClass('test-class-split-tabs');
+      $('#btn-players-put-in').removeClass('test-class-split-tabs');
+  
+  
+  
+  });
+  
+  $("input:checkbox").on('click', function() {
+      $('.hideshowdiv').hide();
+      var $box = $(this);
+      var id = $($box).attr('id');
+      if ($box.is(":checked")) {
+          var group = "input:checkbox[name='" + $box.attr("name") + "']";
+          $(group).prop("checked", false);
+          $box.prop("checked", true);
+          $('#div_' + id).show();
+          $('#div_' + id).find();
+      } else {
+          $box.prop("checked", false);
+      }
+  });
+  
+  $(".custom-sponsored-checkbox:checkbox").on('click', function() {
+      $('.hideshowdiv').hide();
+      var $box = $(this);
+      var id = $($box).attr('id');
+      if ($box.is(":checked")) {
+          var group = ".custom-sponsored-checkbox:checkbox[name='" + $box.attr("name") + "']";
+          $(group).prop("checked", false);
+          $box.prop("checked", true);
+          $('#div_' + id).show();
+      } else {
+          $box.prop("checked", false);
+      }
+  });
+  
+  
+  
+  
+  // ----------------players put in tabs btn / fun / put-in / sponsored ----------------//
+  
+  $("#btn-Fun").on('click', function() {
+      $('.xyz').hide();
+      $('#btn-players-put-in').removeClass('active');
+      $('#btn-sponsored').removeClass('active');
+      $('#btn-Fun').addClass('active');
+      $('#FUN').show();
+      $('#btn-sponsored').removeClass('test-class-split-tabs');
+      $('#btn-players-put-in').removeClass('test-class-split-tabs');
+      $('#btn-Fun').addClass('test-class-split-tabs');
+  });
+  
+  
+  
+  $("#btn-players-put-in").on('click', function() {
+      $('.xyz').hide();
+  
+      $('#btn-Fun').removeClass('active');
+      $('#btn-sponsored').removeClass('active');
+      $('#PLAYER_PUT').addClass('active');
+      $('#PLAYER_PUT').show();
+  
+      $('#btn-sponsored').removeClass('test-class-split-tabs');
+      $('#btn-players-put-in').addClass('test-class-split-tabs');
+      $('#btn-Fun').removeClass('test-class-split-tabs');
+  });
+  
+  
+  $("#btn-sponsored").on('click', function() {
+      $('.xyz').hide();
+      $('#btn-Fun').removeClass('active');
+      $('#btn-players-put-in').removeClass('active');
+      $('#sponsored_prize').addClass('active');
+      $('#sponsored_prize').show();
+      $('#btn-sponsored').addClass('test-class-split-tabs');
+      $('#btn-players-put-in').removeClass('test-class-split-tabs');
+      $('#btn-Fun').removeClass('test-class-split-tabs');
+  });
+  
+  
+  // ----------------players put in tabs btn other/cash ----------------//
+  
+  $("#btn-cash").on('click', function() {
+      $('#btn-other').removeClass('active');
+      $('#other').removeClass('active');
+      $('#btn-other').removeClass('put-in-toggle-active');
+  
+      $('#btn-cash').addClass('active');
+      $('#cash').addClass('active');
+      $('#btn-cash').addClass('put-in-toggle-active');
+  
+  
+  });
+  
+  $("#btn-other").on('click', function() {
+      $('#btn-cash').removeClass('active');
+      $('#cash').removeClass('active');
+      $('#btn-cash').removeClass('put-in-toggle-active');
+  
+      $('#btn-other').addClass('active');
+      $('#other').addClass('active');
+      $('#btn-other').addClass('put-in-toggle-active');
+  
+  });
+  
+  
+  // ----------------sponsored prize in tabs btn other/cash ----------------//
+  
+  $("#btn-cash-sponsored").on('click', function() {
+      $('#btn-other-sponsored').removeClass('active');
+      $('#sponsored-other').removeClass('active');
+      $('#btn-other-sponsored').removeClass('sponsored-toggle-active');
+  
+      $('#btn-cash-sponsored').addClass('active');
+      $('#sponsored-cash').addClass('active');
+      $('#btn-cash-sponsored').addClass('sponsored-toggle-active');
+  });
+  
+  $("#btn-other-sponsored").on('click', function() {
+      $('#btn-cash-sponsored').removeClass('active');
+      $('#sponsored-cash').removeClass('active');
+      $('#btn-cash-sponsored').removeClass('sponsored-toggle-active');
+  
+      $('#btn-other-sponsored').addClass('active');
+      $('#sponsored-other').addClass('active');
+      $('#btn-other-sponsored').addClass('sponsored-toggle-active');
+  });
+</script>

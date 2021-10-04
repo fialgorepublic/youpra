@@ -1,0 +1,6 @@
+<%# debugger %>
+Share
+<h4>Prediction Link</h4>
+<% @game.matches.each do |match| %>
+  <%= link_to request.base_url + new_match_prediction_path(match.to_param), new_match_prediction_path(match.to_param) %>
+<% end %>

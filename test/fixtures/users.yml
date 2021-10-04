@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  surname: 
+  email: MyString
+  contact_no: MyString
+  business_name: MyString
+  competition: MyString
+
+two:
+  name: MyString
+  surname: 
+  email: MyString
+  contact_no: MyString
+  business_name: MyString
+  competition: MyString

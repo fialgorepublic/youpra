@@ -1,0 +1,150 @@
+<main id="main" class="custom-main-background-div custom-category-siidebar-screen">
+  <div class="top-header-holder custom-category-navbar-holder main-inner-header-fix">
+    <header id="header" class="d-flex align-items-center header-transparent inner-header-fix">
+      <div class="container-fluid">
+        <div class="d-flex align-items-center navbar-color">
+          <div class="custom-logo-container logo mr-auto">
+            <%= link_to image_tag('logo-white.png', alt: '', width: '100%'), root_path %>
+          </div>
+          <nav class="nav-menu d-none d-lg-block edit-nav">
+            <ul>
+              <li class="header-title"><a href="#">One Game Prediction - Setup</a></li>
+              <li class="admin-login-btn text-center "><a href="#" class="btn-clr-playing">Login</a></li>
+            </ul>
+          </nav>
+          <!-- .nav-menu -->
+        </div>
+      </div>
+    </header>
+  </div>
+   <%= form_for(game, local: true) do |form| %>
+  <div class="playing-category-option-section">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-lg-2">
+          <div class="playing-sidebar-section-holder h-100">
+            <div class="palying-category-item category-active">
+              <a href="which-game.html">
+                <div class="category-img-holder">
+                  <!-- <img src="assets/img/white-check.svg" width="100%"> -->
+                  <%= image_tag 'white-check.svg', width: "100%" %>
+                </div>
+                <div class="playing-category-content side-content-active">
+                  <h5>Which game</h5>
+                  <i class="fa fa-angle-down"></i>
+                </div>
+              </a>
+            </div>
+            <div class="palying-category-item">
+              <a href="palying-for.html">
+                <div class="category-img-holder">
+                   <%= image_tag 'star-cup.svg', width: "100%" %>
+                </div>
+                <div class="playing-category-content">
+                  <h5>Playing for</h5>
+                  <i class="fa fa-angle-down"></i>
+                </div>
+              </a>
+            </div>
+            <div class="palying-category-item">
+              <a href="split-prize.html">
+                <div class="category-img-holder">
+                  <%= image_tag 'cup.svg', width: "100%" %>
+                </div>
+                <div class="playing-category-content">
+                  <h5>split prize</h5>
+                  <i class="fa fa-angle-down"></i>
+                </div>
+              </a>
+            </div>
+            <div class="palying-category-item">
+              <a href="your-detail.html">
+                <div class="category-img-holder">
+                  <%= image_tag 'user.svg', width: "100%" %>
+                </div>
+                <div class="playing-category-content">
+                  <h5>your details</h5>
+                  <i class="fa fa-angle-down"></i>
+                </div>
+              </a>
+            </div>
+            <div class="palying-category-item">
+              <a href="promote-brand.html">
+                <div class="category-img-holder">
+                  <%= image_tag 'announce.svg', width: "100%" %>
+                </div>
+                <div class="playing-category-content">
+                  <h5>Promote Brand (Optional)</h5>
+                  <i class="fa fa-angle-down"></i>
+                </div>
+              </a>
+            </div>
+            <div class="palying-category-item">
+              <a href="invite.html">
+                <div class="category-img-holder">
+                  <%= image_tag 'shere.svg', width: "100%" %>
+                </div>
+                <div class="playing-category-content">
+                  <h5>Invite</h5>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+        <% if params[:game] && params[:game][:previous_button] %>
+          <% @game.previous_button = true %>
+        <% end %>
+        <%= render :partial => "games/steps/#{game.current_step}_step", :locals => {:form => form }%>
+      </div>
+    </div>
+  </div>
+  <% end %>
+</main>
+<script type="text/javascript">
+  $(function() {
+    $('#game-preload-box').show();
+    $('#create-own-game-box').hide();
+    $('#btn-select-preaload').addClass('games-options-btn-action');
+    $('#btn-create-game').removeClass('games-options-btn-action');
+    $('#btn-select-preaload').addClass('test-class');
+    $('#btn-create-game').removeClass('test-class');
+  });
+  
+  // ----------------players put in tabs btn fun / put-in / sponsored ----------------//
+   
+  $("#btn-select-preaload").on('click', function() {
+    $('#game-preload-box').show();
+    $('#create-own-game-box').hide();
+    $('#btn-select-preaload').addClass('games-options-btn-action');
+    $('#btn-create-game').removeClass('games-options-btn-action');
+    $('#btn-select-preaload').addClass('test-class');
+    $('#btn-create-game').removeClass('test-class');
+  });
+  
+  $("#btn-create-game").on('click', function() {
+    $('#game-preload-box').hide();
+    $('#preload-game-val').val(false)
+    $('#create-own-game-box').show();
+    $('#btn-select-preaload').removeClass('games-options-btn-action');
+    $('#btn-create-game').addClass('games-options-btn-action');
+    $('#btn-select-preaload').removeClass('test-class');
+    $('#btn-create-game').addClass('test-class');
+  });
+                            
+  $(function() {
+     $('#date').datepicker({
+      dateFormat: 'dd-M-yy',
+      minDate: 1
+    });
+  
+    $('.date-icon').on('click', function() {
+      $('#date').focus();
+    })
+  });
+  
+  $(document).ready(function(){
+    if (!location.href.includes('new')) {
+      location.href = location.href + '/new'
+    }
+  })
+</script>

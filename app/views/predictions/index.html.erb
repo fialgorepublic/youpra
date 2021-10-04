@@ -1,0 +1,55 @@
+
+<div></div>
+<div class="container">  
+<div class="row">
+	<div class="col-md-3">
+		<p>Date/time</p>
+		<p><%= @match.start_date %></p>
+		<p><%= @match.start_time.to_time %></p>
+	</div>
+	<div class="col-md-2">
+		
+	<p><%= @match.home_team.title %></p>
+	</div>
+	<div class="col-md-2">
+		<h3>VS</h3>
+	</div>
+	<div class="col-md-2">
+		<%= @match.away_team.title %>		
+	</div>
+</div>
+<br>       
+  <table class="table table-striped">
+    <thead>
+    	<th>Ranking</th>
+      <th>Name</th>
+      <th>Home Score</th>
+      <th></th>
+      <th>Away Score</th>
+      
+    </thead>
+    <tbody>
+      <% @predictions.each do |prediction| %>
+      <tr>
+      	<td><%= prediction.ranking %></td>
+        <td><%= prediction.user.name %></td>
+        <td><%= prediction.home_score %></td>
+        <td>VS</td>
+        <td><%= prediction.away_score %></td>
+      </tr>
+    <% end %>
+    </tbody>
+  </table>
+
+
+<% if @match.match_result.present? %>
+  <div class="row">
+  	<div class="col-md-4">
+  		<h3>Actual Result</h3>
+  		<h3> Home Score: <%= @match.match_result.home_team %></h3>
+  		<h3> Away Score: <%= @match.match_result.away_team %></h3>
+  		<h3>Actual Result: <%= MatchResult.actual_results[@match.match_result.actual_result] %></h3>
+  	</div>
+  </div>
+  <% end %>
+</div>

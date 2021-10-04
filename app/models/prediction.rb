@@ -1,0 +1,24 @@
+class Prediction < ApplicationRecord
+
+	attr_accessor :home_diff, :away_diff, :combine_diff, :unique_point, :result_point,
+								:closest_points, :total_points
+	belongs_to :user
+	belongs_to :match
+	accepts_nested_attributes_for :user
+
+	enum predicted_result: {
+		home: 1,
+		draw: 2,
+		away: 3
+	}
+
+	def predicted(home, away)
+		if home > away
+  		self.predicted_result = "home"
+  	elsif home < away
+  		self.predicted_result = "away"
+  	elsif home = away
+  		self.predicted_result = "draw"
+  	end
+	end
+end

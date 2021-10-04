@@ -1,0 +1,187 @@
+<h2 class="text-center" style="border: 1px solid black;padding: 13px; margin: 0px 23px;background: antiquewhite">Split Prize</h2>
+   <br>
+   <%= form.label :Split_Prize %>
+   <div class="field">
+      <label for="custom-training-lable" class="">
+      <%= form.radio_button :prize_split, "Split", onclick: "hideShowSplitPrize(this);" %>
+      Split
+      </label>
+   </div>
+   <div class="field">
+     <label for="custom-training-lable" class="">
+      <%= form.radio_button :prize_split, "If Tie", onclick: "hideShowSplitPrize(this);" %>
+      If Tie
+      </label>
+   </div>
+   <div id="tie-fields" style="display: none;">
+   <div class="field">
+    <label for="custom-training-lable" class="if-tie">
+      <%= form.radio_button :tie_prize, "Share Victory" %>
+      Share Victory
+      </label>
+   </div>
+   <div class="field">
+    <label for="custom-training-lable" class="if-tie">
+      <%= form.radio_button :tie_prize, "Each Win the same prize" %>
+      Each Win the same prize
+      </label>
+   </div>
+   <div class="field">
+    <label for="custom-training-lable" class="if-tie">
+      <%= form.radio_button :tie_prize, "We Will do the following" %>
+      We Will do the following
+      </label>
+   </div>
+   </div>
+   <div id="prize-percentage" style="display: none">
+   <div class="field">
+   <%= form.label "Choose 1st percentage" %>
+   <br>
+   <%#= form.text_field "[prizes_attributes][0][amount]" %><span>%</span>
+   </div>
+
+  <div class="field">
+   <%= form.label "Choose 2nd percentage" %>
+   <br>
+   <%#= form.text_field "[prizes_attributes][1][amount]" %><span>%</span>
+  </div>
+</div>
+<%= form.submit "Save & Note", name: "", class: "btn-option-save-notes" %>
+
+<script type="text/javascript">
+   function hideShowPutIn(e) {
+     if (e.value == "each_player_contribute") {
+       $('#playing-for').show();
+       $('#sponsor-playing-for').hide();
+       $('#other_contribution').hide()
+       $('#other_contribution').val('')
+       $('#sponsorcashFields').hide()
+       $('.player_how_much').val('');
+       $(".sponsor_how_much").val("");
+       $('.how_sponsor_paid').prop("checked", false)
+     }else if (e.value == "sponsor") {
+      $('#sponsor-detail').show();
+      $('#playing-for').hide();
+      $('#sponsor-playing-for').show();
+      $('.player_contribution').prop('checked', false)
+      $(".player_how_much").val("");
+      $('.how_paid').prop('checked', false)
+      $('#other_contribution').val('')
+      $('#other_contribution').hide()
+      $('#cashFields').hide();
+      $('.how_sponsor_paid').prop("checked", false)
+      $('#bank-detail').hide()
+      $('#how_to_pay').hide();
+      $('.calculate-fee').prop('checked', false)
+      $('#deduction-alert').hide()
+      // $(".sponsor_how_much").val("");
+   
+      // $('.how_sponsor_paid').prop("checked", false)
+     }
+     else {
+     $('#playing-for').hide();
+     $('#cashFields').hide()
+     $(".player_contribution").prop("checked", false);
+     $(".how_paid").prop("checked", false);
+     $('.player_how_much').val('')
+      $('#sponsor-playing-for').hide();
+      $('#sponsorcashFields').hide()
+      $('#bank-detail').hide()
+      $('.bank-detail').val('')
+      $('.bank-detail').prop('disabled', true)
+     $('.sponsor_how_much').val('')
+     $('#other_contribution').hide()
+     $('#other_contribution').val('')
+     $('.calculate-fee').prop('checked', false)
+     $('#how_to_pay').hide()
+     $('#deduction-alert').hide()
+   
+   }
+   }
+   
+   function hideShowCash(e){
+     if (e.value == "Cash") {
+     $('#cashFields').show()
+     $("#other_contribution").val("")
+     $('#other_contribution').hide();
+   }else {
+     $('#cashFields').hide()
+     $(".player_how_much").val("");
+      $(".how_paid").prop("checked", false);
+    $('#bank-detail').hide()
+    $('.bank-detail').val('')
+     $('#how_to_pay').hide()
+     $('#deduction-alert').hide()
+     $('#other_contribution').show()
+     $('.calculate-fee').prop('checked', false)
+   }
+   }
+   
+   function hideShowPayBeforePredict(e) {
+    
+     if (e.value == "Players must pay online before they make prediction") {
+       $('#how_to_pay').show()
+       $('#deduction-alert').show()
+       $('.bank-detail').prop('disabled', true)
+       $('#bank-detail').hide()
+       $('.calculate-fee').prop('checked', false)
+     } else if (e.value == "Players must pay into organizer bank account & organizer pays winner") {
+      $('#bank-detail').show()
+      $('.bank-detail').prop('disabled', false)
+       $('#how_to_pay').hide()
+       $('#deduction-alert').hide()
+     }else {
+      $('#bank-detail').hide()
+      $('.bank-detail').val('')
+      $('.bank-detail').prop('disabled', true)
+        $('#how_to_pay').hide()
+       $('#deduction-alert').hide()
+      //  $('.calculate-fee').prop('checked', false)
+     }
+   }
+   
+   function hideShowSponsorCash(e) {
+       if (e.value == "Cash") {
+     $('#sponsorcashFields').show()
+     $("#other_contribution").val("")
+     $('#other_contribution').hide();
+     $('#deduction-sponsor-alert').hide()
+   }else {
+     $('#sponsorcashFields').hide()
+      $('.how_sponsor_paid').prop("checked", false)
+     $(".sponsor_how_much").val("");
+     $('#other_contribution').show()
+     //  $(".how_much").prop("checked", false);
+   }
+   }
+   
+   function hideShowSponsorPay(e) {
+    if (e.value == "Sponsor pays online and player withdraws winning from site") {
+      $('#deduction-sponsor-alert').show()
+    }else {
+      $('#deduction-sponsor-alert').hide()
+    }
+   }
+
+   function hideShowSplitPrize(e) {
+    if (e.value == "If Tie") {
+      $('#tie-fields').show();
+      $('#prize-percentage').hide()
+    }else {
+      $('#tie-fields').hide();
+      $('#prize-percentage').show()
+      $('.if-tie').prop('checked', false)
+    }
+   }
+
+   function showHideAdvertise(e) {
+    if (e.value == "Yes") {
+    $('#advertise_brand').show()
+    $('.game-advertisement').prop('disabled', false)
+    }else{
+    $('.game-advertisement').prop('disabled', true)
+    $('#advertise_brand').hide()
+    $('.game-advertisement').val('')
+    }
+   }
+</script>

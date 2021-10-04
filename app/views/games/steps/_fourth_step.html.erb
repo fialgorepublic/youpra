@@ -1,0 +1,34 @@
+ <h2 class="text-center" style="border: 1px solid black;padding: 13px; margin: 0px 23px;background: antiquewhite">Your Detail</h2>
+   <%= form.fields_for :organizer do |ff| %>
+   <%= ff.label "Organizer Name" %>
+   <%= ff.text_field :name %>
+   <br>
+   <%= ff.label "Surname" %>
+   <%= ff.text_field :surname %>
+   <br>
+   <%= ff.label "Email" %>
+   <%= ff.email_field :email %>
+   <br>
+   <%= ff.label "Contact Number" %>
+   <%= ff.text_field :contact_no %>
+   <% end %>
+   <br>
+   <div id="sponsor-detail" style="display: block">
+
+   <h2 class="text-center" style="border: 1px solid black;padding: 13px; margin: 0px 23px;background: antiquewhite">Sponsor Detail</h2>
+   <%= form.fields_for :sponsor, id: 'new_sponsor' do |ff| %>
+   <%= ff.label "Sponsor Name" %>
+   <%= ff.text_field :name %>
+   <br>
+   <%= ff.label "Surname" %>
+   <%= ff.text_field :surname %>
+   <br>
+   <%= ff.label "Email" %>
+   <%= ff.email_field :email %>
+   <br>
+   <%= ff.label "Contact Number" %>
+   <%= ff.text_field :contact_no %>
+   <% end %>
+      </div>
+   <br>
+   <%= form.submit "Save & Note", name: "", class: "btn-option-save-notes" %>

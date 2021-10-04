@@ -1,0 +1,13 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  prize: MyString
+  prize_type: MyString
+  amount: MyString
+  game_id: 1
+
+two:
+  prize: MyString
+  prize_type: MyString
+  amount: MyString
+  game_id: 1

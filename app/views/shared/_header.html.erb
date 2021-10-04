@@ -1,0 +1,19 @@
+<div class="top-header-holder">
+  <header id="header" class="fixed-top d-flex align-items-center header-transparent">
+    <div class="container-fluid ">
+      <div class="d-flex align-items-center custom-navabr-box">
+        <div class="custom-logo-container logo mr-auto">
+          <%= link_to image_tag('logo.svg', alt: "", width: "100%" ), root_path %>
+        </div>
+        <nav class="nav-menu d-none d-lg-block edit-nav">
+          <ul>
+            <li class="start-your-own">
+              <%= link_to 'Start Your Own', new_game_path %>
+            </li>
+            <li class="login-btn"><a href="#">Login</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+</div>
