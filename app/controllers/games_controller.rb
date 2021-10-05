@@ -102,7 +102,11 @@ class GamesController < ApplicationController
     when "league"
       @games = PreloadGame.where(league_id: params[:q])
     when "search"
-      @games = PreloadGame.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
+      if filter_params[:q].present?
+        @games = PreloadGame.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
+      else
+        @games = PreloadGame.comming_matches
+      end
     else
       @games = nil
     end

@@ -308,20 +308,21 @@
 
   $("#preloaded-games-search-input").on('change keyup paste', function () {
       var input = $(this).val()
-      if (input) {
-          var url = new URL("<%= filter_game_games_url(format: :js) %>");
-          url.searchParams.append("t", "search");
-          url.searchParams.append("q", input);
-          Rails.ajax({
-              url: url.toString(),
-              type: "get",
-              success: function (data) {
-                  console.log("Search success")
-              },
-              error: function (data) {
-                  console.log("Search error")
-              }
-          })
+      if (!input) {
+          input = ""
       }
+      var url = new URL("<%= filter_game_games_url(format: :js) %>");
+      url.searchParams.append("t", "search");
+      url.searchParams.append("q", input);
+      Rails.ajax({
+          url: url.toString(),
+          type: "get",
+          success: function (data) {
+              console.log("Search success")
+          },
+          error: function (data) {
+              console.log("Search error")
+          }
+      })
   })
 </script>
