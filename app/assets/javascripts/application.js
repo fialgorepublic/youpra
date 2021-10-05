@@ -10,8 +10,11 @@
 // Read Sprockets README (https://github.com/rails/sprockets#sprockets-directives) for details
 // about supported directives.
 //
-//= require jquery3
 //= require rails-ujs
 //= require activestorage
 //= require turbolinks
+//= require themes/youpra/vendor/jquery/jquery.min
+//= require themes/youpra/vendor/bootstrap/js/bootstrap.bundle.min
+//= require themes/youpra/vendor/jquery-sticky/jquery.sticky
+//= require themes/youpra/js/main
 //= require_tree .

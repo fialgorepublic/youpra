@@ -23,7 +23,7 @@ gem 'turbolinks', '~> 5'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.5'
 # gem 'bootstrap', '~> 4.6.0'
-gem 'jquery-rails'
+# gem 'jquery-rails'
 gem 'httparty'
 gem 'ransack'
 # Use Redis adapter to run Action Cable in production

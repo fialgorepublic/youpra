@@ -91,14 +91,14 @@
                   <div class="col-lg-4 col-md-4 col">
                     <div class="teams-name-section">
                       <div class="teams-name-icon">
-                        <%= image_tag 'eng.png', width: '100%' %>
+                        <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
                       <span><%= game.home_team %></span>
                       </div>
                       <div class="custom-vs-text-div">
                         <span>vs</span>
                       </div>
                       <div class="teams-name-icon">
-                         <%= image_tag 'aus.png', width: '100%' %>
+                         <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
                         <span><%= game.away_team %></span>
                       </div>
                     </div>
@@ -166,7 +166,7 @@
                           <i class="fa fa-upload" aria-hidden="true"></i> Upload
                           <input type="file" name="file" />
                         </div>
-                        <a href="#" class="uploat-image-link"><img src="assets/img/eng.png" width="100%" class="upload-image-holder-section"></a>
+                        <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/eng.png") %>" width="100%" class="upload-image-holder-section"></a>
                         <a href="#" class="uploat-image-link"><i class="fa fa-times"></i></a>
                       </div>
                     </div>
@@ -198,7 +198,7 @@
                           <i class="fa fa-upload" aria-hidden="true"></i> Upload
                           <input type="file" name="file" />
                         </div>
-                        <a href="#" class="uploat-image-link"><img src="assets/img/dummy-img.png" width="100%" class="custom-upload-dummy-image"></a>
+                        <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" width="100%" class="custom-upload-dummy-image"></a>
                       </div>
                     </div>
                   </div>
@@ -228,7 +228,7 @@
                           <div class="color-picker-section">
                             <%#= fff.text_field :team_color %>
                             <a class=" call-picker">
-                              <%= image_tag 'colorize.png', width: '100%' %>
+                              <%= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
                             </a>
                             <div class="color-picker" id="color-picker" style="display: none"></div>
                           </div>

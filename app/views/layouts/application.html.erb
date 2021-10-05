@@ -1,29 +1,23 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <meta charset="utf-8">
+<head>
+  <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <title>Youpra - Home</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
-    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
-    <link href="/assets/bootstrap.min.css" rel="stylesheet">
-    <link href="/assets/style.css" rel="stylesheet">
-  </head>
-
-  <body id="home-screen">
-   <% unless params[:controller] == "games"%>
-   <%= render partial: 'shared/header'%>
-   <% end %>
-    <%= yield %>
-    <%= render partial: 'shared/footer'%>
-  </body>
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+</head>
+<body id="home-screen">
+<% unless params[:controller] == "games" %>
+  <%= render partial: 'shared/header' %>
+<% end %>
+<%= yield %>
+<%= render partial: 'shared/footer' %>
+</body>
 </html>
-<script src="/assets/bootstrap.bundle.min.js"></script>
-<script src="/assets/jquery.sticky.js"></script>
-<script src="/assets/main.js"></script>

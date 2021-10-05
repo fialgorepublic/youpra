@@ -4,7 +4,7 @@
       <div class="container-fluid">
         <div class="d-flex align-items-center navbar-color">
           <div class="custom-logo-container logo mr-auto">
-            <%= link_to image_tag('logo-white.png', alt: '', width: '100%'), root_path %>
+            <%= link_to image_tag( asset_path('themes/youpra/img/logo-white.png'), alt: '', width: '100%'), root_path %>
           </div>
           <nav class="nav-menu d-none d-lg-block edit-nav">
             <ul>
@@ -27,7 +27,7 @@
               <a href="which-game.html">
                 <div class="category-img-holder">
                   <!-- <img src="assets/img/white-check.svg" width="100%"> -->
-                  <%= image_tag 'white-check.svg', width: "100%" %>
+                  <%= image_tag asset_path('themes/youpra/img/white-check.svg'), width: "100%" %>
                 </div>
                 <div class="playing-category-content side-content-active">
                   <h5>Which game</h5>
@@ -38,7 +38,7 @@
             <div class="palying-category-item">
               <a href="palying-for.html">
                 <div class="category-img-holder">
-                   <%= image_tag 'star-cup.svg', width: "100%" %>
+                   <%= image_tag asset_path('themes/youpra/img/star-cup.svg'), width: "100%" %>
                 </div>
                 <div class="playing-category-content">
                   <h5>Playing for</h5>
@@ -49,7 +49,7 @@
             <div class="palying-category-item">
               <a href="split-prize.html">
                 <div class="category-img-holder">
-                  <%= image_tag 'cup.svg', width: "100%" %>
+                  <%= image_tag asset_path('themes/youpra/img/cup.svg'), width: "100%" %>
                 </div>
                 <div class="playing-category-content">
                   <h5>split prize</h5>
@@ -60,7 +60,7 @@
             <div class="palying-category-item">
               <a href="your-detail.html">
                 <div class="category-img-holder">
-                  <%= image_tag 'user.svg', width: "100%" %>
+                  <%= image_tag asset_path('themes/youpra/img/user.svg'), width: "100%" %>
                 </div>
                 <div class="playing-category-content">
                   <h5>your details</h5>
@@ -71,7 +71,7 @@
             <div class="palying-category-item">
               <a href="promote-brand.html">
                 <div class="category-img-holder">
-                  <%= image_tag 'announce.svg', width: "100%" %>
+                  <%= image_tag asset_path('themes/youpra/img/announce.svg'), width: "100%" %>
                 </div>
                 <div class="playing-category-content">
                   <h5>Promote Brand (Optional)</h5>
@@ -82,7 +82,7 @@
             <div class="palying-category-item">
               <a href="invite.html">
                 <div class="category-img-holder">
-                  <%= image_tag 'shere.svg', width: "100%" %>
+                  <%= image_tag asset_path('themes/youpra/img/shere.svg'), width: "100%" %>
                 </div>
                 <div class="playing-category-content">
                   <h5>Invite</h5>
@@ -109,9 +109,9 @@
     $('#btn-select-preaload').addClass('test-class');
     $('#btn-create-game').removeClass('test-class');
   });
-  
+
   // ----------------players put in tabs btn fun / put-in / sponsored ----------------//
-   
+
   $("#btn-select-preaload").on('click', function() {
     $('#game-preload-box').show();
     $('#create-own-game-box').hide();
@@ -120,7 +120,7 @@
     $('#btn-select-preaload').addClass('test-class');
     $('#btn-create-game').removeClass('test-class');
   });
-  
+
   $("#btn-create-game").on('click', function() {
     $('#game-preload-box').hide();
     $('#preload-game-val').val(false)
@@ -130,18 +130,18 @@
     $('#btn-select-preaload').removeClass('test-class');
     $('#btn-create-game').addClass('test-class');
   });
-                            
+
   $(function() {
      $('#date').datepicker({
       dateFormat: 'dd-M-yy',
       minDate: 1
     });
-  
+
     $('.date-icon').on('click', function() {
       $('#date').focus();
     })
   });
-  
+
   $(document).ready(function(){
     if (!location.href.includes('new')) {
       location.href = location.href + '/new'
