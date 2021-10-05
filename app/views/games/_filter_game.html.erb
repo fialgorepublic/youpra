@@ -1,62 +1,55 @@
 <div class="match-preload-info-section">
-  <% (Date.today..Date.today+2.days).each do |day| %>
-  <div class="match-date-header">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <div class="match-date-heading">
-            <% if preload_games.where(match_date: day).any? %>
-            <h5> <%= day.strftime('%d %B %Y') %></h5>
-
-            <% end %>
-          </div>
-         </div>
-      </div>
-    </div>
-  </div>
-
-  <% preload_games.each do |game|%>
-    <% if game.match_date == Date.today %>
-  <div class="match-fixes-schdule">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-2">
-          <div class="game-icon ml-mr">
-            <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
-            <%= image_tag "#{game.sport}.png", width: '100%' %>
-              <% end %>
-          </div>
-        </div>
-        <div class="col-lg-4">
-          <div class="teams-name-section">
-            <div class="teams-name-icon">
-              <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
-              <span><%= game.home_team %></span>
+  <% dates.each do |date| %>
+    <div class="match-date-header">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="match-date-heading">
+              <h5> <%= date.strftime('%d %B %Y') %></h5>
             </div>
-            <div class="custom-vs-text-div">
-              <span>vs</span>
-            </div>
-             <div class="teams-name-icon">
-                <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
-                <span><%= game.away_team %></span>
-             </div>
-          </div>
-        </div>
-        <div class="col-lg-1">
-        </div>
-        <div class="col-lg-5">
-          <div class="time-vanue-section">
-             <p>
-             Falcon Alkoholfri Arena (Falkenberg)</p>
-             <span>Time</span> 
-             
-             <span><%= game.match_time.strftime("%I:%M %p") %></span>
           </div>
         </div>
       </div>
     </div>
-  </div>
-  <% end %>
-  <% end %>
+    <% preload_games.where(match_date: date).each do |game| %>
+      <div class="match-fixes-schdule">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-2">
+              <div class="game-icon ml-mr">
+                <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
+                  <%= image_tag "#{game.sport}.png", width: '100%' %>
+                <% end %>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="teams-name-section">
+                <div class="teams-name-icon">
+                  <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
+                  <span><%= game.home_team %></span>
+                </div>
+                <div class="custom-vs-text-div">
+                  <span>vs</span>
+                </div>
+                <div class="teams-name-icon">
+                  <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
+                  <span><%= game.away_team %></span>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-1">
+            </div>
+            <div class="col-lg-5">
+              <div class="time-vanue-section">
+                <p>
+                  Falcon Alkoholfri Arena (Falkenberg)</p>
+                <span>Time</span>
+                <span><%= game.match_date %></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
   <% end %>
 </div>

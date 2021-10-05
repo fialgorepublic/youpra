@@ -18,7 +18,8 @@ class GamesController < ApplicationController
     @game.build_organizer
     @game.build_sponsor
     @game.current_step = session[:game]
-    @preload_games = PreloadGame.comming_matches
+    @dates = PreloadGame.comming_matches_dates
+    @preload_games = PreloadGame.where(match_date: @dates)
     @sports = PreloadGame.distinct(:sport).pluck(:sport)
     @leagues = League.all
   end
@@ -96,19 +97,20 @@ class GamesController < ApplicationController
   end
 
   def filter_game
+    @dates = PreloadGame.comming_matches_dates
     case filter_params[:t]
     when "sport"
-      @games = PreloadGame.where(sport: params[:q])
+      @preload_games = PreloadGame.comming_matches.where(sport: params[:q])
     when "league"
-      @games = PreloadGame.where(league_id: params[:q])
+      @preload_games = PreloadGame.comming_matches.where(league_id: params[:q])
     when "search"
       if filter_params[:q].present?
-        @games = PreloadGame.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
+        @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
       else
-        @games = PreloadGame.comming_matches
+        @preload_games = PreloadGame.comming_matches
       end
     else
-      @games = nil
+      @preload_games = nil
     end
   end
 

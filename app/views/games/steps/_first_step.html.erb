@@ -61,7 +61,7 @@
         <!--//-- searcbar-header-end //---->
         <!----- proload match details information section------>
         <div class="custom-game-match-table" id="preloaded-games-list">
-          <%= render :partial => "filter_game", :locals => { preload_games: @preload_games } %>
+          <%= render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>
         </div>
       </div>
       <!-------------create Own Game Section------------>
