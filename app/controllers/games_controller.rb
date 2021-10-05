@@ -19,6 +19,8 @@ class GamesController < ApplicationController
     @game.build_sponsor
     @game.current_step = session[:game]
     @preload_games = PreloadGame.comming_matches
+    @sports = PreloadGame.distinct(:sport).pluck(:sport)
+    @leagues = League.all
   end
 
   def edit
@@ -94,8 +96,16 @@ class GamesController < ApplicationController
   end
 
   def filter_game
-
-    @games = PreloadGame.where(sport: params[:q])
+    case filter_params[:t]
+    when "sport"
+      @games = PreloadGame.where(sport: params[:q])
+    when "league"
+      @games = PreloadGame.where(league_id: params[:q])
+    when "search"
+      @games = PreloadGame.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
+    else
+      @games = nil
+    end
   end
 
   private
@@ -112,5 +122,11 @@ class GamesController < ApplicationController
       sponsor_attributes: [ :id, :name, :surname, :email, :contact_no ], organizer_attributes: [ :id, :name, :surname, :email, :contact_no ],
       prizes_attributes: [ :id, :prize_type, :amount ], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
       :website, :further_detail])
+    end
+
+    def filter_params
+      # :q -- query
+      # :t -- type [sport, league, search]
+      params.permit(:q, :t)
     end
 end

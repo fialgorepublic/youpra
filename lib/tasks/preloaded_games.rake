@@ -19,11 +19,12 @@ task preloaded_games: :environment do
               match_date = match["date"]
               match_time = match["time"]
               match_id = match["id"]
-              
-              PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport)
+
+             PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport)
           end
       elsif get_game["scores"]["category"]&.any?
         get_game["scores"]["category"].each do |category|
+          league = League.find_or_create_by(name: category["name"], gs_id: category["id"], gs_gid: category["gid"])
           if sport == "basketball" || sport == "hockey" || sport == "handball" || sport == "volleyball" || sport == "baseball" || sport == "football" || sport == "rugby" || sport == 'rugbyleague' || sport == "esports" || sport == "futsal" || sport == "mma" || sport == "tennis" || sport == 'soccer'
             category && category["matches"] && category["matches"]["match"].each_with_index do |match, index|
               unless match.is_a? Array
@@ -32,8 +33,8 @@ task preloaded_games: :environment do
                 match_date = match["date"]
                 match_time = match["time"]
                 match_id = match["id"]
-                
-                PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport)
+
+                PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport, league: league)
               end
             end
           else
@@ -45,7 +46,8 @@ task preloaded_games: :environment do
             match_type = category["matches"]["match"]["type"]
             match_id = category["matches"]["match"]["id"]
             venue = category["matches"]["match"]["matchinfo"]["info"][3]["value"]
-            PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport, venue: venue)
+
+            PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport, venue: venue, league: league)
           end
       end
     end

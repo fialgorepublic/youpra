@@ -1,1 +1,5 @@
-$('#preload_games').html('<%= j render partial: "filter_game", locals: { preload_games: @games } %>');
+<% if @games.present? %>
+  $('#preloaded-games-list').html('<%= j render :partial => "filter_game", :locals => { preload_games: @games } %>');
+<% else %>
+  $('#preloaded-games-list').html('Record not found!')
+<% end %>

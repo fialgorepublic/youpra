@@ -26,7 +26,7 @@
               <div class="col-lg-5">
                 <div class="form-group has-search">
                   <span class="fa fa-search form-control-feedback"></span>
-                  <input type="text" class="form-control" placeholder="Search Game?">
+                  <input id="preloaded-games-search-input" type="text" class="form-control" placeholder="Search Game?">
                 </div>
               </div>
               <div class="col-lg-7">
@@ -38,17 +38,17 @@
                     <li class="dropdown custom-search-dropdown">
                       <a class="dropdown-toggle dropdown-headding" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">SPORTS</a>
                       <div class="dropdown-menu">
-                        <% ['Football', 'Cricket', 'Hockey', 'Basketball'].each do |category|  %>
-                          <%=  link_to category, filter_game_games_path(q: category.downcase ),  class: 'dropdown-item',  remote: true %>
+                        <% @sports.each do |sport|  %>
+                          <%=  link_to sport&.humanize, filter_game_games_path(q: sport.downcase, t: :sport ),  class: 'dropdown-item',  remote: true %>
                         <% end %>
                       </div>
                     </li>
                     <li class="dropdown custom-search-dropdown">
                       <a class=" dropdown-toggle dropdown-headding" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> LEAGUES</a>
-                      <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                        <a class="dropdown-item" href="#">BPL</a>
-                        <a class="dropdown-item" href="#">PSL</a>
-                        <a class="dropdown-item" href="#">IPL</a>
+                      <div class="dropdown-menu">
+                        <% @leagues.each do |league|  %>
+                          <%=  link_to league&.name, filter_game_games_path(q: league.id, t: :league ),  class: 'dropdown-item',  remote: true %>
+                        <% end %>
                       </div>
                     </li>
                   </ul>
@@ -60,66 +60,8 @@
         </div>
         <!--//-- searcbar-header-end //---->
         <!----- proload match details information section------>
-        <div class="custom-game-match-table">
-          <div class="match-preload-info-section">
-            <% (Date.today..Date.today+2.days).each do |day| %>
-            <div class="match-date-header">
-              <div class="jumbotron">
-                <div class="row">
-                  <div class="col-lg-12">
-                    <div class="match-date-heading">
-                      <% if @preload_games.any? && @preload_games.where(match_date: day).any? %>
-                        <h5> <%= day.strftime('%d %B %Y') %></h5>
-                      <% end %>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <% @preload_games.each do |game|%>
-              <% if game.match_date == Date.today %>
-            <div class="match-fixes-schdule">
-              <div class="jumbotron">
-                <div class="row">
-                  <div class="col-lg-2 col-md-2 col">
-                    <div class="game-icon ml-mr">
-                      <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
-                        <%= image_tag "#{game.sport}.png", width: '100%' %>
-                      <% end %>
-                    </div>
-                  </div>
-                  <div class="col-lg-4 col-md-4 col">
-                    <div class="teams-name-section">
-                      <div class="teams-name-icon">
-                        <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
-                      <span><%= game.home_team %></span>
-                      </div>
-                      <div class="custom-vs-text-div">
-                        <span>vs</span>
-                      </div>
-                      <div class="teams-name-icon">
-                         <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
-                        <span><%= game.away_team %></span>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="col-lg-1 col-md-1 ">
-                  </div>
-                  <div class="col-lg-5 col-md-5">
-                    <div class="time-vanue-section">
-                      <p>Falcon Alkoholfri Arena (Falkenberg)</p>
-                      <span>Time</span>
-                       <span><%= game.match_time.strftime("%I:%M %p") %></span>
-                       <span>08:00 AM</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <% end %>
-            <% end %>
-            <% end %>
-          </div>
+        <div class="custom-game-match-table" id="preloaded-games-list">
+          <%= render :partial => "filter_game", :locals => { preload_games: @preload_games } %>
         </div>
       </div>
       <!-------------create Own Game Section------------>
@@ -363,4 +305,23 @@
   function removeLetter() {
     debugger
   }
+
+  $("#preloaded-games-search-input").on('change keyup paste', function () {
+      var input = $(this).val()
+      if (input) {
+          var url = new URL("<%= filter_game_games_url(format: :js) %>");
+          url.searchParams.append("t", "search");
+          url.searchParams.append("q", input);
+          Rails.ajax({
+              url: url.toString(),
+              type: "get",
+              success: function (data) {
+                  console.log("Search success")
+              },
+              error: function (data) {
+                  console.log("Search error")
+              }
+          })
+      }
+  })
 </script>
