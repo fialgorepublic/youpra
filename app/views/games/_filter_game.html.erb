@@ -12,7 +12,7 @@
       </div>
     </div>
     <% preload_games.where(match_date: date).each do |game| %>
-      <div class="match-fixes-schdule">
+      <div class="match-fixes-schdule" data-preloaded-game-id="<%= game.id %>">
         <div class="container">
           <div class="row">
             <div class="col-lg-2">
@@ -53,3 +53,14 @@
     <% end %>
   <% end %>
 </div>
+<% content_for :custom_javascript do %>
+  <script>
+      $('.match-fixes-schdule').on('click', function () {
+          console.log("match fixes schedule clicked.")
+          $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+          $(this).addClass('match-fixes-schdule-active');
+          $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
+          $('#save-and-next-step-one').addClass('save-and-next-active')
+      })
+  </script>
+<% end %>

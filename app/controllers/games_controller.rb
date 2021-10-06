@@ -28,7 +28,18 @@ class GamesController < ApplicationController
   end
 
   def create
-      session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
+    if params[:game][:preload_games] == "true"
+      preload_game = PreloadGame.find(params[:game][:preload_game_id])
+      params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
+      params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
+      params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
+      params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
+      params[:game][:matches_attributes][:"0"][:start_time] = preload_game.match_time
+      params[:game][:matches_attributes][:"0"][:start_date] = preload_game.match_date
+      params[:game][:matches_attributes][:"0"][:duration] = nil
+      params[:game][:matches_attributes][:"0"][:vanue] = preload_game.venue
+    end
+    session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
     @game = Game.new(session[:game_params])
     @game.current_step = session[:game]
     if @game.valid?

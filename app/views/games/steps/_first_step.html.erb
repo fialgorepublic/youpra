@@ -14,7 +14,7 @@
             </div>
           </div>
           <div class="col-lg-2 col-md-2 col custom-save-notes-column">
-            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes" %>
+            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes", id: "save-and-next-step-one" %>
           </div>
         </div>
       </div>
@@ -53,6 +53,7 @@
                     </li>
                   </ul>
                   <%= form.hidden_field :preload_games, id: 'preload-game-val', value: true %>
+                  <%= form.hidden_field :preload_game_id, id: 'preload-game-id-val', value: 0 %>
                 </div>
               </div>
             </div>
