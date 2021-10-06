@@ -37,10 +37,10 @@ class GamesController < ApplicationController
         @game.previous_step
       elsif @game.last_step?
         if @game.all_valid?
-         @game.save 
-         # if session["game_params"]["bank_name"]
-         #   @game.organizer.organizer_bank_detail(session["game_params"])
-         # end
+          @game.save
+          # if session["game_params"]["bank_name"]
+          #   @game.organizer.organizer_bank_detail(session["game_params"])
+          # end
         end
       else
         @game.next_step
@@ -60,8 +60,6 @@ class GamesController < ApplicationController
       flash[:notice] = "Game created"
       redirect_to @game
     end
-
-
 
     # @game = Game.new(game_params)
 
@@ -117,25 +115,25 @@ class GamesController < ApplicationController
 
   private
 
-    def set_game
-      @game = Game.find(params[:id])
-    end
+  def set_game
+    @game = Game.find(params[:id])
+  end
 
-    def game_params
-      params.
+  def game_params
+    params.
       require(:game).
       permit(:title, :playing_purpose, :other_contribution, :player_contribution, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand,
-      matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [ :id, :title, :team_color, :logo, :team_letters ], away_team_attributes: [ :id, :title, :team_color, :logo, :team_letters ]],
-      sponsor_attributes: [ :id, :name, :surname, :email, :contact_no ], organizer_attributes: [ :id, :name, :surname, :email, :contact_no ],
-      prizes_attributes: [ :id, :prize_type, :amount ], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
-      :website, :further_detail])
-    end
+             matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters]],
+             sponsor_attributes: [:id, :name, :surname, :email, :contact_no], organizer_attributes: [:id, :name, :surname, :email, :contact_no],
+             prizes_attributes: [:id, :prize_type, :amount], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
+                                                                                    :website, :further_detail])
+  end
 
-    def filter_params
-      # :q -- query
-      # :t -- type [sport, league, search]
-      params.permit(:q, :t)
-    end
+  def filter_params
+    # :q -- query
+    # :t -- type [sport, league, search]
+    params.permit(:q, :t)
+  end
 
   def set_preloaded_games_param
     if params[:game][:preload_games] == "true"
