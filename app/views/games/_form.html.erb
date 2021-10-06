@@ -100,51 +100,49 @@
   </div>
   <% end %>
 </main>
-<script type="text/javascript">
-  $(function() {
-    $('#game-preload-box').show();
-    $('#create-own-game-box').hide();
-    $('#btn-select-preaload').addClass('games-options-btn-action');
-    $('#btn-create-game').removeClass('games-options-btn-action');
-    $('#btn-select-preaload').addClass('test-class');
-    $('#btn-create-game').removeClass('test-class');
-  });
+<% content_for :custom_javascript do %>
+  <script type="text/javascript">
+      // ----------------players put in tabs btn fun / put-in / sponsored ----------------//
+      $("#btn-select-preaload").on('click', function () {
+          $('#game-preload-box').show();
+          $('#create-own-game-box').hide();
+          $('#btn-select-preaload').addClass('games-options-btn-action');
+          $('#btn-create-game').removeClass('games-options-btn-action');
+          $('#btn-select-preaload').addClass('test-class');
+          $('#btn-create-game').removeClass('test-class');
+      });
 
-  // ----------------players put in tabs btn fun / put-in / sponsored ----------------//
+      $("#btn-create-game").on('click', function () {
+          $('#game-preload-box').hide();
+          $('#preload-game-val').val(false)
+          $('#create-own-game-box').show();
+          $('#btn-select-preaload').removeClass('games-options-btn-action');
+          $('#btn-create-game').addClass('games-options-btn-action');
+          $('#btn-select-preaload').removeClass('test-class');
+          $('#btn-create-game').addClass('test-class');
+      });
 
-  $("#btn-select-preaload").on('click', function() {
-    $('#game-preload-box').show();
-    $('#create-own-game-box').hide();
-    $('#btn-select-preaload').addClass('games-options-btn-action');
-    $('#btn-create-game').removeClass('games-options-btn-action');
-    $('#btn-select-preaload').addClass('test-class');
-    $('#btn-create-game').removeClass('test-class');
-  });
+      $(document).ready(function () {
 
-  $("#btn-create-game").on('click', function() {
-    $('#game-preload-box').hide();
-    $('#preload-game-val').val(false)
-    $('#create-own-game-box').show();
-    $('#btn-select-preaload').removeClass('games-options-btn-action');
-    $('#btn-create-game').addClass('games-options-btn-action');
-    $('#btn-select-preaload').removeClass('test-class');
-    $('#btn-create-game').addClass('test-class');
-  });
+          $('#game-preload-box').show();
+          $('#create-own-game-box').hide();
+          $('#btn-select-preaload').addClass('games-options-btn-action');
+          $('#btn-create-game').removeClass('games-options-btn-action');
+          $('#btn-select-preaload').addClass('test-class');
+          $('#btn-create-game').removeClass('test-class');
 
-  $(function() {
-     $('#date').datepicker({
-      dateFormat: 'dd-M-yy',
-      minDate: 1
-    });
+          $('#date').datepicker({
+              dateFormat: 'dd-M-yy',
+              minDate: 1
+          });
 
-    $('.date-icon').on('click', function() {
-      $('#date').focus();
-    })
-  });
+          $('.date-icon').on('click', function () {
+              $('#date').focus();
+          })
 
-  $(document).ready(function(){
-    if (!location.href.includes('new')) {
-      location.href = location.href + '/new'
-    }
-  })
-</script>
+          if (!location.href.includes('new')) {
+              location.href = location.href + '/new'
+          }
+      })
+  </script>
+<% end %>
