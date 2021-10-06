@@ -23,7 +23,7 @@
       <div class="row">
         <div class="col-lg-2">
           <div class="playing-sidebar-section-holder h-100">
-            <div class="palying-category-item category-active">
+            <div class="palying-category-item <%= game.current_step == "first" ? "category-active" : "" %>">
               <a href="" class="new-game-step-tab">
                 <div class="category-img-holder">
                   <%= image_tag asset_path('themes/youpra/img/white-check.svg'), width: "100%" %>
@@ -34,7 +34,7 @@
                 </div>
               </a>
             </div>
-            <div class="palying-category-item">
+            <div class="palying-category-item <%= game.current_step == "second" ? "category-active" : "" %>">
               <a href="" class="new-game-step-tab">
                 <div class="category-img-holder">
                    <%= image_tag asset_path('themes/youpra/img/star-cup.svg'), width: "100%" %>
@@ -45,7 +45,7 @@
                 </div>
               </a>
             </div>
-            <div class="palying-category-item">
+            <div class="palying-category-item <%= game.current_step == "third" ? "category-active" : "" %>">
               <a href="" class="new-game-step-tab">
                 <div class="category-img-holder">
                   <%= image_tag asset_path('themes/youpra/img/cup.svg'), width: "100%" %>
@@ -56,7 +56,7 @@
                 </div>
               </a>
             </div>
-            <div class="palying-category-item">
+            <div class="palying-category-item <%= game.current_step == "fourth" ? "category-active" : "" %>">
               <a href="" class="new-game-step-tab">
                 <div class="category-img-holder">
                   <%= image_tag asset_path('themes/youpra/img/user.svg'), width: "100%" %>
@@ -67,7 +67,7 @@
                 </div>
               </a>
             </div>
-            <div class="palying-category-item">
+            <div class="palying-category-item <%= game.current_step == "fifth" ? "category-active" : "" %>">
               <a href="" class="new-game-step-tab">
                 <div class="category-img-holder">
                   <%= image_tag asset_path('themes/youpra/img/announce.svg'), width: "100%" %>
@@ -78,7 +78,7 @@
                 </div>
               </a>
             </div>
-            <div class="palying-category-item">
+            <div class="palying-category-item <%= game.current_step == "sixth" ? "category-active" : "" %>">
               <a href="" class="new-game-step-tab">
                 <div class="category-img-holder">
                   <%= image_tag asset_path('themes/youpra/img/shere.svg'), width: "100%" %>

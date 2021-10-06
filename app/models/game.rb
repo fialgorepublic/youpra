@@ -38,7 +38,7 @@ class Game < ApplicationRecord
   end
 
   def steps
-    %w[first second third fourth]
+    %w[first second third fourth fifth sixth]
   end
 
   def next_step

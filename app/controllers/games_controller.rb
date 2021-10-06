@@ -54,7 +54,7 @@ class GamesController < ApplicationController
       session[:game] = @game.current_step
     end
     if @game.new_record?
-      render "new"
+      redirect_to new_game_path
     else
       session[:game] = session[:game_params] = nil
       flash[:notice] = "Game created"
