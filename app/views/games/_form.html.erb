@@ -93,7 +93,7 @@
         <% if params[:game] && params[:game][:previous_button] %>
           <% @game.previous_button = true %>
         <% end %>
-        <%= render :partial => "games/steps/#{game.current_step}_step", :locals => {:form => form }%>
+        <%= render :partial => "games/steps/third_step_copy", :locals => {:form => form }%>
       </div>
     </div>
   </div>

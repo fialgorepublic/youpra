@@ -2,7 +2,7 @@ class Game < ApplicationRecord
   attr_writer :current_step, :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others, :preload_games, :preload_game_id
   has_one :organizer, foreign_key: :organizer_id , class_name: "User"
   has_one :sponsor, foreign_key: :sponsor_id , class_name: "User"
-  has_many :prizes, dependent: :destroy
+  has_one :prize, dependent: :destroy
   has_many :matches, dependent: :destroy
   has_one :advertise, dependent: :destroy
   accepts_nested_attributes_for :matches
@@ -10,7 +10,7 @@ class Game < ApplicationRecord
   accepts_nested_attributes_for :sponsor
   # accepts_nested_attributes_for :predictors
   accepts_nested_attributes_for :advertise
-  accepts_nested_attributes_for :prizes
+  accepts_nested_attributes_for :prize
 
   enum playing_purpose: {
     fun: 'Fun (No physical prize)',

@@ -1,0 +1,348 @@
+<%= form.fields_for :prize do |ff| %>
+  <%= ff.hidden_field :split_type, id: "split-type-hidden-input" %>
+  <div class="col-lg-10">
+    <div class="category-item-content-holder split-prize-section h-100">
+      <div class="custom-split-prize-holder">
+        <div class="header-tabs-holder">
+          <div class="container-fluid">
+            <div class="row justify-content-center">
+              <div class="col-lg-4 col">
+                <div class="splits-tabs-holder-btn" id="btn-winner-takes-all" data-toggle="tab" href="#winner-takesall" role="tab">
+                  <h5>WINNER TAKES ALL</h5>
+                </div>
+              </div>
+              <div class="col-lg-4 col">
+                <div class="splits-tabs-holder-btn active games-options-btn-action test-class-split-tabs" id="btn-split" data-toggle="tab" href="#split" role="tab">
+                  <h5>Split</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!----------- Winner takes all----------->
+        <div class="winner-content-section-container xyz" id="winner-takesall" style="display: none;">
+          <div class="container-fluid">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="winner-content-background-image" style="background-image: url("<%= asset_path("themes/youpra/img/fun-star.svg") %>
+                ");object-fit: cover;background-repeat:no-repeat;background-position: center;">
+              </div>
+            </div>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-lg-12">
+              <div class="winner-content-div">
+                <h3>PHASELLUS QUIS MAURIS SIT</h3>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla at lorem maximus ligula semper
+                  consectetur. Vivamus ut nibh ultricies, blandit orci vitae, euismod justo.</p>
+                <div class="split-save-btn-container justify-content-center">
+                  <%= form.submit "Save &amp; Next", class: "split-save-button" %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!----------- Split----------->
+      <div class="split-content-section-container xyz" id="split" style="">
+        <div class="split-checkbox-select-option">
+          <div class="container-fluid">
+            <div class="row justify-content-center">
+              <div class="col-md-8">
+                <div class="form-row">
+                  <div class="form-group col-md-4 offset-lg-2">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="split-equal-checkbox-input">
+                      <label class="form-check-label" for="inlineFormCheck">
+                        Split Equally
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div>
+                      <select class="form-control input-lg" id="split-equal-select-option" disabled>
+                        <option data-split="2">2</option>
+                        <option data-split="3">3</option>
+                        <option data-split="4">4</option>
+                        <option data-split="5">5</option>
+                      </select>
+                      <!-- <i class="fa fa-chevron-down"></i> -->
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="split-row-container">
+
+        </div>
+        <div class="split-add-more-btn-checkbox-section">
+          <div class="container-fluid">
+            <div class="row justify-content-center">
+              <div class="col-lg-4">
+                <div class="add-more-btn">
+                  <a href="#" class="add-more-split-btn">Add More</a>
+                </div>
+              </div>
+            </div>
+            <div class="row mt-3">
+              <div class="col-lg-2">
+                <div class="If-Tie-text-div">
+                  <h6>If Tie?</h6>
+                </div>
+              </div>
+              <div class="col-lg-10">
+                <div class="match-tie-checkbox-holder" id="if-tie-container">
+                  <% Prize.tie_types.each do |key, value| %>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="checkbox" name="game[prize_attributes][tie_type]" id="tie-type-<%= "#{value}" %>" data-tie-type="<%= "#{value}" %>">
+                      <label class="form-check-label" for="tie-type-<%= "#{value}" %>"><%= "#{key.humanize}" %></label>
+                    </div>
+                  <% end %>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="height:125px">
+              <div class="col-lg-12">
+                <div class="we-will-do-following-textarea hideshowdiv" style="display: none;">
+                  <div class="form-group">
+                    <%= ff.text_area :tie_note, class: "form-control", id: "tie-note-input", placeholder: "Enter Details Here" %>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="row justify-content-center">
+              <div class="col-lg-6">
+                <div class="split-save-btn-container justify-content-center">
+                  <%= form.submit "Save &amp; Next", class: "split-save-button" %>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+<% end %>
+<% content_for :custom_javascript do %>
+  <script>
+
+      const custom_split_default = {
+          1: [
+              {value: 95, selected: true},
+              {value: 90, selected: false},
+              {value: 85, selected: false},
+              {value: 80, selected: false},
+              {value: 75, selected: false},
+              {value: 70, selected: false},
+              {value: 65, selected: false},
+              {value: 60, selected: false},
+              {value: 55, selected: false},
+              {value: 50, selected: false}
+          ],
+          2: [
+              {value: 5, selected: true}
+          ]
+      }
+
+      function change_split_type(type) {
+          $('#split-type-hidden-input').val(type);
+      }
+
+      function change_tie_type(type) {
+          $('#tie-type-hidden-input').val(type);
+      }
+
+      function get_split_type_value() {
+
+      }
+
+      $('input:checkbox').on('click', function () {
+          var $box = $(this);
+          var id = $($box).attr('id');
+          if ($box.is(":checked")) {
+              var group = "input:checkbox[name='" + $box.attr("name") + "']";
+              var tie_type_value = $($box).data('tie-type');
+              $(group).prop("checked", false);
+              $(group).prop("value", "");
+              $box.prop("checked", true);
+              $box.prop("value", tie_type_value);
+              if (tie_type_value && tie_type_value.toString() === "3") {
+                  $('.hideshowdiv').show();
+              } else {
+                  $('.hideshowdiv').hide();
+              }
+          } else {
+              $box.prop("checked", false);
+              $box.prop("value", "");
+              $('.hideshowdiv').hide();
+          }
+      });
+
+      // ---------------- Splits tabs btn / winner / split  ----------------//
+      $("#btn-winner-takes-all").on('click', function () {
+          $('.xyz').hide();
+          $('#btn-split').removeClass('active');
+          $('#btn-winner-takes-all').addClass('active');
+          $('#winner-takesall').show();
+          $('#btn-winner-takes-all').addClass('games-options-btn-action');
+          $('#btn-split').removeClass('games-options-btn-action');
+          $('#btn-winner-takes-all').addClass('test-class-split-tabs');
+          $('#btn-split').removeClass('test-class-split-tabs');
+
+          change_split_type("1");
+      });
+
+      $("#btn-split").on('click', function () {
+          $('.xyz').hide();
+          $('#btn-winner-takes-all').removeClass('active');
+          $('#btn-split').addClass('active');
+          $('#split').show();
+          $('#btn-winner-takes-all').removeClass('games-options-btn-action');
+          $('#btn-split').addClass('games-options-btn-action');
+          $('#btn-winner-takes-all').removeClass('test-class-split-tabs');
+          $('#btn-split').addClass('test-class-split-tabs');
+
+          change_split_type("3");
+          $("#split-row-container").empty();
+          for (const [key, value] of Object.entries(custom_split_default)) {
+              var row = `<div class="percentage-tabs-holder">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <div class="split-percentage-tabs-label">
+                                            <h6>${key}</h6>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <div class="percentage-tabs">`
+              for (const obj of value) {
+                  row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
+              }
+              row += `</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+              $("#split-row-container").append(row);
+          }
+      });
+
+      $("#split-equal-checkbox-input").on('change', function () {
+          $("#split-row-container").empty();
+          if ($(this).is(':checked')) {
+              change_split_type("2");
+              $("#split-equal-select-option").attr("disabled", false);
+              var split_equal_selected_value = $("#split-equal-select-option").find(":selected").text();
+              if (split_equal_selected_value) {
+                  var end_point = Number(split_equal_selected_value);
+                  var row_list = {}
+                  var value = parseFloat(100 / end_point).toFixed(2);
+                  for (let i = 1; i <= end_point; i++) {
+                      console.log("int")
+                      row_list[i] = [{
+                          value: value,
+                          selected: true
+                      }]
+                  }
+                  for (const [key, value] of Object.entries(row_list)) {
+                      var row = `<div class="percentage-tabs-holder">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <div class="split-percentage-tabs-label">
+                                            <h6>${key}</h6>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <div class="percentage-tabs">`
+                      for (const obj of value) {
+                          row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
+                      }
+                      row += `</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                      $("#split-row-container").append(row);
+                  }
+              }
+          } else {
+              change_split_type("3");
+              $("#split-equal-select-option").attr("disabled", true);
+              for (const [key, value] of Object.entries(custom_split_default)) {
+                  var row = `<div class="percentage-tabs-holder">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <div class="split-percentage-tabs-label">
+                                            <h6>${key}</h6>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <div class="percentage-tabs">`
+                  for (const obj of value) {
+                      row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
+                  }
+                  row += `</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                  $("#split-row-container").append(row);
+              }
+          }
+      });
+
+      $("#split-equal-select-option").on('change', function () {
+          var split_equal_selected_value = $("#split-equal-select-option").find(":selected").text();
+          if (split_equal_selected_value) {
+              $("#split-row-container").empty();
+              var end_point = Number(split_equal_selected_value);
+              var row_list = {}
+              var value = parseFloat(100 / end_point).toFixed(2);
+              for (let i = 1; i <= end_point; i++) {
+                  console.log("int")
+                  row_list[i] = [{
+                      value: value,
+                      selected: true
+                  }]
+              }
+              for (const [key, value] of Object.entries(row_list)) {
+                  var row = `<div class="percentage-tabs-holder">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <div class="split-percentage-tabs-label">
+                                            <h6>${key}</h6>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <div class="percentage-tabs">`
+                  for (const obj of value) {
+                      row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
+                  }
+                  row += `</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+                  $("#split-row-container").append(row);
+              }
+          }
+      })
+
+      $(document).ready(function () {
+          change_split_type("1");
+          $('.hideshowdiv').hide();
+          $('.xyz').hide();
+          $('#winner-takesall').show();
+          $('#btn-winner-takes-all').addClass('games-options-btn-action');
+          $('#btn-split').removeClass('games-options-btn-action');
+          $('#btn-winner-takes-all').addClass('test-class-split-tabs');
+          $('#btn-split').removeClass('test-class-split-tabs');
+      })
+  </script>
+<% end %>

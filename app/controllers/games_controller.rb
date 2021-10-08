@@ -9,12 +9,13 @@ class GamesController < ApplicationController
   def show; end
 
   def new
+    view_context.log_errors(session[:game_params])
     session[:game_params] ||= {}
     @game = Game.new(session[:game_params])
     @game.matches.build
     @game.matches.first.build_home_team
     @game.matches.first.build_away_team
-    @game.prizes.build
+    @game.build_prize
     @game.build_advertise
     @game.build_organizer
     @game.build_sponsor
@@ -125,7 +126,7 @@ class GamesController < ApplicationController
       permit(:title, :playing_purpose, :other_contribution, :player_contribution, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand,
              matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters]],
              sponsor_attributes: [:id, :name, :surname, :email, :contact_no], organizer_attributes: [:id, :name, :surname, :email, :contact_no],
-             prizes_attributes: [:id, :prize_type, :amount], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
+             prize_attributes: [:id, :split_type, :tie_type, :tie_note, :split_detail, :game_id], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
                                                                                     :website, :further_detail])
   end
 
