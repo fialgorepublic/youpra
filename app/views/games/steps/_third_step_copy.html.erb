@@ -155,8 +155,43 @@
           $('#tie-type-hidden-input').val(type);
       }
 
-      function get_split_type_value() {
+      function add_split_rows(data) {
+          $("#split-row-container").empty();
+          for (const [key, value] of Object.entries(data)) {
+              var row = `<div class="percentage-tabs-holder">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-2">
+                                        <div class="split-percentage-tabs-label">
+                                            <h6>${key}</h6>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-10">
+                                        <div class="percentage-tabs">`
+              for (const obj of value) {
+                  row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
+              }
+              row += `</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+              $("#split-row-container").append(row);
+          }
+      }
 
+      function generate_split_data(value) {
+          var end_point = Number(value);
+          var row_list = {}
+          var value = parseFloat(100 / end_point).toFixed(2);
+          for (let i = 1; i <= end_point; i++) {
+              console.log("int")
+              row_list[i] = [{
+                  value: value,
+                  selected: true
+              }]
+          }
+          return row_list
       }
 
       $('input:checkbox').on('click', function () {
@@ -193,6 +228,8 @@
           $('#btn-split').removeClass('test-class-split-tabs');
 
           change_split_type("1");
+          $("#split-equal-select-option").prop("disabled", true);
+          $("#split-equal-checkbox-input").prop("checked", false);
       });
 
       $("#btn-split").on('click', function () {
@@ -206,131 +243,29 @@
           $('#btn-split').addClass('test-class-split-tabs');
 
           change_split_type("3");
-          $("#split-row-container").empty();
-          for (const [key, value] of Object.entries(custom_split_default)) {
-              var row = `<div class="percentage-tabs-holder">
-                            <div class="container-fluid">
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <div class="split-percentage-tabs-label">
-                                            <h6>${key}</h6>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-10">
-                                        <div class="percentage-tabs">`
-              for (const obj of value) {
-                  row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
-              }
-              row += `</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-              $("#split-row-container").append(row);
-          }
+          add_split_rows(custom_split_default);
       });
 
       $("#split-equal-checkbox-input").on('change', function () {
-          $("#split-row-container").empty();
           if ($(this).is(':checked')) {
               change_split_type("2");
-              $("#split-equal-select-option").attr("disabled", false);
+              $("#split-equal-select-option").prop("disabled", false);
               var split_equal_selected_value = $("#split-equal-select-option").find(":selected").text();
               if (split_equal_selected_value) {
-                  var end_point = Number(split_equal_selected_value);
-                  var row_list = {}
-                  var value = parseFloat(100 / end_point).toFixed(2);
-                  for (let i = 1; i <= end_point; i++) {
-                      console.log("int")
-                      row_list[i] = [{
-                          value: value,
-                          selected: true
-                      }]
-                  }
-                  for (const [key, value] of Object.entries(row_list)) {
-                      var row = `<div class="percentage-tabs-holder">
-                            <div class="container-fluid">
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <div class="split-percentage-tabs-label">
-                                            <h6>${key}</h6>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-10">
-                                        <div class="percentage-tabs">`
-                      for (const obj of value) {
-                          row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
-                      }
-                      row += `</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-                      $("#split-row-container").append(row);
-                  }
+                  add_split_rows(generate_split_data(split_equal_selected_value));
               }
           } else {
               change_split_type("3");
-              $("#split-equal-select-option").attr("disabled", true);
-              for (const [key, value] of Object.entries(custom_split_default)) {
-                  var row = `<div class="percentage-tabs-holder">
-                            <div class="container-fluid">
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <div class="split-percentage-tabs-label">
-                                            <h6>${key}</h6>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-10">
-                                        <div class="percentage-tabs">`
-                  for (const obj of value) {
-                      row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
-                  }
-                  row += `</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-                  $("#split-row-container").append(row);
-              }
+              $("#split-equal-select-option").prop("disabled", true);
+              console.log("yes")
+              add_split_rows(custom_split_default);
           }
       });
 
       $("#split-equal-select-option").on('change', function () {
           var split_equal_selected_value = $("#split-equal-select-option").find(":selected").text();
           if (split_equal_selected_value) {
-              $("#split-row-container").empty();
-              var end_point = Number(split_equal_selected_value);
-              var row_list = {}
-              var value = parseFloat(100 / end_point).toFixed(2);
-              for (let i = 1; i <= end_point; i++) {
-                  console.log("int")
-                  row_list[i] = [{
-                      value: value,
-                      selected: true
-                  }]
-              }
-              for (const [key, value] of Object.entries(row_list)) {
-                  var row = `<div class="percentage-tabs-holder">
-                            <div class="container-fluid">
-                                <div class="row">
-                                    <div class="col-md-2">
-                                        <div class="split-percentage-tabs-label">
-                                            <h6>${key}</h6>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-10">
-                                        <div class="percentage-tabs">`
-                  for (const obj of value) {
-                      row += `<a href="" onclick="return false;" class="badge badge-light ${obj["selected"] ? "badge-tab-active" : ""} ">${obj["value"]}%</a>`
-                  }
-                  row += `</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>`;
-                  $("#split-row-container").append(row);
-              }
+              add_split_rows(generate_split_data(split_equal_selected_value))
           }
       })
 
