@@ -162,6 +162,24 @@
           return $("#split-row-container > div.percentage-tabs-container").length;
       }
 
+      function get_currently_total_percentage_used() {
+          let total_percentage = $("#split-row-container > div.percentage-tabs-container a.badge-tab-active").map(function () {
+              return $(this).data("percentage");
+          }).get();
+          total_percentage = sum_of_array_elements(total_percentage);
+          return total_percentage
+      }
+
+      function add_more_btn_change_state() {
+          if (get_currently_total_percentage_used() < 100) {
+              console.log("add more");
+              $("#add-more-row").text("Add More");
+          }else{
+              console.log("add more not allowed");
+              $("#add-more-row").text("Add More Not Allowed");
+          }
+      }
+
       function percentage_tabs_item_clicked(event) {
           event.preventDefault();
           event.stopPropagation();
@@ -171,6 +189,7 @@
           if (split_prize_percentage_total_rows() < 2) {
               $("#add-more-row").click();
           }
+          add_more_btn_change_state();
       }
 
       function add_split_rows(data, is_clear_container = true) {
@@ -285,6 +304,7 @@
 
           change_split_type("3");
           add_split_rows(custom_split_default);
+          add_more_btn_change_state();
       });
 
       $("#split-equal-checkbox-input").on('change', function () {
@@ -313,10 +333,7 @@
           e.preventDefault();
           e.stopPropagation();
           const total_rows = split_prize_percentage_total_rows();
-          let total_percentage = $("#split-row-container > div.percentage-tabs-container a.badge-tab-active").map(function () {
-              return $(this).data("percentage");
-          }).get();
-          total_percentage = sum_of_array_elements(total_percentage);
+          const total_percentage = get_currently_total_percentage_used();
           if (total_percentage <= 95) {
               if (total_percentage) {
                   add_split_rows(generate_custom_split_data(total_rows, total_percentage), false)
