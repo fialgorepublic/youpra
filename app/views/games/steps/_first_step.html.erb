@@ -277,6 +277,7 @@
     $('.hideshowdiv').hide();
     $('.xyz').hide();
     $('#game-preload-box').show();
+    $('#create-own-game-box :input').removeAttr('required')
     $('#btn-select-preaload').addClass('active-which-games-tabs');
     $('#btn-create-game').removeClass('active-which-games-tabs');
   });
@@ -317,6 +318,7 @@
   }
 
   $("#btn-select-preaload").on('click', function() {
+    $('#create-own-game-box :input').removeAttr('required')
     $('#game-preload-box').show();
     $('#create-own-game-box').hide();
     $('#btn-select-preaload').addClass('active-which-games-tabs');
@@ -327,6 +329,7 @@
   $("#btn-create-game").on('click', function() {
     $('#game-preload-box').hide();
     $('#create-own-game-box').show();
+    $('#create-own-game-box :input').attr('required', true)
     $('#btn-select-preaload').removeClass('active-which-games-tabs');
     $('#btn-create-game').addClass('active-which-games-tabs');
   });
