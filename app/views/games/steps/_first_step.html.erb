@@ -97,7 +97,7 @@
                     <div class="form-group row">
                       <label class="col-sm-4 form-data-title-label">Team Title</label>
                       <div class="col-sm-8">
-                        <%= fff.text_field :title, class: "form-control", placeholder: "Alpha" %>
+                        <%= fff.text_field :title, class: "form-control", placeholder: "Alpha", required: true %>
                       </div>
                     </div>
                   </div>
@@ -107,10 +107,46 @@
                       <div class="col-sm-8">
                         <div class="file upload-btn btn btn-info">
                           <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                          <input type="file" name="file" />
+                          <%= fff.file_field :logo, onchange: "loadLogo(event, 'home')" %>
                         </div>
-                        <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/eng.png") %>" width="100%" class="upload-image-holder-section"></a>
-                        <a href="#" class="uploat-image-link"><i class="fa fa-times"></i></a>
+                        <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/eng.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                        <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                   <div class="form-data-holder" id="home-file-data">
+                    <div class="form-group row">
+                      <label for="staticEmail" class="col-sm-4 form-data-title-label">Add Letter's</label>
+                      <div class="col-sm-4">
+                        <div class="right-inner-addon input-container">
+                          <div onclick="removeLetter()">
+                            
+                          <i class="fa fa-times"></i>
+                          </div>
+                          <%= fff.text_field :team_letters, class: "form-control", id: 'home-team-letter', maxlength: '2', placeholder: "TA", required: true %>
+                        </div>
+                        <%= fff.hidden_field :team_color, id: 'home-team-color' %>
+                      </div>
+                      <div class="col-sm-2">
+                        <div class="name-holder home-color-holder">
+                          <h5 id="home-team-text">TA </h5>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-data-holder">
+                      <div class="form-group row">
+                        <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
+                        <div class="col-sm-8">
+                          <div class="color-picker-section">
+                            <%#= fff.text_field :team_color %>
+                            <a class=" home-call-picker">
+                              <%= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
+                            </a>
+                            <div class="color-picker" id="home-color-picker" style="display: none"></div>
+                          </div>
+                        </div>
+                        <div>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -129,7 +165,7 @@
                     <div class="form-group row">
                       <label class="col-sm-4 form-data-title-label">Team Title</label>
                       <div class="col-sm-8">
-                        <%= fff.text_field :title, class: "form-control", placeholder: "Beta" %>
+                        <%= fff.text_field :title, class: "form-control", placeholder: "Beta", required: true %>
                       </div>
                     </div>
                   </div>
@@ -140,12 +176,14 @@
                         <div class="file upload-btn btn btn-info">
                           <i class="fa fa-upload" aria-hidden="true"></i> Upload
                           <input type="file" name="file" />
+                          <%= fff.file_field :logo, onchange: "loadLogo(event, 'away')" %>
                         </div>
-                        <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" width="100%" class="custom-upload-dummy-image"></a>
+                        <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                        <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
                       </div>
                     </div>
                   </div>
-                  <div class="form-data-holder">
+                  <div class="form-data-holder" id="away-file-data">
                     <div class="form-group row">
                       <label for="staticEmail" class="col-sm-4 form-data-title-label">Add Letter's</label>
                       <div class="col-sm-4">
@@ -154,13 +192,14 @@
                             
                           <i class="fa fa-times"></i>
                           </div>
-                          <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', placeholder: "TA" %>
+                          <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "TA", required: true  %>
                           <!-- <input type="text" class="form-control" placeholder="TA" /> -->
+                          <%= fff.hidden_field :team_color, id: 'away-team-color' %>
                         </div>
                       </div>
                       <div class="col-sm-2">
-                        <div class="name-holder color-holder">
-                          <h5 id="away-tea-text">TA </h5>
+                        <div class="name-holder away-color-holder">
+                          <h5 id="away-team-text">TA </h5>
                         </div>
                       </div>
                     </div>
@@ -170,10 +209,10 @@
                         <div class="col-sm-8">
                           <div class="color-picker-section">
                             <%#= fff.text_field :team_color %>
-                            <a class=" call-picker">
+                            <a class=" away-call-picker">
                               <%= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
                             </a>
-                            <div class="color-picker" id="color-picker" style="display: none"></div>
+                            <div class="color-picker" id="away-color-picker" style="display: none"></div>
                           </div>
                         </div>
                         <div>
@@ -194,15 +233,14 @@
                 <div class="col-md-4">
                   <label class="container-label">Start Time</label>
                   <div class="time-container input-container">
-                     <%= ff.text_field :start_time, class: "form-control", placeholder: "hh:mm AM" %>
-                    
-                    <i class="fal fa-clock" aria-hidden="true"></i>
+                     <%= ff.time_field :start_time, class: "form-control", placeholder: "hh:mm AM", required: true %>
+                    <!-- <i class="fal fa-clock" aria-hidden="true"></i> -->
                   </div>
                 </div>
                 <div class="col-md-4">
                   <label class="container-label">Date</label>
                   <div class="date-container input-container">
-                    <%= ff.text_field :start_date, id: 'date' %>
+                    <%= ff.text_field :start_date, id: 'date', required: true %>
                     <span class="date-text">dd-mm-yyyy</span>
                     <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
                   </div>
@@ -210,7 +248,7 @@
                 <div class="col-md-4">
                   <label class="container-label">Duration</label>
                   <div class="duration-container input-container">
-                    <%= ff.text_field :duration, class: "form-control", placeholder: "90 Minute" %>
+                    <%= ff.text_field :duration, class: "form-control", placeholder: "90 Minute", required: true %>
                     <i class="far fa-stopwatch"></i>
                   </div>
                 </div>
@@ -219,7 +257,7 @@
                 <div class="col">
                   <label class="container-label">Venue?</label>
                   <div class="vanue-container input-container">
-                     <%= ff.text_area :vanue, cols: "30", rows: "3", class: "form-control", placeholder: "Enter Venue here" %>
+                     <%= ff.text_area :vanue, cols: "30", rows: "3", class: "form-control", placeholder: "Enter Venue here", required: true %>
                     <i class="fa fa-map-marker-alt" aria-hidden="true"></i>
                   </div>
                 </div>
@@ -242,6 +280,41 @@
     $('#btn-select-preaload').addClass('active-which-games-tabs');
     $('#btn-create-game').removeClass('active-which-games-tabs');
   });
+
+  var loadLogo = function(event, team) {
+    files = event.target.value;
+      var ext = files.split('.').pop();
+      if(ext == "jpeg" || ext == "png" || ext == "jpg"){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var output = document.getElementById(`${team}LogoPreview`);
+      output.src = reader.result;
+      $(`#${team}-file-data`).hide()
+      $(`#${team}-file-data :input`).removeAttr('required');
+    };
+    }else {
+      alert('please upload image')
+      event.target.value = ''
+      return
+    }
+    reader.readAsDataURL(event.target.files[0]);
+  };
+
+  function removeLogo(event, team) {
+    if ($(`#game_${team}_logo`).val() == "") {
+      return
+    }else {
+      $(`#game_${team}_logo`).val('')
+      var output = document.getElementById(`${team}LogoPreview`);
+      if (team == 'home') {
+        output.src = "<%= asset_path("themes/youpra/img/eng.png") %>"
+      }else {
+        output.src = "<%= asset_path("themes/youpra/img/dummy-img.png") %>"
+      }
+      $(`#${team}-file-data`).show()
+      $(`#${team}-file-data :input`).removeAttr('required');
+    }
+  }
 
   $("#btn-select-preaload").on('click', function() {
     $('#game-preload-box').show();
@@ -272,58 +345,78 @@
   var colorList = ['000000', '993300', '333300', '003300', '003366', '000066', '333399', '333333',
                     '660000', 'FF6633', '666633', '336633', '336666', '0066FF', '666699', '666666', 'CC3333', 'FF9933', '99CC33', '669966', '66CCCC', '3366FF', '663366', '999999', 'CC66FF', 'FFCC33', 'FFFF66', '99FF66', '99CCCC', '66CCFF', '993366', 'CCCCCC', 'FF99CC', 'FFCC99', 'FFFF99', 'CCffCC', 'CCFFff', '99CCFF', 'CC99FF', 'FFFFFF'
                   ];
-  var picker = $('#color-picker');
+  var home_picker = $('#home-color-picker');
   for (var i = 0; i < colorList.length; i++) {
-    picker.append('<li class="color-item" data-hex="' + '#' + colorList[i] + '" style="background-color:' + '#' + colorList[i] + ';"></li>');
+    home_picker.append('<li class="color-item" id= home-picker data-hex="' + '#' + colorList[i] + '" style="background-color:' + '#' + colorList[i] + ';"></li>');
+  }
+
+   var away_picker = $('#away-color-picker');
+  for (var i = 0; i < colorList.length; i++) {
+    away_picker.append('<li class="color-item" id= home-picker data-hex="' + '#' + colorList[i] + '" style="background-color:' + '#' + colorList[i] + ';"></li>');
   }
 
   $('body').click(function() {
-    picker.fadeOut();
+    home_picker.fadeOut();
+    away_picker.fadeOut();
   });
 
-  $('.call-picker').click(function(event) {
+  $('.home-call-picker').click(function(event) {
     event.stopPropagation();
-    picker.fadeIn();
-    picker.children('li').hover(function() {
+    home_picker.fadeIn();
+    home_picker.children('li').hover(function() {
       var codeHex = $(this).data('hex');
-      $('.color-holder').css('background-color', codeHex);
+      $('.home-color-holder').css('background-color', codeHex);
+      $('#home-team-color').val(codeHex)
       $('#pickcolor').val(codeHex);
     });
   });
+
+  $('.away-call-picker').click(function(event) {
+    event.stopPropagation();
+    away_picker.fadeIn();
+    away_picker.children('li').hover(function() {
+      var codeHex = $(this).data('hex');
+      $('.away-color-holder').css('background-color', codeHex);
+      $('#away-team-color').val(codeHex)
+      $('#pickcolor').val(codeHex);
+    });
+  });
+
 
   $("#away-team-letter").on('change keyup paste', function () {
     if (this.value == '') {
       $('#away-tea-text').text('TA')
     }else {
-      $('#away-tea-text').text(this.value);
+      $('#away-team-text').text(this.value);
     }
   })
 
-  $('#remove-away-letters').on('click', function() {
-    debugger
+   $("#home-team-letter").on('change keyup paste', function () {
+    if (this.value == '') {
+      $('#home-tea-text').text('TA')
+    }else {
+      $('#home-team-text').text(this.value);
+    }
   })
-
-  function removeLetter() {
-    debugger
-  }
 
   $("#preloaded-games-search-input").on('change keyup paste', function () {
-      var input = $(this).val()
-      if (!input) {
-          input = ""
+    var input = $(this).val()
+    if (!input) {
+      input = ""
+    }
+    var url = new URL("<%= filter_game_games_url(format: :js) %>");
+    url.searchParams.append("t", "search");
+    url.searchParams.append("q", input);
+    Rails.ajax({
+      url: url.toString(),
+      type: "get",
+      success: function (data) {
+        console.log("Search success")
+      },
+      error: function (data) {
+        console.log("Search error")
       }
-      var url = new URL("<%= filter_game_games_url(format: :js) %>");
-      url.searchParams.append("t", "search");
-      url.searchParams.append("q", input);
-      Rails.ajax({
-          url: url.toString(),
-          type: "get",
-          success: function (data) {
-              console.log("Search success")
-          },
-          error: function (data) {
-              console.log("Search error")
-          }
-      })
+    })
   })
+
 </script>

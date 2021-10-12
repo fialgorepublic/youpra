@@ -1,0 +1,239 @@
+<div class="col-lg-10">
+  <div class="category-item-content-holder h-100">
+    <div class="promote-brands-section">
+      <div class="custom-adverties-header-container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="custom-adverties-heading">
+              <h2>ADVERTISE YOUR BRAND?</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="promote-brand-category-option">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-md-10">
+            <div class="brands-category-checkboxs advertisment-label-checkbox">
+              <div class="form-check form-check-inline">
+                <%= form.radio_button :advertise_brand, "No", class: "form-check-input custom-no-thanks-input", id: "no-thanks-checkbox" %>
+                <label class="form-check-label label-clr-display">No Thanks</label>
+              </div>
+              <div class="form-check form-check-inline advertisment-label-checkbox">
+                <%= form.radio_button :advertise_brand, "Yes", class: "form-check-input custom-advertisement-input", id: "advertiser-details-checkbox" %>
+                <label class="form-check-label label-clr-display">Advertiser Details</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!----------------no-thanks details section data------------------>
+    <div id="div_no-thanks-checkbox" class="advertising-brand-no-thanks hideshowdiv">
+      <div class="container-fluid">
+        <div class="row d-flex justify-content-center">
+          <div class="col-lg-8">
+            <div class="advertising-brand-no-thanks-image" style='background-image: url("assets/img/fun-star.svg");object-fit: cover;background-repeat:no-repeat;background-position: center;background-size: 100% 100%;'>
+            </div>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="advertising-brand-no-thanks-text-container">
+              <h3>PHASELLUS QUIS MAURIS SIT</h3>
+              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla at lorem maximus ligula semper consectetur. Vivamus ut nibh ultricies, blandit orci vitae, euismod justo.</p>
+              <div class="button-div-holder">
+                <%= form.submit "Save & Next", name: "", class: "advertiesment-next-btn" %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!------------advisor details section data--------------------------->
+    <%= form.fields_for :advertise do |ff| %>
+      <div id="div_advertiser-details" class="hideshowdiv" id="advertise-detail">
+        <div class="promote-brand-advertiesment-form-sectio advertising-section">
+          <div class="container-fluid">
+            <div class="row justify-content-center">
+              <div class="col-lg-11">
+                <div class="custom-form-div">
+                  <form>
+                    <div class="form-row">
+                      <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                        <label class="input-label">Business Name</label>
+                        <% if Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>
+                         <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Suspendisse felis", value: session[:game_params]['sponsor_attributes']['business_name'] %>
+                        <% else %>
+                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Suspendisse felis", required: true %>
+                        <% end %>
+                      </div>
+                      <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                        <label class="input-label">VAT No</label>
+                        <%= ff.text_field :vat_no, class: "form-control custom-form-input-style", placeholder: "3423634", required: true %>
+                      </div>
+                      <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                        <label class="input-label">Competition Name</label>
+                        <%= ff.text_field :competation_name, class: "form-control custom-form-input-style", placeholder: "Donec at ante magna", required: true %>
+                      </div>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                        <label class="input-label">Website</label>
+                        <%= ff.text_field :website, class: "form-control custom-form-input-style", placeholder: "https://", required: true %>
+                      </div>
+                      <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                        <label class="input-label">Further Details</label>
+                        <%= ff.text_field :further_detail, class: "form-control custom-form-input-style", placeholder: "Donec at ante magna", required: true %>
+                      </div>
+                      <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                        <label class="input-label">Upload Banner</label>
+                        <div class="form-group custom-form-group-style-advertiesment col-md-12 pl-0">
+                          <div class="file upload-btn btn btn-info">
+                            <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                            <!-- <input type="file" name="file"> -->
+                            <%= ff.file_field :banner, required: true %>
+
+                          </div>
+                        </div>
+                      </div>
+                  </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="promote-brands-section">
+            <div class="custom-adverties-header-container">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="custom-adverties-heading">
+                    <h2>Choose Plan</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!----------Choose Plan------------>
+          <div class="promote-choose-plan-section">
+            <div class="container-fluid">
+              <div class="row justify-content-center">
+                <div class="col-lg-11">
+                  <div class="custom-choos-plan-table choose-plan-section">
+                    <table id="Choose-plan-table" class="table table-fixed">
+                      <thead>
+                        <tr>
+                          <th colspan="3">
+                          </th>
+                          <th>Total Players</th>
+                          <th>Each Player Cost</th>
+                          <th>Total Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <% Plan.all.each do |type| %>
+                        <tr>
+                          <td colspan="3">
+                            <div class="custom-checkbox">
+                              <%= ff.radio_button :plan_id, type.id, required: true %>
+                              <span><%= ff.label type.name %></span>
+                            </div>
+                          </td>
+                          <td> <%= type.no_of_users %></td>
+                          <td><%= type.price %></td>
+                          <td><%= type.price.to_f * type.no_of_users %></td>
+                        </tr>
+                      <% end %>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="custom-notice-section">
+                    <p>Notice: If the final number of players are below a previous threshold, we will refund you the difference. You can also buy for more players later (Before the Game)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="choose-plan-option-category-btn">
+            <div class="container">
+              <div class="row justify-content-center text-center">
+                <div class="col-md-10">
+                  <div class="custom-btn-holder">
+                    <%= form.submit "Save & Next", name: "", class: "btn btn-demo" %>
+                    <a href="javascript:void(0)" class="btn btn-demo" style="color: #295898;background-color: #ececec;" disabled>Pay Now</a>
+                    <a href="javascript:void(0)" class="btn btn-demo" style="color: #295898;background-color: #ececec;" disabled> EFT</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+     <% end %>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(function() {
+    $('.hideshowdiv').hide();
+    $('#div_advertiser-details :input').attr("disabled", true);
+    $('#div_no-thanks-checkbox').show();
+    sponsor_detail_options = "<%= Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>"
+    if (sponsor_detail_options == true) {
+      $('#advertiser-details-checkbox').prop('checked', true);  
+      $('#div_advertiser-details').show()
+      $('#div_no-thanks-checkbox').hide()
+      $('#div_advertiser-details :input').attr("disabled", false);
+    }else{
+      $('#div_advertiser-details :input').attr("disabled", true);
+    $('#no-thanks-checkbox').prop('checked', true);
+      $('#advertiser-details-checkbox').prop('checked', false); 
+    }
+  });
+
+
+
+  $(".custom-no-thanks-input:radio").on('click', function() {
+    $('.hideshowdiv').hide();
+    $('#div_advertiser-details :input').attr("disabled", false);
+    var $box = $(this);
+    var id = $($box).attr('id');
+    if ($box.is(":checked")) {
+      $('#div_no-thanks-checkbox').show();
+      $('#div_advertiser-details').hide();
+      $('#advertiser-details-checkbox').prop('checked', false);
+    } else {
+      $('#div_no-thanks-checkbox').hide();
+      $('#div_advertiser-details').show();
+      $('#advertiser-details-checkbox').prop('checked', true);
+    }
+  });
+
+  $(".custom-advertisement-input:radio").on('click', function() {
+    $('.hideshowdiv').hide();
+    $('#div_advertiser-details :input').attr("disabled", false);
+    var $box = $(this);
+    var id = $($box).attr('id');
+    if ($box.is(":checked")) {
+      $('#div_no-thanks-checkbox').hide();
+      $('#div_advertiser-details').show();
+      $('#no-thanks-checkbox').prop('checked', false);
+    } else {
+      $('#div_no-thanks-checkbox').show();
+      $('#div_advertiser-details').hide();
+      $('#no-thanks-checkbox').prop('checked', true);
+    }
+  });
+
+
+  $(function() {
+    $('#date').datepicker({
+      dateFormat: 'dd-M-yy',
+      minDate: 1
+    });
+
+    $('.date-icon').on('click', function() {
+      $('#date').focus();
+    })
+  });
+</script>
