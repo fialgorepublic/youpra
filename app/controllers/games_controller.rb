@@ -9,7 +9,6 @@ class GamesController < ApplicationController
   def show; end
 
   def new
-    view_context.log_errors(session[:game_params])
     session[:game_params] ||= {}
     @game = Game.new(session[:game_params])
     @game.matches.build
