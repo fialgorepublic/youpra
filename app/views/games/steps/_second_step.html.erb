@@ -454,6 +454,11 @@
   $("#btn-sponsored").on('click', function() {
     $('#PLAYER_PUT :input').attr("disabled", true);
     $('#sponsored_prize :input').attr("disabled", false);
+    if ($('#btn-cash-sponsored').hasClass('sponsored-toggle-active')) {
+      $('#sponsored-other :input').attr('disabled', true)
+    }else {
+      $('#sponsored-cash :input').attr('disabled', true)
+    }
     $('.banking-detail-input').prop('disabled', true)
     $('#div_defaultCheck3').hide()
     $('#div_defaultCheck4').hide()
