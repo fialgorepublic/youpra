@@ -162,6 +162,10 @@
           return $("#split-row-container > div.percentage-tabs-container").length;
       }
 
+      function split_prize_percentage_of_last_rows() {
+          return $("#split-row-container > div.percentage-tabs-container a.badge-tab-active:last").data("percentage");
+      }
+
       function get_currently_total_percentage_used() {
           let total_percentage = $("#split-row-container > div.percentage-tabs-container a.badge-tab-active").map(function () {
               return $(this).data("percentage");
@@ -171,10 +175,10 @@
       }
 
       function add_more_btn_change_state() {
-          if (get_currently_total_percentage_used() < 100) {
-              $("#add-more-row").text("Add More");
-          }else{
+          if (split_prize_percentage_total_rows() >= 5 || get_currently_total_percentage_used() >= 100) {
               $("#add-more-row").text("Add More Not Allowed");
+          } else {
+              $("#add-more-row").text("Add More");
           }
       }
 
@@ -230,11 +234,11 @@
           return row_list
       }
 
-      function generate_custom_split_data(total_row, total_percentage) {
+      function generate_custom_split_data(total_row, total_percentage, last_row_percentage) {
           var row_list = {}
           var new_row_index = total_row + 1
           row_list[new_row_index] = []
-          const start_point = (100 - total_percentage);
+          const start_point = (100 - total_percentage) > last_row_percentage ? last_row_percentage : (100 - total_percentage);
           for (let i = start_point; i >= 5; i -= 5) {
               row_list[new_row_index].push({
                   value: i,
@@ -250,6 +254,10 @@
               sum += array[i];
           }
           return sum;
+      }
+
+      function clear_split_detail_container() {
+          $("#split-detail-container").empty();
       }
 
       $('input:checkbox').on('click', function () {
@@ -332,17 +340,17 @@
           e.stopPropagation();
           const total_rows = split_prize_percentage_total_rows();
           const total_percentage = get_currently_total_percentage_used();
-          if (total_percentage <= 95) {
-              if (total_percentage) {
-                  add_split_rows(generate_custom_split_data(total_rows, total_percentage), false)
-              }
+          const last_row_percentage = split_prize_percentage_of_last_rows();
+          if (total_rows < 5 && total_percentage && last_row_percentage && (total_percentage < 100)) {
+              add_split_rows(generate_custom_split_data(total_rows, total_percentage, last_row_percentage), false)
           }
+          add_more_btn_change_state();
       })
 
       $("#split-save-btn").on("click", function (e) {
           let current_split_type = $("#split-type-hidden-input").val();
           if (current_split_type.toString() === "3") {
-              $("#split-detail-container").empty();
+              clear_split_detail_container();
               $('#split-row-container > div.percentage-tabs-container').each(function (i, obj) {
                   const current_index = i + 1;
                   const percentage = $(obj).find("div.percentage-tabs > a.badge-tab-active:first").data("percentage");
