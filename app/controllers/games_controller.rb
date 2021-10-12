@@ -51,6 +51,7 @@ class GamesController < ApplicationController
           end
         end
       else
+        @game.next_step if @game.current_step == "second" && @game.playing_purpose_before_type_cast == "fun"
         @game.next_step
       end
       if @game.new_record? && @game.current_step == "fourth"
