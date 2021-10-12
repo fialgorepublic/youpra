@@ -438,6 +438,11 @@
     $('.xyz').hide();
     $('#PLAYER_PUT :input').attr("disabled", false);
     $('#sponsored_prize :input').attr("disabled", true);
+    if ($('#btn-cash').hasClass('put-in-toggle-active')) {
+      $('#player-put-in-other :input').attr('disabled', true)
+    }else {
+      $('#cash :input').attr('disabled', true)
+    }
     $('#btn-Fun').removeClass('active');
     $('#game_player_contribution').val('1')
     $('#game_playing_purpose').val('each_player_contribute')
