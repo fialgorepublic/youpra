@@ -1,5 +1,6 @@
 class Game < ApplicationRecord
-  attr_writer :current_step, :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others, :preload_games, :preload_game_id
+  attr_writer :current_step, :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others,
+              :preload_games, :preload_game_id
   has_one :organizer, foreign_key: :organizer_id , class_name: "User"
   has_one :sponsor, foreign_key: :sponsor_id , class_name: "User"
   has_many :prizes, dependent: :destroy
@@ -13,14 +14,31 @@ class Game < ApplicationRecord
   accepts_nested_attributes_for :prizes
 
   enum playing_purpose: {
-    fun: 'Fun (No physical prize)',
-    each_player_contribute: 'Each Player Put in',
-    sponsor: 'Sponsor Prize'
+    'Fun (No physical prize)': 'fun',
+    'Each Player Put in': 'each_player_contribute',
+    'Sponsor Prize': 'sponsor_prize'
   }
 
   enum player_contribution: {
-    cash: 'Cash',
-    other: 'Other'
+    cash: '1',
+    other: '2'
+  }
+
+  enum pay_option: {
+    "We're watching together and will settle in person": '1',
+    'Winner will be responsible to collect from players': '2',
+    'Players must pay into organizers bank account & organizer pays winner': '3',
+    'Players must pay online before they make prediction': '4'
+  }
+
+  enum sponsor_pay_option: {
+    'Sponsor pays online and player withdraws winning from site': '1',
+    'Winners to collect from sponsor': '2'
+  }
+
+  enum pay_option_type: {
+    'Calculate entry fee to include admin fee?': '1',
+    'Deduct from prize pool': '2',
   }
 
   enum game_type: {
@@ -29,9 +47,11 @@ class Game < ApplicationRecord
     type_3: 'two players'
   }
 
-  # def to_param
-  #  "#{id}-#{title.parameterize}"
-  # end
+  enum sponsor_detail_option: {
+    'Same as Organizer': '1',
+    'Not Same as Organizer': '2',
+    'Promote sponsor brand also?': '3'
+  }
 
   def current_step
     @current_step || steps.first

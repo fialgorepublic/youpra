@@ -5,6 +5,7 @@ class CreateAdvertises < ActiveRecord::Migration[5.2]
       t.string :vat_no
       t.string :competation_name
       t.string :website
+      t.string :banner
       t.text :further_detail
       t.integer :game_id
       t.integer :plan_id

@@ -1,10 +1,13 @@
 Rails.application.routes.draw do
-	root to: 'home#index'
+  root to: 'home#index'
   resources :games do
-    get :filter_game, on: :collection
+    collection do
+      get :share_link
+      get :filter_game
+    end
   end
 
-  resources :matches, only: [] do 
-  	resources :predictions
+  resources :matches, only: [] do
+    resources :predictions
   end
 end

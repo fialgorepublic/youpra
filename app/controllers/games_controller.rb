@@ -29,18 +29,26 @@ class GamesController < ApplicationController
   end
 
   def create
+    @home_logo = set_hame_team_logo(params)
+    @away_logo = set_away_team_logo(params)
+    @advertise_banner = set_advertise_banner(params)
+
     session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
     @game = Game.new(session[:game_params])
     @game.current_step = session[:game]
+
+    home_logo = get_home_logo(@game, @home_logo, session[:game_params]) if @home_logo
+    away_logo = get_home_logo(@game, @away_logo, session[:game_params]) if @away_logo
+    advertise_banner = get_advertise_banner(@game, @advertise_banner, session[:game_params]) if @advertise_banner
     if @game.valid?
-      if params[:back_button]
-        @game.previous_step
-      elsif @game.last_step?
+      if @game.current_step == "fifth"
         if @game.all_valid?
-          @game.save
-          # if session["game_params"]["bank_name"]
-          #   @game.organizer.organizer_bank_detail(session["game_params"])
-          # end
+          @game.matches.first.home_team.logo_cache = home_logo
+          @game.matches.first.away_team.logo_cache = away_logo
+          @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
+          if @game.save!
+          create_bank_detail(@game, session[:game_params]) 
+          end
         end
       else
         @game.next_step
@@ -58,21 +66,9 @@ class GamesController < ApplicationController
     else
       session[:game] = session[:game_params] = nil
       flash[:notice] = "Game created"
-      redirect_to @game
+      @game.next_step
+      redirect_to new_game_path(game_id: @game.id)
     end
-
-    # @game = Game.new(game_params)
-
-    # respond_to do |format|
-    #   if @game.save
-    #     # @game.update(prediction_link: request.base_url + new_game_prediction_path(@game.to_param))
-    #     format.html { redirect_to @game, notice: "Game was successfully created." }
-    #     format.json { render :show, status: :created, location: @game }
-    #   else
-    #     format.html { render :new, status: :unprocessable_entity }
-    #     format.json { render json: @game.errors, status: :unprocessable_entity }
-    #   end
-    # end
   end
 
   def update
@@ -113,6 +109,10 @@ class GamesController < ApplicationController
     end
   end
 
+  def share_link
+    @match_id = params[:match_id]
+  end
+
   private
 
   def set_game
@@ -122,10 +122,10 @@ class GamesController < ApplicationController
   def game_params
     params.
       require(:game).
-      permit(:title, :playing_purpose, :other_contribution, :player_contribution, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand,
+      permit(:title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand,
              matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters]],
              sponsor_attributes: [:id, :name, :surname, :email, :contact_no], organizer_attributes: [:id, :name, :surname, :email, :contact_no],
-             prizes_attributes: [:id, :prize_type, :amount], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
+             prizes_attributes: [:id, :prize_type, :amount], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name,
                                                                                     :website, :further_detail])
   end
 
@@ -136,7 +136,7 @@ class GamesController < ApplicationController
   end
 
   def set_preloaded_games_param
-    if params[:game][:preload_games] == "true"
+    if params[:game] && params[:game][:preload_games] == "true"
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
@@ -147,5 +147,45 @@ class GamesController < ApplicationController
       params[:game][:matches_attributes][:"0"][:duration] = nil
       params[:game][:matches_attributes][:"0"][:vanue] = preload_game.venue
     end
+  end
+
+  def create_bank_detail(game, params)
+    game.organizer.create_bank_detail(name: params['bank_name'], branch: params['bank_branch'],account_no: params['bank_account_number'], references: params['bank_reference'] ) if params['bank_account_number']
+  end
+
+  def set_hame_team_logo(params)
+    if params[:game] && params[:game][:matches_attributes] && params[:game][:matches_attributes]['0'] && params[:game][:matches_attributes]['0'][:home_team_attributes] && params[:game][:matches_attributes]['0'][:home_team_attributes]['logo'] && !params[:game][:matches_attributes]['0'][:home_team_attributes]['logo'].is_a?(String)
+      @home_logo = params[:game][:matches_attributes]['0'][:home_team_attributes]['logo']
+      params[:game][:matches_attributes]['0'][:home_team_attributes].delete(:logo)
+    end
+  end
+
+  def set_away_team_logo(params)
+    if params[:game] && params[:game][:matches_attributes] && params[:game][:matches_attributes]['0'] && params[:game][:matches_attributes]['0'][:away_team_attributes] && params[:game][:matches_attributes]['0'][:away_team_attributes]['logo'] && !params[:game][:matches_attributes]['0'][:away_team_attributes]['logo'].is_a?(String)
+      @away_logo = params[:game][:matches_attributes]['0'][:away_team_attributes]['logo']
+      params[:game][:matches_attributes]['0'][:away_team_attributes].delete(:logo)
+    end
+  end
+
+  def set_advertise_banner(params)
+    if params[:game] && params[:game][:advertise_attributes] && params[:game][:advertise_attributes][:banner] && !params[:game][:advertise_attributes][:banner].is_a?(String)
+      @advertise_banner = params[:game][:advertise_attributes][:banner]
+      params[:game][:advertise_attributes].delete(:banner)
+    end
+  end
+
+  def get_home_logo(game, home_logo, session)
+    game.matches.first.home_team.logo = home_logo
+    session['matches_attributes']['0']['home_team_attributes']['logo'] = game.matches.first.home_team.logo_cache
+  end
+
+  def get_away_logo(game, away_logo, session)
+    game.matches.first.away_team.logo = away_logo
+    session['matches_attributes']['0']['away_team_attributes']['logo'] = game.matches.first.away_team.logo_cache
+  end
+
+  def get_advertise_banner(game, advertise_banner, session)
+    game.advertise.banner = @advertise_banner
+    session["advertise_attributes"]["banner"] = game.advertise.banner_cache
   end
 end

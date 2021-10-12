@@ -5,6 +5,7 @@ class CreateTeams < ActiveRecord::Migration[5.2]
       t.string :name
       t.string :team_color
       t.string :team_letters
+      t.string :logo
 
       t.timestamps
     end
