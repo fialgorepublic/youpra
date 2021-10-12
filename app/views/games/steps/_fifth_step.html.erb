@@ -178,8 +178,9 @@
     $('.hideshowdiv').hide();
     $('#div_advertiser-details :input').attr("disabled", true);
     $('#div_no-thanks-checkbox').show();
+
     sponsor_detail_options = "<%= Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>"
-    if (sponsor_detail_options == true) {
+    if (sponsor_detail_options == 'true') {
       $('#advertiser-details-checkbox').prop('checked', true);  
       $('#div_advertiser-details').show()
       $('#div_no-thanks-checkbox').hide()
