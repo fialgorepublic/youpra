@@ -5,7 +5,7 @@
 <table>
   <thead>
     <tr>
-      <th>Title</th>
+      <th></th>
       <th>Start date</th>
       <th>Start time</th>
       <th>Vanue</th>
@@ -17,7 +17,7 @@
   <tbody>
     <% @games.each do |game| %>
       <tr>
-        <td><%= game.title %></td>
+        <td></td>
         <% game.matches.each do |match| %>
         <td><%= match.start_date %></td>
         <td><%= match.start_time %></td>

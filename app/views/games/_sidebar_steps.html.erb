@@ -1,0 +1,69 @@
+<!-- <div class="col-lg-2"> -->
+  <div class="playing-sidebar-section-holder h-100">
+    <div class="palying-category-item <%= game.current_step == "first" ? "category-active" : "" %>">
+      <a href="" class="new-game-step-tab">
+        <div class="category-img-holder">
+          <%= image_tag asset_path('themes/youpra/img/white-check.svg'), width: "100%" %>
+        </div>
+        <div class="playing-category-content side-content-active">
+          <h5>Which game</h5>
+          <i class="fa fa-angle-down"></i>
+        </div>
+      </a>
+    </div>
+    <div class="palying-category-item <%= game.current_step == "second" ? "category-active" : "" %>">
+      <a href="" class="new-game-step-tab">
+        <div class="category-img-holder">
+           <%= image_tag asset_path('themes/youpra/img/star-cup.svg'), width: "100%" %>
+        </div>
+        <div class="playing-category-content">
+          <h5>Playing for</h5>
+          <i class="fa fa-angle-down"></i>
+        </div>
+      </a>
+    </div>
+    <div class="palying-category-item <%= game.current_step == "third" ? "category-active" : "" %>">
+      <a href="" class="new-game-step-tab">
+        <div class="category-img-holder">
+          <%= image_tag asset_path('themes/youpra/img/cup.svg'), width: "100%" %>
+        </div>
+        <div class="playing-category-content">
+          <h5>split prize</h5>
+          <i class="fa fa-angle-down"></i>
+        </div>
+      </a>
+    </div>
+    <div class="palying-category-item <%= game.current_step == "fourth" ? "category-active" : "" %>">
+      <a href="" class="new-game-step-tab">
+        <div class="category-img-holder">
+          <%= image_tag asset_path('themes/youpra/img/user.svg'), width: "100%" %>
+        </div>
+        <div class="playing-category-content">
+          <h5>your details</h5>
+          <i class="fa fa-angle-down"></i>
+        </div>
+      </a>
+    </div>
+    <div class="palying-category-item <%= game.current_step == "fifth" ? "category-active" : "" %>">
+      <a href="" class="new-game-step-tab">
+        <div class="category-img-holder">
+          <%= image_tag asset_path('themes/youpra/img/announce.svg'), width: "100%" %>
+        </div>
+        <div class="playing-category-content">
+          <h5>Promote Brand (Optional)</h5>
+          <i class="fa fa-angle-down"></i>
+        </div>
+      </a>
+    </div>
+    <div class="palying-category-item <%= game.current_step == "sixth" ? "category-active" : "" %>">
+      <a href="" class="new-game-step-tab">
+        <div class="category-img-holder">
+          <%= image_tag asset_path('themes/youpra/img/shere.svg'), width: "100%" %>
+        </div>
+        <div class="playing-category-content">
+          <h5>Invite</h5>
+        </div>
+      </a>
+    </div>
+  </div>
+<!-- </div> -->

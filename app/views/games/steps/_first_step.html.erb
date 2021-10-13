@@ -107,7 +107,7 @@
                       <div class="col-sm-8">
                         <div class="file upload-btn btn btn-info">
                           <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                          <%= fff.file_field :logo, onchange: "loadLogo(event, 'home')" %>
+                          <%= fff.file_field :logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo' %>
                         </div>
                         <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/eng.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
                         <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
@@ -175,8 +175,7 @@
                       <div class="col-sm-8">
                         <div class="file upload-btn btn btn-info">
                           <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                          <input type="file" name="file" />
-                          <%= fff.file_field :logo, onchange: "loadLogo(event, 'away')" %>
+                          <%= fff.file_field :logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo' %>
                         </div>
                         <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
                         <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
@@ -237,6 +236,7 @@
                     <!-- <i class="fal fa-clock" aria-hidden="true"></i> -->
                   </div>
                 </div>
+
                 <div class="col-md-4">
                   <label class="container-label">Date</label>
                   <div class="date-container input-container">
@@ -330,6 +330,8 @@
     $('#game-preload-box').hide();
     $('#create-own-game-box').show();
     $('#create-own-game-box :input').attr('required', true)
+    $('#home-team-logo').attr('required', false)
+    $('#away-team-logo').attr('required', false)
     $('#btn-select-preaload').removeClass('active-which-games-tabs');
     $('#btn-create-game').addClass('active-which-games-tabs');
   });
