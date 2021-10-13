@@ -3,7 +3,6 @@ class PaymentsController < ApplicationController
     response = Payment::Yoco.charge_request(request_token)
     if response
       response_code = response.code
-      binding.pry
       if response_code == "201"
         response_body = JSON.parse(response.body, symbolize_names: true)
         payment = Payment.new
