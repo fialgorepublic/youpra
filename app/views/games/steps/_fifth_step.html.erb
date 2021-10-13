@@ -272,7 +272,7 @@
           const submitButton = $("#pay-button");
           form.unbind('submit');
           const sdk = new window.YocoSDK({
-              publicKey: 'pk_test_0065aaf7e8WZKonac764'
+              publicKey: '<%= ENV["YOCO_PUBLIC_KEY"] %>'
           });
           const inline = sdk.inline({
               layout: 'Basic',
