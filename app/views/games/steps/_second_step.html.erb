@@ -437,6 +437,7 @@
   $("#btn-players-put-in").on('click', function() {
     $('.xyz').hide();
     $('#PLAYER_PUT :input').attr("disabled", false);
+    $('#other :input').attr('disabled', true)
     $('#sponsored_prize :input').attr("disabled", true);
     $('#btn-Fun').removeClass('active');
     $('#game_player_contribution').val('1')

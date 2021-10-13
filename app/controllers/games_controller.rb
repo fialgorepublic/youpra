@@ -1,5 +1,5 @@
 class GamesController < ApplicationController
-  before_action :set_game, only: %i[ show edit update destroy predict ]
+  before_action :set_game, only: %i[ show edit update destroy predict invite_user ]
   before_action :set_preloaded_games_param, only: %i[ create ]
 
   def index
@@ -9,7 +9,12 @@ class GamesController < ApplicationController
   def show; end
 
   def new
-    view_context.log_errors(session[:game_params])
+    get_game = Game.find(params[:game_id]) if params[:game_id]
+    if get_game
+      @game = get_game
+      @game.build_advertise
+      @game.current_step = "fifth"
+    else
     session[:game_params] ||= {}
     @game = Game.new(session[:game_params])
     @game.matches.build
@@ -24,9 +29,8 @@ class GamesController < ApplicationController
     @preload_games = PreloadGame.where(match_date: @dates)
     @sports = PreloadGame.distinct(:sport).pluck(:sport)
     @leagues = League.all
-  end
 
-  def edit
+    end
   end
 
   def create
@@ -42,12 +46,14 @@ class GamesController < ApplicationController
     away_logo = get_home_logo(@game, @away_logo, session[:game_params]) if @away_logo
     advertise_banner = get_advertise_banner(@game, @advertise_banner, session[:game_params]) if @advertise_banner
     if @game.valid?
-      if @game.current_step == "fifth"
+      if @game.current_step == "fourth"
         if @game.all_valid?
+
           @game.matches.first.home_team.logo_cache = home_logo
           @game.matches.first.away_team.logo_cache = away_logo
-          @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
+          # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
           if @game.save!
+          sign_in(:user, @game.organizer)
           create_bank_detail(@game, session[:game_params]) 
           end
         end
@@ -66,7 +72,6 @@ class GamesController < ApplicationController
       redirect_to new_game_path
     else
       session[:game] = session[:game_params] = nil
-      flash[:notice] = "Game created"
       @game.next_step
       redirect_to new_game_path(game_id: @game.id)
     end
@@ -75,13 +80,17 @@ class GamesController < ApplicationController
   def update
     respond_to do |format|
       if @game.update(game_params)
-        format.html { redirect_to @game, notice: "Game was successfully updated." }
-        format.json { render :show, status: :ok, location: @game }
+        
+        format.html { redirect_to invite_user_game_path(@game.id) }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @game.errors, status: :unprocessable_entity }
       end
     end
+  end
+
+  def invite_user
+    @game.current_step = "sixth"
   end
 
   def destroy

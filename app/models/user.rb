@@ -1,4 +1,8 @@
 class User < ApplicationRecord
+  # Include default devise modules. Others available are:
+  # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
+  devise :database_authenticatable, :registerable,
+         :recoverable, :rememberable, :validatable
 	belongs_to :organizer, class_name: "Game", optional: true
 	belongs_to :sponsor, class_name: "Game", optional: true
 	belongs_to :predictors, class_name: "Match", optional: true

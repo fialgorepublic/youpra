@@ -9,7 +9,11 @@
           <nav class="nav-menu d-none d-lg-block edit-nav">
             <ul>
               <li class="header-title"><a href="#">One Game Prediction - Setup</a></li>
+              <% if user_signed_in? %>
+              <li class="admin-login-btn text-center "><a href="javascript:void()" class="btn-clr-playing"><%= current_user.name %></a></li>
+              <% else %>
               <li class="admin-login-btn text-center "><a href="#" class="btn-clr-playing">Login</a></li>
+              <% end %>
             </ul>
           </nav>
           <!-- .nav-menu -->
@@ -17,83 +21,17 @@
       </div>
     </header>
   </div>
-   <%= form_for(game, local: true) do |form| %>
+   <%= form_for(user_signed_in? ? @game : game, local: true) do |form| %>
   <div class="playing-category-option-section">
     <div class="container-fluid">
       <div class="row">
         <div class="col-lg-2">
-          <div class="playing-sidebar-section-holder h-100">
-            <div class="palying-category-item <%= game.current_step == "first" ? "category-active" : "" %>">
-              <a href="" class="new-game-step-tab">
-                <div class="category-img-holder">
-                  <%= image_tag asset_path('themes/youpra/img/white-check.svg'), width: "100%" %>
-                </div>
-                <div class="playing-category-content side-content-active">
-                  <h5>Which game</h5>
-                  <i class="fa fa-angle-down"></i>
-                </div>
-              </a>
-            </div>
-            <div class="palying-category-item <%= game.current_step == "second" ? "category-active" : "" %>">
-              <a href="" class="new-game-step-tab">
-                <div class="category-img-holder">
-                   <%= image_tag asset_path('themes/youpra/img/star-cup.svg'), width: "100%" %>
-                </div>
-                <div class="playing-category-content">
-                  <h5>Playing for</h5>
-                  <i class="fa fa-angle-down"></i>
-                </div>
-              </a>
-            </div>
-            <div class="palying-category-item <%= game.current_step == "third" ? "category-active" : "" %>">
-              <a href="" class="new-game-step-tab">
-                <div class="category-img-holder">
-                  <%= image_tag asset_path('themes/youpra/img/cup.svg'), width: "100%" %>
-                </div>
-                <div class="playing-category-content">
-                  <h5>split prize</h5>
-                  <i class="fa fa-angle-down"></i>
-                </div>
-              </a>
-            </div>
-            <div class="palying-category-item <%= game.current_step == "fourth" ? "category-active" : "" %>">
-              <a href="" class="new-game-step-tab">
-                <div class="category-img-holder">
-                  <%= image_tag asset_path('themes/youpra/img/user.svg'), width: "100%" %>
-                </div>
-                <div class="playing-category-content">
-                  <h5>your details</h5>
-                  <i class="fa fa-angle-down"></i>
-                </div>
-              </a>
-            </div>
-            <div class="palying-category-item <%= game.current_step == "fifth" ? "category-active" : "" %>">
-              <a href="" class="new-game-step-tab">
-                <div class="category-img-holder">
-                  <%= image_tag asset_path('themes/youpra/img/announce.svg'), width: "100%" %>
-                </div>
-                <div class="playing-category-content">
-                  <h5>Promote Brand (Optional)</h5>
-                  <i class="fa fa-angle-down"></i>
-                </div>
-              </a>
-            </div>
-            <div class="palying-category-item <%= game.current_step == "sixth" ? "category-active" : "" %>">
-              <a href="" class="new-game-step-tab">
-                <div class="category-img-holder">
-                  <%= image_tag asset_path('themes/youpra/img/shere.svg'), width: "100%" %>
-                </div>
-                <div class="playing-category-content">
-                  <h5>Invite</h5>
-                </div>
-              </a>
-            </div>
-          </div>
-        </div>
+         <%= render partial: 'sidebar_steps', locals: { game: @game} %>
+       </div>
         <% if params[:game] && params[:game][:previous_button] %>
           <% @game.previous_button = true %>
         <% end %>
-        <%= render :partial => params[:game_id].present? ? "games/steps/sixth_step" :  "games/steps/#{game.current_step}_step", :locals => {:form => form }%>
+        <%= render :partial => params[:game_id].present? ? "games/steps/fifth_step" :  "games/steps/#{game.current_step}_step", :locals => {:form => form }%>
       </div>
     </div>
   </div>
