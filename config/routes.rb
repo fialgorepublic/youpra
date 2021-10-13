@@ -6,6 +6,7 @@ Rails.application.routes.draw do
       get :filter_game
     end
   end
+  resources :payments, only: :create
 
   resources :matches, only: [] do
     resources :predictions

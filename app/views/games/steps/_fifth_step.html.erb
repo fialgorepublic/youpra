@@ -1,4 +1,4 @@
-<div class="col-lg-10">
+<div class="col-lg-10" id="promote-brand-container">
   <div class="category-item-content-holder h-100">
     <div class="promote-brands-section">
       <div class="custom-adverties-header-container">
@@ -164,9 +164,9 @@
               <div class="col-md-10">
                 <div class="custom-btn-holder">
                   <%= form.submit "Save & Next", name: "", class: "btn btn-demo" %>
-                  <a href="javascript:void(0)" class="btn btn-demo" style="color: #295898;background-color: #ececec;" disabled>Pay
+                  <a href="#" class="btn btn-demo" id="pay-now-btn" style="color: #295898;background-color: #ececec;" disabled>Pay
                     Now</a>
-                  <a href="javascript:void(0)" class="btn btn-demo" style="color: #295898;background-color: #ececec;" disabled>
+                  <a href="#" class="btn btn-demo" id="pay-eft-btn" style="color: #295898;background-color: #ececec;" disabled>
                     EFT</a>
                 </div>
               </div>
@@ -177,8 +177,62 @@
     <% end %>
   </div>
 </div>
+<div class="col-lg-10" id="payment-container" style="display: none">
+  <div class="category-item-content-holder">
+    <div class="promote-brands-section">
+      <div class="custom-adverties-header-container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="custom-adverties-heading">
+              <div>
+                <h2>ADVERTISE YOUR BRAND?</h2>
+                <button id="back-to-promote-brand-btn">Back</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!----------Choose Plan------------>
+      <div class="online-payment-method-section">
+        <div class="container-fluid">
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="payment-form-holder">
+                <form id="payment-form" method="POST">
+                  <div class="one-liner">
+                    <div id="yoco-checkout-container"></div>
+                    <div id="card-frame"></div>
+                    <button id="pay-button">
+                      PAY NOW
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <% content_for :custom_javascript do %>
+  <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
+  <script>
+
+  </script>
   <script type="text/javascript">
+
+      function show_payment_container() {
+          $("#promote-brand-container").hide();
+          $("#payment-container").show();
+      }
+
+      function show_promote_brand_container() {
+          $("#payment-container").hide();
+          $("#promote-brand-container").show();
+      }
+
       $(".custom-no-thanks-input:radio").on('click', function () {
           $('.hideshowdiv').hide();
           $('#div_advertiser-details :input').attr("disabled", false);
@@ -211,13 +265,76 @@
           }
       });
 
+      $("#pay-now-btn").on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          const form = $("#payment-form");
+          const submitButton = $("#pay-button");
+          form.unbind('submit');
+          const sdk = new window.YocoSDK({
+              publicKey: 'pk_test_0065aaf7e8WZKonac764'
+          });
+          const inline = sdk.inline({
+              layout: 'Basic',
+              amountInCents: 2499,
+              currency: 'ZAR'
+          });
+          inline.mount('#card-frame');
+          form.on('submit', function (event) {
+              event.preventDefault();
+              event.stopPropagation();
+              submitButton.attr("disabled", true);
+              inline.createToken().then(function (result) {
+                  submitButton.attr("disabled", false);
+                  if (result.error) {
+                      const errorMessage = result.error.message;
+                      errorMessage && alert("error occurred: " + errorMessage);
+                  } else {
+                      const token = result;
+                      console.log("token", token);
+                      if (token) {
+                          $.ajax({
+                              url: "<%= payments_path(format: :json) %>",
+                              type: "POST",
+                              data: {
+                                  authenticity_token: Rails.csrfToken(),
+                                  yoco_request_id: token.id
+                              },
+                              success: function (response) {
+                                  alert(response.message);
+                              },
+                              error: function (error) {
+                                  alert(error);
+                              }
+                          });
+                      } else {
+                          alert("Oops, something went wrong.");
+                      }
+                      // alert("card successfully tokenized: " + token.id);
+                  }
+              }).catch(function (error) {
+                  submitButton.attr("disabled", false);
+                  alert("error occurred: " + error);
+              });
+          });
+          show_payment_container();
+      })
+
+      $("#pay-eft-btn").on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+      })
+      $("#back-to-promote-brand-btn").on("click", function () {
+          show_promote_brand_container();
+      })
+
       $(document).ready(function () {
-          
+
           $('.hideshowdiv').hide();
           $('#div_advertiser-details :input').attr("disabled", true);
           $('#div_no-thanks-checkbox').show();
 
-          sponsor_detail_options = "<%= Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>"
+          const sponsor_detail_options = "<%= Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>";
           if (sponsor_detail_options === 'true') {
               $('#advertiser-details-checkbox').prop('checked', true);
               $('#div_advertiser-details').show()
