@@ -29,7 +29,8 @@
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Email Address</label>
-                      <%= ff.email_field :email, class: "form-control custom-form-input-style organizer_2", placeholder: "Jhon.smith@xyz.com", required: true %>
+                      <%= ff.email_field :email, class: "form-control custom-form-input-style organizer_2", id: 'organizer_email', placeholder: "Jhon.smith@xyz.com", required: true %>
+                      <span class="error" id="organizer-email-error" style="display: none; color: red">*Email already Exist</span>
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Contact Number</label>
@@ -107,7 +108,8 @@
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Email Address</label>
-                      <%= ff.email_field :email, class: "form-control custom-form-input-style sponsor_detail", placeholder: "John.smith@xyz.com", required: true %>
+                      <%= ff.email_field :email, class: "form-control custom-form-input-style sponsor_detail", id: 'sponsor_email', placeholder: "John.smith@xyz.com", required: true %>
+                      <span class="error" id="sponsor-email-error" style="display: none; color: red">*Email already Exist</span>
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Contact Number</label>
@@ -160,4 +162,26 @@
       }
     }
   }
+
+    $("#organizer_email").on('change keyup paste',function(){
+    $.get('/games/check_email?organizer=organizer&email='+$("#organizer_email").val(),function(data){
+      if (data.email_exists == true) {
+        $('#organizer-email-error').show();
+      }
+      else{
+        $('#organizer-email-error').hide();
+      }
+    });
+  });
+
+    $("#sponsor_email").on('change keyup paste',function(){
+    $.get('/games/check_email?organizer=sponsor&email='+$("#sponsor_email").val(),function(data){
+      if (data.email_exists == true) {
+        $('#sponsor-email-error').show();
+      }
+      else{
+        $('#sponsor-email-error').hide();
+      }
+    });
+  });
 </script>
