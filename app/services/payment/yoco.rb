@@ -3,7 +3,7 @@ require 'uri'
 
 module Payment::Yoco
 
-  def self.charge_request(token, charge = 2499)
+  def self.charge_request(token, charge)
     if token.present?
       uri = URI.parse(ENV["YOCO_CHARGE_URL"])
       request = Net::HTTP::Post.new(uri)
