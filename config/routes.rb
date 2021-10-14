@@ -6,6 +6,7 @@ Rails.application.routes.draw do
       get :share_link
       get :filter_game
       post :pay_now
+      get :check_email
     end
     get :invite_user, on: :member
   end
