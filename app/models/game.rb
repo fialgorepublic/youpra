@@ -1,6 +1,7 @@
 class Game < ApplicationRecord
   attr_writer :current_step, :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others,
               :preload_games, :preload_game_id
+  belongs_to :sport
   has_one :organizer, foreign_key: :organizer_id , class_name: "User"
   has_one :sponsor, foreign_key: :sponsor_id , class_name: "User"
   has_one :prize, dependent: :destroy

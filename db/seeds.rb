@@ -11,3 +11,89 @@ Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_o
 Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_of_users: 10000)
 Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000)
 Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000)
+
+Sport.find_or_create_by(
+  name: "American Football",
+  short_name: nil,
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Ausie Rules Football",
+  short_name: nil,
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Baseball",
+  short_name: nil,
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Basketball",
+  short_name: "basket",
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Cricket",
+  short_name: "cricket",
+  sport_type: 2
+)
+Sport.find_or_create_by(
+  name: "Darts",
+  short_name: "darts",
+  sport_type: 3
+)
+Sport.find_or_create_by(
+  name: "Golf",
+  short_name: nil,
+  sport_type: 3
+)
+Sport.find_or_create_by(
+  name: "Ice Hockey",
+  short_name: "hockey",
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Rugby League",
+  short_name: "rugbyleague",
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Rugby Sevens",
+  short_name: nil,
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Rugby Union",
+  short_name: nil,
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Soccer",
+  short_name: "football",
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Tennis",
+  short_name: nil,
+  sport_type: 1
+)
+Sport.find_or_create_by(
+  name: "Race (excl. motorsport)",
+  short_name: nil,
+  sport_type: 3
+)
+Sport.find_or_create_by(
+  name: "Motorsport",
+  short_name: nil,
+  sport_type: 3
+)
+Sport.find_or_create_by(
+  name: "Other [one-on-many]",
+  short_name: nil,
+  sport_type: 3
+)
+Sport.find_or_create_by(
+  name: "Other [one-on-one]",
+  short_name: nil,
+  sport_type: 1
+)

@@ -2,13 +2,14 @@ desc "Get Preloaded Match"
 task preloaded_games: :environment do
   # games = %w(soccer basket tennis hockey handball volleyball football baseball cricket rugby rugbyleague boxing esports futsal mma table_tennis golf darts)
   # basket, hockey, handball, volleyball, football, cricket, rugby, rugbyleague, esports, futsal, mma
-  games = ['basket', 'hockey', 'handball', 'volleyball', 'football', 'cricket', 'rugby', 'rugbyleague', 'esports', 'futsal', 'mma', 'darts']
+  # games = ['basket', 'hockey', 'handball', 'volleyball', 'football', 'cricket', 'rugby', 'rugbyleague', 'esports', 'futsal', 'mma', 'darts']
+  games = Sport.where.not(short_name: nil).distinct(:short_name).select(:id, :short_name).as_json
   previous_games = PreloadGame.where('match_date < ?', Date.today)
   previous_games.destroy_all
   games.each do |game|
     begin
       # get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game}_10&ts=#{Time.now.beginning_of_day.to_i}")
-      get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game}_10")
+      get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game["short_name"]}_10")
 
       sport = get_game["scores"]["sport"]
       puts "================================Sport=====================#{sport}"
@@ -20,7 +21,7 @@ task preloaded_games: :environment do
               match_time = match["time"]
               match_id = match["id"]
 
-             PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport)
+             PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"])
           end
       elsif get_game["scores"]["category"]&.any?
         get_game["scores"]["category"].each do |category|
@@ -34,7 +35,7 @@ task preloaded_games: :environment do
                 match_time = match["time"]
                 match_id = match["id"]
 
-                PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport, league: league)
+                PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], league: league)
               end
             end
           else
@@ -47,7 +48,7 @@ task preloaded_games: :environment do
             match_id = category["matches"]["match"]["id"]
             venue = category["matches"]["match"]["matchinfo"]["info"][3]["value"]
 
-            PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport: sport, venue: venue, league: league)
+            PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], venue: venue, league: league)
           end
       end
     end
