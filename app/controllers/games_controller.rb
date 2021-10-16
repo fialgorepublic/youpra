@@ -124,6 +124,11 @@ class GamesController < ApplicationController
     @match_id = params[:match_id]
   end
 
+  def check_email
+    @user = User.search_organizer(params[:email].downcase, params[:organizer])
+    render :json => {email_exists: @user.present?}
+  end
+
   private
 
   def set_game
