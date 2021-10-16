@@ -15,20 +15,20 @@ class GamesController < ApplicationController
       @game.build_advertise
       @game.current_step = "fifth"
     else
-    session[:game_params] ||= {}
-    @game = Game.new(session[:game_params])
-    @game.matches.build
-    @game.matches.first.build_home_team
-    @game.matches.first.build_away_team
-    @game.build_prize
-    @game.build_advertise
-    @game.build_organizer
-    @game.build_sponsor
-    @game.current_step = session[:game]
-    @dates = PreloadGame.comming_matches_dates
-    @preload_games = PreloadGame.where(match_date: @dates)
-    @sports = PreloadGame.distinct(:sport).pluck(:sport)
-    @leagues = League.all
+      session[:game_params] ||= {}
+      @game = Game.new(session[:game_params])
+      @game.matches.build
+      @game.matches.first.build_home_team
+      @game.matches.first.build_away_team
+      @game.build_prize
+      @game.build_advertise
+      @game.build_organizer
+      @game.build_sponsor
+      @game.current_step = session[:game]
+      @dates = PreloadGame.comming_matches_dates
+      @preload_games = PreloadGame.where(match_date: @dates)
+      @sports = PreloadGame.distinct(:sport).pluck(:sport)
+      @leagues = League.all
 
     end
   end
@@ -53,8 +53,8 @@ class GamesController < ApplicationController
           @game.matches.first.away_team.logo_cache = away_logo
           # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
           if @game.save!
-          sign_in(:user, @game.organizer)
-          create_bank_detail(@game, session[:game_params]) 
+            sign_in(:user, @game.organizer)
+            create_bank_detail(@game, session[:game_params])
           end
         end
       else
@@ -81,7 +81,7 @@ class GamesController < ApplicationController
   def update
     respond_to do |format|
       if @game.update(game_params)
-        
+
         format.html { redirect_to invite_user_game_path(@game.id) }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -124,9 +124,53 @@ class GamesController < ApplicationController
     @match_id = params[:match_id]
   end
 
+
   def check_email
     @user = User.search_organizer(params[:email].downcase, params[:organizer])
     render :json => {email_exists: @user.present?}
+  end
+
+  def pay_now
+    if params[:game][:advertise_brand].downcase == "yes"
+      game = Game.find(params[:game_id])
+      if game.present?
+        # ActiveRecord::Base.transaction do
+          if game.update(pay_now_params)
+            total_charge = game.advertise.plan.total_charge
+            if total_charge
+              response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
+              if response
+                response_code = response.code
+                if response_code == "201"
+                  response_body = JSON.parse(response.body, symbolize_names: true)
+                  payment = game.advertise.build_payment
+                  payment.yoco_request_id = yoco_request_token
+                  payment.yoco_response_id = response_body[:id]
+                  payment.yoco_detail = response_body
+                  if payment.save
+                    return json_response(true, "Payment successfully created.")
+                  else
+                    return json_response(false, "Oops failed to save payment.", payment.errors)
+                  end
+                else
+                  return json_response(false, "Oops something went wrong on YOCO.", response.body)
+                end
+              else
+                return json_response(false, "Oops something went wrong on YOCO.")
+              end
+            else
+              return json_response(false, "Invalid charge amount.")
+            end
+          else
+            return json_response(false, "Failed to updated object.", game.errors)
+          end
+        # end
+      else
+        return json_response(false, "Oops, object not found.")
+      end
+    else
+      json_response(false, "Please select advertise tab.")
+    end
   end
 
   private
@@ -142,7 +186,15 @@ class GamesController < ApplicationController
              matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters]],
              sponsor_attributes: [:id, :name, :surname, :email, :contact_no], organizer_attributes: [:id, :name, :surname, :email, :contact_no],
              prize_attributes: [:id, :split_type, :tie_type, :tie_note, :game_id, split_detail: []], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
-                                                                                    :website, :further_detail])
+                                                                                                                            :website, :further_detail])
+  end
+
+  def pay_now_params
+    params.require(:game).permit(:advertise_brand, advertise_attributes: [:business_name, :vat_no, :competation_name, :website, :further_detail, :plan_id, :banner])
+  end
+
+  def yoco_request_token
+    params.permit(:yoco_request_id)[:yoco_request_id]
   end
 
   def filter_params
@@ -166,7 +218,7 @@ class GamesController < ApplicationController
   end
 
   def create_bank_detail(game, params)
-    game.organizer.create_bank_detail(name: params['bank_name'], branch: params['bank_branch'],account_no: params['bank_account_number'], references: params['bank_reference'] ) if params['bank_account_number']
+    game.organizer.create_bank_detail(name: params['bank_name'], branch: params['bank_branch'], account_no: params['bank_account_number'], references: params['bank_reference']) if params['bank_account_number']
   end
 
   def set_hame_team_logo(params)
