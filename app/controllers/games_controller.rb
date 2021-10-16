@@ -27,7 +27,8 @@ class GamesController < ApplicationController
       @game.current_step = session[:game]
       @dates = PreloadGame.comming_matches_dates
       @preload_games = PreloadGame.where(match_date: @dates)
-      @sports = PreloadGame.distinct(:sport).pluck(:sport)
+      @sports = Sport.where.not(short_name: nil)
+      @all_sports = Sport.all
       @leagues = League.all
 
     end
@@ -106,7 +107,7 @@ class GamesController < ApplicationController
     @dates = PreloadGame.comming_matches_dates
     case filter_params[:t]
     when "sport"
-      @preload_games = PreloadGame.comming_matches.where(sport: params[:q])
+      @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q])
     when "league"
       @preload_games = PreloadGame.comming_matches.where(league_id: params[:q])
     when "search"
@@ -182,7 +183,7 @@ class GamesController < ApplicationController
   def game_params
     params.
       require(:game).
-      permit(:title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand,
+      permit(:title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand, :sport_id,
              matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters]],
              sponsor_attributes: [:id, :name, :surname, :email, :contact_no], organizer_attributes: [:id, :name, :surname, :email, :contact_no],
              prize_attributes: [:id, :split_type, :tie_type, :tie_note, :game_id, split_detail: []], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
