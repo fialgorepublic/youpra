@@ -146,7 +146,7 @@
                           </div>
                         </div>
                         <div class="form-group row">
-                          <label for="inputPassword" class="col-sm-6 form-label-custom">Branch Name</label>
+                          <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Name</label>
                           <div class="col-sm-6">
                             <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Maeceanas", disabled: true, required: true %>
                           </div>
@@ -386,6 +386,9 @@
   });
   
   $("input:radio").on('click', function() {
+    if (this.name == "game[pay_option_type]") {
+      return;
+    }
     $('.hideshowdiv').hide();
     var $box = $(this);
     var id = $(this).attr('id');

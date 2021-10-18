@@ -74,7 +74,7 @@
               <div class="col-lg-4">
                 <div class="custom-own-game-dropdown">
                   <div class="form-group">
-                    <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {}, class: "form-control", id: "create-own-game-sport-select-input" %>
+                    <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {prompt: 'Select sport'}, class: "form-control", id: "create-own-game-sport-select-input", required: true %>
                   </div>
                 </div>
               </div>
@@ -238,9 +238,9 @@
                   <div class="col-md-4">
                     <label class="container-label">Date</label>
                     <div class="date-container input-container">
-                      <%= ff.text_field :start_date, id: 'date', required: true %>
-                      <span class="date-text">dd-mm-yyyy</span>
-                      <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
+                      <%= ff.date_field :start_date, id: 'date', required: true %>
+                      <!-- <span class="date-text">dd-mm-yyyy</span> -->
+                      <!-- <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i> -->
                     </div>
                   </div>
                   <div class="col-md-4">

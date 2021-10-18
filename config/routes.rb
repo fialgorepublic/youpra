@@ -13,6 +13,8 @@ Rails.application.routes.draw do
   resources :payments, only: :create
 
   resources :matches, only: [] do
-    resources :predictions
+    resources :predictions do
+     get :bank_details, on: :collection
+    end
   end
 end

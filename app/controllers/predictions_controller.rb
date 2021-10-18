@@ -1,13 +1,13 @@
 class PredictionsController < ApplicationController
-  before_action :find_match, only: %i[ index new create ]
+  before_action :find_match, only: %i[ index new create bank_details ]
 
   def index
     if @match.match_result.present? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
-      @predictions = @match.predictions.order(:ranking)
+      @predictions = @match.predictions.where(payment_status: true).order(:ranking)
       @data =  get_predictions_hash(@predictions, @match)
-      @calculate = calculate_prediction(@match.game_type, @data)
+      @calculate = calculate_prediction(@match.game.sport.sport_type, @data)
     else
-      @predictions = @match.predictions
+      @predictions = @match.predictions.where(payment_status: true)
     end
   end
 
@@ -22,9 +22,16 @@ class PredictionsController < ApplicationController
     
     if @prediction.save
       @prediction.user.update(predictor_id: @match.id)
-      redirect_to root_path
+      if @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner"
+        @prediction.update(payment_status: false)
+        redirect_to bank_details_match_predictions_path(@match.id)
+      else
+        redirect_to match_predictions_path(@match.id)
+      end
     end
   end
+
+  def bank_details; end
 
   private
 
@@ -33,7 +40,7 @@ class PredictionsController < ApplicationController
     end
 
     def prediction_params
-      params.require(:prediction).permit(:home_score, :away_score, user_attributes: [:id, :name, :surname, :email])
+      params.require(:prediction).permit(:home_score, :away_score, user_attributes: [:id, :name, :surname, :email, :password])
     end
 
     def get_predictions_hash(predictions, match)
@@ -46,7 +53,6 @@ class PredictionsController < ApplicationController
 
     def calculate_prediction(type, data)
       mod_ranks = {}
-
       case type
         when 1
           min_combined_difference = nil
@@ -93,7 +99,7 @@ class PredictionsController < ApplicationController
             mod_ranks[:predictions].each do |key, value|
               display_item[:player] << value[:player] if value[:rank] == rank
               prediction = Prediction.find(key.split("-")[1].to_i)
-              prediction.update(ranking: value[:rank])
+              prediction.update(ranking: value[:rank], points: value[:total_points])
               puts "=================================#{i+= 1}"
             end
             display_item[:player].sort!
