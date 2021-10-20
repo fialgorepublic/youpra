@@ -73,10 +73,12 @@
             <div class="row">
               <div class="col-md-5">
                 <div class="form-row">
+                <%= form.fields_for :league do |ff| %>
                   <label class="col-md-4">Tournament</label>
                   <div class="form-group col-md-8">
-                    <input typeof="text" class="form-control" placeholder="Tournament Name">
+                    <%= ff.text_field :name, class: "form-control", placeholder: "Tournament Name" %>
                   </div>
+                <% end %> 
                 </div>
               </div>
               <div class="col-md-5">
@@ -90,7 +92,7 @@
                 </div>
               </div>
               <div class="col-md-2">
-                <!--                <input type="file" class="file upload-btn btn btn-info">-->
+                <!--<input type="file" class="file upload-btn btn btn-info">-->
 
                 <div class="file upload-btn btn btn-info">
                   <i class="fa fa-upload" aria-hidden="true"></i> Upload
@@ -399,6 +401,7 @@
           $('#create-own-game-box :input').attr('required', true)
           $('#home-team-logo').attr('required', false)
           $('#away-team-logo').attr('required', false)
+          $('.player-remove-btn').attr('required', false)
           $('#btn-select-preaload').removeClass('active-which-games-tabs');
           $('#btn-create-game').addClass('active-which-games-tabs');
       });
@@ -465,9 +468,11 @@
       $("#create-own-game-sport-select-input").on("change", function () {
           const selected_sport = $("option:selected", this).data("sport-type");
           if (selected_sport && selected_sport === 3) {
-              show_player_container();
+            $("#game-team-container input:required").attr("required", true)  
+            show_player_container();
           } else {
-              show_team_container();
+            $("#game-player-container input:required").attr("required", true)  
+            show_team_container();
           }
       });
 
@@ -479,7 +484,7 @@
           return event.preventDefault();
       });
 
-      $('form').on('click', '.remove_player_row', function(event) {
+      $('.row-delete').on('click', function(event) {
           $(this).removeAttr('required');
           $(this).prev('input[type=hidden]').val(true);
           $(this).closest('tr').hide();

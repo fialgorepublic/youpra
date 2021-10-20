@@ -27,6 +27,7 @@ class GamesController < ApplicationController
       @game.build_advertise
       @game.build_organizer
       @game.build_sponsor
+      @game.build_league
       @game.current_step = session[:game]
       @dates = PreloadGame.comming_matches_dates
       @preload_games = PreloadGame.where(match_date: @dates)
@@ -188,8 +189,10 @@ class GamesController < ApplicationController
     params.
       require(:game).
       permit(:title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand, :sport_id,
-             matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters], players: [:name, :country, :country_flag]],
-             sponsor_attributes: [:id, :name, :surname, :email, :contact_no], organizer_attributes: [:id, :name, :surname, :email, :contact_no],
+             matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters], players: [:name, :country, :country_flag, :_delete]],
+             sponsor_attributes: [:id, :name, :surname, :email, :contact_no],
+             organizer_attributes: [:id, :name, :surname, :email, :contact_no],
+             league_attributes: [:name],
              prize_attributes: [:id, :split_type, :tie_type, :tie_note, :game_id, split_detail: []], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
                                                                                                                             :website, :further_detail])
   end
