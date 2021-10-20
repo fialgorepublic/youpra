@@ -1,0 +1,18 @@
+<tr>
+  <td>
+    <%= player_form.text_field :name, class: "form-control", placeholder: "User name" %>
+  </td>
+  <td>
+    <%= player_form.text_field :country, class: "form-control", placeholder: "Country" %>
+  </td>
+  <td>
+    <div class="file upload-btn btn btn-info">
+      <i class="fa fa-upload" aria-hidden="true"></i> Upload
+      <%= player_form.file_field :country_flag %>
+    </div>
+  </td>
+  <td class="mt-10">
+    <%= player_form.hidden_field :_destroy, class: "remove_player_row" %>
+    <button class="row-delete" required="false"><i class="fa fa-trash"></i> Delete</button>
+  </td>
+</tr>

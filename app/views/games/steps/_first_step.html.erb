@@ -70,156 +70,208 @@
       <div id="create-own-game-box" class="create-new-game-box xyz">
         <div class="custom-create-game-dropdown">
           <div class="container">
-            <div class="row justify-content-center">
-              <div class="col-lg-4">
-                <div class="custom-own-game-dropdown">
-                  <div class="form-group">
-                    <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {}, class: "form-control", id: "create-own-game-sport-select-input" %>
+            <div class="row">
+              <div class="col-md-5">
+                <div class="form-row">
+                  <label class="col-md-4">Tournament</label>
+                  <div class="form-group col-md-8">
+                    <input typeof="text" class="form-control" placeholder="Tournament Name">
                   </div>
                 </div>
+              </div>
+              <div class="col-md-5">
+                <div class="custom-own-game-dropdown">
+                  <div class="form-row">
+                    <label class="col-md-4">Sports</label>
+                    <div class="form-group col-md-8">
+                      <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {}, class: "form-control", id: "create-own-game-sport-select-input" %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-2">
+                <!--                <input type="file" class="file upload-btn btn btn-info">-->
+
+                <div class="file upload-btn btn btn-info">
+                  <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                  <input type="file">
+                </div>
+
+
               </div>
             </div>
           </div>
         </div>
         <%= form.fields_for :matches do |ff| %>
           <div class="create-own-game-header">
-            <div class="row border-between">
-              <div class="col-lg-6 col-md-12 padding-right">
-                <div class="headding-div">
-                  <h4>HOME TEAM</h4>
-                </div>
-                <%= ff.fields_for :home_team do |fff| %>
-                  <div class="container-fluid">
-                    <div class="teams-deatils-container">
-                      <div class="form-data-holder">
-                        <div class="form-group row">
-                          <label class="col-sm-4 form-data-title-label">Team Title</label>
-                          <div class="col-sm-8">
-                            <%= fff.text_field :title, class: "form-control", placeholder: "Alpha", required: true %>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-data-holder">
-                        <div class="form-group team-logo row">
-                          <label class="col-sm-4 form-data-title-label">Team Logo</label>
-                          <div class="col-sm-8">
-                            <div class="file upload-btn btn btn-info">
-                              <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                              <%= fff.file_field :logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo' %>
-                            </div>
-                            <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/eng.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
-                            <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-data-holder" id="home-file-data">
-                        <div class="form-group row">
-                          <label for="staticEmail" class="col-sm-4 form-data-title-label">Add Letter's</label>
-                          <div class="col-sm-4">
-                            <div class="right-inner-addon input-container">
-                              <div onclick="removeLetter()">
-
-                                <i class="fa fa-times"></i>
-                              </div>
-                              <%= fff.text_field :team_letters, class: "form-control", id: 'home-team-letter', maxlength: '2', placeholder: "TA", required: true %>
-                            </div>
-                            <%= fff.hidden_field :team_color, id: 'home-team-color' %>
-                          </div>
-                          <div class="col-sm-2">
-                            <div class="name-holder home-color-holder">
-                              <h5 id="home-team-text">TA </h5>
+            <div id="game-team-container">
+              <div class="row border-between">
+                <div class="col-lg-6 col-md-12 padding-right">
+                  <div class="headding-div">
+                    <h4>HOME TEAM</h4>
+                  </div>
+                  <%= ff.fields_for :home_team do |fff| %>
+                    <div class="container-fluid">
+                      <div class="teams-deatils-container">
+                        <div class="form-data-holder">
+                          <div class="form-group row">
+                            <label class="col-sm-4 form-data-title-label">Team Title</label>
+                            <div class="col-sm-8">
+                              <%= fff.text_field :title, class: "form-control", placeholder: "Alpha", required: true %>
                             </div>
                           </div>
                         </div>
                         <div class="form-data-holder">
-                          <div class="form-group row">
-                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
+                          <div class="form-group team-logo row">
+                            <label class="col-sm-4 form-data-title-label">Team Logo</label>
                             <div class="col-sm-8">
-                              <div class="color-picker-section">
-                                <%#= fff.text_field :team_color %>
-                                <a class=" home-call-picker">
-                                  <%= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
-                                </a>
-                                <div class="color-picker" id="home-color-picker" style="display: none"></div>
+                              <div class="file upload-btn btn btn-info">
+                                <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                                <%= fff.file_field :logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo' %>
+                              </div>
+                              <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/eng.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                              <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="form-data-holder" id="home-file-data">
+                          <div class="form-group row">
+                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Add Letter's</label>
+                            <div class="col-sm-4">
+                              <div class="right-inner-addon input-container">
+                                <div onclick="removeLetter()">
+
+                                  <i class="fa fa-times"></i>
+                                </div>
+                                <%= fff.text_field :team_letters, class: "form-control", id: 'home-team-letter', maxlength: '2', placeholder: "TA", required: true %>
+                              </div>
+                              <%= fff.hidden_field :team_color, id: 'home-team-color' %>
+                            </div>
+                            <div class="col-sm-2">
+                              <div class="name-holder home-color-holder">
+                                <h5 id="home-team-text">TA </h5>
                               </div>
                             </div>
-                            <div>
+                          </div>
+                          <div class="form-data-holder">
+                            <div class="form-group row">
+                              <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
+                              <div class="col-sm-8">
+                                <div class="color-picker-section">
+                                  <%#= fff.text_field :team_color %>
+                                  <a class=" home-call-picker">
+                                    <%= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
+                                  </a>
+                                  <div class="color-picker" id="home-color-picker" style="display: none"></div>
+                                </div>
+                              </div>
+                              <div>
+                              </div>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
+                  <% end %>
+                </div>
+                <div class="col-lg-6 col-md-12 padding-left">
+                  <div class="headding-div">
+                    <h4>AWAY TEAM</h4>
                   </div>
-                <% end %>
+                  <%= ff.fields_for :away_team do |fff| %>
+                    <div class="container-fluid">
+                      <div class="teams-deatils-container">
+                        <div class="form-data-holder">
+                          <div class="form-group row">
+                            <label class="col-sm-4 form-data-title-label">Team Title</label>
+                            <div class="col-sm-8">
+                              <%= fff.text_field :title, class: "form-control", placeholder: "Beta", required: true %>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="form-data-holder">
+                          <div class="form-group team-logo row">
+                            <label class="col-sm-4 form-data-title-label">Team Logo</label>
+                            <div class="col-sm-8">
+                              <div class="file upload-btn btn btn-info">
+                                <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                                <%= fff.file_field :logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo' %>
+                              </div>
+                              <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                              <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="form-data-holder" id="away-file-data">
+                          <div class="form-group row">
+                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Add Letter's</label>
+                            <div class="col-sm-4">
+                              <div class="right-inner-addon input-container">
+                                <div onclick="removeLetter()">
+
+                                  <i class="fa fa-times"></i>
+                                </div>
+                                <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "TA", required: true %>
+                                <!-- <input type="text" class="form-control" placeholder="TA" /> -->
+                                <%= fff.hidden_field :team_color, id: 'away-team-color' %>
+                              </div>
+                            </div>
+                            <div class="col-sm-2">
+                              <div class="name-holder away-color-holder">
+                                <h5 id="away-team-text">TA </h5>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="form-data-holder">
+                            <div class="form-group row">
+                              <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
+                              <div class="col-sm-8">
+                                <div class="color-picker-section">
+                                  <%#= fff.text_field :team_color %>
+                                  <a class=" away-call-picker">
+                                    <%= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
+                                  </a>
+                                  <div class="color-picker" id="away-color-picker" style="display: none"></div>
+                                </div>
+                              </div>
+                              <div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  <% end %>
+                </div>
               </div>
-              <div class="col-lg-6 col-md-12 padding-left">
-                <div class="headding-div">
-                  <h4>AWAY TEAM</h4>
-                </div>
-                <%= ff.fields_for :away_team do |fff| %>
-                  <div class="container-fluid">
-                    <div class="teams-deatils-container">
-                      <div class="form-data-holder">
-                        <div class="form-group row">
-                          <label class="col-sm-4 form-data-title-label">Team Title</label>
-                          <div class="col-sm-8">
-                            <%= fff.text_field :title, class: "form-control", placeholder: "Beta", required: true %>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-data-holder">
-                        <div class="form-group team-logo row">
-                          <label class="col-sm-4 form-data-title-label">Team Logo</label>
-                          <div class="col-sm-8">
-                            <div class="file upload-btn btn btn-info">
-                              <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                              <%= fff.file_field :logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo' %>
-                            </div>
-                            <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
-                            <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="form-data-holder" id="away-file-data">
-                        <div class="form-group row">
-                          <label for="staticEmail" class="col-sm-4 form-data-title-label">Add Letter's</label>
-                          <div class="col-sm-4">
-                            <div class="right-inner-addon input-container">
-                              <div onclick="removeLetter()">
-
-                                <i class="fa fa-times"></i>
-                              </div>
-                              <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "TA", required: true %>
-                              <!-- <input type="text" class="form-control" placeholder="TA" /> -->
-                              <%= fff.hidden_field :team_color, id: 'away-team-color' %>
-                            </div>
-                          </div>
-                          <div class="col-sm-2">
-                            <div class="name-holder away-color-holder">
-                              <h5 id="away-team-text">TA </h5>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="form-data-holder">
-                          <div class="form-group row">
-                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
-                            <div class="col-sm-8">
-                              <div class="color-picker-section">
-                                <%#= fff.text_field :team_color %>
-                                <a class=" away-call-picker">
-                                  <%= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
-                                </a>
-                                <div class="color-picker" id="away-color-picker" style="display: none"></div>
-                              </div>
-                            </div>
-                            <div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+            </div>
+            <div id="game-player-container" style="display: none">
+              <div id="game-players-table">
+                <div class="multiplayer-table">
+                  <div class="jumbotron">
+                    <div class="table-responsive">
+                      <table id="player-table" class="table">
+                        <thead>
+                        <tr class="">
+                          <th class="col-md-2">Player Name</th>
+                          <th class="col-md-2">Country</th>
+                          <th class="col-md-1">Country Flag</th>
+                          <th class="col-md-1"></th>
+                        </tr>
+                        </thead>
+                        <tbody class="player_fields">
+                        <%= ff.fields_for :players, ff.object.players do |fff| %>
+                          <%= render partial: 'games/player_row', locals: { player_form: fff } %>
+                        <% end %>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="text-center">
+                      <!--<button onclick="add_player_row();" class="btn row-add"><i class="fal fa-plus"></i> ADD NEW</button>-->
+                      <%= link_to_add_row(" ADD NEW", ff, :players) %>
                     </div>
                   </div>
-                <% end %>
+                </div>
               </div>
             </div>
           </div>
@@ -227,7 +279,7 @@
             <div class="vanue-time-duration-section">
               <div class="container">
                 <div class="row">
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <label class="container-label">Start Time</label>
                     <div class="time-container input-container">
                       <%= ff.time_field :start_time, class: "form-control", placeholder: "hh:mm AM", required: true %>
@@ -235,7 +287,7 @@
                     </div>
                   </div>
 
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <label class="container-label">Date</label>
                     <div class="date-container input-container">
                       <%= ff.text_field :start_date, id: 'date', required: true %>
@@ -243,19 +295,17 @@
                       <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
                     </div>
                   </div>
-                  <div class="col-md-4">
+                  <div class="col-md-3">
                     <label class="container-label">Duration</label>
                     <div class="duration-container input-container">
                       <%= ff.text_field :duration, class: "form-control", placeholder: "90 Minute", required: true %>
                       <i class="far fa-stopwatch"></i>
                     </div>
                   </div>
-                </div>
-                <div class="row">
-                  <div class="col">
+                  <div class="col-md-3">
                     <label class="container-label">Venue?</label>
                     <div class="vanue-container input-container">
-                      <%= ff.text_area :vanue, cols: "30", rows: "3", class: "form-control", placeholder: "Enter Venue here", required: true %>
+                      <%= ff.text_field :vanue, cols: "", rows: "", class: "form-control", placeholder: "Enter Venue here", required: true %>
                       <i class="fa fa-map-marker-alt" aria-hidden="true"></i>
                     </div>
                   </div>
@@ -318,6 +368,16 @@
           }
           reader.readAsDataURL(event.target.files[0]);
       };
+
+      function show_team_container() {
+          $("#game-player-container").hide();
+          $("#game-team-container").show();
+      }
+
+      function show_player_container() {
+          $("#game-team-container").hide();
+          $("#game-player-container").show();
+      }
 
       $('body').click(function () {
           home_picker.fadeOut();
@@ -405,9 +465,26 @@
       $("#create-own-game-sport-select-input").on("change", function () {
           const selected_sport = $("option:selected", this).data("sport-type");
           if (selected_sport && selected_sport === 3) {
-              console.log("change view.");
+              show_player_container();
+          } else {
+              show_team_container();
           }
-      })
+      });
+
+      $('form').on('click', '.add_player_row_btn', function(event) {
+          var regexp, time;
+          time = new Date().getTime();
+          regexp = new RegExp($(this).data('id'), 'g');
+          $('.player_fields').append($(this).data('dummy-player-row').replace(regexp, time));
+          return event.preventDefault();
+      });
+
+      $('form').on('click', '.remove_player_row', function(event) {
+          $(this).removeAttr('required');
+          $(this).prev('input[type=hidden]').val(true);
+          $(this).closest('tr').hide();
+          return event.preventDefault();
+      });
 
       $(document).ready(function () {
           $('.hideshowdiv').hide();

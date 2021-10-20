@@ -22,4 +22,13 @@ module ApplicationHelper
     )
   end
 
+  def link_to_add_row(name, f, association, **args)
+    new_object = f.object.send(association).klass.new
+    id = new_object.object_id
+    player_fields = f.fields_for(association, new_object, child_index: id) do |builder|
+      render('games/player_row', player_form: builder)
+    end
+    link_to(name, '#', class: "add_player_row_btn", data: {id: id, dummy_player_row: player_fields.gsub("\n", "")})
+  end
+
 end
