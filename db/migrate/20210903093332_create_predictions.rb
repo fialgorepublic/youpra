@@ -7,6 +7,8 @@ class CreatePredictions < ActiveRecord::Migration[5.2]
       t.integer :away_score
       t.integer :predicted_result
       t.integer :ranking
+      t.float   :points
+      t.boolean :payment_status, default: true
       t.timestamps
     end
   end

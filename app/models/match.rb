@@ -9,16 +9,4 @@ class Match < ApplicationRecord
   accepts_nested_attributes_for :home_team
   accepts_nested_attributes_for :away_team
   accepts_nested_attributes_for :players
-
-  after_create :set_game_type
-
-  def set_game_type
-    if %w(rugby soccer).include?(category)
-      update(game_type: 1)
-    elsif category == 'cricket'
-        update(game_type: 2)
-      else
-        update(game_type: 3)
-    end
-  end
 end

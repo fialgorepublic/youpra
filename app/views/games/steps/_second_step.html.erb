@@ -146,7 +146,7 @@
                           </div>
                         </div>
                         <div class="form-group row">
-                          <label for="inputPassword" class="col-sm-6 form-label-custom">Branch Name</label>
+                          <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Name</label>
                           <div class="col-sm-6">
                             <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Maeceanas", disabled: true, required: true %>
                           </div>
@@ -244,10 +244,11 @@
                         <div class="btn-group">
                           <a id="btn-cash-sponsored" type="button" class="btn player-put-in-toggle-button sponsored-toggle-active" data-toggle="tab" href="#sponsored-cash" role="tab">
                           <%= image_tag asset_path('themes/youpra/img/cash.png') %>
-                          <span class="toggle-text">Cash</span></a>
+                          <%= form.hidden_field :player_contribution, id: 'game_sponsored_contribution' %>
+                          <span class="toggle-text"><%= Game.player_contributions.keys[0] %></span></a>
                           <a id="btn-other-sponsored" type="button" class="btn player-put-in-toggle-button" data-toggle="tab" href="#sponsored-other" role="tab">
                           <%= image_tag asset_path('themes/youpra/img/gift-box.png') %>
-                           <span class="toggle-text">Other</span></a>
+                           <span class="toggle-text"><%= Game.player_contributions.keys[1] %></span></a>
                         </div>
                       </div>
                     </div>
@@ -386,6 +387,9 @@
   });
   
   $("input:radio").on('click', function() {
+    if (this.name == "game[pay_option_type]") {
+      return;
+    }
     $('.hideshowdiv').hide();
     var $box = $(this);
     var id = $(this).attr('id');
@@ -469,6 +473,7 @@
     $('#div_defaultCheck3').hide()
     $('#div_defaultCheck4').hide()
     $('.xyz').hide();
+    $('#game_sponsored_contribution').val('1')
     $('#btn-Fun').removeClass('active');
     $('#game_playing_purpose').val('sponsor_prize')
     $('#btn-players-put-in').removeClass('active');
@@ -526,6 +531,7 @@
     $('#btn-other-sponsored').removeClass('sponsored-toggle-active');
     $('#btn-cash-sponsored').addClass('active');
     $('#sponsored-cash').addClass('active');
+    $('#game_sponsored_contribution').val('1')
     $('#btn-cash-sponsored').addClass('sponsored-toggle-active');
     if ($('input[name="game[sponsor_pay_option]"]:checked').val() == "1") {
       $('#div_sponsoredcheck1').show()
@@ -542,6 +548,7 @@
     $('#btn-cash-sponsored').removeClass('sponsored-toggle-active');
     $('#btn-other-sponsored').addClass('active');
     $('#sponsored-other').addClass('active');
+    $('#game_sponsored_contribution').val('2')
     $('#btn-other-sponsored').addClass('sponsored-toggle-active');
     $('#div_sponsoredcheck1').hide()
     $('#div_sponsoredcheck2').hide()

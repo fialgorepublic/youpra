@@ -50,7 +50,7 @@
     }
     .detail-btn .btn {
         font-size: 12px !important;
-        padding: 6px !important;
+        padding: 4px !important;
     }
 }
 
@@ -3492,7 +3492,7 @@ section {
 
 .prediction-team-score {
     text-align: center;
-    width: 50%;
+    width: 100%;
     margin: 0 auto;
 }
 
@@ -3656,6 +3656,18 @@ section {
 
 .predictions-section .prediction-card .heading span {
     padding-left: 10px;
+}
+
+.prediction-team-score .match-icon {
+    height: 50px;
+    width: 50px;
+    margin: 10px auto;
+}
+
+.prediction-team-score .match-icon img {
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
 }
 /* *************************************/
 
@@ -3836,8 +3848,64 @@ section {
     background-color: #0180F4;
     color: #fff;
 }
+/* ************************************** */
 
-/*************************************************/
+.view-details-section .detail-section {
+    margin: 50px 0px;
+}
+
+.view-details-section .detail-section table {
+    border: 5px solid #ccc;
+}
+
+.view-details-section .detail-section table tr td {
+    border: 5px solid #ccc;
+    color: #747474;
+    padding: 5px;
+    vertical-align: middle;
+}
+
+.view-details-section .detail-section table tr td p {
+    margin: 0px;
+}
+
+.view-details-section .detail-section table tr td.light-grey-bg {
+    background-color: #ebebeb;
+    color: #747474;
+}
+
+.view-details-section .detail-section table tr td.dark-grey-bg {
+    background-color: #ccc;
+}
+
+.view-details-section .detail-section table tr td.blue-bg {
+    background-color: #0180f5;
+    color: #fff !important;
+}
+
+.view-details-section .detail-section table tr td.blue-font-color {
+    color: #0180f5;
+}
+/* ******************************************************* */
+
+.prediction-user-dropdown {
+    background-color: #0180f5;
+    color: #fff;
+    margin: 10px 0px;
+    font-size: 12px;
+    width: 100% !important;
+    border: none;
+}
+
+.prediction-user-dropdown:hover {
+    color: #fff;
+}
+
+.prediction-user-dropdown:focus {
+    border: none;
+    box-shadow: none !important;
+    color: #fff;
+}
 
 .custom-create-game-dropdown .upload-btn{
     font-size: 14px;

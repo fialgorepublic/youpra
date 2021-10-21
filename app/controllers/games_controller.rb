@@ -49,7 +49,7 @@ class GamesController < ApplicationController
     @game.current_step = session[:game]
 
     home_logo = get_home_logo(@game, @home_logo, session[:game_params]) if @home_logo
-    away_logo = get_home_logo(@game, @away_logo, session[:game_params]) if @away_logo
+    away_logo = get_away_logo(@game, @away_logo, session[:game_params]) if @away_logo
     advertise_banner = get_advertise_banner(@game, @advertise_banner, session[:game_params]) if @advertise_banner
     if @game.valid?
       if @game.current_step == "fourth"
@@ -193,8 +193,7 @@ class GamesController < ApplicationController
              sponsor_attributes: [:id, :name, :surname, :email, :contact_no],
              organizer_attributes: [:id, :name, :surname, :email, :contact_no],
              league_attributes: [:name],
-             prize_attributes: [:id, :split_type, :tie_type, :tie_note, :game_id, split_detail: []], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo,
-                                                                                                                            :website, :further_detail])
+             prize_attributes: [:id, :split_type, :tie_type, :tie_note, :game_id, split_detail: []], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo, :website, :further_detail])
   end
 
   def pay_now_params

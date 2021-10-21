@@ -1,0 +1,66 @@
+<main id="main" class="custom-main-background-div custom-category-siidebar-screen">
+  <%= render partial: 'shared/games_header' %>
+  <div class="predictions-section">
+
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="advertise-banner">
+            <%= image_tag @match.game.advertise&.banner.present? ?  @match.game.advertise.banner.url : asset_path('themes/youpra/img/advertise-banner.png'), alt: 'Advertise Banner' %>
+          </div>
+          <div class="prediction-heading">
+            <h3 class="text-center">Organizer Name: <span><%= @match.game.organizer.name %></span></h3>
+          </div>
+          <div class="row edit-column">
+            <div class="col-md-6">
+              <div class="prediction-card">
+                <div class="heading">
+                  <h4>Bank Name</h4>
+                </div>
+                <div class="match-detail">
+                   <h2 class="text-center"><%= @match.game.organizer.bank_detail.name %></h2>
+                </div>
+              </div>
+            </div>
+
+
+             <div class="col-md-6">
+              <div class="prediction-card">
+                <div class="heading">
+                  <h4>Bank Branch</h4>
+                </div>
+                <div class="match-detail">
+                   <h2 class="text-center"><%= @match.game.organizer.bank_detail.branch %></h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        <br>
+          <div class="row ">
+           <div class="col-md-6">
+              <div class="prediction-card">
+                <div class="heading">
+                  <h4>Account No</h4>
+                </div>
+                <div class="match-detail">
+                   <h2 class="text-center"><%= @match.game.organizer.bank_detail.account_no	 %></h2>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="prediction-card">
+                <div class="heading">
+                  <h4>References</h4>
+                </div>
+                <div class="match-detail">
+                   <h2 class="text-center"><%= @match.game.organizer.bank_detail.references	 %></h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

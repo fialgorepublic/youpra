@@ -1,26 +1,5 @@
 <main id="main" class="custom-main-background-div custom-category-siidebar-screen">
-  <div class="top-header-holder custom-category-navbar-holder main-inner-header-fix">
-    <header id="header" class="d-flex align-items-center header-transparent inner-header-fix">
-      <div class="container-fluid">
-        <div class="d-flex align-items-center navbar-color">
-          <div class="custom-logo-container logo mr-auto">
-            <%= link_to image_tag( asset_path('themes/youpra/img/logo-white.png'), alt: '', width: '100%'), root_path %>
-          </div>
-          <nav class="nav-menu d-none d-lg-block edit-nav">
-            <ul>
-              <li class="header-title"><a href="#">One Game Prediction - Setup</a></li>
-              <% if user_signed_in? %>
-              <li class="admin-login-btn text-center "><a href="#" class="btn-clr-playing"><%= current_user.name %></a></li>
-              <% else %>
-              <li class="admin-login-btn text-center "><a href="#" class="btn-clr-playing">Login</a></li>
-              <% end %>
-            </ul>
-          </nav>
-          <!-- .nav-menu -->
-        </div>
-      </div>
-    </header>
-  </div>
+  <%= render partial: 'shared/games_header' %>
   <%= form_for(user_signed_in? ? @game : game, local: true, html: { id: "game-form" }) do |form| %>
   <div class="playing-category-option-section">
     <div class="container-fluid">
