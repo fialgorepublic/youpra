@@ -19,7 +19,44 @@ class PredictionsController < ApplicationController
   def create
     @prediction = @match.predictions.new(prediction_params)
     @prediction.predicted(params[:prediction][:home_score].to_i, params[:prediction][:away_score].to_i)
-    
+    if yoco_request_token.present?
+      if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction"
+        if yoco_request_token.present?
+          # if true
+          if @match.game&.amount.present?
+            total_charge = @match.game.amount
+            # total_charge = 1000
+            if total_charge
+              response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
+              if response
+                response_code = response.code
+                if response_code == "201"
+                  response_body = JSON.parse(response.body, symbolize_names: true)
+                  payment = @prediction.build_payment
+                  payment.yoco_request_id = yoco_request_token
+                  payment.yoco_response_id = response_body[:id]
+                  payment.yoco_detail = response_body
+                  if payment.save
+                    # return json_response(true, "Payment successfully created.")
+                    return redirect_to match_predictions_path(@match.id)
+                  else
+                    return json_response(false, "Oops failed to save payment.", payment.errors)
+                  end
+                else
+                  return json_response(false, "Oops something went wrong on YOCO.", response.body)
+                end
+              else
+                return json_response(false, "Oops something went wrong on YOCO.")
+              end
+            else
+              return json_response(false, "Invalid charge amount.")
+            end
+          else
+            return json_response(false, "Oops, invalid charge.")
+          end
+        end
+      end
+    end
     if @prediction.save
       @prediction.user.update(predictor_id: @match.id)
       if @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner"
@@ -43,6 +80,10 @@ class PredictionsController < ApplicationController
 
     def prediction_params
       params.require(:prediction).permit(:home_score, :away_score, user_attributes: [:id, :name, :surname, :email, :password])
+    end
+
+    def yoco_request_token
+      params.permit(:yoco_request_id)[:yoco_request_id]
     end
 
     def get_predictions_hash(predictions, match)

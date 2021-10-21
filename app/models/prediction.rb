@@ -4,6 +4,7 @@ class Prediction < ApplicationRecord
 								:closest_points, :total_points
 	belongs_to :user
 	belongs_to :match
+	has_one :payment, as: :paymentable
 	accepts_nested_attributes_for :user
 
 	enum predicted_result: {

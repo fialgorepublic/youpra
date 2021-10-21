@@ -1,4 +1,4 @@
 class Payment < ApplicationRecord
   serialize :yoco_detail
-  belongs_to :advertise, optional: true
+  belongs_to :paymentable, optional: true, polymorphic: true
 end

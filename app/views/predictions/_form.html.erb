@@ -1,4 +1,4 @@
-<%= form_for prediction, url: match_predictions_path do |f| %>
+<%= form_for prediction, url: match_predictions_path, html: { id: "prediction-form" } do |f| %>
   <div class="container-fluid">
     <div class="row">
       <div class="col-md-12">
@@ -17,7 +17,7 @@
               </div>
               <div class="prediction-card-inner">
                 <div class="prediction-team-score">
-                  <%= image_tag @match.home_team.logo.url %>
+                  <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
                   <div class="prediction-team-title">
                     <h4><%= @match.home_team.title %></h4>
                   </div>
@@ -31,7 +31,7 @@
                 </div>
                 <!--  -->
                 <div class="prediction-team-score">
-                  <%= image_tag @match.away_team.logo.url %>
+                  <%= image_tag @match.away_team&.logo&.url&.present? ? @match.away_team.logo.url : "" %>
                   <div class="prediction-team-title">
                     <h4><%= @match.away_team.title %></h4>
                   </div>
@@ -148,10 +148,10 @@
               <label>Final Step <i class="far fa-chevron-right"></i></label>
               <!-- <button type="button" class="btn">Pay & Submit your prediction</button> -->
               <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.pay_option == "We're watching together and will settle in person" %>
-                <%= f.submit "Submit your prediction", class: 'btn' %>
+                <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
               <% else %>
               <% bank = @match.game.organizer.bank_detail %>
-                <%= f.submit "Pay & Submit your prediction", class: 'btn' %>
+                <%= f.submit "Pay & Submit your prediction", class: 'btn final-step-submit-btn' %>
               <% end %>
             </div>
           </div>
@@ -160,4 +160,112 @@
       </div>
     </div>
   </div>
+<% end %>
+<div id="payment-modal" class="modal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">YOCO PAYMENT</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="yoco-payment-form" method="POST">
+          <div class="one-liner">
+            <div id="yoco-card-frame">
+            </div>
+            <button id="yoco-paynow-btn" >
+              PAY
+            </button>
+          </div>
+        </form>
+        <div id=""></div>
+      </div>
+    </div>
+  </div>
+</div>
+<% content_for :custom_javascript do %>
+  <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
+  <script>
+      function yoco_instance(charge) {
+          $("#payment-form").unbind('submit');
+          const sdk = new window.YocoSDK({
+              publicKey: '<%= ENV["YOCO_PUBLIC_KEY"] %>'
+          });
+          const inline = sdk.inline({
+              layout: 'Basic',
+              amountInCents: charge,
+              currency: 'ZAR'
+          });
+          inline.mount('#yoco-card-frame');
+          return inline;
+      }
+
+      $("form .final-step-submit-btn").on('click', function (event) {
+          <%# if true %>
+          <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction" %>
+          console.log("payment required.");
+          $("#payment-modal").modal('show');
+          <% if @match.game&.amount.present? %>
+          <%# if true %>
+          const total_charge = <%= @match.game.amount %>
+          // const total_charge = 1000;
+          if (total_charge) {
+              const inline = yoco_instance(parseInt(total_charge));
+              const payment_form = $("#yoco-payment-form");
+              const submitButton = $(".final-step-submit-btn");
+              payment_form.on('submit', function (event) {
+                  console.log("yoco form submit start.")
+                  event.preventDefault();
+                  event.stopPropagation();
+                  submitButton.attr("disabled", true);
+                  inline.createToken().then(function (result) {
+                      submitButton.attr("disabled", false);
+                      if (result.error) {
+                          const errorMessage = result.error.message;
+                          errorMessage && console.log("error occurred: " + errorMessage);
+                      } else {
+                          const token = result;
+                          if (token) {
+                              const prediction_form = $("#prediction-form");
+                              const prediction_form_data = new FormData(prediction_form[0]);
+                              prediction_form_data.append("yoco_request_id", token.id);
+                              $.ajax(   {
+                                  type: "POST",
+                                  url: "<%= match_predictions_path(match_id: @match.id) %>",
+                                  data: prediction_form_data,
+                                  processData: false,
+                                  contentType: false,
+                                  success: function (response) {
+                                      if (response.success === true) {
+                                          alert(response.message);
+                                      }
+                                      console.log(response);
+                                  },
+                                  error: function (error) {
+                                      console.log(error);
+                                  }
+                              });
+                          } else {
+                              console.log("Oops, something went wrong.");
+                          }
+                      }
+                      $("#pay-now-btn").click();
+                  }).catch(function (error) {
+                      submitButton.attr("disabled", false);
+                      console.log("error occurred in catch: " + error);
+                  });
+              });
+          } else {
+              console.log("Oop, invalid charge.");
+          }
+          <% else %>
+          console.log("Oops, invalid amount in db.")
+          <% end %>
+
+          <% end %>
+          event.preventDefault();
+      })
+  </script>
 <% end %>
