@@ -1,6 +1,6 @@
 class Game < ApplicationRecord
-  attr_writer :current_step, :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others,
-              :preload_games, :preload_game_id
+  attr_writer :current_step, :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others
+  
   belongs_to :sport
   has_one :organizer, foreign_key: :organizer_id , class_name: "User"
   has_one :sponsor, foreign_key: :sponsor_id , class_name: "User"
@@ -10,7 +10,6 @@ class Game < ApplicationRecord
   accepts_nested_attributes_for :matches
   accepts_nested_attributes_for :organizer
   accepts_nested_attributes_for :sponsor
-  # accepts_nested_attributes_for :predictors
   accepts_nested_attributes_for :advertise
   accepts_nested_attributes_for :prize
 

@@ -1,5 +1,5 @@
 class PredictionsController < ApplicationController
-  before_action :find_match, only: %i[ index new create bank_details ]
+  before_action :find_match, only: %i[ index new create bank_details full_game_detail ]
 
   def index
     if @match.match_result.present? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
@@ -32,6 +32,8 @@ class PredictionsController < ApplicationController
   end
 
   def bank_details; end
+
+  def full_game_detail; end
 
   private
 

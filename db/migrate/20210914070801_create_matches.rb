@@ -2,7 +2,7 @@ class CreateMatches < ActiveRecord::Migration[5.2]
   def change
     create_table :matches do |t|
     	t.date :start_date
-      t.time :start_time
+      t.datetime :start_time
       t.string :vanue
       t.boolean :game_start, default: false
       t.string :duration

@@ -14,7 +14,10 @@ Rails.application.routes.draw do
 
   resources :matches, only: [] do
     resources :predictions do
-     get :bank_details, on: :collection
+      collection do 
+     get :bank_details
+     get :full_game_detail
+   end
     end
   end
 end

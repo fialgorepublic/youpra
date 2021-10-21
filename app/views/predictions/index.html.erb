@@ -6,7 +6,7 @@
       <div class="row">
         <div class="col-md-12">
           <div class="advertise-banner">
-            <%= image_tag @match.game.advertise&.banner.present? ?  @match.game.advertise.banner.url : asset_path('themes/youpra/img/advertise-banner.png'), alt: 'Advertise Banner' %>
+            <%= image_tag @match.game.advertise&.banner.present? ?  @match.game.advertise.banner.url : asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
           </div>
           <div class="score-leaderboard">
             <div class="row">
@@ -120,7 +120,7 @@
             <div class="row">
               <div class="col-md-6">
                 <div class="table-view-details-btn">
-                  <button type="button" class="btn">View full competition details</button>
+                  <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match), class: 'btn', target: '_blank' %>
                 </div>
               </div>
             </div>
