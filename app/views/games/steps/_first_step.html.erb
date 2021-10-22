@@ -107,7 +107,7 @@
         <%= form.fields_for :matches do |ff| %>
           <div class="create-own-game-header">
             <div id="game-team-container">
-              <div class="row border-between">
+              <div class="row border-between" id="type-one">
                 <div class="col-lg-6 col-md-12 padding-right">
                   <div class="headding-div">
                     <h4>HOME TEAM</h4>
@@ -372,11 +372,13 @@
       };
 
       function show_team_container() {
+        $('#type-one :input').attr('required', true)
           $("#game-player-container").hide();
           $("#game-team-container").show();
       }
 
       function show_player_container() {
+          $('#type-one :input').attr('required', false)
           $("#game-team-container").hide();
           $("#game-player-container").show();
       }
