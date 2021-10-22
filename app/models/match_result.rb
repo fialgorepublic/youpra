@@ -1,5 +1,6 @@
 class MatchResult < ApplicationRecord
 	belongs_to :match
+	has_many :type_three_details
 	before_save :match_actual_result
 
 	enum actual_result: {
@@ -20,7 +21,7 @@ class MatchResult < ApplicationRecord
   		self.actual_result = "home"
   	elsif self.home_team < self.away_team
   		self.actual_result = "away"
-  	elsif self.home_team = self.away_team
+  	elsif self.home_team == self.away_team
   		self.actual_result = "draw"
   	end
 	end
