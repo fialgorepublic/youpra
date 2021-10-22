@@ -20,4 +20,9 @@ Rails.application.routes.draw do
    end
     end
   end
+
+  namespace :dashboard do
+    resources :home, only: :index
+  end
+
 end
