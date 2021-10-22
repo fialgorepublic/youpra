@@ -24,10 +24,10 @@
               <div class="col-lg-3 col-sm-12">
                 <div class="team-info">
                   <div class="team-logo">
-                    <%= image_tag @match.home_team.logo.url %>
+                    <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
                   </div>
                   <div class="team-title">
-                    <h3><%= @match.home_team.title %></h3>
+                    <h3><%= @match.home_team&.title %></h3>
                   </div>
                   <div class="team-score-winner">
                     <p>28</p>
@@ -41,10 +41,10 @@
                     <p>22</p>
                   </div>
                   <div class="team-title">
-                    <h3><%= @match.home_team.title %></h3>
+                    <h3><%= @match.home_team&.title %></h3>
                   </div>
                   <div class="team-logo">
-                    <%= image_tag @match.away_team.logo.url %>
+                    <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
                   </div>
                 </div>
               </div>
@@ -55,7 +55,7 @@
                     <li><%= @match.start_date %></li>
                     <li><%= @match.start_time.strftime("%H:%M")%></li>
                     <li><%= @match.vanue %></li>
-                    <li class="ml-auto"><%= @match.game.sport.name %></li>
+                    <li class="ml-auto"><%= @match.game&.sport&.name %></li>
                   </ul>
                 </div>
               </div>
@@ -107,7 +107,7 @@
                       <%= prediction.home_score %> - <%= prediction.away_score %>
                     </td>
                     <td>
-                      <%= prediction&.points&.round(4) %>
+                      <%= prediction.points&.round(4) %>
                     </td>
                     <td>
                       <%= prediction.ranking %>

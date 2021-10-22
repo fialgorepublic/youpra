@@ -22,7 +22,7 @@
                     <h4><%= @match.home_team.title %></h4>
                   </div>
                   <div class="prediction-team-score">
-                    <%= f.number_field :home_score, placeholder: '241', required: true %>
+                    <%= f.number_field :home_score, placeholder: '241', id: "home-score-input" %>
                   </div>
                 </div>
                 <!--  -->
@@ -36,7 +36,7 @@
                     <h4><%= @match.away_team.title %></h4>
                   </div>
                   <div class="prediction-team-score">
-                    <%= f.number_field :away_score, placeholder: '241', required: true %>
+                    <%= f.number_field :away_score, placeholder: '241', id: "away-score-input" %>
                   </div>
                 </div>
               </div>
@@ -121,7 +121,7 @@
                         <label for="staticEmail" class="col-form-label">Name</label>
                       </div>
                       <div class="col-md-9">
-                        <%= ff.text_field :name, class: "form-control", placeholder: "Alex", required: true %>
+                        <%= ff.text_field :name, class: "form-control", placeholder: "Alex", id: "user-name-input" %>
                       </div>
                     </div>
                     <div class="mb-3 row">
@@ -129,7 +129,7 @@
                         <label for="inputPassword" class="col-form-label">Email</label>
                       </div>
                       <div class="col-md-9">
-                        <%= ff.email_field :email, class: "form-control", placeholder: "alex.john@xyz.com", required: true %>
+                        <%= ff.email_field :email, class: "form-control", placeholder: "alex.john@xyz.com", id: "user-email-input" %>
                         <%= ff.hidden_field :password, value: '11223344' %>
                       </div>
                     </div>
@@ -203,18 +203,49 @@
       }
 
       $("form .final-step-submit-btn").on('click', function (event) {
-          <%# if true %>
+
+          const home_score_input = $("#home-score-input").val();
+          const away_score_input = $("#away-score-input").val();
+          const user_name_input = $("#user-name-input").val();
+          const user_email_input = $("#user-email-input").val();
+
+          // console.log("home_score_input", home_score_input);
+          // console.log("away_score_input", away_score_input);
+          // console.log("user_name_input", user_name_input);
+          // console.log("user_email_input", user_email_input);
+
+          if (!home_score_input) {
+              alert("Please fill home team score input");
+              return false;
+          }
+
+          if (!away_score_input) {
+              alert("Please fill away team score input");
+              return false;
+          }
+
+          if (!user_name_input) {
+              alert("Please fill user name input");
+              return false;
+          }
+
+          if (!user_email_input) {
+              alert("Please fill user email input");
+              return false;
+          }
+
           <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction" %>
+          event.preventDefault();
+          event.stopPropagation();
           console.log("payment required.");
           $("#payment-modal").modal('show');
           <% if @match.game&.amount.present? %>
-          <%# if true %>
-          const total_charge = <%= @match.game.amount %>
-          // const total_charge = 1000;
+          const total_charge = <%= @match.game.amount %>;
           if (total_charge) {
               const inline = yoco_instance(parseInt(total_charge));
               const payment_form = $("#yoco-payment-form");
               const submitButton = $(".final-step-submit-btn");
+              $("#yoco-paynow-btn").text(`PAY ZAR ${total_charge}`)
               payment_form.on('submit', function (event) {
                   console.log("yoco form submit start.")
                   event.preventDefault();
@@ -231,7 +262,7 @@
                               const prediction_form = $("#prediction-form");
                               const prediction_form_data = new FormData(prediction_form[0]);
                               prediction_form_data.append("yoco_request_id", token.id);
-                              $.ajax(   {
+                              $.ajax({
                                   type: "POST",
                                   url: "<%= match_predictions_path(match_id: @match.id) %>",
                                   data: prediction_form_data,
@@ -261,11 +292,9 @@
               console.log("Oop, invalid charge.");
           }
           <% else %>
-          console.log("Oops, invalid amount in db.")
+            console.log("Oops, invalid amount in db.")
           <% end %>
-
           <% end %>
-          event.preventDefault();
       })
   </script>
 <% end %>
