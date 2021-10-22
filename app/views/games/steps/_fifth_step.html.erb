@@ -245,7 +245,7 @@
 
       $(".custom-no-thanks-input:radio").on('click', function () {
           $('.hideshowdiv').hide();
-          $('#div_advertiser-details :input').attr("disabled", false);
+          $('#div_advertiser-details :input').attr("disabled", true);
           var $box = $(this);
           var id = $($box).attr('id');
           if ($box.is(":checked")) {
