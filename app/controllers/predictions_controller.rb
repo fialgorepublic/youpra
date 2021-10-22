@@ -76,7 +76,7 @@ class PredictionsController < ApplicationController
     end
 
     def prediction_params
-      params.require(:prediction).permit(:home_score, :away_score, user_attributes: [:id, :name, :surname, :email, :password])
+      params.require(:prediction).permit(:home_score, :away_score, :player_one_id, :player_two_id, user_attributes: [:id, :name, :surname, :email, :password])
     end
 
     def yoco_request_token

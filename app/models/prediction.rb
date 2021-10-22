@@ -4,6 +4,8 @@ class Prediction < ApplicationRecord
 								:closest_points, :total_points
 	belongs_to :user
 	belongs_to :match
+	belongs_to :player_one, class_name: 'Player'
+	belongs_to :player_two, class_name: 'Player'
 	has_one :payment, as: :paymentable
 	accepts_nested_attributes_for :user
 

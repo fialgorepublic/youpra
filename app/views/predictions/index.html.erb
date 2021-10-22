@@ -104,7 +104,11 @@
                       <%= prediction.user.name %>
                     </td>
                     <td>
-                      <%= prediction.home_score %> - <%= prediction.away_score %>
+                      <% if @match.game.sport.sport_type == 3 %>
+                        <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
+                      <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
+                        <%= prediction.home_score %> - <%= prediction.away_score %>
+                      <% end %>
                     </td>
                     <td>
                       <%= prediction.points&.round(4) %>
