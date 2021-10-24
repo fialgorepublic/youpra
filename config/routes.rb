@@ -25,7 +25,7 @@ Rails.application.routes.draw do
   namespace :dashboard do
     resources :home, only: :index
     resources :games, only: :index
-    resources :players, only: :index do
+    resources :players, only: :index
     resources :scores, only: :index
   end
 
