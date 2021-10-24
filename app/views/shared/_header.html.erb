@@ -10,7 +10,11 @@
             <li class="start-your-own">
               <%= link_to 'Start Your Own', new_game_path %>
             </li>
-            <li class="login-btn"><a href="#">Login</a></li>
+            <% if user_signed_in? %>
+              <li class="login-btn"><%= link_to 'Dashboard', dashboard_home_index_path %></li>
+            <% else %>
+              <li class="login-btn"><a href="#">Login</a></li>
+            <% end %>
           </ul>
         </nav>
       </div>

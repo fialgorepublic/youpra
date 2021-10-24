@@ -39,13 +39,20 @@ class GamesController < ApplicationController
   end
 
   def create
-    # binding.pry
     @home_logo = set_hame_team_logo(params)
     @away_logo = set_away_team_logo(params)
     @advertise_banner = set_advertise_banner(params)
+    @organizer = User.where(email: params[:game][:organizer_attributes][:email]).first if params[:game] && params[:game][:organizer_attributes] && params[:game][:organizer_attributes][:email]
 
     session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
-    @game = Game.new(session[:game_params])
+    if current_user.present?
+      @game = current_user.games.new(session[:game_params])
+    elsif @organizer.present?
+      params[:game].delete(:organizer_attributes)
+      @game = @organizer.games.new(session[:game_params])
+    else
+      @game = Game.new(session[:game_params])
+    end
     @game.current_step = session[:game]
 
     home_logo = get_home_logo(@game, @home_logo, session[:game_params]) if @home_logo
@@ -59,7 +66,15 @@ class GamesController < ApplicationController
           @game.matches.first.away_team.logo_cache = away_logo
           # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
           if @game.save!
-            sign_in(:user, @game.organizer)
+            if current_user.present?
+              @game.organizer = current_user
+            elsif @organizer.present?
+                @game.update(organizer: @organizer)
+                 sign_in(:user, @organizer)
+            else
+              @game.update(user_id: @game.organizer.id)
+              sign_in(:user, @game.organizer)
+            end
             create_bank_detail(@game, session[:game_params])
           end
         end

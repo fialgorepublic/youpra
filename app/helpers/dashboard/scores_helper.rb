@@ -1,0 +1,2 @@
+module Dashboard::ScoresHelper
+end

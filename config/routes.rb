@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+  
   devise_for :users
   root to: 'home#index'
   resources :games do
@@ -23,6 +24,9 @@ Rails.application.routes.draw do
 
   namespace :dashboard do
     resources :home, only: :index
+    resources :games, only: :index
+    resources :players, only: :index do
+    resources :scores, only: :index
   end
 
 end

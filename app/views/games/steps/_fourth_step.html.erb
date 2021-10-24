@@ -19,39 +19,39 @@
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Name</label>
-                      <%= ff.text_field :name, class: "form-control custom-form-input-style organizer_0", placeholder: "John", required: true %>
+                      <%= ff.text_field :name, class: "form-control custom-form-input-style organizer_0", placeholder: "John", required: true, value: current_user.present? ? current_user.name : '', disabled: current_user.present? ? true : false %>
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Surname</label>
-                      <%= ff.text_field :surname, class: "form-control custom-form-input-style organizer_1", placeholder: "Smith", required: true %>
+                      <%= ff.text_field :surname, class: "form-control custom-form-input-style organizer_1", placeholder: "Smith", required: true, value: current_user.present? ? current_user.surname : '', disabled: current_user.present? ? true : false %>
                     </div>
                   </div>
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Email Address</label>
-                      <%= ff.email_field :email, class: "form-control custom-form-input-style organizer_2", id: 'organizer_email', placeholder: "Jhon.smith@xyz.com", required: true %>
-                      <span class="error" id="organizer-email-error" style="display: none; color: red">*Email already Exist</span>
+                      <%= ff.email_field :email, class: "form-control custom-form-input-style organizer_2", id: 'organizer_email', placeholder: "Jhon.smith@xyz.com", required: true, value: current_user.present? ? current_user.email : '', disabled: current_user.present? ? true : false %>
+                      <!-- <span class="error" id="organizer-email-error" style="display: none; color: red">*Email already Exist</span> -->
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Contact Number</label>
-                      <%= ff.text_field :contact_no, class: "form-control custom-form-input-style organizer_3", placeholder: "+00 0000 123456789", required: true %>
+                      <%= ff.text_field :contact_no, class: "form-control custom-form-input-style organizer_3", placeholder: "+00 0000 123456789", required: true, value: current_user.present? ? current_user.contact_no : '', disabled: current_user.present? ? true : false %>
                     </div>
                   </div>
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Password</label>
-                      <%= ff.password_field :password, class: "form-control custom-form-input-style", placeholder: "********", id: 'organizer-password' %>
+                      <%= ff.password_field :password, class: "form-control custom-form-input-style", placeholder: "********", id: 'organizer-password' , value: current_user.present? ? current_user.password : '', disabled: current_user.present? ? true : false %>
                       <span class="error" id="organizer-password-error" style="display: none; color: red">*Minimum six character</span>
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Business Name <span class="optional">(Optional)</span></label>
-                      <%= ff.text_field :business_name, class: "form-control custom-form-input-style organizer_4", placeholder: "Suspendisse felis" %>
+                      <%= ff.text_field :business_name, class: "form-control custom-form-input-style organizer_4", placeholder: "Suspendisse felis", value: current_user.present? ? current_user.business_name : '', disabled: current_user.present? ? true : false %>
                     </div>
                   </div>
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-12">
                       <label class="input-label">Competition Name <span class="optional">(Optional)</span> </label>
-                      <%= ff.text_field :competition_name, class: "form-control custom-form-input-style organizer_5", placeholder: "Apartment, studio, or floor" %>
+                      <%= ff.text_field :competition_name, class: "form-control custom-form-input-style organizer_5", placeholder: "Apartment, studio, or floor", value: current_user.present? ? current_user.competition_name : '', disabled: current_user.present? ? true : false %>
                     </div>
                   </div>
               </div>

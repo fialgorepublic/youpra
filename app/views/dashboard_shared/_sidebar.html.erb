@@ -1,0 +1,43 @@
+ <nav class="sidebar sidebar-offcanvas" id="sidebar">
+        <ul class="nav">
+          <li class="nav-item nav-profile">
+            <div class="nav-link">
+              <div class="profile-image">
+                <img src="http://via.placeholder.com/100x100/f4f4f4/000000" alt="image"/>
+                <span class="online-status online"></span>
+              </div>
+              <div class="profile-name">
+                <p class="name">
+                  <%= current_user.name %>
+                </p>
+                <p class="designation">
+                </p>
+              </div>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/dashboard/games">
+              <i class="icon-rocket menu-icon"></i>
+              <span class="menu-title">Manage Games</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/dashboard/players">
+              <i class="icon-shield menu-icon"></i>
+              <span class="menu-title">Manage Players</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/dashboard/scores">
+              <i class="icon-check menu-icon"></i>
+              <span class="menu-title">Update Score</span>
+            </a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#page-layouts" aria-expanded="false" aria-controls="page-layouts">
+              <i class="icon-check menu-icon"></i>
+              <span class="menu-title">Manage Advertising</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
