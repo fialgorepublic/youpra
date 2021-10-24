@@ -14419,19 +14419,19 @@ input:focus {
 /* Fonts */
 @font-face {
   font-family: 'roboto-light';
-  src: url("../fonts/Roboto/Roboto-Light.ttf") format("truetype"); }
+  src: url("<%= asset_path("themes/dashboard/fonts/Roboto/Roboto-Light.ttf") %>") format("truetype"); }
 
 @font-face {
   font-family: 'roboto-regular';
-  src: url("../fonts/Roboto/Roboto-Regular.ttf") format("truetype"); }
+  src: url("<%= asset_path("themes/dashboard/fonts/Roboto/Roboto-Regular.ttf") %>") format("truetype"); }
 
 @font-face {
   font-family: 'roboto-medium';
-  src: url("../fonts/Roboto/Roboto-Medium.ttf") format("truetype"); }
+  src: url("<%= asset_path("themes/dashboard/fonts/Roboto/Roboto-Medium.ttf") %>") format("truetype"); }
 
 @font-face {
   font-family: 'roboto-bold';
-  src: url("../fonts/Roboto/Roboto-Bold.ttf") format("truetype"); }
+  src: url("<%= asset_path("themes/dashboard/fonts/Roboto/Roboto-Bold.ttf") %>") format("truetype"); }
 
 .text-twitter {
   color: #1da1f2; }
@@ -22117,7 +22117,7 @@ div.tagsinput {
           margin-right: 0; } }
 
 .landing-page .top-banner {
-  background: url("../images/samples/Banner_bg.jpg");
+  background: url("<%= asset_path("themes/dashboard/images/samples/Banner_bg.jpg") %>");
   background-size: cover; }
   .landing-page .top-banner .demo-image img {
     max-width: 500px; }
@@ -22203,7 +22203,7 @@ div.tagsinput {
       font-family: "roboto-regular", sans-serif; }
 
 .landing-page .footer {
-  background: url("../images/samples/footer_bg.jpg");
+  background: url("<%= asset_path("themes/dashboard/images/samples/footer_bg.jpg") %>");
   margin: 0;
   width: 100%;
   padding-top: 80px;
