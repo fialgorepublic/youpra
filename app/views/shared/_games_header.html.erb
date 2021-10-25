@@ -12,7 +12,9 @@
             <li class="admin-login-btn text-center "><a href="javascript:void()" class="btn-clr-playing"><%= current_user.name %></a></li>
              <li class="login-btn"><%= link_to 'Dashboard', dashboard_home_index_path %></li>
             <% else %>
-            <li class="admin-login-btn text-center "><a href="#" class="btn-clr-playing">Login</a></li>
+            <li class="admin-login-btn text-center ">
+                <%= link_to 'Login', new_user_session_path, class: "btn-clr-playing" %>
+            </li>
             <% end %>
           </ul>
         </nav>

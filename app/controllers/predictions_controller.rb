@@ -2,7 +2,7 @@ class PredictionsController < ApplicationController
   before_action :find_match, only: %i[ index new create bank_details full_game_detail ]
 
   def index
-    if @match.match_result.present? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
+    if @match.predictions.present? && @match.match_result.present? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
       @predictions = @match.predictions.where(payment_status: true).order(:ranking)
       @data = get_predictions_hash(@predictions, @match)
       @calculate = calculate_prediction(@match.game.sport.sport_type, @data)
@@ -106,7 +106,7 @@ class PredictionsController < ApplicationController
           }
         }
       end
-      {
+      return {
         result: {
           score: score
         },
@@ -122,7 +122,7 @@ class PredictionsController < ApplicationController
           predicted_result: Prediction.predicted_results[prediction.predicted_result]
         }
       end
-      {
+      return {
         result: {
           score: {
             home_team: match.match_result&.home_team,
@@ -143,7 +143,7 @@ class PredictionsController < ApplicationController
       min_combined_difference = nil
       data[:predictions].each do |key, value|
         mod_ranks[:combined_difference_total] = 0 if mod_ranks[:combined_difference_total].nil?
-        mod_ranks[:predictions] = {} if mod_ranks[:predictions].nil?
+        mod_ranks[:predictions] = {} if mod_ranks[:predictions].blank?
         mod_ranks[:display] = []
         mod_ranks[:predictions][key] = {} if mod_ranks[:predictions][key].nil?
         mod_ranks[:predictions][key][:player] = value[:player]
@@ -172,6 +172,7 @@ class PredictionsController < ApplicationController
         mod_ranks[:predictions][key][:total_points] = (mod_ranks[:predictions][key][:unique_player_points] + mod_ranks[:predictions][key][:result_point] + mod_ranks[:predictions][key][:closest_point])
       end
       ranks = []
+      binding.pry
       mod_ranks[:predictions].each do |key, value|
         mod_ranks[:predictions][key][:rank] = mod_ranks[:predictions].count { |c_key, c_value| c_value[:total_points] > value[:total_points] } + 1
         ranks << mod_ranks[:predictions][key][:rank] unless ranks.include?(mod_ranks[:predictions][key][:rank])
@@ -246,8 +247,8 @@ class PredictionsController < ApplicationController
         display_item[:player] = []
         mod_ranks[:predictions].each do |key, value|
           display_item[:player] << value[:player] if value[:rank] == rank
-          prediction = Prediction.find(key.split("-")[1].to_i)
-          prediction.update(ranking: value[:rank])
+          prediction = Prediction.find(key.to_s.split("_")[1].to_i)
+          prediction.update(ranking: value[:rank], points: value[:total_points])
         end
         display_item[:player].sort!
         mod_ranks[:display] << display_item

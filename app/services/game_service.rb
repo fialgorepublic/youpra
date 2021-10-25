@@ -2,13 +2,11 @@ class GameService
   attr_reader :session, :game_session
 
   def initialize(session, game_session)
-    debugger
     @session = session
     @game_session = game_session
   end
 
   def call
-    debugger
     @game = Game.new(session)
     @game.current_step = @game_session
     if @game.valid?

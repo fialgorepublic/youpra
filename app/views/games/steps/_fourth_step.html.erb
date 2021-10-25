@@ -167,12 +167,9 @@
     $('#organizer-password').on('focusout',function(){
         var Password = $(this).val();
         if (Password.length < 6){
-          debugger
           $('#organizer-password-error').show()
-            // $('#organizer-password').next('.error').css('display', 'inline');
         }else{
           $('#organizer-password-error').hide()
-            // $(this).next('.error').css('display', 'none');
         }
    });
 

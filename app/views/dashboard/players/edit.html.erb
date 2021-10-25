@@ -1,0 +1,30 @@
+<div class="content-wrapper">
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+      	<div class="col-12 grid-margin">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><%= @player.user.name%></h4>
+                <%= form_for @player, url: dashboard_player_path(@player) do |form| %>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Home Score</label>
+                  <%= form.text_field :home_score, disabled: true , class: 'form-control' %>
+                </div>
+               <div class="form-group">
+                  <label for="exampleInputEmail1">Away Score</label>
+                  <%= form.text_field :away_score, disabled: true , class: 'form-control' %>
+                </div>
+                <div class="icheck">
+                  <%= form.check_box :payment_status%>
+                  <label for="minimal-checkbox-1">Payed</label>
+                </div>
+                <%= form.submit 'Save', class: 'btn btn-success mr-2' %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

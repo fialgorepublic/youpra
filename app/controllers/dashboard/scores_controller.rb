@@ -1,4 +1,51 @@
 class Dashboard::ScoresController < Dashboard::BaseController
+  before_action :find_match, only: %i[ edit destroy ]
+  before_action :find_score, only: %i[ update ]
+
   def index
+  	@matches = current_user.games.joins(:matches)
   end
+
+  def create
+  	@match = Match.find(params[:match_result][:match_id])
+  	@score = @match.build_match_result(score_params)
+  	if @score.save
+  		redirect_to dashboard_scores_path
+  	end
+  end
+
+  def edit
+  	if @match.match_result.present?
+  		@score = @match.match_result
+  	else
+  		@score = @match.build_match_result
+  	end
+  end
+
+  def update
+    if @score.update(score_params)
+      redirect_to dashboard_scores_path
+    end
+  end
+
+  def destroy
+    if @match.present?
+      @match.destroy
+      redirect_to dashboard_scores_path
+    end
+  end
+
+  private
+
+  	def find_match
+  		@match = Match.find(params[:id])
+  	end
+
+  	def find_score
+  		@score = MatchResult.find(params[:id])
+  	end
+
+  	def score_params
+  		params.require(:match_result).permit(:home_team, :away_team, :bat_first)
+  	end
 end

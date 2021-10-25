@@ -136,7 +136,6 @@
                       <p>x <%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'cash' ? "$ #{@match.game.amount}" : '' %></p>
                     </td>
                     <td style="width: 171px;" class="<%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.player_contribution == 'cash' ? 'blue-bg' : '' %> text-center">
-                      <% debugger %>
                       <% if @match.game.playing_purpose == 'Sponsor Prize' && @match.game.player_contribution == 'cash' %>
                       <p>$ <%= @match.game.amount %></p>
                       <% end %>

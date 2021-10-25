@@ -6,7 +6,7 @@
           <%= image_tag @match.game.advertise&.banner.present? ?  @match.game.advertise.banner.url : asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
         </div>
         <div class="prediction-heading">
-          <h3>You've been invited to a score prediction competition,organized by <span><%= @match.game.organizer.business_name %></span></h3>
+          <h3>You've been invited to a score prediction competition,organized by <span><%= @match.game&.organizer&.business_name %></span></h3>
         </div>
         <div class="row edit-column">
           <div class="col-md-4">
@@ -40,7 +40,13 @@
                   </div>
                 <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
                   <div class="prediction-team-score">
-                    <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
+                    <% if @match.home_team.logo.present? %>
+                      <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
+                    <% else %>
+                      <div class="name-holder home-color-holder" style="background-color: <%= @match.home_team.team_color%>">
+                          <h5 id="home-team-text"><%= @match.home_team.team_letters%> </h5>
+                      </div>
+                    <% end %>
                     <div class="prediction-team-title">
                       <h4><%= @match.home_team.title %></h4>
                     </div>
@@ -52,7 +58,13 @@
                     <span>vs</span>
                   </div>
                   <div class="prediction-team-score">
+                    <% if @match.away_team.logo.present? %>
                     <%= image_tag @match.away_team&.logo&.url&.present? ? @match.away_team.logo.url : "" %>
+                    <% else %>
+                     <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color%>">
+                          <h5 id="home-team-text"><%= @match.away_team.team_letters%> </h5>
+                      </div>
+                    <% end %>
                     <div class="prediction-team-title">
                       <h4><%= @match.away_team.title %></h4>
                     </div>
@@ -101,8 +113,8 @@
               <% else %>
               <div class="details">
                 <label>You are playing for</label>
-                <p><%= @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "Cash" ? 'Cash' : 'Other' %></p>
-                <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "Cash"%>
+                <p><%= @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" ? 'Cash' : 'Other' %></p>
+                <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash"%>
                   <span>[each player puts in]</span>
                 <% end %>
               </div>
@@ -116,7 +128,9 @@
                 <label>Payment method</label>
                 <% if @match.game.pay_option == "We're watching together and will settle in person" %>
                   <p>Together, settling in person</p>
-                  <% elsif @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner" %>
+                <% elsif @match.game.pay_option == "Winner will be responsible to collect from players" %>
+                  <p>Collect from players</p>
+                <% elsif @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner" %>
                   <p>Pay into organizer's bank account</p>
                   <% elsif @match.game.pay_option == "Players must pay online before they make prediction" %>
                   <p>Pay here & now when you submit</p>
@@ -169,7 +183,7 @@
             <div class="submit-btn-section">
               <label>Final Step <i class="far fa-chevron-right"></i></label>
               <!-- <button type="button" class="btn">Pay & Submit your prediction</button> -->
-              <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.pay_option == "We're watching together and will settle in person" %>
+              <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
                 <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
               <% else %>
               <% bank = @match.game.organizer.bank_detail %>
