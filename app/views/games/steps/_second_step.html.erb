@@ -99,7 +99,7 @@
                         </div>
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">Choose Pay Option</label>
-                          <div class="col-sm-9">
+                          <div class="col-sm-9 checkbox-radio-btn">
                             <% Game.pay_options.each do |key, val| %>
                               <div class="form-check players-label-checkbox">
                               <%= form.radio_button :pay_option, val, class: 'form-check-input choose-pay-option', id: "defaultCheck#{val}", required: true %>
@@ -186,7 +186,7 @@
               <div class="player-how-paid-content-section">
                 <div class="container-fluid">
                   <div class="row justify-content-center text-center">
-                    <div class="col-lg-10">
+                    <div class="col-lg-10 checkbox-radio-btn">
                       <div class="form-check form-check-inline">
                         <%= form.radio_button :pay_option_type, Game.pay_option_types.values[0], class: 'form-check-input', id: "inlineRadio2" %>
                         <label class="form-check-label label-how-paid-radio-btn"><%= Game.pay_option_types.keys[0] %></label>
@@ -269,7 +269,7 @@
                         </div>
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">Choose Pay Option</label>
-                          <div class="col-sm-9">
+                          <div class="col-sm-9 checkbox-radio-btn">
                             <% Game.sponsor_pay_options.each do |key, value| %>
                                <div class="form-check players-label-checkbox">
                               <input class="form-check-input custom-sponsored-checkbox" type="radio" name="game[sponsor_pay_option]" value="<%= value %>" id="sponsoredcheck<%= value %>" required>

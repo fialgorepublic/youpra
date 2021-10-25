@@ -1,7 +1,7 @@
 <div class="match-preload-info-section">
   <% dates.each do |date| %>
     <div class="match-date-header">
-      <div class="container">
+      <div class="jumbotron">
         <div class="row">
           <div class="col-lg-12">
             <div class="match-date-heading">
@@ -13,33 +13,33 @@
     </div>
     <% preload_games.where(match_date: date).each do |game| %>
       <div class="match-fixes-schdule" data-preloaded-game-id="<%= game.id %>">
-        <div class="container">
+        <div class="jumbotron">
           <div class="row">
-            <div class="col-lg-2">
+            <div class="col-lg-2 col-md-2 col">
               <div class="game-icon ml-mr">
                 <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
                   <%= image_tag "#{game.sport}.png", width: '100%' %>
                 <% end %>
               </div>
             </div>
-            <div class="col-lg-4">
-              <div class="teams-name-section">
-                <div class="teams-name-icon">
+            <div class="col-lg-4 col-md-4 col">
+              <div class="teams-name-section row">
+                <div class="teams-name-icon col-5">
                   <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
                   <span><%= game.home_team %></span>
                 </div>
-                <div class="custom-vs-text-div">
+                <div class="custom-vs-text-div col-2">
                   <span>vs</span>
                 </div>
-                <div class="teams-name-icon">
+                <div class="teams-name-icon col-5">
                   <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
                   <span><%= game.away_team %></span>
                 </div>
               </div>
             </div>
-            <div class="col-lg-1">
+            <div class="col-lg-1 col-md-1 ">
             </div>
-            <div class="col-lg-5">
+            <div class="col-lg-5 col-md-5">
               <div class="time-vanue-section">
                 <p>
                   Falcon Alkoholfri Arena (Falkenberg)</p>

@@ -9,7 +9,7 @@
             <div class="qr-code-image">
               <%= get_qr_code.html_safe %>
             </div>
-            <div class="shere-with-friends-text-holder">
+            <div class="shere-with-friends-text-holder mt-5">
               <h2>Share With Your Friend To Play</h2>
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla at lorem maximus ligula semper consectetur. Vivamus ut nibh ultricies,</p>
             </div>
@@ -26,7 +26,7 @@
             </div>
             <div class="share-btn-holder">
               <%= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: {toggle: 'modal', target: '#share-data', remote: true} do %>
-                <i class="fa fa-share-alt mr-2">Share</i>
+                <i class="fa fa-share-alt mr-2"></i>Share
               <% end %>
             </div>
           </div>
