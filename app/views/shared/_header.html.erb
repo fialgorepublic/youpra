@@ -13,7 +13,7 @@
             <% if user_signed_in? %>
               <li class="login-btn"><%= link_to 'Dashboard', dashboard_home_index_path %></li>
             <% else %>
-              <li class="login-btn"><a href="#">Login</a></li>
+              <li class="login-btn"><%= link_to 'Login', new_user_session_path %></li>
             <% end %>
           </ul>
         </nav>

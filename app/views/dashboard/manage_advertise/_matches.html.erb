@@ -1,0 +1,35 @@
+<table id="order-listing" class="table">
+  <% if matches.any?%>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Home Team</th>
+      <th>Away Team</th>
+      <th>Match Date</th>
+      <th>Start Time</th>
+      <th>Advertise</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <% end %>
+  <tbody>
+    <% if matches.any?%>
+      <% matches.each_with_index do |match, index| %>
+        <tr>
+          <td><%= index + 1%></td>
+          <td><%= match.home_team.title %></td>
+          <td><%= match.home_team.title %></td>
+          <td><%= match.start_date %></td>
+          <td><%= match.start_time %></td>
+          <td><%= match.game.advertise_brand == "Yes" ? 'Yes' : 'No' %></td>
+          <td>
+            <%= link_to 'Edit', edit_dashboard_manage_advertise_path(match.game_id), class: 'btn btn-outline-primary', data: {turbolinks: false} %>
+            <%= link_to 'delete', dashboard_manage_advertise_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+          </td>
+        </tr>
+      <% end %>
+    <% else%>
+    <h3 class="text-center">There is no any any match</h3>
+    <% end %>
+  </tbody>
+</table>

@@ -23,9 +23,15 @@
               <!--  -->
               <div class="col-lg-3 col-sm-12">
                 <div class="team-info">
-                  <div class="team-logo">
-                    <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
-                  </div>
+                    <% if @match.home_team.logo.present? %>
+                      <div class="team-logo">
+                        <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
+                      </div>
+                    <% else %>
+                      <div class="name-holder home-color-holder" style="background-color: <%= @match.home_team.team_color%>">
+                        <h5 id="home-team-text"><%= @match.home_team.team_letters%> </h5>
+                      </div>
+                    <% end %>
                   <div class="team-title">
                     <h3><%= @match.home_team&.title %></h3>
                   </div>
@@ -43,9 +49,15 @@
                   <div class="team-title">
                     <h3><%= @match.home_team&.title %></h3>
                   </div>
+                  <% if @match.away_team.logo.present? %>
                   <div class="team-logo">
                     <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
                   </div>
+                  <% else %>
+                    <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color%>">
+                        <h5 id="away-team-text"><%= @match.away_team.team_letters%> </h5>
+                      </div>
+                  <% end %>
                 </div>
               </div>
               <!--  -->

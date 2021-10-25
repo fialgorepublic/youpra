@@ -13,6 +13,10 @@
     <link rel="shortcut icon" href=" <%= asset_path("themes/dashboard/images/favicon.png") %> " />
   </head>
   <body>
+    <%# debugger %>
+  <% if controller_name == 'sessions' %>
+    <%= yield %>
+  <% else%>
     <div class="container-scroller">
       <%= render partial: 'dashboard_shared/header' %>
       <div class="container-fluid page-body-wrapper">
@@ -23,6 +27,7 @@
         </div>
     </div>
       </div>
+    <% end %>
     <%= yield :custom_javascript %>
   </body>
 </html>

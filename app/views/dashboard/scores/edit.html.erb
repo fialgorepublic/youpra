@@ -1,0 +1,33 @@
+<div class="content-wrapper">
+  <div class="card">
+    <div class="card-body">
+      <div class="row">
+      	<div class="col-12 grid-margin">
+          <div class="card">
+            <div class="card-body">
+              <h4 class="card-title"><%= "#{@match.home_team.title} VS #{@match.away_team.title}" %></h4>
+                <%= form_for @score, url: @score.new_record? ?  dashboard_scores_path : dashboard_score_path(@score) do |form| %>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Home Score</label>
+                  <%= form.number_field :home_team , class: 'form-control' %>
+                </div>
+               <div class="form-group">
+                  <label for="exampleInputEmail1">Away Score</label>
+                  <%= form.number_field :away_team , class: 'form-control' %>
+                </div>
+                <%= form.hidden_field :match_id, value: @match.id %>
+                <% if @match.game.sport.sport_type == 2%>
+                  <div class="form-group">
+                  <label for="exampleInputEmail1">Bat First</label>
+                  <%= form.select :bat_first, options_for_select(MatchResult.bat_firsts.keys), {prompt: 'select team'},:class => 'form-control' %>
+                </div>
+                <% end %>
+                <%= form.submit 'Save', class: 'btn btn-success mr-2' %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -48,7 +48,8 @@ class GamesController < ApplicationController
     if current_user.present?
       @game = current_user.games.new(session[:game_params])
     elsif @organizer.present?
-      params[:game].delete(:organizer_attributes)
+      # debugger
+      session[:game_params].delete('organizer_attributes')
       @game = @organizer.games.new(session[:game_params])
     else
       @game = Game.new(session[:game_params])
@@ -67,7 +68,7 @@ class GamesController < ApplicationController
           # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
           if @game.save!
             if current_user.present?
-              @game.organizer = current_user
+              @game.update(organizer: current_user)
             elsif @organizer.present?
                 @game.update(organizer: @organizer)
                  sign_in(:user, @organizer)
