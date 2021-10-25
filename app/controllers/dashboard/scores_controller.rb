@@ -3,7 +3,7 @@ class Dashboard::ScoresController < Dashboard::BaseController
   before_action :find_score, only: %i[ update ]
 
   def index
-  	@matches = current_user.games.joins(:matches)
+  	@matches = current_user.organizer_games.joins(:matches)
   end
 
   def create

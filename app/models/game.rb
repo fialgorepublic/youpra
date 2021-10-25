@@ -4,7 +4,7 @@ class Game < ApplicationRecord
   belongs_to :sport
   belongs_to :league
   belongs_to :preload_game, optional: true
-  has_one :organizer, foreign_key: :organizer_id , class_name: "User"
+  belongs_to :organizer, class_name: "User", optional: true
   has_one :sponsor, foreign_key: :sponsor_id , class_name: "User"
   has_one :prize, dependent: :destroy
   has_many :matches, dependent: :destroy

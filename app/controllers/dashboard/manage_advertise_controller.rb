@@ -3,7 +3,7 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
   before_action :find_match, only: %i[destroy]
   
   def index
-  	 @matches = current_user.games.joins(:matches)
+  	 @matches = current_user.organizer_games.joins(:matches)
   end
 
   def edit

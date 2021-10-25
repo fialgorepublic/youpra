@@ -1,6 +1,6 @@
 class Match < ApplicationRecord
-  belongs_to :home_team, foreign_key: 'home_team_id', class_name: 'Team', dependent: :destroy
-  belongs_to :away_team, foreign_key: 'away_team_id', class_name: 'Team', dependent: :destroy
+  belongs_to :home_team, foreign_key: 'home_team_id', class_name: 'Team', dependent: :destroy, optional: true
+  belongs_to :away_team, foreign_key: 'away_team_id', class_name: 'Team', dependent: :destroy, optional: true
   has_many :predictors, foreign_key: :predictor_id , class_name: "User"
   has_many :predictions, dependent: :destroy
   has_many :players, dependent: :destroy

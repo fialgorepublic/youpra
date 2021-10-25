@@ -18,6 +18,7 @@ class CreateGames < ActiveRecord::Migration[5.2]
       t.boolean :preload_games, default: false
       t.integer :preload_game_id
       t.integer :user_id
+      t.integer :organizer_id
 
       t.timestamps
     end
