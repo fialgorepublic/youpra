@@ -3,11 +3,11 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable
-  belongs_to :organizer, class_name: "Game", optional: true
+  has_many :organizer_games, class_name: "Game", foreign_key: :organizer_id
   belongs_to :sponsor, class_name: "Game", optional: true
   belongs_to :predictors, class_name: "Match", optional: true
   has_one :bank_detail, dependent: :destroy
-  has_many :games, dependent: :destroy
+  # has_many :games, dependent: :destroy
   has_many :predictions, dependent: :destroy
 
   def organizer_bank_detail(game)

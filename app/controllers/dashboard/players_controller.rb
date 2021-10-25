@@ -2,7 +2,7 @@ class Dashboard::PlayersController < Dashboard::BaseController
   before_action :find_player, only: %i[ edit update destroy ]
 
   def index
-    @matches = current_user.games.joins(:matches)
+    @matches = current_user.organizer_games.joins(:matches)
   end
 
   def edit; end

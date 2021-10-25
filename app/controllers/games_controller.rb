@@ -43,14 +43,12 @@ class GamesController < ApplicationController
     @away_logo = set_away_team_logo(params)
     @advertise_banner = set_advertise_banner(params)
     @organizer = User.where(email: params[:game][:organizer_attributes][:email]).first if params[:game] && params[:game][:organizer_attributes] && params[:game][:organizer_attributes][:email]
-
     session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
     if current_user.present?
-      @game = current_user.games.new(session[:game_params])
+      @game = current_user.organizer_games.new(session[:game_params])
     elsif @organizer.present?
-      # debugger
       session[:game_params].delete('organizer_attributes')
-      @game = @organizer.games.new(session[:game_params])
+      @game = @organizer.organizer_games.new(session[:game_params])
     else
       @game = Game.new(session[:game_params])
     end
