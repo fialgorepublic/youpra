@@ -14,4 +14,9 @@ class Match < ApplicationRecord
   def set_match_result
     self.create_match_result if self.match_result.blank?
   end
+
+  def total_prize_pool
+    predictions_count = self.predictions.count
+    (((self.game.amount.to_i / 100) * 94) * predictions_count) if predictions_count > 0 && self.game&.amount.present?
+  end
 end
