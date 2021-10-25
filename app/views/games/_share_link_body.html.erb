@@ -16,9 +16,10 @@
           </a>
         </div>
         <div class="icon-holder">
-          <a href="">
+          <%= mail_to "", subject: 'Here is prediction Link', body: "#{request.base_url + new_match_prediction_path(match)}" do %>
             <%= image_tag asset_path('themes/youpra/img/email.png'), width: "100%" %>
-          </a>
+
+          <% end %>
         </div>
       </div>
     </div>

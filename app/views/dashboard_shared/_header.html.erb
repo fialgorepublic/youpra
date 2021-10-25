@@ -33,11 +33,12 @@
       </ul> -->
       <ul class="navbar-nav navbar-nav-right">
         <li class="nav-item dropdown d-none d-lg-flex">
-          <a class="nav-link dropdown-toggle" id="languageDropdown" href="#" data-toggle="dropdown">
-            <i class="flag-icon flag-icon-gb"></i>
-            English
-          </a>
-          <div class="dropdown-menu navbar-dropdown" aria-labelledby="languageDropdown">
+            <%= link_to 'Logout', destroy_user_session_path, method: :delete, class: 'nav-link' %>
+            <!-- <i class="flag-icon flag-icon-gb"></i> -->
+          <!-- <a class="nav-link" id="languageDropdown" href="#">
+            Logout
+          </a> -->
+         <!--  <div class="dropdown-menu navbar-dropdown" aria-labelledby="languageDropdown">
             <a class="dropdown-item font-weight-medium" href="#">
               <i class="flag-icon flag-icon-fr"></i>
               French
@@ -57,9 +58,9 @@
               <i class="flag-icon flag-icon-ae"></i>
               Arabic
             </a>
-          </div>
+          </div> -->
         </li>
-        <li class="nav-item dropdown">
+       <!--  <li class="nav-item dropdown">
           <a class="nav-link count-indicator dropdown-toggle" id="notificationDropdown" href="#" data-toggle="dropdown">
             <i class="icon-bell mx-0"></i>
             <span class="count"></span>
@@ -113,8 +114,8 @@
               </div>
             </a>
           </div>
-        </li>
-        <li class="nav-item dropdown">
+        </li> -->
+      <!--   <li class="nav-item dropdown">
           <a class="nav-link count-indicator dropdown-toggle" id="messageDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
             <i class="icon-envelope mx-0"></i>
             <span class="count"></span>
@@ -168,12 +169,12 @@
               </div>
             </a>
           </div>
-        </li>
-        <li class="nav-item nav-settings d-none d-lg-block">
+        </li> -->
+        <!-- <li class="nav-item nav-settings d-none d-lg-block">
           <a class="nav-link" href="#">
             <i class="icon-grid"></i>
           </a>
-        </li>
+        </li> -->
       </ul>
       <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
         <span class="icon-menu"></span>

@@ -8,7 +8,10 @@
               <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [match.sport.name + "   #{match.created_at.strftime('%d.%m.%Y')}", match.id, data: { sport_type: match.sport.sport_type }] }), class: "form-control", id: "manage-player" %>
             </div>
           </div>
-      
+      	<div class="col-12">
+  <div class="table-responsive" id="player-predictions">
+  </div>
+</div>
       </div>
     </div>
   </div>
@@ -16,6 +19,15 @@
 
 <script type="text/javascript">
 	$('#manage-player').on('change', function(){
-		debugger
+		$.ajax({
+      type: "GET",
+      url: `/dashboard/games/${this.value}/get_matches?players=true`,
+      success: function (response) {
+        console.log(response);
+      },
+      error: function (error) {
+        console.log(error);
+      }
+  	});
 	})
 </script>

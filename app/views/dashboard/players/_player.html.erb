@@ -1,0 +1,39 @@
+<table id="order-listing" class="table">
+  <% if predictions.any?%>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Player</th>
+      <th>Score</th>
+      <th>Points to</th>
+      <th>Ranking</th>
+      <th>Payment</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <% end %>
+  <tbody>
+    <% if predictions.any?%>
+      <% predictions.each_with_index do |prediction, index| %>
+        <tr>
+          <td><%= index + 1%></td>
+          <td><%= prediction.user.name %></td>
+          <td><% if prediction.match.game.sport.sport_type == 3 %>
+                            <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
+                          <% elsif [1, 2].include?(prediction.match.game.sport.sport_type)  %>
+                            <%= prediction.home_score %> - <%= prediction.away_score %>
+                          <% end %></td>
+          <td><%= prediction.points&.round(4) %></td>
+          <td><%= prediction.ranking %></td>
+          <td><%= prediction.payment_status? ? 'Paid' : 'Not Paid' %></td>
+          <td>
+            <%= link_to 'Edit', edit_dashboard_player_path(prediction.id), class: 'btn btn-outline-primary' %>
+            <%= link_to 'delete', dashboard_player_path(prediction.id), method: :delete, class: 'btn btn-outline-danger' %>
+          </td>
+        </tr>
+      <% end %>
+    <% else%>
+    <h3 class="text-center">There is no any player</h3>
+    <% end %>
+  </tbody>
+</table>
