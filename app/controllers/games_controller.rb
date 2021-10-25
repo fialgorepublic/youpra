@@ -169,7 +169,8 @@ class GamesController < ApplicationController
                   payment.yoco_response_id = response_body[:id]
                   payment.yoco_detail = response_body
                   if payment.save
-                    return json_response(true, "Payment successfully created.")
+                    return redirect_to invite_user_game_path(game)
+                    # return json_response(true, "Payment successfully created.")
                   else
                     return json_response(false, "Oops failed to save payment.", payment.errors)
                   end
