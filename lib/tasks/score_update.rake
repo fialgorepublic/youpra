@@ -1,44 +1,27 @@
 namespace :score_update do
   desc "update score of all sports"
+
   task all: :environment do
     sports = Sport.where.not(short_name: nil).distinct(:short_name)
     sports.each do |sport|
       begin
+        puts "+++++++++++++++++++++++++++++++++++"
+        puts "debug: sport #{sport.short_name}.\n"
         url = "http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/#{sport_path_wrapper(sport.short_name)}"
         response = HTTParty.get(url)
         if response.code == 200
           body = Hash.from_xml(response.body).with_indifferent_access
-          body[:scores][:category].each do |category|
-            if category[:match].is_a? Array
-              category[:match].each do |match|
-                if match[:id].present?
-                  match_results = MatchResult.joins(match: { game: [:preload_game] }).where(preload_games: { match_id: match[:id] })
-                  match_results.each do |match_result|
-                    sport_type = match_result.match&.game&.preload_game&.sport&.sport_type
-                    if sport_type.present?
-                      puts "debug: update #{match[:id]}"
-                      match_result.update(match_update_attributes(sport_type, match))
-                    end
-                  end
-                end
-              end
-            elsif category[:match].is_a? Hash
-              if category[:match][:id].present?
-                match_results = MatchResult.joins(match: { game: [:preload_game] }).where(preload_games: { match_id: category[:match][:id] })
-                match_results.each do |match_result|
-                  sport_type = match_result.match&.game&.preload_game&.sport&.sport_type
-                  if sport_type.present?
-                    puts "debug: update #{category[:match][:id]}"
-                    match_result.update(match_update_attributes(sport_type, category[:match]))
-                  end
-                end
-              end
+          if body.dig(:scores, :category).is_a? Array
+            body.dig(:scores, :category).each do |category|
+              category_handler(category)
             end
+          elsif body.dig(:scores, :category).is_a? Hash
+            category_handler(body.dig(:scores, :category))
           end
         end
       rescue => e
-        puts "debug: #{sport.short_name}"
-        puts "debug: #{e}"
+        puts "debug: error => #{sport.short_name}"
+        puts "debug: error => #{e}"
         next
       end
     end
@@ -74,5 +57,34 @@ namespace :score_update do
       # type code here
     end
     match_hash
+  end
+
+  def category_handler(category)
+    if category[:match].is_a? Array
+      category[:match].each do |match|
+        puts "debug: match_id #{match[:id]}."
+        if match[:id].present?
+          match_handler(match)
+        end
+      end
+    elsif category[:match].is_a? Hash
+      puts "debug: match_id #{category.dig(:match, :id)}."
+      if category.dig(:match, :id).present?
+        match_handler(category.dig(:match))
+      end
+    else
+      puts "debug: score_update:basket not[:array, :hash]"
+    end
+  end
+
+  def match_handler(match)
+    match_results = MatchResult.joins(match: { game: [:preload_game] }).where(preload_games: { match_id: match[:id] })
+    match_results.each do |match_result|
+      sport_type = match_result.match&.game&.preload_game&.sport&.sport_type
+      if sport_type.present?
+        puts "debug: match_result updated #{match_result.id}"
+        match_result.update(match_update_attributes(sport_type, match))
+      end
+    end
   end
 end
