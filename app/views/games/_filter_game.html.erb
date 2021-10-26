@@ -13,8 +13,15 @@
     </div>
     <% preload_games.where(match_date: date).each do |game| %>
       <div class="match-fixes-schdule" data-preloaded-game-id="<%= game.id %>">
-        <div class="jumbotron">
+        <div class="container-fluid">
           <div class="row">
+          <div class="col-lg-1 col-md-1 ">
+                <!-- <span>Time</span> -->
+                <div class="preloader-time">
+                <span><%= get_local_time(game.match_time) || "N/A" %></span>
+            </div>
+          </div>
+
             <div class="col-lg-2 col-md-2 col">
               <div class="game-icon ml-mr">
                 <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
@@ -48,13 +55,10 @@
                 </div>
               </div>
             </div>
-            <div class="col-lg-1 col-md-1 ">
-            </div>
+
             <div class="col-lg-5 col-md-5">
               <div class="time-vanue-section">
                 <p><%= game.venue || "N/A" %></p>
-                <span>Time</span>
-                <span><%= get_local_time(game.match_time) || "N/A" %></span>
               </div>
             </div>
           </div>

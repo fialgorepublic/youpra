@@ -5,7 +5,7 @@
     <div class="container-fluid">
       <div class="row">
         <div class="col-lg-2">
-         <%= render partial: 'sidebar_steps', locals: { game: @game} %>
+         <%= render partial: 'sidebar_steps', locals: { game: @game, form: form } %>
        </div>
         <% if params[:game] && params[:game][:previous_button] %>
           <% @game.previous_button = true %>
@@ -46,11 +46,11 @@
       });
 
       // Prevent game step indicator step click events...
-      $('.new-game-step-tab').on('click', function (e) {
-          console.log('New game tab button clicked')
-          e.preventDefault();
-          e.stopPropagation();
-      })
+      // $('.new-game-step-tab').on('click', function (e) {
+      //     console.log('New game tab button clicked')
+      //     e.preventDefault();
+      //     e.stopPropagation();
+      // })
 
       $('#save-and-next-step-one').on('click', function (e) {
           var preload_games = $('#preload-game-val').val();

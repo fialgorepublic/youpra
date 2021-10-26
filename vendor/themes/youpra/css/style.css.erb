@@ -244,6 +244,7 @@
     }
     #home-screen .mobile-nav-toggle {
         top: 20px !important;
+        position: fixed !important;
     }
     /*---------------------Playing for -----------------------*/
     .category-item-content-holder .playing-for-content {
@@ -1733,6 +1734,7 @@ section {
 }
 
 .fun-next-btn {
+    border:none;
     background-color: #0180F5;
     color: #fff;
     font-size: 14px;
@@ -1803,6 +1805,7 @@ section {
     color: #fff;
     font-size: 14px;
     font-weight: 500;
+    border:none;
     padding: 8px 20px;
     border-radius: 2px;
     text-transform: capitalize;
@@ -2097,6 +2100,9 @@ section {
 
 .time-vanue-section {
     padding: 10px 0px;
+    display: flex;
+    align-items: center;
+    height: 100%;
 }
 
 .match-preload-info-section .match-fixes-schdule .time-vanue-section p {
@@ -2134,16 +2140,17 @@ section {
     background-color: #D1324D;
     border-radius: 3px;
     padding: 10px 4px;
-    width: 40px;
-    height: 33px;
+    width: 50px;
+    height: 50px;
     margin-bottom: 0px;
+    margin: auto;
     text-align: center;
 }
 
 .name-holder h5 {
     color: #fff;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.9;
     margin-bottom: 0px;
     font-family: "Poppins", sans-serif;
 }
@@ -2315,7 +2322,7 @@ section {
 
 .custom-save-notes-column {
     position: absolute;
-    right: 80px;
+    right: 55px;
     text-align: right;
     top: 35%;
     padding-right: 0px;
@@ -2419,6 +2426,11 @@ section {
     margin-bottom: 20px;
     font-family: "Poppins", sans-serif;
 }
+
+.vanue-time-duration-section .input-container input::placeholder{
+    color: #ccc !important;
+}
+
 
 .button-holder-div .custom-row-buttom {
     margin-right: 0px;
@@ -3053,7 +3065,7 @@ section {
 }
 
 .promote-choose-plan-section #Choose-plan-table th {
-    font-size: 13px;
+    font-size: 14px;
     color: #414042;
     font-weight: 500;
     text-transform: capitalize;
@@ -3229,6 +3241,7 @@ section {
     text-transform: capitalize;
     font-family: "Poppins", sans-serif;
     box-shadow: 0px 3px 12px #0000001F;
+    border:none;
 }
 
 .custom-payment-message-holder {
@@ -3341,7 +3354,7 @@ section {
 }
 
 .form-control {
-    font-size: 12px !important;
+    font-size: 14px !important;
 }
 
 .advertising-section .btn-info {
@@ -3521,9 +3534,16 @@ section {
     color: #fff;
 }
 
-.prediction-team-score img {
-    width: 25%;
+.player-team-img img {
+    width: 100%;
 }
+
+.player-team-img{
+    height: 50px;
+    width: 50px;
+    margin: auto;
+}
+
 
 .match-detail {
     background-color: #F5F5F5;
@@ -3725,7 +3745,7 @@ section {
 }
 
 .team-title h3 {
-    margin: 0px;
+    margin: 0px 0px 0px 10px;
     font-size: 22px;
 }
 
@@ -3757,7 +3777,7 @@ section {
 
 .prize-pool {
     display: flex;
-    justify-content: end;
+    justify-content: flex-end;
 }
 
 .leaderboard-heading {
@@ -4018,6 +4038,10 @@ z-index: 999999 !important;}
     color: #fff !important;
 }
 
+.match-fixes-schdule-active .preloader-time span{
+    color: #fff !important;
+}
+
 /***********/
 
 
@@ -4059,4 +4083,75 @@ z-index: 999999 !important;}
  
 .qr-code-image svg rect{
     fill: #777777 !important
+}
+
+
+.form-group input::placeholder{
+    color: #ccc !important;
+    font-size: 14px !important;
+}
+
+
+.custom-form-div input::placeholder{
+    color: #ccc !important;
+    font-size: 14px !important;
+    font-weight: 400;
+}
+
+
+.btn-heading{
+    display: flex;
+}
+
+.btn-heading h2{
+    margin: 0 auto !important;
+}
+
+
+.payment-back-btn {
+    border:none;
+    background-color: #0180F5;
+    color: #fff;
+    font-size: 14px;
+    padding: 8px 50px;
+    border-radius: 0px 2px 2px 0px;
+    /*margin: 50px 0px;*/
+    text-transform: capitalize;
+    font-family: "Poppins", sans-serif;
+    box-shadow: 0px 3px 12px #0000001F;
+}
+
+.pay-now-btn {
+    border:none;
+    background-color: #0180F5;
+    color: #fff;
+    font-size: 14px;
+    padding: 8px 50px;
+    border-radius: 0px 2px 2px 0px;
+    /*margin: 50px 0px;*/
+    text-transform: capitalize;
+    font-family: "Poppins", sans-serif;
+    box-shadow: 0px 3px 12px #0000001F;
+}
+
+.fun-content-background-image{
+    height: 200px;
+    margin: auto;
+    width: 200px;    
+}
+
+.fun-content-background-image img{
+    width: 100%;
+}
+
+.preloader-time {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    height: 100%;
+}
+
+
+.prediction-user-detail input::placeholder{
+    color:#ccc !important;
 }

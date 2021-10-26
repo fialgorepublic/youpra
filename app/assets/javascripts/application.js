@@ -16,4 +16,3 @@
 //= require themes/youpra/vendor/jquery/jquery.min
 //= require themes/youpra/vendor/bootstrap/js/bootstrap.bundle.min
 //= require themes/youpra/vendor/jquery-sticky/jquery.sticky
-//= require themes/youpra/js/main

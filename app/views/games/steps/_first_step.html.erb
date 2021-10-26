@@ -19,7 +19,7 @@
         </div>
       </div>
       <!-------------Preaload Game------------>
-      <div id="game-preload-box" class="game-preload-content-section xyz">
+      <div id="game-preload-box" class="game-preload-content-section xyz" style="display: <%= @game.sponsored_game.nil? || @game.sponsored_game? ? 'block' : '' %>">
         <div class="searchbar-section-preload">
           <div class="container-fluid">
             <div class="row">
@@ -86,7 +86,7 @@
                   <div class="form-row">
                     <label class="col-md-4">Sports</label>
                     <div class="form-group col-md-8">
-                      <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {}, class: "form-control", id: "create-own-game-sport-select-input" %>
+                      <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {prompt: 'Please select sport'}, class: "form-control", id: "create-own-game-sport-select-input" %>
                     </div>
                   </div>
                 </div>
@@ -176,6 +176,8 @@
                     </div>
                   <% end %>
                 </div>
+                <%# debugger %>
+                  <%# unless @game.matches.first.home_team.present? %>
                 <div class="col-lg-6 col-md-12 padding-left">
                   <div class="headding-div">
                     <h4>AWAY TEAM</h4>
@@ -245,6 +247,7 @@
                     </div>
                   <% end %>
                 </div>
+                <%# end %>
               </div>
             </div>
             <div id="game-player-container" style="display: none">
@@ -277,24 +280,25 @@
               </div>
             </div>
           </div>
+
           <div class="create-game-form-section">
             <div class="vanue-time-duration-section">
               <div class="container">
                 <div class="row">
                   <div class="col-md-3">
-                    <label class="container-label">Start Time</label>
-                    <div class="time-container input-container">
-                      <%= ff.time_field :start_time, class: "form-control", placeholder: "hh:mm AM", required: true %>
-                      <i class="fal fa-clock" aria-hidden="true"></i>
+                    <label class="container-label">Date</label>
+                    <div class="date-container input-container">
+                      <%= ff.date_field :start_date, id: 'date', required: true %>
+                      <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
                     </div>
                   </div>
 
                   <div class="col-md-3">
-                    <label class="container-label">Date</label>
-                    <div class="date-container input-container">
-                      <%= ff.date_field :start_date, id: 'date', required: true %>
+                    <label class="container-label">Start Time</label>
+                    <div class="time-container input-container">
                       <!-- <span class="date-text">dd-mm-yyyy</span> -->
-                      <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
+                      <%= ff.time_field :start_time, class: "form-control", placeholder: "hh:mm AM", required: true %>
+                      <i class="fal fa-clock" aria-hidden="true"></i>
                     </div>
                   </div>
                   <div class="col-md-3">
@@ -315,6 +319,11 @@
               </div>
             </div>
           </div>
+          <div class="row justify-content-center">
+          <div class="col-md-4 text-center">
+          <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes", id: "save-and-next-step-one", disabled: true %>
+        </div>
+        </div>
         <% end %>
       </div>
     </div>

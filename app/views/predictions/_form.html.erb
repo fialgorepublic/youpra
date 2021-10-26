@@ -18,7 +18,7 @@
               <div class="prediction-card-inner">
                 <% if @match.game.sport.sport_type == 3 %>
                   <div class="prediction-team-score">
-                    <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
+                   <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
                     <div class="prediction-team-title">
                       <h4>Player One</h4>
                     </div>
@@ -40,8 +40,10 @@
                   </div>
                 <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
                   <div class="prediction-team-score">
+                     <div class="player-team-img">
                     <% if @match.home_team.logo.present? %>
                       <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
+                    </div>
                     <% else %>
                       <div class="name-holder home-color-holder" style="background-color: <%= @match.home_team.team_color%>">
                           <h5 id="home-team-text"><%= @match.home_team.team_letters%> </h5>
@@ -51,7 +53,7 @@
                       <h4><%= @match.home_team.title %></h4>
                     </div>
                     <div class="prediction-team-score">
-                      <%= f.number_field :home_score, placeholder: '241', id: "home-score-input" %>
+                      <%= f.number_field :home_score, placeholder: 'score?', id: "home-score-input" %>
                     </div>
                   </div>
                   <div class="prediction-team-score middle-column">
@@ -69,7 +71,7 @@
                       <h4><%= @match.away_team.title %></h4>
                     </div>
                     <div class="prediction-team-score">
-                      <%= f.number_field :away_score, placeholder: '241', id: "away-score-input" %>
+                      <%= f.number_field :away_score, placeholder: 'score?', id: "away-score-input" %>
                     </div>
                   </div>
                 <% end  %>
@@ -157,7 +159,7 @@
                         <label for="staticEmail" class="col-form-label">Name</label>
                       </div>
                       <div class="col-md-9">
-                        <%= ff.text_field :name, class: "form-control", placeholder: "Alex", id: "user-name-input" %>
+                        <%= ff.text_field :name, class: "form-control", placeholder: "Your Name", id: "user-name-input" %>
                       </div>
                     </div>
                     <div class="mb-3 row">
@@ -165,7 +167,7 @@
                         <label for="inputPassword" class="col-form-label">Email</label>
                       </div>
                       <div class="col-md-9">
-                        <%= ff.email_field :email, class: "form-control", placeholder: "alex.john@xyz.com", id: "user-email-input" %>
+                        <%= ff.email_field :email, class: "form-control", placeholder: "Your Email", id: "user-email-input" %>
                         <%= ff.hidden_field :password, value: '11223344' %>
                       </div>
                     </div>

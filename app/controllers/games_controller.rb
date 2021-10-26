@@ -17,9 +17,9 @@ class GamesController < ApplicationController
     else
       session[:game_params] ||= {}
       @game = Game.new(session[:game_params])
-      @game.matches.build
-      @game.matches.first.build_home_team
-      @game.matches.first.build_away_team
+      @game.matches.build unless @game.matches.any?
+      @game.matches.first.build_home_team 
+      @game.matches.first.build_away_team 
       @game.matches.first.players.build
       @game.matches.first.players.build
       @game.matches.first.players.build
@@ -58,7 +58,11 @@ class GamesController < ApplicationController
     away_logo = get_away_logo(@game, @away_logo, session[:game_params]) if @away_logo
     advertise_banner = get_advertise_banner(@game, @advertise_banner, session[:game_params]) if @advertise_banner
     if @game.valid?
-      if @game.current_step == "fourth"
+      if params[:back_button]
+        # debugger
+        @game.current_step = params[:back_button]
+      # else
+      elsif @game.current_step == "fourth"
         if @game.all_valid?
 
           @game.matches.first.home_team.logo_cache = home_logo
@@ -226,7 +230,8 @@ class GamesController < ApplicationController
   end
 
   def set_preloaded_games_param
-    if params[:game] && params[:game][:preload_games] == "true"
+    # debugger
+    if params[:game] && params[:game][:preload_games] == "true" && !params[:back_button]
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase

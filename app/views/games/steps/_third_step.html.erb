@@ -54,9 +54,9 @@
               <div class="col-md-8">
                 <div class="form-row">
                   <div class="form-group col-md-4 offset-lg-2">
-                    <div class="form-check">
+                    <div class="form-check players-label-checkbox">
                       <input class="form-check-input" type="checkbox" id="split-equal-checkbox-input">
-                      <label class="form-check-label" for="inlineFormCheck">
+                      <label class="form-check-label label-clr" for="inlineFormCheck">
                         Split Equally
                       </label>
                     </div>
@@ -98,9 +98,9 @@
               <div class="col-lg-10">
                 <div class="match-tie-checkbox-holder" id="if-tie-container">
                   <% Prize.tie_types.each do |key, value| %>
-                    <div class="form-check form-check-inline">
+                    <div class="form-check form-check-inline players-label-checkbox">
                       <input class="form-check-input" type="checkbox" name="game[prize_attributes][tie_type]" id="tie-type-<%= "#{value}" %>" data-tie-type="<%= "#{value}" %>">
-                      <label class="form-check-label" for="tie-type-<%= "#{value}" %>"><%= "#{key.humanize}" %></label>
+                      <label class="form-check-label label-clr" for="tie-type-<%= "#{value}" %>"><%= "#{key.humanize}" %></label>
                     </div>
                   <% end %>
                 </div>

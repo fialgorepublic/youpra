@@ -21,6 +21,22 @@ module ApplicationHelper
     return as = "desktop"
   end
 
+  def game_steps(step)
+    if step == 'first'
+      1
+    elsif step == 'second'
+      2
+    elsif step == 'third'
+      3
+    elsif step == 'fourth'
+      4
+    elsif step == 'fifth'
+      5
+    elsif step == 'sixth'
+      6
+    end         
+  end
+
   def generate_qr_code(game)
     @qrcode = RQRCode::QRCode.new(game)
     @svg = @qrcode.as_svg(
