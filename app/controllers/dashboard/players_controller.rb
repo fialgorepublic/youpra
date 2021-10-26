@@ -9,6 +9,7 @@ class Dashboard::PlayersController < Dashboard::BaseController
 
   def update
     if @player.update(player_params)
+      flash[:success] = 'Player updated successfully'
       redirect_to dashboard_players_path
     end
   end
@@ -16,6 +17,7 @@ class Dashboard::PlayersController < Dashboard::BaseController
   def destroy
     if @player.present?
       @player.destroy
+      flash[:success] = 'Plalyer deleted successfully'
       redirect_to dashboard_players_path
     end
   end

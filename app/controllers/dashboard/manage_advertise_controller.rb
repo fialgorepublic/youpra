@@ -3,44 +3,46 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
   before_action :find_match, only: %i[destroy]
   
   def index
-  	 @matches = current_user.organizer_games.joins(:matches)
+     @matches = current_user.organizer_games.joins(:matches)
   end
 
   def edit
-  	if @game.advertise.present?
-  		@game.advertise
-  	else
-  	@game.build_advertise
+    if @game.advertise.present?
+      @game.advertise
+    else
+    @game.build_advertise
 
-  	end
+    end
   end
 
   def update
-  	if @game.update(advertise_params)
-  		redirect_to dashboard_manage_advertise_index_path
-  	end
+    if @game.update(advertise_params)
+      flash[:success] = 'Match advertise details successfully'
+      redirect_to dashboard_manage_advertise_index_path
+    end
   end
 
   def destroy
-  	if @match.destroy
-  		redirect_to dashboard_manage_advertise_index_path
-  	end
+    if @match.destroy
+      flash[:success] = 'Match deleted successfully'
+      redirect_to dashboard_manage_advertise_index_path
+    end
   end
 
   private
 
-  	def find_game
-  		@game = Game.find(params[:id])
-  	end
+    def find_game
+      @game = Game.find(params[:id])
+    end
 
-  	def find_match
-  		@match = Match.find(params[:id])
-  	end
+    def find_match
+      @match = Match.find(params[:id])
+    end
 
-  	def advertise_params
-  		params.
+    def advertise_params
+      params.
       require(:game).
       permit( :advertise_brand,
              advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :banner, :website, :further_detail])
-  	end
+    end
 end

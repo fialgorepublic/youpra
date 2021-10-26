@@ -1921,7 +1921,7 @@ section {
 
 .custom-sponsored-holder .sponsored-toggle-active {
     color: #fff !important;
-    background-color: #0180F5;
+    background-color: #0180F5 !important;
 }
 /*--------------------------------------------*/
 /*------------ Which Game style---------------*/
@@ -2064,9 +2064,9 @@ section {
 }
 
 .teams-name-section {
-    display: flex;
     padding: 10px 0px;
-    justify-content: space-evenly;
+    justify-content: center;
+    align-items: center;
 }
 
 .match-preload-info-section .match-fixes-schdule .teams-name-icon {
@@ -2075,11 +2075,11 @@ section {
 
 .match-preload-info-section .match-fixes-schdule .teams-name-icon img {
     width: 25px;
-    object-fit: cover;
+    object-fit: contain;
 }
 
 .match-preload-info-section .match-fixes-schdule .teams-name-icon span {
-    padding-left: 16px;
+    padding-left: 5px;
     font-size: 14px;
     padding-top: 4px;
     font-weight: 500;
@@ -2315,7 +2315,7 @@ section {
 
 .custom-save-notes-column {
     position: absolute;
-    right: 0px;
+    right: 80px;
     text-align: right;
     top: 35%;
     padding-right: 0px;
@@ -2335,7 +2335,7 @@ section {
 #date {
     width: 100%;
     height: calc(1.5em + .75rem + 2px);
-    padding: 6px 28px;
+    padding: 6px 5px;
     color: #aaa;
     background-color: #fff;
     background-clip: padding-box;
@@ -2414,7 +2414,7 @@ section {
 }
 
 .vanue-time-duration-section .input-container input {
-    font-size: 14px;
+    font-size: 14px !important;
     color: #6B6B6B;
     margin-bottom: 20px;
     font-family: "Poppins", sans-serif;
@@ -2483,8 +2483,9 @@ section {
     color: #979797;
     letter-spacing: 0.5px;
     font-weight: 500;
-    border-radius: 3px 0px 0px 3px;
+    border-radius: 3px;
     padding: 7px 17px;
+    border:none;
     font-size: 16px;
     font-family: "Poppins", sans-serif;
 }
@@ -2750,6 +2751,7 @@ section {
     text-transform: capitalize;
     font-family: "Poppins", sans-serif;
     box-shadow: 0px 3px 12px #0000001F;
+    border: none;
 }
 
 .we-will-do-following-textarea {
@@ -2882,7 +2884,8 @@ section {
 }
 
 .invite-container-holder .qr-code-image {
-    width: 120px;
+    /*width: 120px;*/
+    text-align: center;
     height: 120px;
     margin: 0px auto;
 }
@@ -3058,9 +3061,9 @@ section {
     border: none;
 }
 
-.custom-choos-plan-table tbody {
-    display: block;
-    height: 185px;
+.custom-choos-plan-table {
+    /*display: block;*/
+    height: 250px;
     overflow: auto;
 }
 /* .custom-choos-plan-table thead,
@@ -3396,7 +3399,7 @@ section {
     border-top-width: 1px;
     border-left-style: solid;
     border-top-style: solid;
-    top: -6%;
+    top: -6px;
     content: '';
     position: absolute;
     -webkit-transform: rotate( 45deg);
@@ -3713,9 +3716,9 @@ section {
     margin: auto;
 }
 
-.team-logo {
+/*.team-logo {
     margin: auto 0px;
-}
+}*/
 
 .team-title {
     margin: auto 0px;
@@ -3981,5 +3984,79 @@ section {
 }
 
 .save-and-next-active {
+    color: #fff;
     background-color: #89BD66 !important;
+}
+
+
+/*********************************************/
+
+
+.vanue-time-duration-section input[type="time"]::-webkit-calendar-picker-indicator{
+opacity: 0 !important;
+z-index: 999999 !important;
+}
+
+.vanue-time-duration-section input[type="date"]::-webkit-calendar-picker-indicator{
+opacity: 0 !important;
+z-index: 999999 !important;}
+
+
+.match-fixes-schdule-active .teams-name-icon span{
+    color: #fff !important;
+}
+
+.match-fixes-schdule-active .custom-vs-text-div span{
+    color: #fff !important;
+}
+
+.match-fixes-schdule-active .time-vanue-section p{
+    color: #fff !important;
+}
+
+.match-fixes-schdule-active .time-vanue-section span{
+    color: #fff !important;
+}
+
+/***********/
+
+
+
+.checkbox-radio-btn input[type="radio"]{
+   appearance: none;
+   border: 1px solid #d3d3d3;
+   width: 20px;
+   height: 20px;
+   content: none;
+   outline: none;
+   line-height: 1;
+   /*margin: 0px;*/
+   /*box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;*/
+}
+
+.checkbox-radio-btn input[type="radio"]:checked {
+  appearance: none;
+  outline: none;
+  padding: 0;
+  content: none;
+  line-height: 1;
+  border-color:transparent;
+}
+
+.checkbox-radio-btn input[type="radio"]:checked::before{
+  /*position: absolute;*/
+  color: #0180f5 !important;
+  /*content: "\00A0\2713\00A0" !important;*/
+  content:"\f14a" !important;
+  border: 1px solid #d3d3d3;
+  font-weight: bolder;
+  font-size: 22px;
+  font-family: "Font Awesome 5 Pro";
+  line-height: 1;
+  border-color:transparent;
+}
+
+ 
+.qr-code-image svg rect{
+    fill: #777777 !important
 }
