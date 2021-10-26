@@ -10,7 +10,7 @@
             <li class="header-title"><a href="#">One Game Prediction - Setup</a></li>
             <% if user_signed_in? %>
             <li class="admin-login-btn text-center "><a href="javascript:void()" class="btn-clr-playing"><%= current_user.name %></a></li>
-             <li class="login-btn"><%= link_to 'Dashboard', dashboard_home_index_path %></li>
+             <li class="login-btn"><%= link_to 'Dashboard', dashboard_manage_advertise_index_path %></li>
             <% else %>
             <li class="admin-login-btn text-center ">
                 <%= link_to 'Login', new_user_session_path, class: "btn-clr-playing" %>

@@ -13,7 +13,7 @@
     <link rel="shortcut icon" href=" <%= asset_path("themes/dashboard/images/favicon.png") %> " />
   </head>
   <body>
-    <%# debugger %>
+    <%= toastr_flash %>
   <% if controller_name == 'sessions' %>
     <%= yield %>
   <% else%>

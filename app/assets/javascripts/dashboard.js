@@ -24,6 +24,7 @@
 //= require themes/dashboard/node_modules/jquery-sparkline/jquery.sparkline.min.js
 //= require themes/dashboard/js/off-canvas.js
 //= require themes/dashboard/js/hoverable-collapse.js
+//= require themes/dashboard/js/toastr.js
 //= require themes/dashboard/js/misc.js
 //= require themes/dashboard/js/settings.js
 //= require themes/dashboard/js/todolist.js
