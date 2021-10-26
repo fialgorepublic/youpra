@@ -172,7 +172,6 @@ class PredictionsController < ApplicationController
         mod_ranks[:predictions][key][:total_points] = (mod_ranks[:predictions][key][:unique_player_points] + mod_ranks[:predictions][key][:result_point] + mod_ranks[:predictions][key][:closest_point])
       end
       ranks = []
-      binding.pry
       mod_ranks[:predictions].each do |key, value|
         mod_ranks[:predictions][key][:rank] = mod_ranks[:predictions].count { |c_key, c_value| c_value[:total_points] > value[:total_points] } + 1
         ranks << mod_ranks[:predictions][key][:rank] unless ranks.include?(mod_ranks[:predictions][key][:rank])

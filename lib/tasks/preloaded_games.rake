@@ -22,7 +22,19 @@ task preloaded_games: :environment do
           if match["date"].present? && match["time"].present?
             match_time = DateTime.strptime("#{match["date"]} #{match["time"]}", "%d.%m.%Y %H:%M")
           end
-          PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"])
+          preloaded_game = PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"])
+          home_logo_path = get_logo_file(game["short_name"], match.dig("localteam", "id"))
+          if home_logo_path.present?
+            preloaded_game.home_team_logo = File.open(home_logo_path)
+            preloaded_game.save!
+            puts "home image attached: #{game["short_name"]}"
+          end
+          away_logo_path = get_logo_file(game["short_name"], match.dig("awayteam", "id"))
+          if away_logo_path.present?
+            preloaded_game.away_team_logo = File.open(away_logo_path)
+            preloaded_game.save!
+            puts "away image attached: #{game["short_name"]}"
+          end
         end
       elsif get_game["scores"]["category"]&.any?
         get_game["scores"]["category"].each do |category|
@@ -38,7 +50,19 @@ task preloaded_games: :environment do
                 if match["date"].present? && match["time"].present?
                   match_time = DateTime.strptime("#{match["date"]} #{match["time"]}", "%d.%m.%Y %H:%M")
                 end
-                PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], league: league)
+                preloaded_game = PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], league: league)
+                home_logo_path = get_logo_file(game["short_name"], match.dig("localteam", "id"))
+                if home_logo_path.present?
+                  preloaded_game.home_team_logo = File.open(home_logo_path)
+                  preloaded_game.save!
+                  puts "home image attached: #{game["short_name"]}"
+                end
+                away_logo_path = get_logo_file(game["short_name"], match.dig("awayteam", "id"))
+                if away_logo_path.present?
+                  preloaded_game.away_team_logo = File.open(away_logo_path)
+                  preloaded_game.save!
+                  puts "away image attached: #{game["short_name"]}"
+                end
               end
             end
           else
@@ -52,7 +76,19 @@ task preloaded_games: :environment do
             if category.dig("matches", "match", "date").present? && category.dig("matches", "match", "time").present?
               match_time = DateTime.strptime("#{category.dig("matches", "match", "date")} #{category.dig("matches", "match", "time")}", "%d.%m.%Y %H:%M")
             end
-            PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], venue: venue, league: league)
+            preloaded_game = PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], venue: venue, league: league)
+            home_logo_path = get_logo_file(game["short_name"], category.dig("matches", "match", "localteam", "id"))
+            if home_logo_path.present?
+              preloaded_game.home_team_logo = File.open(home_logo_path)
+              preloaded_game.save!
+              puts "home image attached: #{game["short_name"]}"
+            end
+            away_logo_path = get_logo_file(game["short_name"], category.dig("matches", "match", "visitorteam", "id"))
+            if away_logo_path.present?
+              preloaded_game.away_team_logo = File.open(away_logo_path)
+              preloaded_game.save!
+              puts "away image attached: #{game["short_name"]}"
+            end
           end
         end
       end
@@ -61,4 +97,25 @@ task preloaded_games: :environment do
       next
     end
   end
+end
+
+def local_file_path(sport)
+  root_path = Rails.root.join("public", "goal_serve", "assets")
+  case sport
+  when "cricket"
+    return "#{root_path}/cricket-teams/"
+  when "rugbyleague", "rugby"
+    return "#{root_path}/rygbi/"
+  else
+    return nil
+  end
+end
+
+def get_logo_file(sport, file_name)
+  return nil if sport.blank? || file_name.blank?
+
+  local_file_path = local_file_path(sport)
+  return nil if local_file_path.blank?
+
+  Dir.glob(local_file_path + file_name + ".*").first || nil
 end
