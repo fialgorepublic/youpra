@@ -20,19 +20,30 @@
                 <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
                   <%= image_tag "#{game.sport}.png", width: '100%' %>
                 <% end %>
+                <% if game.sport&.image? %>
+                  <%= image_tag game.sport.image.url, width: '100%' %>
+                <% end %>
               </div>
             </div>
             <div class="col-lg-4 col-md-4 col">
               <div class="teams-name-section row">
                 <div class="teams-name-icon col-5">
-                  <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
+                  <% if game.home_team_logo? %>
+                    <%= image_tag game.home_team_logo.url, width: '100%' %>
+                  <% else %>
+                    <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
+                  <% end %>
                   <span><%= game.home_team %></span>
                 </div>
                 <div class="custom-vs-text-div col-2">
                   <span>vs</span>
                 </div>
                 <div class="teams-name-icon col-5">
-                  <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
+                  <% if game.away_team_logo? %>
+                    <%= image_tag game.away_team_logo.url, width: '100%' %>
+                  <% else %>
+                    <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
+                <% end %>
                   <span><%= game.away_team %></span>
                 </div>
               </div>
@@ -41,8 +52,7 @@
             </div>
             <div class="col-lg-5 col-md-5">
               <div class="time-vanue-section">
-                <p>
-                  Falcon Alkoholfri Arena (Falkenberg)</p>
+                <p><%= game.venue || "N/A" %></p>
                 <span>Time</span>
                 <span><%= get_local_time(game.match_time) || "N/A" %></span>
               </div>
