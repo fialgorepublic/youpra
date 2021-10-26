@@ -31,4 +31,19 @@ module ApplicationHelper
     link_to(name, '#', class: "add_player_row_btn", data: {id: id, dummy_player_row: player_fields.gsub("\n", "")})
   end
 
+  def get_local_date(obj)
+    begin
+      obj.to_datetime.localtime.strftime('%d %B %Y') if obj.present?
+    rescue
+      return nil
+    end
+  end
+
+  def get_local_time(obj)
+    begin
+      obj.localtime&.strftime('%H:%M') if obj.present?
+    rescue
+      return nil
+    end
+  end
 end

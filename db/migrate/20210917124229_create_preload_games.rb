@@ -4,7 +4,7 @@ class CreatePreloadGames < ActiveRecord::Migration[5.2]
       t.string :home_team
       t.string :away_team
       t.date :match_date
-      t.time :match_time
+      t.datetime :match_time
       t.string :match_id
       t.string :sport
       t.string :venue

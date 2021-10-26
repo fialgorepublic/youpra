@@ -5,7 +5,7 @@
         <div class="row">
           <div class="col-lg-12">
             <div class="match-date-heading">
-              <h5> <%= date.strftime('%d %B %Y') %></h5>
+              <h5><%= get_local_date(date) || "N/A" %></h5>
             </div>
           </div>
         </div>
@@ -44,7 +44,7 @@
                 <p>
                   Falcon Alkoholfri Arena (Falkenberg)</p>
                 <span>Time</span>
-                <span><%= game.match_date %></span>
+                <span><%= get_local_time(game.match_time) || "N/A" %></span>
               </div>
             </div>
           </div>

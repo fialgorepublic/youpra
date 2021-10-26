@@ -10,19 +10,20 @@ task preloaded_games: :environment do
     begin
       # get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game}_10&ts=#{Time.now.beginning_of_day.to_i}")
       get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game["short_name"]}_10")
-
       sport = get_game["scores"]["sport"]
       puts "================================Sport=====================#{sport}"
       if get_game["scores"]["match"]&.any?
-          get_game["scores"]["match"].each do |match|
-             home_team = match["localteam"]["name"]
-              away_team = match["awayteam"]["name"]
-              match_date = match["date"]
-              match_time = match["time"]
-              match_id = match["id"]
-
-             PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"])
+        get_game["scores"]["match"].each do |match|
+          home_team = match["localteam"]["name"]
+          away_team = match["awayteam"]["name"]
+          match_date = match["date"]
+          match_time = match["time"]
+          match_id = match["id"]
+          if match["date"].present? && match["time"].present?
+            match_time = DateTime.strptime("#{match["date"]} #{match["time"]}", "%d.%m.%Y %H:%M")
           end
+          PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"])
+        end
       elsif get_game["scores"]["category"]&.any?
         get_game["scores"]["category"].each do |category|
           league = League.find_or_create_by(name: category["name"], gs_id: category["id"], gs_gid: category["gid"])
@@ -34,12 +35,13 @@ task preloaded_games: :environment do
                 match_date = match["date"]
                 match_time = match["time"]
                 match_id = match["id"]
-
-                PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], league: league)
+                if match["date"].present? && match["time"].present?
+                  match_time = DateTime.strptime("#{match["date"]} #{match["time"]}", "%d.%m.%Y %H:%M")
+                end
+                PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], league: league)
               end
             end
           else
-            
             home_team = category["matches"]["match"]["localteam"]["name"]
             away_team = category["matches"]["match"]["visitorteam"]["name"]
             match_date = category["matches"]["match"]["date"]
@@ -47,14 +49,16 @@ task preloaded_games: :environment do
             match_type = category["matches"]["match"]["type"]
             match_id = category["matches"]["match"]["id"]
             venue = category["matches"]["match"]["matchinfo"]["info"][3]["value"]
-
-            PreloadGame.find_or_create_by( match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], venue: venue, league: league)
+            if category.dig("matches", "match", "date").present? && category.dig("matches", "match", "time").present?
+              match_time = DateTime.strptime("#{category.dig("matches", "match", "date")} #{category.dig("matches", "match", "time")}", "%d.%m.%Y %H:%M")
+            end
+            PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], venue: venue, league: league)
           end
+        end
       end
+    rescue
+      puts "debug: error => preloaded_games #{game}"
+      next
     end
-  rescue
-    puts "==================================================================#{game}"
-    next
   end
-  end 
 end
