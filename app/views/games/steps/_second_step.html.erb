@@ -44,15 +44,16 @@
           <div class="container-fluid">
             <div class="row d-flex justify-content-center">
               <div class="col-lg-8">
-                <div class="fun-content-background-image" style='background-image: url("assets/img/fun-star.svg");object-fit: cover;background-repeat:no-repeat;background-position: center;background-size: 100% 100%;'>
+                <div class="fun-content-background-image">
+                  <%= image_tag(asset_path('themes/youpra/img/bragging-rights.jpg'), width: "100%") %>
                 </div>
               </div>
             </div>
             <div class="row justify-content-center">
               <div class="col-lg-10">
                 <div class="fun-paragraph-div">
-                  <h3>PHASELLUS QUIS MAURIS SIT</h3>
-                  <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla at lorem maximus ligula semper consectetur. Vivamus ut nibh ultricies, blandit orci vitae, euismod justo.</p>
+                  <h3>If your prediction game is for fun only, then you can click ‘Next’</h3>
+                  <h3>if its for cash or other prizes, then click on the other options above</h3>
                   <div class="button-div-holder">
                     <%= form.submit "Next", class: "fun-next-btn" %>
                   </div>
@@ -187,13 +188,13 @@
                 <div class="container-fluid">
                   <div class="row justify-content-center text-center">
                     <div class="col-lg-10 checkbox-radio-btn">
-                      <div class="form-check form-check-inline">
+                      <div class="form-check form-check-inline players-label-checkbox">
                         <%= form.radio_button :pay_option_type, Game.pay_option_types.values[0], class: 'form-check-input', id: "inlineRadio2" %>
-                        <label class="form-check-label label-how-paid-radio-btn"><%= Game.pay_option_types.keys[0] %></label>
+                        <label class="form-check-label label-how-paid-radio-btn label-clr"><%= Game.pay_option_types.keys[0] %></label>
                       </div>
-                      <div class="form-check form-check-inline">
+                      <div class="form-check form-check-inline players-label-checkbox">
                         <%= form.radio_button :pay_option_type, Game.pay_option_types.values[1], class: 'form-check-input', id: "inlineRadio3" %>
-                        <label class="form-check-label label-how-paid-radio-btn"><%= Game.pay_option_types.keys[1] %></label>
+                        <label class="form-check-label label-how-paid-radio-btn label-clr"><%= Game.pay_option_types.keys[1] %></label>
                       </div>
                     </div>
                   </div>
