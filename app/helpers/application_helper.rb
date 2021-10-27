@@ -34,14 +34,14 @@ module ApplicationHelper
       5
     elsif step == 'sixth'
       6
-    end         
+    end
   end
 
   def generate_qr_code(game)
     @qrcode = RQRCode::QRCode.new(game)
     @svg = @qrcode.as_svg(
       offset: 0,
-      color: '000', 
+      color: '000',
       shape_rendering: 'crispEdges',
       module_size: 4
     )
@@ -53,7 +53,7 @@ module ApplicationHelper
     player_fields = f.fields_for(association, new_object, child_index: id) do |builder|
       render('games/player_row', player_form: builder)
     end
-    link_to(name, '#', class: "add_player_row_btn", data: {id: id, dummy_player_row: player_fields.gsub("\n", "")})
+    link_to(name, '#', class: "add_player_row_btn", data: { id: id, dummy_player_row: player_fields.gsub("\n", "") })
   end
 
   def get_local_date(obj)
@@ -69,6 +69,27 @@ module ApplicationHelper
       obj.localtime&.strftime('%H:%M') if obj.present?
     rescue
       return nil
+    end
+  end
+
+  def show_svg(path, size = nil)
+    return "" if path.blank?
+
+    begin
+      File.open(path, "rb") do |file|
+        tmp_file = file.read
+        if size.present?
+          if tmp_file.present?
+            tmp_file.gsub!(/width=[^\s]+/, "width=\"#{size}\"")
+            tmp_file.gsub!(/height=[^\s]+/, "height=\"#{size}\"")
+            raw tmp_file
+          end
+        else
+          raw tmp_file
+        end
+      end
+    rescue
+      ""
     end
   end
 end
