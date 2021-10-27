@@ -145,13 +145,13 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Account Number</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_account_number]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_account_number]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_account_number.present? ? @game.bank_account_number : '', disabled: true, required: true %>
                           </div>
                         </div>
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Name</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Maeceanas", disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Maeceanas", value: @game.bank_name.present? ? @game.bank_name : '', disabled: true, required: true %>
                           </div>
                         </div>
                       </div>
@@ -161,13 +161,13 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom ">Branch Name</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", placeholder: "Consectetur Adipiscing", disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", value: @game.bank_branch.present? ? @game.bank_branch : '', placeholder: "Consectetur Adipiscing", disabled: true, required: true %>
                           </div>
                         </div>
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom ">Referrence</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_reference]', '', class: "form-control banking-detail-input", placeholder: "Lorem Ipsum", disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_reference]', '', class: "form-control banking-detail-input", placeholder: "Lorem Ipsum", value: @game.bank_reference.present? ? @game.bank_reference : '', disabled: true, required: true %>
                           </div>
                         </div>
                       </div>
@@ -191,11 +191,11 @@
                   <div class="row justify-content-center text-center">
                     <div class="col-lg-10 checkbox-radio-btn">
                       <div class="form-check form-check-inline players-label-checkbox">
-                        <%= form.radio_button :pay_option_type, Game.pay_option_types.values[0], class: 'form-check-input', id: "inlineRadio2" %>
+                        <%= form.radio_button :pay_option_type, Game.pay_option_types.values[0], class: 'form-check-input', id: "inlineRadio2",  checked: @game.pay_option_type == Game.pay_option_types.keys[0] ? true : false  %>
                         <label class="form-check-label label-how-paid-radio-btn label-clr"><%= Game.pay_option_types.keys[0] %></label>
                       </div>
                       <div class="form-check form-check-inline players-label-checkbox">
-                        <%= form.radio_button :pay_option_type, Game.pay_option_types.values[1], class: 'form-check-input', id: "inlineRadio3" %>
+                        <%= form.radio_button :pay_option_type, Game.pay_option_types.values[1], class: 'form-check-input', id: "inlineRadio3", checked: @game.pay_option_type == Game.pay_option_types.keys[1] ? true : false %>
                         <label class="form-check-label label-how-paid-radio-btn label-clr"><%= Game.pay_option_types.keys[1] %></label>
                       </div>
                     </div>
