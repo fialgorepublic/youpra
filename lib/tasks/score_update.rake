@@ -52,6 +52,28 @@ namespace :score_update do
     when 1, 2
       match_hash[:home_team] = data.dig(:localteam, :totalscore).to_i if data.dig(:localteam, :totalscore).present?
       match_hash[:away_team] = data.dig(:visitorteam, :totalscore).to_i if data.dig(:localteam, :totalscore).present?
+      if type == 2
+        if data.dig(:matchinfo, :info).is_a? Array
+          toss = data.dig(:matchinfo, :info).select { |info| info[:name] == "Toss" }.first
+          if toss.present?
+            localteam_name = data.dig(:localteam, :name)
+            visitorteam_name = data.dig(:visitorteam, :name)
+            if toss[:value].include?(localteam_name)
+              if toss[:value].include?("elected to bat first")
+                match_hash[:bat_first] = 1
+              elsif toss[:value].include?("elected to bowl first")
+                match_hash[:bat_first] = 2
+              end
+            elsif toss[:value].include?(visitorteam_name)
+              if toss[:value].include?("elected to bat first")
+                match_hash[:bat_first] = 2
+              elsif toss[:value].include?("elected to bowl first")
+                match_hash[:bat_first] = 1
+              end
+            end
+          end
+        end
+      end
     when 3
     else
       # type code here
