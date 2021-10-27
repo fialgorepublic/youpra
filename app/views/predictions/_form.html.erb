@@ -18,7 +18,7 @@
               <div class="prediction-card-inner">
                 <% if @match.game.sport.sport_type == 3 %>
                   <div class="prediction-team-score">
-                   <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
+                   <%= image_tag @match.home_team.logo.url.present? ? @match.home_team.logo.url : ""  %>
                     <div class="prediction-team-title">
                       <h4>Player One</h4>
                     </div>
