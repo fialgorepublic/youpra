@@ -44,9 +44,9 @@
               <h3>PHASELLUS QUIS MAURIS SIT</h3>
               <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla at lorem maximus ligula semper
                 consectetur. Vivamus ut nibh ultricies, blandit orci vitae, euismod justo.</p>
-              <div class="button-div-holder">
-                <%= form.submit "Save & Next", name: "", class: "advertiesment-next-btn" %>
-              </div>
+              <!--<div class="button-div-holder">
+                <%#= form.submit "Save & Next", name: "", class: "advertiesment-next-btn" %>
+              </div>-->
             </div>
           </div>
         </div>
@@ -163,8 +163,8 @@
             <div class="row justify-content-center text-center">
               <div class="col-md-10">
                 <div class="custom-btn-holder">
-                  <%= form.submit "Save & Next", name: "", class: "advertiesment-next-btn" %>
-                  <%= form.submit "Pay Now", class: "btn btn-demo pay-now-btn", id: "pay-now-btn"%>
+                  <%#= form.submit "Save & Next", name: "", class: "advertiesment-next-btn" %>
+                  <%= form.submit "Pay Now", class: "btn btn-demo pay-now-btn", id: "pay-now-btn" %>
                   <!--<a href="#" class="btn btn-demo" id="pay-eft-btn" style="color: #295898;background-color: #ececec;" disabled>
                     EFT</a>-->
                 </div>
@@ -309,17 +309,26 @@
                                   processData: false,
                                   contentType: false,
                                   success: function (response) {
-                                      if (response.success === true) {
-                                          alert(response.message);
+                                      if (!response) {
+                                          $("#pay-now-btn").click();
+                                          alert("Oops, something went wrong.");
+                                      } else {
+                                          if (response.success === true) {
+                                              // alert(response.message);
+                                              if (response.data.redirect_url) {
+                                                  console.log("Payment success.");
+                                                  window.location.replace(response.data.redirect_url);
+                                              }
+                                          } else {
+                                              alert("Oops, something went wrong.");
+                                          }
                                       }
-                                      console.log(response);
                                   },
                                   error: function (error) {
-                                      console.log(error);
                                   }
                               });
                           } else {
-                              console.log("Oops, something went wrong.");
+                              alert("Oops, something went wrong.");
                           }
                       }
                       $("#pay-now-btn").click();
@@ -336,65 +345,14 @@
           console.log("game_id not passed.")
           <% end %>
       })
-      /*$("#pay-now-btn").on("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const form = $("#payment-form");
-          const submitButton = $("#pay-button");
-          form.unbind('submit');
-          const sdk = new window.YocoSDK({
-              publicKey: '<%# ENV["YOCO_PUBLIC_KEY"] %>'
-          });
-          const inline = sdk.inline({
-              layout: 'Basic',
-              amountInCents: 2499,
-              currency: 'ZAR'
-          });
-          inline.mount('#card-frame');
-          form.on('submit', function (event) {
-              event.preventDefault();
-              event.stopPropagation();
-              submitButton.attr("disabled", true);
-              inline.createToken().then(function (result) {
-                  submitButton.attr("disabled", false);
-                  if (result.error) {
-                      const errorMessage = result.error.message;
-                      errorMessage && alert("error occurred: " + errorMessage);
-                  } else {
-                      const token = result;
-                      if (token) {
-                          $.ajax({
-                              url: "<%# payments_path(format: :json) %>",
-                              type: "POST",
-                              data: {
-                                  authenticity_token: Rails.csrfToken(),
-                                  yoco_request_id: token.id
-                              },
-                              success: function (response) {
-                                  alert(response.message);
-                              },
-                              error: function (error) {
-                                  alert(error);
-                              }
-                          });
-                      } else {
-                          alert("Oops, something went wrong.");
-                      }
-                  }
-                  $("#pay-now-btn").click();
-              }).catch(function (error) {
-                  submitButton.attr("disabled", false);
-                  alert("error occurred: " + error);
-              });
-          });
-          show_payment_container();
-      })*/
 
       $("#pay-eft-btn").on("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
       })
-      $("#back-to-promote-brand-btn").on("click", function () {
+      $("#back-to-promote-brand-btn").on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
           show_promote_brand_container();
       })
 
