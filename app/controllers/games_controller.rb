@@ -157,7 +157,8 @@ class GamesController < ApplicationController
     if params[:game][:advertise_brand].downcase == "yes"
       game = Game.find(params[:game_id])
       if game.present?
-        # ActiveRecord::Base.transaction do
+        # begin
+        ActiveRecord::Base.transaction do
           if game.update(pay_now_params)
             total_charge = game.advertise.plan.total_charge
             if total_charge
@@ -171,23 +172,29 @@ class GamesController < ApplicationController
                   payment.yoco_response_id = response_body[:id]
                   payment.yoco_detail = response_body
                   if payment.save
-                    return redirect_to invite_user_game_path(game)
-                    # return json_response(true, "Payment successfully created.")
+                    return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                   else
                     return json_response(false, "Oops failed to save payment.", payment.errors)
                   end
                 else
-                  return json_response(false, "Oops something went wrong on YOCO.", response.body)
+                  raise ActiveRecord::Rollback, "Oops something went wrong on YOCO."
+                  # return json_response(false, "Oops something went wrong on YOCO.", response.body)
                 end
               else
-                return json_response(false, "Oops something went wrong on YOCO.")
+                raise ActiveRecord::Rollback, "Oops something went wrong on YOCO."
+                # return json_response(false, "Oops something went wrong on YOCO.")
               end
             else
-              return json_response(false, "Invalid charge amount.")
+              raise ActiveRecord::Rollback, "Invalid charge amount."
+              # return json_response(false, "Invalid charge amount.")
             end
           else
             return json_response(false, "Failed to updated object.", game.errors)
           end
+        end
+        # rescue Rollback => e
+        #   puts "_____________________"
+        #   return json_response(false, "Oops something went wrong on YOCO.")
         # end
       else
         return json_response(false, "Oops, object not found.")

@@ -20,37 +20,41 @@ class PredictionsController < ApplicationController
     @prediction = @match.predictions.new(prediction_params)
     @prediction.predicted(params[:prediction][:home_score].to_i, params[:prediction][:away_score].to_i)
     if yoco_request_token.present?
-      if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction"
-        if @match.game&.amount.present?
-          total_charge = @match.game.amount
-          if total_charge
-            response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
-            if response
-              response_code = response.code
-              if response_code == "201"
-                response_body = JSON.parse(response.body, symbolize_names: true)
-                payment = @prediction.build_payment
-                payment.yoco_request_id = yoco_request_token
-                payment.yoco_response_id = response_body[:id]
-                payment.yoco_detail = response_body
-                if payment.save
-                  puts "+++++++++++++++++++Done+++++++++++++++++++"
-                  return redirect_to match_predictions_path(@match.id)
+      begin
+        if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction"
+          if @match.game&.amount.present?
+            total_charge = @match.game.amount
+            if total_charge
+              response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
+              if response
+                response_code = response.code
+                if response_code == "201"
+                  response_body = JSON.parse(response.body, symbolize_names: true)
+                  payment = @prediction.build_payment
+                  payment.yoco_request_id = yoco_request_token
+                  payment.yoco_response_id = response_body[:id]
+                  payment.yoco_detail = response_body
+                  if payment.save
+                    puts "+++++++++++++++++++Done+++++++++++++++++++"
+                    return redirect_to match_predictions_path(@match.id)
+                  else
+                    return json_response(false, "Oops failed to save payment.", payment.errors)
+                  end
                 else
-                  return json_response(false, "Oops failed to save payment.", payment.errors)
+                  return json_response(false, "Oops something went wrong on YOCO.", response.body)
                 end
               else
-                return json_response(false, "Oops something went wrong on YOCO.", response.body)
+                return json_response(false, "Oops something went wrong on YOCO.")
               end
             else
-              return json_response(false, "Oops something went wrong on YOCO.")
+              return json_response(false, "Invalid charge amount.")
             end
           else
-            return json_response(false, "Invalid charge amount.")
+            return json_response(false, "Oops, invalid charge.")
           end
-        else
-          return json_response(false, "Oops, invalid charge.")
         end
+      rescue => e
+        json_response(false, "Oops, control in rescue block.", e)
       end
     else
       if @prediction.save
