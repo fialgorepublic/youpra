@@ -246,6 +246,7 @@ class GamesController < ApplicationController
       params[:game][:matches_attributes][:"0"][:start_date] = preload_game.match_date
       params[:game][:matches_attributes][:"0"][:duration] = nil
       params[:game][:matches_attributes][:"0"][:vanue] = preload_game.venue
+      params[:game][:sport_id] = preload_game.sport.id if preload_game.sport&.id.present?
     end
   end
 
