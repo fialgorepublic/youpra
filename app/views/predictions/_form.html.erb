@@ -40,8 +40,8 @@
                   </div>
                 <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
                   <div class="prediction-team-score">
-                     <div class="player-team-img">
                     <% if @match.home_team.logo.present? %>
+                     <div class="player-team-img">
                       <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
                     </div>
                     <% else %>
