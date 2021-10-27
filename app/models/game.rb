@@ -1,6 +1,6 @@
 class Game < ApplicationRecord
-  attr_writer :current_step, :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others
-  attr_accessor :current_step_no
+  attr_writer :current_step
+  attr_accessor :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others
   belongs_to :sport, optional: true
   belongs_to :league
   belongs_to :preload_game, optional: true
@@ -60,17 +60,12 @@ class Game < ApplicationRecord
     @current_step || steps.first
   end
 
-   def current_step_no
-    @current_step_no || 1
-  end
-
   def steps
     %w[first second third fourth fifth sixth]
   end
 
   def next_step
     self.current_step = steps[steps.index(current_step)+1]
-    self.current_step_no = steps.index(current_step)
   end
 
   def previous_step
