@@ -4,7 +4,7 @@
       <div class="container-fluid">
         <div class="row">
           <div class="col-lg-4 col-md-4 col">
-            <div class="playing-tabs-btn" id="btn-Fun" data-toggle="tab" href="#FUN" role="tab">
+            <div class="playing-tabs-btn <%= @game.playing_purpose.nil? || @game.playing_purpose == 'Fun (No physical prize)' ?  'test-class-split-tabs' : '' %>" id="btn-Fun" data-toggle="tab" href="#FUN" role="tab">
               <div class="playing-tabs-holder">
                 <div class="playing-tab-img-div">
                   <%= image_tag asset_path('themes/youpra/img/fireworks.png'), width: '100%' %>
@@ -15,7 +15,7 @@
             </div>
           </div>
           <div class="col-lg-4 col-md-4 col">
-            <div class="playing-tabs-btn" id="btn-players-put-in" data-toggle="tab" href="#PLAYER_PUT" role="tab">
+            <div class="playing-tabs-btn <%= @game.playing_purpose == 'Each Player Put in' ?  'test-class-split-tabs' : '' %>" id="btn-players-put-in" data-toggle="tab" href="#PLAYER_PUT" role="tab">
               <div class="playing-tabs-holder">
                 <div class="playing-tab-img-div">
                   <%= image_tag asset_path('themes/youpra/img/Money-Bag.png'), width: '100%' %>
@@ -25,7 +25,7 @@
             </div>
           </div>
           <div class="col-lg-4 col-md-4 col">
-            <div class="playing-tabs-btn" id="btn-sponsored" data-toggle="tab" href="#sponsored_prize" role="tab">
+            <div class="playing-tabs-btn <%= @game.playing_purpose == 'Sponsor Prize' ?  'test-class-split-tabs' : '' %>" id="btn-sponsored" data-toggle="tab" href="#sponsored_prize" role="tab">
               <div class="playing-tabs-holder">
                 <div class="playing-tab-img-div">
                   <%= image_tag asset_path('themes/youpra/img/megaphone.png'), width: '100%' %>
@@ -40,7 +40,8 @@
     <div class="playings-for-tabs-content">
       <div class="tab-content">
         <!-- -------- FUN Content Section--------- -->
-        <div class="fun-content-holder xyz" id="FUN">
+
+        <div class="fun-content-holder xyz" id="FUN" style="<%= @game.playing_purpose == 'Fun (No physical prize)' || @game.playing_purpose.nil?  ? 'display: block' : 'display: none' %>">
           <div class="container-fluid">
             <div class="row d-flex justify-content-center">
               <div class="col-lg-8">
@@ -66,7 +67,7 @@
         <!--//--- END FUN Section---// -->
         <!---------- put in players contents ------------->
         <div class="custom-put-in-holder">
-          <div class="players-put-in-section xyz" id="PLAYER_PUT">
+          <div class="players-put-in-section xyz" id="PLAYER_PUT" style="<%= @game.playing_purpose == 'Each Player Put in'  ? 'display: block' : 'display: none' %>">
             <div class="container-fluid">
               <div class="row">
                 <div class="col-lg-12">
@@ -75,11 +76,11 @@
                       <label for="staticEmail" class="col-sm-3 col-form-label">Each Player Put in?</label>
                       <div class="col-sm-9">
                         <div class="btn-group">
-                          <a id="btn-cash" type="button" class="btn player-put-in-toggle-button put-in-toggle-active" data-toggle="tab" href="#cash" role="tab">
+                          <a id="btn-cash" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' || @game.player_contribution.nil?) ? 'put-in-toggle-active' : '' %>" data-toggle="tab" href="#cash" role="tab">
                             <%= image_tag asset_path('themes/youpra/img/cash.png') %>
                         <%= form.hidden_field :player_contribution%>
                              <span class="toggle-text"><%= Game.player_contributions.keys[0] %></span></a>
-                          <a id="btn-other" type="button" class="btn player-put-in-toggle-button" data-toggle="tab" href="#other" role="tab">
+                          <a id="btn-other" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'other' ) ? 'put-in-toggle-active' : '' %>" data-toggle="tab" href="#other" role="tab">
                             <%= image_tag asset_path('themes/youpra/img/gift-box.png') %>
                              <span class="toggle-text"><%= Game.player_contributions.keys[1] %></span></a>
                         </div>
@@ -92,11 +93,11 @@
                 <div class="col-md-12">
                   <div class="tab-content">
                     <!-------- cash tab content---------------->
-                    <div class="puts-in-form-section tab-pane active" id="cash">
+                    <div class="puts-in-form-section tab-pane <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' || @game.player_contribution.nil?) ? 'active' : '' %>" id="cash">
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
                           <div class="col-sm-5">
-                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'how_much', required: true %>
+                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", min: 0, id: 'how_much', required: true, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"%>
                           </div>
                         </div>
                         <div class="form-group row">
@@ -104,7 +105,7 @@
                           <div class="col-sm-9 checkbox-radio-btn">
                             <% Game.pay_options.each do |key, val| %>
                               <div class="form-check players-label-checkbox">
-                              <%= form.radio_button :pay_option, val, class: 'form-check-input choose-pay-option', id: "defaultCheck#{val}", required: true %>
+                              <%= form.radio_button :pay_option, val, class: 'form-check-input choose-pay-option', id: "defaultCheck#{val}", checked: @game.pay_option == key ? true : false, required: true %>
                               <label class="form-check-label label-clr" for="defaultCheck1">
                                 <%= key %>
                               </label>
@@ -114,7 +115,7 @@
                         </div>
                     </div>
                     <!-------- other tab content---------------->
-                    <div class="puts-in-form-section tab-pane" id="other">
+                    <div class="puts-in-form-section tab-pane <%= ( @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'other') ? 'active' : '' %>" id="other">
                       <div class="form-group row" id="player-put-in-other">
                         <label for="inputPassword" class="col-sm-3 col-form-label">Drinks / Chocolates</label>
                         <div class="col-sm-5">
@@ -126,7 +127,7 @@
                 </div>
               </div>
             </div>
-            <div id="div_defaultCheck3" class="banking-detail-section hideshowdiv">
+            <div id="div_defaultCheck3" class="banking-detail-section hideshowdiv" style="<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Players must pay into organizers bank account & organizer pays winner')  ? 'display: block' : 'display: none' %>">
               <div class="banking-headding-row">
                 <div class="row">
                   <div class="col-lg-12">
@@ -175,7 +176,7 @@
                 </div>
               </div>
             </div>
-            <div id="div_defaultCheck4" class="how-paid-detail-section hideshowdiv">
+            <div id="div_defaultCheck4" class="how-paid-detail-section hideshowdiv" style="<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Players must pay online before they make prediction')  ? 'display: block' : 'display: none' %>">
               <div class="player-how-paid-row">
                 <div class="row">
                   <div class="col-lg-12">
@@ -235,7 +236,7 @@
         </div>
         <!---------- sponsored in players contents ------------->
         <div class="custom-sponsored-holder">
-          <div class="players-put-in-section xyz" id="sponsored_prize">
+          <div class="players-put-in-section xyz" id="sponsored_prize" style="<%= @game.playing_purpose == 'Sponsor Prize'  ? 'display: block' : 'display: none' %>">
             <div class="container-fluid">
               <div class="row">
                 <div class="col-lg-12">
@@ -244,11 +245,11 @@
                       <label for="staticEmail" class="col-sm-3 col-form-label">Each Player Put in?</label>
                       <div class="col-sm-9">
                         <div class="btn-group">
-                          <a id="btn-cash-sponsored" type="button" class="btn player-put-in-toggle-button sponsored-toggle-active" data-toggle="tab" href="#sponsored-cash" role="tab">
+                          <a id="btn-cash-sponsored" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution.nil? || @game.player_contribution == 'cash') ? 'sponsored-toggle-active' : '' %>" data-toggle="tab" href="#sponsored-cash" role="tab">
                           <%= image_tag asset_path('themes/youpra/img/cash.png') %>
                           <%= form.hidden_field :player_contribution, id: 'game_sponsored_contribution' %>
                           <span class="toggle-text"><%= Game.player_contributions.keys[0] %></span></a>
-                          <a id="btn-other-sponsored" type="button" class="btn player-put-in-toggle-button" data-toggle="tab" href="#sponsored-other" role="tab">
+                          <a id="btn-other-sponsored" type="button" class="btn player-put-in-toggle-button <%= ( @game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'other') ? 'sponsored-toggle-active' : '' %>" data-toggle="tab" href="#sponsored-other" role="tab">
                           <%= image_tag asset_path('themes/youpra/img/gift-box.png') %>
                            <span class="toggle-text"><%= Game.player_contributions.keys[1] %></span></a>
                         </div>
@@ -262,7 +263,7 @@
                   <div class="tab-content">
                     <!-------- cash tab content---------------->
                         <%= form.hidden_field :sponsored_game, value: true%>
-                    <div class="puts-in-form-section tab-pane active" id="sponsored-cash">
+                    <div class="puts-in-form-section tab-pane <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'cash' || @game.player_contribution.nil?) ? 'active' : '' %>" id="sponsored-cash">
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
                           <div class="col-sm-5">
@@ -274,7 +275,9 @@
                           <div class="col-sm-9 checkbox-radio-btn">
                             <% Game.sponsor_pay_options.each do |key, value| %>
                                <div class="form-check players-label-checkbox">
-                              <input class="form-check-input custom-sponsored-checkbox" type="radio" name="game[sponsor_pay_option]" value="<%= value %>" id="sponsoredcheck<%= value %>" required>
+                              <!-- <input class="form-check-input custom-sponsored-checkbox" type="radio" name="game[sponsor_pay_option]" value="<%= value %>" id="sponsoredcheck<%= value %>"  checked= <%#= @game.sponsor_pay_option == key ? true : false %> required> -->
+                              <%= form.radio_button :sponsor_pay_option, value, class: 'form-check-input custom-sponsored-checkbox', id: "sponsoredcheck#{value}", checked: @game.sponsor_pay_option == key ? true : false, required: true %>
+
                               <label class="form-check-label label-clr" for="defaultCheck4">
                               <%= key %>
                               </label>
@@ -284,7 +287,7 @@
                         </div>
                     </div>
                     <!-------- other tab content---------------->
-                    <div class="puts-in-form-section tab-pane" id="sponsored-other">
+                    <div class="puts-in-form-section tab-pane <%= (@game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'other') ? 'active' : '' %>" id="sponsored-other">
                         <div class="form-group row" id="sponsor-put-in-other">
                           <label for="inputPassword" class="col-sm-3 col-form-label">Drinks / Chocolates</label>
                           <div class="col-sm-5">
@@ -296,7 +299,7 @@
                 </div>
               </div>
             </div>
-            <div id="div_sponsoredcheck1" class="how-paid-detail-section hideshowdiv">
+            <div id="div_sponsoredcheck1" class="how-paid-detail-section hideshowdiv" style="<%= (@game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'cash' && @game.sponsor_pay_option == 'Sponsor pays online and player withdraws winning from site')  ? 'display: block' : 'display: none' %>">
               <div class="player-how-paid-row">
                 <div class="row">
                   <div class="col-lg-12">
@@ -340,7 +343,7 @@
                 </div>
               </div>
             </div>
-            <div id="div_sponsoredcheck2" class="banking-detail-section hideshowdiv">
+            <div id="div_sponsoredcheck2" class="banking-detail-section hideshowdiv" style="<%= (@game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'cash' && @game.sponsor_pay_option == 'Winners to collect from sponsor')  ? 'display: block' : 'display: none' %>">
               <div class="banking-headding-row">
                 <div class="row">
                   <div class="col-lg-12">
@@ -376,16 +379,33 @@
 </div>
 <script type="text/javascript">
   $(function() {
-    $('.hideshowdiv').hide();
-    $('.xyz').hide();
-    $('#FUN').show();
-    $('#PLAYER_PUT :input').attr("disabled", true);
-    $('#sponsored_prize :input').attr("disabled", true);
-    $('#game_playing_purpose').val('fun')
-    $('#btn-Fun').addClass('test-class-split-tabs');
-    $('#btn-sponsored').removeClass('test-class-split-tabs');
-    $('#btn-sponsored').removeClass('test-class-split-tabs');
-    $('#btn-players-put-in').removeClass('test-class-split-tabs');
+    if ('<%= ((@game.playing_purpose.nil? || @game.playing_purpose == 'Fun (No physical prize)')) %>' == "true") {
+      $('#sponsored_prize :input').attr("disabled", true);
+      $('#PLAYER_PUT :input').attr("disabled", true);
+      $('#game_playing_purpose').val('fun')
+     }
+    else if ('<%= ((@game.playing_purpose.nil? || @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' || @game.player_contribution.nil?)) %>' == "true") {
+      $('#PLAYER_PUT :input').attr("disabled", false);
+      $('#game_other_contribution').attr('disabled', true)
+      $('#sponsored_prize :input').attr("disabled", true);
+      if ('<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Players must pay into organizers bank account & organizer pays winner') %>' == 'true') {
+        $('#div_defaultCheck3 :input').attr('disabled', false)
+      }else {
+        $('#div_defaultCheck3 :input').attr('disabled', true)
+      }
+    }else if ('<%= ((@game.playing_purpose.nil? || @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'other' || @game.player_contribution.nil?)) %>' == "true") {
+      $('#PLAYER_PUT :input').attr("disabled", true);
+      $('.put-in-save-btn').attr('disabled', false)
+      $('#sponsored_prize :input').attr("disabled", true);
+      $('#game_other_contribution').attr('disabled', false)
+    }
+    else if ("<%= (@game.playing_purpose == 'Sponsor Prize') %>" == "true") {
+      $('#sponsored_prize :input').attr("disabled", false);
+      $('#PLAYER_PUT :input').attr("disabled", true);
+    }else {
+      $('#sponsored_prize :input').attr("disabled", true);
+      $('#PLAYER_PUT :input').attr("disabled", true);
+    }
   });
   
   $("input:radio").on('click', function() {
@@ -442,6 +462,8 @@
 
   $("#btn-players-put-in").on('click', function() {
     $('.xyz').hide();
+    $('#btn-cash').addClass('active put-in-toggle-active')
+    $('#cash').show();
     $('#PLAYER_PUT :input').attr("disabled", false);
     $('#other :input').attr('disabled', true)
     $('#sponsored_prize :input').attr("disabled", true);
@@ -464,6 +486,8 @@
   });
 
   $("#btn-sponsored").on('click', function() {
+    $('#btn-cash-sponsored').addClass('active sponsored-toggle-active')
+    $('#sponsored-cash').show()
     $('#PLAYER_PUT :input').attr("disabled", true);
     $('#sponsored_prize :input').attr("disabled", false);
     if ($('#btn-cash-sponsored').hasClass('sponsored-toggle-active')) {
@@ -489,7 +513,9 @@
   // ----------------players put in tabs btn other/cash ----------------//
 
   $("#btn-cash").on('click', function() {
-    $('#player-put-in-other :input').attr('disabled', true)
+    $('#cash').show();
+    $('#game_player_contribution').val('1')
+    $('#game_player_contribution').attr('disabled', false)
     $('#btn-other').removeClass('active');
     $('#other').removeClass('active');
     $('#btn-other').removeClass('put-in-toggle-active');
@@ -506,6 +532,7 @@
   });
   
   $("#btn-other").on('click', function() {
+    $('#cash').hide();
     $('#player-put-in-other :input').attr('disabled', false)
     $('.banking-detail-input').prop('disabled', true)
     $('#cash :input').attr('disabled', true)
@@ -524,6 +551,7 @@
   // ----------------sponsored prize in tabs btn other/cash ----------------//
 
   $("#btn-cash-sponsored").on('click', function() {
+    $('#sponsored-cash').show()
     $('#sponsor-put-in-other :input').attr('disabled', true)
     $('#sponsored-cash :input').attr('disabled', false)
     $('#div_sponsoredcheck1').hide()
@@ -543,6 +571,7 @@
   });
   
   $("#btn-other-sponsored").on('click', function() {
+    $('#sponsored-cash').hide()
     $('#sponsor-put-in-other :input').attr('disabled', false)
     $('#sponsored-cash :input').attr('disabled', true)
     $('#btn-cash-sponsored').removeClass('active');

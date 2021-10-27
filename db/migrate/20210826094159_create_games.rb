@@ -15,7 +15,7 @@ class CreateGames < ActiveRecord::Migration[5.2]
       t.string :advertise_brand
       t.string :sponsor_detail_option
       t.boolean :sponsored_game, default: false
-      t.boolean :preload_games, default: false
+      t.boolean :preload_games
       t.integer :preload_game_id
       t.integer :user_id
       t.integer :organizer_id

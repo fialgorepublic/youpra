@@ -18,16 +18,16 @@ class GamesController < ApplicationController
       session[:game_params] ||= {}
       @game = Game.new(session[:game_params])
       @game.matches.build unless @game.matches.any?
-      @game.matches.first.build_home_team 
-      @game.matches.first.build_away_team 
+      @game.matches.first.build_home_team unless @game.matches.first.home_team.present?
+      @game.matches.first.build_away_team unless @game.matches.first.away_team.present?
       @game.matches.first.players.build
       @game.matches.first.players.build
       @game.matches.first.players.build
-      @game.build_prize
+      @game.build_prize unless @game.prize.present?
       @game.build_advertise
       @game.build_organizer
       @game.build_sponsor
-      @game.build_league
+      @game.build_league unless @game.league.present?
       @game.current_step = session[:game]
       @dates = PreloadGame.comming_matches_dates
       @preload_games = PreloadGame.where(match_date: @dates)
@@ -43,6 +43,7 @@ class GamesController < ApplicationController
     @away_logo = set_away_team_logo(params)
     @advertise_banner = set_advertise_banner(params)
     @organizer = User.where(email: params[:game][:organizer_attributes][:email]).first if params[:game] && params[:game][:organizer_attributes] && params[:game][:organizer_attributes][:email]
+    
     session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
     if current_user.present?
       @game = current_user.organizer_games.new(session[:game_params])
@@ -53,13 +54,11 @@ class GamesController < ApplicationController
       @game = Game.new(session[:game_params])
     end
     @game.current_step = session[:game]
-
     home_logo = get_home_logo(@game, @home_logo, session[:game_params]) if @home_logo
     away_logo = get_away_logo(@game, @away_logo, session[:game_params]) if @away_logo
     advertise_banner = get_advertise_banner(@game, @advertise_banner, session[:game_params]) if @advertise_banner
     if @game.valid?
       if params[:back_button]
-        # debugger
         @game.current_step = params[:back_button]
       # else
       elsif @game.current_step == "fourth"
@@ -230,7 +229,6 @@ class GamesController < ApplicationController
   end
 
   def set_preloaded_games_param
-    # debugger
     if params[:game] && params[:game][:preload_games] == "true" && !params[:back_button]
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team

@@ -1,7 +1,6 @@
 <%= form.fields_for :prize do |ff| %>
   <%= ff.hidden_field :split_type, id: "split-type-hidden-input" %>
   <div id="split-detail-container">
-
   </div>
   <div class="col-lg-10">
     <div class="category-item-content-holder split-prize-section h-100">
@@ -10,12 +9,12 @@
           <div class="container-fluid">
             <div class="row justify-content-center">
               <div class="col-lg-4 col">
-                <div class="splits-tabs-holder-btn" id="btn-winner-takes-all" data-toggle="tab" href="#winner-takesall" role="tab">
+                <div class="splits-tabs-holder-btn <%= @game.prize.split_type.nil? || @game.prize.split_type == 'winner take all' ? 'test-class-split-tabs' : '' %>" id="btn-winner-takes-all" data-toggle="tab" href="#winner-takesall" role="tab">
                   <h5>WINNER TAKES ALL</h5>
                 </div>
               </div>
               <div class="col-lg-4 col">
-                <div class="splits-tabs-holder-btn active games-options-btn-action test-class-split-tabs" id="btn-split" data-toggle="tab" href="#split" role="tab">
+                <div class="splits-tabs-holder-btn active games-options-btn-action <%= @game.prize.split_type == 'equally split' || @game.prize.split_type == 'custom split' ? 'test-class-split-tabs' : '' %>" id="btn-split" data-toggle="tab" href="#split" role="tab">
                   <h5>Split</h5>
                 </div>
               </div>
@@ -23,7 +22,7 @@
           </div>
         </div>
         <!----------- Winner takes all----------->
-        <div class="winner-content-section-container xyz" id="winner-takesall" style="display: none;">
+        <div class="winner-content-section-container xyz" id="winner-takesall" style="<%= @game.prize.split_type.nil? || @game.prize.split_type == 'winner take all'  ? 'display: block' : 'display: none' %>">
           <div class="container-fluid">
             <div class="row justify-content-center">
               <div class="col-lg-8">
@@ -47,7 +46,7 @@
         </div>
       </div>
       <!----------- Split----------->
-      <div class="split-content-section-container xyz" id="split" style="">
+      <div class="split-content-section-container" id="split" style="<%= @game.prize.split_type == 'equally split' || @game.prize.split_type == 'custom split'  ? 'display: block' : 'display: none' %>">
         <div class="split-checkbox-select-option">
           <div class="container-fluid">
             <div class="row justify-content-center">
@@ -55,7 +54,7 @@
                 <div class="form-row">
                   <div class="form-group col-md-4 offset-lg-2">
                     <div class="form-check players-label-checkbox">
-                      <input class="form-check-input" type="checkbox" id="split-equal-checkbox-input">
+                      <input class="form-check-input" type="checkbox" id="split-equal-checkbox-input" <%= @game.prize.split_type == 'equally split' ? 'checked' : '' %>>
                       <label class="form-check-label label-clr" for="inlineFormCheck">
                         Split Equally
                       </label>
@@ -97,9 +96,10 @@
               </div>
               <div class="col-lg-10">
                 <div class="match-tie-checkbox-holder" id="if-tie-container">
+                  <%= ff.hidden_field :tie_type, value: @game.prize.tie_type.present? ? @game.prize.tie_type : '' %>
                   <% Prize.tie_types.each do |key, value| %>
                     <div class="form-check form-check-inline players-label-checkbox">
-                      <input class="form-check-input" type="checkbox" name="game[prize_attributes][tie_type]" id="tie-type-<%= "#{value}" %>" data-tie-type="<%= "#{value}" %>">
+                      <input class="form-check-input" type="checkbox" name="game[prize_attributes][tie_type]" value= "<%= @game.prize.tie_type == 'on' ? key : '' %>" id="tie-type-<%= "#{value}" %>" data-tie-type="<%= "#{value}" %>" <%= @game.prize.tie_type == key ? 'checked' : '' %>>
                       <label class="form-check-label label-clr" for="tie-type-<%= "#{value}" %>"><%= "#{key.humanize}" %></label>
                     </div>
                   <% end %>
@@ -108,7 +108,7 @@
             </div>
             <div class="row" style="height:125px">
               <div class="col-lg-12">
-                <div class="we-will-do-following-textarea hideshowdiv" style="display: none;">
+                <div class="we-will-do-following-textarea tie-note-field" style="<%= @game.prize.tie_type == 'we will do the following'  ? 'display: block' : 'display: none' %>">
                   <div class="form-group">
                     <%= ff.text_area :tie_note, class: "form-control", id: "tie-note-input", placeholder: "Enter Details Here" %>
                   </div>
@@ -271,9 +271,9 @@
               $box.prop("checked", true);
               $box.prop("value", tie_type_value);
               if (tie_type_value && tie_type_value.toString() === "3") {
-                  $('.hideshowdiv').show();
+                  $('.tie-note-field').show();
               } else {
-                  $('.hideshowdiv').hide();
+                  $('.tie-note-field').hide();
               }
           } else {
               $box.prop("checked", false);
@@ -363,14 +363,17 @@
       })
 
       $(document).ready(function (e) {
+          if ("<%= @game.prize.split_type.nil? || @game.prize.split_type == 'winner take all' %>") {
           change_split_type("1");
-          $('.hideshowdiv').hide();
-          $('.xyz').hide();
-          $('#winner-takesall').show();
+
+          }
+          // $('.hideshowdiv').hide();
+          // $('.xyz').hide();
+          // $('#winner-takesall').show();
           $('#btn-winner-takes-all').addClass('games-options-btn-action');
           $('#btn-split').removeClass('games-options-btn-action');
-          $('#btn-winner-takes-all').addClass('test-class-split-tabs');
-          $('#btn-split').removeClass('test-class-split-tabs');
+          // $('#btn-winner-takes-all').addClass('test-class-split-tabs');
+          // $('#btn-split').removeClass('test-class-split-tabs');
       })
   </script>
-<% end %>
+<% end %>xyz
