@@ -138,7 +138,7 @@
                       <tr class="checkbox-radio-btn">
                         <td colspan="3">
                           <div class="custom-checkbox">
-                            <%= ff.radio_button :plan_id, type.id, required: true, data: { charge: type.total_charge } %>
+                            <%= ff.radio_button :plan_id, type.id, required: true, data: { charge: Payment::Yoco.cents_to_rands(type.total_charge) } %>
                             <span><%= ff.label type.name %></span>
                           </div>
                         </td>

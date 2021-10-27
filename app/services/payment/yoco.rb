@@ -10,7 +10,7 @@ module Payment::Yoco
         request = Net::HTTP::Post.new(uri)
         request.basic_auth(ENV["YOCO_SECRET_KEY"], "")
         request.set_form_data(
-          "amountInCents" => charge,
+          "amountInCents" => self.cents_to_rands(charge),
           "currency" => "ZAR",
           "token" => token,
         )
@@ -28,6 +28,10 @@ module Payment::Yoco
       puts "debug: Payment::Yoco.charge_request error => #{e}"
       return nil
     end
+  end
+
+  def self.cents_to_rands(charge)
+    charge * 100
   end
 
 end
