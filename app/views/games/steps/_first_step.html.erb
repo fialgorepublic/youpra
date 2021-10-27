@@ -4,12 +4,12 @@
       <div class="container-fluid">
         <div class="row tab-row">
           <div class="col-lg-4 col-md-4 col">
-            <div class="custom-which-game-btn-container" id="btn-select-preaload" data-toggle="tab" href="#game-preload-box" role="tab">
+            <div class="custom-which-game-btn-container <%= @game.preload_games.nil? || @game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-select-preaload" data-toggle="tab" href="#game-preload-box" role="tab">
               <a class="btn-option-categore"> SELECT PRELOADED</a>
             </div>
           </div>
           <div class="col-lg-4 col-md-4 col">
-            <div class="custom-which-game-btn-container" id="btn-create-game" data-toggle="tab" href="#create-own-game-box" role="tab">
+            <div class="custom-which-game-btn-container <%= !@game.preload_games.nil? && !@game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-create-game" data-toggle="tab" href="#create-own-game-box" role="tab">
               <a class="btn-option-categore"> CREATE OWN GAME</a>
             </div>
           </div>
@@ -19,7 +19,7 @@
         </div>
       </div>
       <!-------------Preaload Game------------>
-      <div id="game-preload-box" class="game-preload-content-section xyz" style="display: <%= @game.sponsored_game.nil? || @game.sponsored_game? ? 'block' : '' %>">
+      <div id="game-preload-box" class="game-preload-content-section xyz" style="<%= @game.preload_games.nil? || @game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
         <div class="searchbar-section-preload">
           <div class="container-fluid">
             <div class="row">
@@ -67,7 +67,7 @@
         </div>
       </div>
       <!-------------create Own Game Section------------>
-      <div id="create-own-game-box" class="create-new-game-box xyz">
+      <div id="create-own-game-box" class="create-new-game-box xyz" style="<%= !@game.preload_games.nil? && !@game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
         <div class="custom-create-game-dropdown">
           <div class="container">
             <div class="row">
@@ -176,7 +176,6 @@
                     </div>
                   <% end %>
                 </div>
-                <%# debugger %>
                   <%# unless @game.matches.first.home_team.present? %>
                 <div class="col-lg-6 col-md-12 padding-left">
                   <div class="headding-div">
@@ -418,6 +417,8 @@
           $('.player-remove-btn').attr('required', false)
           $('#btn-select-preaload').removeClass('active-which-games-tabs');
           $('#btn-create-game').addClass('active-which-games-tabs');
+          $('#game_matches_attributes_0_start_time').val('')
+          $('#game_matches_attributes_0_vanue').val('')
       });
 
       $('.home-call-picker').click(function (event) {
@@ -508,12 +509,12 @@
 
       $(document).ready(function () {
           $('.hideshowdiv').hide();
-          $('.xyz').hide();
-          $('#game-preload-box').show();
+          // $('.xyz').hide();
+          // $('#game-preload-box').show();
            $('#player-table :input').attr('disabled', true)
           $('#create-own-game-box :input').removeAttr('required')
-          $('#btn-select-preaload').addClass('active-which-games-tabs');
-          $('#btn-create-game').removeClass('active-which-games-tabs');
+          // $('#btn-select-preaload').addClass('active-which-games-tabs');
+          // $('#btn-create-game').removeClass('active-which-games-tabs');
       });
   </script>
 <% end %>
