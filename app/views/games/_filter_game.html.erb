@@ -27,8 +27,8 @@
                 <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
                   <%= image_tag "#{game.sport}.png", width: '100%' %>
                 <% end %>
-                <% if game.sport&.image? %>
-                  <%= image_tag game.sport.image.url, width: '100%' %>
+                <% if game.sport&.image&.file.present? %>
+                  <%= show_svg game.sport.image.current_path, 32 %>
                 <% end %>
               </div>
             </div>

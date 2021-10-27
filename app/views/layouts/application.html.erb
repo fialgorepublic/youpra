@@ -19,8 +19,7 @@
 <% end %>
 <%= yield %>
 <%= render partial: 'shared/footer' %>
+<script src="<%= asset_path("themes/youpra/js/main.js") %>"></script>
 <%= yield :custom_javascript %>
 </body>
 </html>
-
-<script src="/assets/main.js"></script>
