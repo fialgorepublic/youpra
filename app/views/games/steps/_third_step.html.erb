@@ -294,6 +294,7 @@
           $('#btn-split').removeClass('test-class-split-tabs');
 
           change_split_type("1");
+          $('#split').hide();
           $("#split-equal-select-option").prop("disabled", true);
           $("#split-equal-checkbox-input").prop("checked", false);
       });
@@ -363,7 +364,7 @@
       })
 
       $(document).ready(function (e) {
-          if ("<%= @game.prize.split_type.nil? || @game.prize.split_type == 'winner take all' %>") {
+          if ("<%= @game.prize.split_type.nil? || @game.prize.split_type == 'winner take all' %>" == 'true') {
           change_split_type("1");
 
           }
