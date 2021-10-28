@@ -10,7 +10,7 @@ module Payment::Yoco
         request = Net::HTTP::Post.new(uri)
         request.basic_auth(ENV["YOCO_SECRET_KEY"], "")
         request.set_form_data(
-          "amountInCents" => self.cents_to_rands(charge),
+          "amountInCents" => self.cents_to_rands(charge.to_i),
           "currency" => "ZAR",
           "token" => token,
         )
