@@ -16,11 +16,12 @@
         <% end %>
     </div>
     <div class="palying-category-item <%= game.current_step == "second" ? "category-active" : "" %>">
-      <!-- <a href="" class="new-game-step-tab"> -->
       <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{game_steps(@game.current_step) > game_steps('second') && @game.new_record? ? "goToPrevious('second')" : '' }" do %>
         <div class="category-img-holder">
           <% if game_steps(@game.current_step) > game_steps('second') %>
-            <%= image_tag asset_path('themes/youpra/img/c_play.png'), width: "100%" %>
+            <%= image_tag asset_path('themes/youpra/img/c_play.svg'), width: "100%" %>
+          <% elsif game_steps(@game.current_step) == game_steps('second') %>
+            <%= image_tag asset_path('themes/youpra/img/start-cup-blue.svg'), width: "100%" %>
           <% else %>
             <%= image_tag asset_path('themes/youpra/img/star-cup.svg'), width: "100%" %>
           <% end %>
@@ -32,11 +33,12 @@
       <% end %>
     </div>
     <div class="palying-category-item <%= game.current_step == "third" ? "category-active" : "" %>">
-      <!-- <a href="" class="new-game-step-tab"> -->
       <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(@game.playing_purpose != 'Fun (No physical prize)' && game_steps(@game.current_step) > game_steps('third')) && @game.new_record? ? "goToPrevious('third')" : '' }" do %>
         <div class="category-img-holder">
           <% if game_steps(@game.current_step) > game_steps('third') %>
-          <%= image_tag asset_path('themes/youpra/img/c_split.png'), width: "100%" %>
+          <%= image_tag asset_path('themes/youpra/img/c_split.svg'), width: "100%" %>
+          <% elsif game_steps(@game.current_step) == game_steps('third') %>
+            <%= image_tag asset_path('themes/youpra/img/split_prize-select.svg'), width: "100%" %>
           <% else %>
           <%= image_tag asset_path('themes/youpra/img/cup.svg'), width: "100%" %>
           <% end %>
@@ -51,9 +53,11 @@
       <!-- <a href="" class="new-game-step-tab"> -->
         <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(game_steps(@game.current_step) > game_steps('fourth')) && @game.new_record? ? "goToPrevious('fourth')" : '' }" do %>
         <div class="category-img-holder">
-          <% if game_steps(@game.current_step) > game_steps('third') %>
-            <%= image_tag asset_path('themes/youpra/img/complete.svg'), width: "100%" %>
-          <% else %>
+          <% if game_steps(@game.current_step) > game_steps('fourth') %>
+            <%= image_tag asset_path('themes/youpra/img/user_complete.svg'), width: "100%" %>
+          <% elsif game_steps(@game.current_step) == game_steps('fourth') %>
+            <%= image_tag asset_path('themes/youpra/img/user-select.svg'), width: "100%" %>
+          <%else %>
           <%= image_tag asset_path('themes/youpra/img/user.svg'), width: "100%" %>
           <% end %>
         </div>
@@ -67,8 +71,9 @@
       <a href="" class="new-game-step-tab">
         <div class="category-img-holder">
           <% if game_steps(@game.current_step) > game_steps('fifth') %>
-          <%= image_tag asset_path('themes/youpra/img/c_promote.png'), width: "100%" %>
-          
+          <%= image_tag asset_path('themes/youpra/img/promote.svg'), width: "100%" %>
+          <% elsif game_steps(@game.current_step) == game_steps('fifth') %>
+          <%= image_tag asset_path('themes/youpra/img/prompt select.svg'), width: "100%" %>
           <% else %>
           <%= image_tag asset_path('themes/youpra/img/announce.svg'), width: "100%" %>
           <% end %>
@@ -82,7 +87,11 @@
     <div class="palying-category-item <%= game.current_step == "sixth" ? "category-active" : "" %>">
       <a href="" class="new-game-step-tab">
         <div class="category-img-holder">
+          <% if game_steps(@game.current_step) == game_steps('sixth') %>
+          <%= image_tag asset_path('themes/youpra/img/share-select.svg'), width: "100%" %>
+          <% else %>
           <%= image_tag asset_path('themes/youpra/img/shere.svg'), width: "100%" %>
+          <% end %>
         </div>
         <div class="playing-category-content">
           <h5>Invite</h5>

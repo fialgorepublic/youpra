@@ -173,17 +173,6 @@
         }
    });
 
-    $("#organizer_email").on('change keyup paste',function(){
-    $.get('/games/check_email?organizer=organizer&email='+$("#organizer_email").val(),function(data){
-      if (data.email_exists == true) {
-        $('#organizer-email-error').show();
-      }
-      else{
-        $('#organizer-email-error').hide();
-      }
-    });
-  });
-
     $("#sponsor_email").on('change keyup paste',function(){
     $.get('/games/check_email?organizer=sponsor&email='+$("#sponsor_email").val(),function(data){
       if (data.email_exists == true) {

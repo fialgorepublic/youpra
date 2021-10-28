@@ -67,7 +67,7 @@
         </div>
         <div class="row justify-content-center">
           <div class="col-lg-4 text-center mt-4">
-         <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
+         <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn #{@game.preload_games.nil? ? '' : 'save-and-next-active'}", id: "save-and-next-step-one" %>
       </div>
       </div>
     </div>
