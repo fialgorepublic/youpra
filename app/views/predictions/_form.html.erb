@@ -53,7 +53,7 @@
                       <h4><%= @match.home_team.title %></h4>
                     </div>
                     <div class="prediction-team-score">
-                      <%= f.number_field :home_score, placeholder: 'score?', id: "home-score-input" %>
+                      <%= f.number_field :home_score, placeholder: 'score?', id: "home-score-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                     </div>
                   </div>
                   <div class="prediction-team-score middle-column">
@@ -71,7 +71,7 @@
                       <h4><%= @match.away_team.title %></h4>
                     </div>
                     <div class="prediction-team-score">
-                      <%= f.number_field :away_score, placeholder: 'score?', id: "away-score-input" %>
+                      <%= f.number_field :away_score, placeholder: 'score?', id: "away-score-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                     </div>
                   </div>
                 <% end  %>

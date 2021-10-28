@@ -14,7 +14,7 @@
             </div>
           </div>
           <div class="col-lg-2 col-md-2 col custom-save-notes-column">
-            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes", id: "save-and-next-step-one" %>
+            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
           </div>
         </div>
       </div>
@@ -23,7 +23,7 @@
         <div class="searchbar-section-preload">
           <div class="container-fluid">
             <div class="row">
-              <div class="col-lg-5">
+              <div class="col-lg-5 col-8">
                 <div class="form-group has-search">
                   <span class="fa fa-search form-control-feedback"></span>
                   <input id="preloaded-games-search-input" type="text" class="form-control" placeholder="Search Game?">
@@ -65,16 +65,21 @@
         <div class="custom-game-match-table" id="preloaded-games-list">
           <%= render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>
         </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-4 text-center mt-4">
+         <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
       </div>
+      </div>
+    </div>
       <!-------------create Own Game Section------------>
       <div id="create-own-game-box" class="create-new-game-box xyz" style="<%= !@game.preload_games.nil? && !@game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
         <div class="custom-create-game-dropdown">
           <div class="container">
             <div class="row">
-              <div class="col-md-5">
+              <div class="col-md-5 col-8">
                 <div class="form-row">
                 <%= form.fields_for :league do |ff| %>
-                  <label class="col-md-4">Tournament</label>
+                  <label class="col-md-4 custom-create-game-dropdown-label">Tournament</label>
                   <div class="form-group col-md-8">
                     <%= ff.text_field :name, class: "form-control", placeholder: "Tournament Name" %>
                   </div>
@@ -84,23 +89,23 @@
               <div class="col-md-5">
                 <div class="custom-own-game-dropdown">
                   <div class="form-row">
-                    <label class="col-md-4">Sports</label>
+                    <label class="col-md-4 custom-create-game-dropdown-label">Sports</label>
                     <div class="form-group col-md-8">
                       <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {prompt: 'Please select sport'}, class: "form-control", id: "create-own-game-sport-select-input" %>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="col-md-2">
-                <!--<input type="file" class="file upload-btn btn btn-info">-->
-<!-- 
+<!--               <div class="col-md-2">
+                <input type="file" class="file upload-btn btn btn-info">
+
                 <div class="file upload-btn btn btn-info">
                   <i class="fa fa-upload" aria-hidden="true"></i> Upload
                   <input type="file">
-                </div> -->
+                </div>
 
 
-              </div>
+              </div> -->
             </div>
           </div>
         </div>
@@ -320,7 +325,7 @@
           </div>
           <div class="row justify-content-center">
           <div class="col-md-4 text-center">
-          <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes", id: "save-and-next-step-one", disabled: true %>
+          <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
         </div>
         </div>
         <% end %>

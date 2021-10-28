@@ -61,7 +61,8 @@ class GamesController < ApplicationController
     if @game.valid?
       if params[:back_button]
         @game.current_step = params[:back_button]
-      # else
+      # else    # @code = rand(100009...999999)
+    # @organizer.update(password: @code)
       elsif @game.current_step == "fourth"
         if @game.all_valid?
 
@@ -78,6 +79,7 @@ class GamesController < ApplicationController
               @game.update(user_id: @game.organizer.id)
               sign_in(:user, @game.organizer)
             end
+            # ApplicationMailer.send_organizer_password(@game.organizer).deliver_later
             create_bank_detail(@game, session[:game_params])
           end
         end
@@ -105,7 +107,6 @@ class GamesController < ApplicationController
   def update
     respond_to do |format|
       if @game.update(game_params)
-
         format.html { redirect_to invite_user_game_path(@game.id) }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -161,6 +162,9 @@ class GamesController < ApplicationController
         # begin
         ActiveRecord::Base.transaction do
           if game.update(pay_now_params)
+            if game.advertise.banner.present?
+              # ApplicationMailer.approve_banner(game).deliver_later
+            end
             total_charge = game.advertise.plan.total_charge
             if total_charge
               response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
