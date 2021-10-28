@@ -1,6 +1,7 @@
 class GamesController < ApplicationController
   before_action :set_game, only: %i[ show edit update destroy predict invite_user ]
   before_action :set_preloaded_games_param, only: %i[ create ]
+  before_action :session_remove_prize_attr, only: %i[ create ]
 
   def index
     @games = Game.all
@@ -292,5 +293,11 @@ class GamesController < ApplicationController
   def get_advertise_banner(game, advertise_banner, session)
     game.advertise.banner = @advertise_banner
     session["advertise_attributes"]["banner"] = game.advertise.banner_cache
+  end
+
+  def session_remove_prize_attr
+    if params[:remove_prize_attributes].present? && params[:remove_prize_attributes].downcase == "true"
+      session['game_params']['prize_attributes']['split_detail'] = {} if session['game_params'].present? && session['game_params']['prize_attributes'].present?
+    end
   end
 end
