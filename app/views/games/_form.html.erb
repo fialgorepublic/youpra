@@ -1,4 +1,4 @@
-<main id="main" class="custom-main-background-div custom-category-siidebar-screen" style="background-image: url('<%= asset_path(@game.sport.present? ? "themes/youpra/img/#{@game.sport.name.downcase}.jpeg" : "themes/youpra/img/stadium.jpeg") %>');">
+<main id="main" class="custom-main-background-div custom-category-siidebar-screen" style="background-image: url('<%= asset_path(@game.sport.present? ? "themes/youpra/img/#{@game.sport.name.downcase}.jpg" : "themes/youpra/img/stadium.jpeg") %>');">
   <%= render partial: 'shared/games_header' %>
   <%= form_for(user_signed_in? ? @game : game, local: true, html: { id: "game-form" }) do |form| %>
   <div class="playing-category-option-section">
