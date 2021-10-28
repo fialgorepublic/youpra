@@ -30,7 +30,7 @@
                 <div class="playing-tab-img-div">
                   <%#= image_tag asset_path('themes/youpra/img/megaphone.png'), width: '100%' %>
                 </div>
-                <h6>sponsored <br>Prize </h6>
+                <h6>sponsored Prize </h6>
               </div>
             </div>
           </div>
@@ -56,7 +56,7 @@
                 <div class="fun-paragraph-div">
                   <h3>If your prediction game is for fun only, then you can click ‘Next’ if its for cash or other prizes, then click on the other options above</h3>
                   <div class="button-div-holder">
-                    <%= form.submit "Next", class: "fun-next-btn" %>
+                    <%= form.submit "Save & Next", class: "fun-next-btn" %>
                   </div>
                 </div>
               </div>
@@ -96,7 +96,7 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
                           <div class="col-sm-5">
-                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'how_much', required: true, min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"%>
+                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'how_much', required: true, min: 15, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"%>
                           </div>
                         </div>
                         <div class="form-group row">
@@ -150,7 +150,7 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Name</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Maeceanas", value: @game.bank_name.present? ? @game.bank_name : '', disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Bank Name", value: @game.bank_name.present? ? @game.bank_name : '', disabled: true, required: true %>
                           </div>
                         </div>
                       </div>
@@ -160,13 +160,13 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom ">Branch Name</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", value: @game.bank_branch.present? ? @game.bank_branch : '', placeholder: "Consectetur Adipiscing", disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", value: @game.bank_branch.present? ? @game.bank_branch : '', placeholder: "Bank Branch", disabled: true, required: true %>
                           </div>
                         </div>
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom ">Referrence</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_reference]', '', class: "form-control banking-detail-input", placeholder: "Lorem Ipsum", value: @game.bank_reference.present? ? @game.bank_reference : '', disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_reference]', '', class: "form-control banking-detail-input", placeholder: "Referrence", value: @game.bank_reference.present? ? @game.bank_reference : '', disabled: true, required: true %>
                           </div>
                         </div>
                       </div>
@@ -220,7 +220,7 @@
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-6  col-form-label">Total Amount</label>
                         <div class="col-sm-6">
-                          <%= number_field_tag 'total_amount', {}, class: 'form-control', id: 'total-amount', step: "any", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                          <%= number_field_tag 'total_amount', {}, class: 'form-control', id: 'total-amount', step: "any", min: 12, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                         </div>
                       </div>
                     </div>
