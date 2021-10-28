@@ -14,7 +14,7 @@
             </div>
           </div>
           <div class="col-lg-2 col-md-2 col custom-save-notes-column">
-            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes", id: "save-and-next-step-one" %>
+            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
           </div>
         </div>
       </div>
@@ -65,7 +65,12 @@
         <div class="custom-game-match-table" id="preloaded-games-list">
           <%= render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>
         </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-4 text-center mt-4">
+         <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
       </div>
+      </div>
+    </div>
       <!-------------create Own Game Section------------>
       <div id="create-own-game-box" class="create-new-game-box xyz" style="<%= !@game.preload_games.nil? && !@game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
         <div class="custom-create-game-dropdown">
@@ -320,7 +325,7 @@
           </div>
           <div class="row justify-content-center">
           <div class="col-md-4 text-center">
-          <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes", id: "save-and-next-step-one", disabled: true %>
+          <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
         </div>
         </div>
         <% end %>
