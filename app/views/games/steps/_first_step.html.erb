@@ -23,7 +23,7 @@
         <div class="searchbar-section-preload">
           <div class="container-fluid">
             <div class="row">
-              <div class="col-lg-5">
+              <div class="col-lg-5 col-8">
                 <div class="form-group has-search">
                   <span class="fa fa-search form-control-feedback"></span>
                   <input id="preloaded-games-search-input" type="text" class="form-control" placeholder="Search Game?">
@@ -71,10 +71,10 @@
         <div class="custom-create-game-dropdown">
           <div class="container">
             <div class="row">
-              <div class="col-md-5">
+              <div class="col-md-5 col-8">
                 <div class="form-row">
                 <%= form.fields_for :league do |ff| %>
-                  <label class="col-md-4">Tournament</label>
+                  <label class="col-md-4 custom-create-game-dropdown-label">Tournament</label>
                   <div class="form-group col-md-8">
                     <%= ff.text_field :name, class: "form-control", placeholder: "Tournament Name" %>
                   </div>
@@ -84,23 +84,23 @@
               <div class="col-md-5">
                 <div class="custom-own-game-dropdown">
                   <div class="form-row">
-                    <label class="col-md-4">Sports</label>
+                    <label class="col-md-4 custom-create-game-dropdown-label">Sports</label>
                     <div class="form-group col-md-8">
                       <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {prompt: 'Please select sport'}, class: "form-control", id: "create-own-game-sport-select-input" %>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="col-md-2">
-                <!--<input type="file" class="file upload-btn btn btn-info">-->
-<!-- 
+<!--               <div class="col-md-2">
+                <input type="file" class="file upload-btn btn btn-info">
+
                 <div class="file upload-btn btn btn-info">
                   <i class="fa fa-upload" aria-hidden="true"></i> Upload
                   <input type="file">
-                </div> -->
+                </div>
 
 
-              </div>
+              </div> -->
             </div>
           </div>
         </div>

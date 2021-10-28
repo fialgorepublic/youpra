@@ -17,6 +17,7 @@ class PredictionsController < ApplicationController
   end
 
   def create
+    base_url = request.base_url
     @prediction = @match.predictions.new(prediction_params)
     @prediction.predicted(params[:prediction][:home_score].to_i, params[:prediction][:away_score].to_i)
     if yoco_request_token.present?
@@ -62,7 +63,9 @@ class PredictionsController < ApplicationController
         if @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner"
           @prediction.update(payment_status: false)
           redirect_to bank_details_match_predictions_path(@match.id)
+          # ApplicationMailer.leaderboard_link(@prediction, base_url).deliver_now
         else
+          # ApplicationMailer.leaderboard_link(@prediction, base_url).deliver_now
           redirect_to match_predictions_path(@match.id)
         end
       end
