@@ -97,7 +97,7 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
                           <div class="col-sm-5">
-                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", min: 0, id: 'how_much', required: true, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"%>
+                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'how_much', required: true, min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"%>
                           </div>
                         </div>
                         <div class="form-group row">
@@ -221,7 +221,7 @@
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-6  col-form-label">Total Amount</label>
                         <div class="col-sm-6">
-                          <%= number_field_tag 'total_amount', {}, class: 'form-control', id: 'total-amount', step: "any" %>
+                          <%= number_field_tag 'total_amount', {}, class: 'form-control', id: 'total-amount', step: "any", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                         </div>
                       </div>
                     </div>
@@ -267,7 +267,7 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
                           <div class="col-sm-5">
-                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'sponsor-how-much', required: true %>
+                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'sponsor-how-much', required: true, min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                           </div>
                         </div>
                         <div class="form-group row">
@@ -451,10 +451,13 @@
     $('#sponsored_prize :input').attr("disabled", true);
     $('#game_playing_purpose').val('fun')
     $('.xyz').hide();
+
     $('#btn-players-put-in').removeClass('active');
     $('#btn-sponsored').removeClass('active');
     $('#btn-Fun').addClass('active');
     $('#FUN').show();
+    $('#btn-other').removeClass('active put-in-toggle-active')
+    $('#other').hide()
     $('#btn-sponsored').removeClass('test-class-split-tabs');
     $('#btn-players-put-in').removeClass('test-class-split-tabs');
     $('#btn-Fun').addClass('test-class-split-tabs');
@@ -488,6 +491,8 @@
   $("#btn-sponsored").on('click', function() {
     $('#btn-cash-sponsored').addClass('active sponsored-toggle-active')
     $('#sponsored-cash').show()
+    $('#btn-other-sponsored').removeClass('active sponsored-toggle-active')
+    $('#sponsored-other').hide()
     $('#PLAYER_PUT :input').attr("disabled", true);
     $('#sponsored_prize :input').attr("disabled", false);
     if ($('#btn-cash-sponsored').hasClass('sponsored-toggle-active')) {
@@ -514,6 +519,9 @@
 
   $("#btn-cash").on('click', function() {
     $('#cash').show();
+    $('#other').addClass('active');
+    // $('#player-put-in-other').hide()
+    $('#game_other_contribution').attr('disabled', true)
     $('#game_player_contribution').val('1')
     $('#game_player_contribution').attr('disabled', false)
     $('#btn-other').removeClass('active');
@@ -533,6 +541,7 @@
   
   $("#btn-other").on('click', function() {
     $('#cash').hide();
+    $('#other').addClass('active')
     $('#player-put-in-other :input').attr('disabled', false)
     $('.banking-detail-input').prop('disabled', true)
     $('#cash :input').attr('disabled', true)
@@ -552,6 +561,7 @@
 
   $("#btn-cash-sponsored").on('click', function() {
     $('#sponsored-cash').show()
+    $('#sponsor-put-in-other').hide()
     $('#sponsor-put-in-other :input').attr('disabled', true)
     $('#sponsored-cash :input').attr('disabled', false)
     $('#div_sponsoredcheck1').hide()
@@ -572,6 +582,8 @@
   
   $("#btn-other-sponsored").on('click', function() {
     $('#sponsored-cash').hide()
+    $('#sponsored-other').show()
+    $('#sponsor-put-in-other').show()
     $('#sponsor-put-in-other :input').attr('disabled', false)
     $('#sponsored-cash :input').attr('disabled', true)
     $('#btn-cash-sponsored').removeClass('active');
