@@ -16,7 +16,7 @@
           </a>
         </div>
         <div class="icon-holder">
-          <%= mail_to "", subject: 'Here is prediction Link', body: "<img src='https://chart.googleapis.com/chart?chs=150x150&amp;cht=qr&amp;chl=#{request.base_url + new_match_prediction_path(match)}&amp;choe=UTF-8'>" do %>
+          <%= mail_to "", subject: 'Here is prediction Link', body: "<img src='https://chart.googleapis.com/chart?chs=150x150&amp;cht=qr&amp;chl=#{request.base_url + new_match_prediction_path(match)}&amp;choe=UTF-8'>" , target: '_blank' do %>
             <img src="<%= asset_path('themes/youpra/img/email.png') %>" width="100%">
           <% end %>
         </div>
