@@ -76,11 +76,11 @@
                       <div class="col-sm-9">
                         <div class="btn-group">
                           <a id="btn-cash" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' || @game.player_contribution.nil?) ? 'put-in-toggle-active' : '' %>" data-toggle="tab" href="#cash" role="tab">
-                            <%= image_tag asset_path('themes/youpra/img/cash.png') %>
-                        <%= form.hidden_field :player_contribution%>
+                            <%= show_svg(Rails.root.join('public').to_s + asset_path('themes/youpra/img/steps/cash-icon-empty.svg'), 24) %>
+                            <%= form.hidden_field :player_contribution%>
                              <span class="toggle-text"><%= Game.player_contributions.keys[0] %></span></a>
                           <a id="btn-other" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'other' ) ? 'put-in-toggle-active' : '' %>" data-toggle="tab" href="#other" role="tab">
-                            <%= image_tag asset_path('themes/youpra/img/gift-box.png') %>
+                            <%= show_svg(Rails.root.join('public').to_s + asset_path('themes/youpra/img/steps/other-icon-fill.svg'), 24) %>
                              <span class="toggle-text"><%= Game.player_contributions.keys[1] %></span></a>
                         </div>
                       </div>
@@ -245,11 +245,11 @@
                       <div class="col-sm-9">
                         <div class="btn-group">
                           <a id="btn-cash-sponsored" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution.nil? || @game.player_contribution == 'cash') ? 'sponsored-toggle-active' : '' %>" data-toggle="tab" href="#sponsored-cash" role="tab">
-                          <%= image_tag asset_path('themes/youpra/img/cash.png') %>
+                            <%= show_svg(Rails.root.join('public').to_s + asset_path('themes/youpra/img/steps/cash-icon-empty.svg'), 24) %>
                           <%= form.hidden_field :player_contribution, id: 'game_sponsored_contribution' %>
                           <span class="toggle-text"><%= Game.player_contributions.keys[0] %></span></a>
                           <a id="btn-other-sponsored" type="button" class="btn player-put-in-toggle-button <%= ( @game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'other') ? 'sponsored-toggle-active' : '' %>" data-toggle="tab" href="#sponsored-other" role="tab">
-                          <%= image_tag asset_path('themes/youpra/img/gift-box.png') %>
+                            <%= show_svg(Rails.root.join('public').to_s + asset_path('themes/youpra/img/steps/other-icon-fill.svg'), 24) %>
                            <span class="toggle-text"><%= Game.player_contributions.keys[1] %></span></a>
                         </div>
                       </div>
@@ -517,6 +517,11 @@
   // ----------------players put in tabs btn other/cash ----------------//
 
   $("#btn-cash").on('click', function() {
+
+      $("#btn-cash svg g path").attr("fill", "#fff");
+      $("#btn-other svg g path").attr("fill", "#0180f5");
+
+
     $('#cash').show();
     $('#other').addClass('active');
     // $('#player-put-in-other').hide()
@@ -539,6 +544,10 @@
   });
   
   $("#btn-other").on('click', function() {
+
+      $("#btn-cash svg g path").attr("fill", "#0180f5");
+      $("#btn-other svg g path").attr("fill", "#fff");
+
     $('#cash').hide();
     $('#other').addClass('active')
     $('#player-put-in-other :input').attr('disabled', false)
@@ -559,6 +568,10 @@
   // ----------------sponsored prize in tabs btn other/cash ----------------//
 
   $("#btn-cash-sponsored").on('click', function() {
+
+      $("#btn-cash-sponsored svg g path").attr("fill", "#fff");
+      $("#btn-other-sponsored svg g path").attr("fill", "#0180f5");
+
     $('#sponsored-cash').show()
     $('#sponsor-put-in-other').hide()
     $('#sponsor-put-in-other :input').attr('disabled', true)
@@ -580,6 +593,10 @@
   });
   
   $("#btn-other-sponsored").on('click', function() {
+
+      $("#btn-cash-sponsored svg g path").attr("fill", "#0180f5");
+      $("#btn-other-sponsored svg g path").attr("fill", "#fff");
+
     $('#sponsored-cash').hide()
     $('#sponsored-other').show()
     $('#sponsor-put-in-other').show()
