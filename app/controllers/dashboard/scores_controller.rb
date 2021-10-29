@@ -17,8 +17,10 @@ class Dashboard::ScoresController < Dashboard::BaseController
   def edit
     if @match.match_result.present?
       @score = @match.match_result
+      @score.match
     else
       @score = @match.build_match_result
+      @score.match
     end
   end
 
@@ -48,6 +50,6 @@ class Dashboard::ScoresController < Dashboard::BaseController
     end
 
     def score_params
-      params.require(:match_result).permit(:home_team, :away_team, :bat_first)
+      params.require(:match_result).permit(:home_team, :away_team, :bat_first, match_attributes: [:id, :match_status, :match_time])
     end
 end

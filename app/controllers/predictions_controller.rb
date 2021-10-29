@@ -1,9 +1,9 @@
 class PredictionsController < ApplicationController
   before_action :find_match, only: %i[ index new create bank_details full_game_detail ]
+  before_action :check_advertise_plan, only: %i[ create ]
   before_action :check_predictors, only: %i[ create ]
-
-  def index
-    if @match.predictions.present? && @match.match_result.present? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
+  def index 
+    if @match.predictions.present? && @match.match_result.present? && @match.match_end? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
       @predictions = @match.predictions.where(payment_status: true).order(:ranking)
       @data = get_predictions_hash(@predictions, @match)
       @calculate = calculate_prediction(@match.game.sport.sport_type, @data)
@@ -38,7 +38,7 @@ class PredictionsController < ApplicationController
                   payment.yoco_detail = response_body
                   if payment.save
                     puts "+++++++++++++++++++Done+++++++++++++++++++"
-                    ApplicationMailer.leaderboard_link(@match, base_url).deliver_now
+                    ApplicationMailer.leaderboard_link(@match, base_url).deliver_later
                     flash[:success] = 'please check your email to get leaderboard link'
                     return redirect_to new_match_prediction_path(@match.id)
                   else
@@ -67,9 +67,9 @@ class PredictionsController < ApplicationController
           @prediction.update(payment_status: false)
           flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
           redirect_to bank_details_match_predictions_path(@match.id)
-          ApplicationMailer.leaderboard_link(@match, base_url).deliver_now
+          ApplicationMailer.leaderboard_link(@match, base_url).deliver_later
         else
-          ApplicationMailer.leaderboard_link(@match, base_url).deliver_now
+          ApplicationMailer.leaderboard_link(@match, base_url).deliver_later
           flash[:success] = 'please check your email to get leaderboard link'
           redirect_to new_match_prediction_path(@match.id)
         end
@@ -311,10 +311,19 @@ class PredictionsController < ApplicationController
     mod_ranks
   end
 
-  def check_predictors
+  def check_advertise_plan
     return if @match.game.advertise.nil?
     if @match.predictions.count >= @match.game.advertise.plan.no_of_users
       flash[:alert] = 'sorry your prediction not saved due to plan exceeded'
+      redirect_to new_match_prediction_path(@match.id)
+    end
+  end
+
+  def check_predictors
+    predictor_email = params[:prediction][:user_attributes][:email]
+    find_predictor = @match.predictors.where(email: predictor_email)
+    if find_predictor.any?
+      flash[:alert] = 'sorry you have already predicted on this match'
       redirect_to new_match_prediction_path(@match.id)
     end
   end
