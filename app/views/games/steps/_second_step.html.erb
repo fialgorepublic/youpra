@@ -6,9 +6,9 @@
           <div class="col-lg-4 col-md-4 col">
             <div class="playing-tabs-btn <%= @game.playing_purpose.nil? || @game.playing_purpose == 'Fun (No physical prize)' ?  'test-class-split-tabs' : '' %>" id="btn-Fun" data-toggle="tab" href="#FUN" role="tab">
               <div class="playing-tabs-holder">
-                <div class="playing-tab-img-div">
+               <!-- <div class="playing-tab-img-div"> -->
                   <%#= image_tag asset_path('themes/youpra/img/fireworks.png'), width: '100%' %>
-                </div>
+               <!-- </div>-->
                 <h6>FUN</h6>
                 <%= form.hidden_field :playing_purpose %>
               </div>
@@ -17,9 +17,9 @@
           <div class="col-lg-4 col-md-4 col">
             <div class="playing-tabs-btn <%= @game.playing_purpose == 'Each Player Put in' ?  'test-class-split-tabs' : '' %>" id="btn-players-put-in" data-toggle="tab" href="#PLAYER_PUT" role="tab">
               <div class="playing-tabs-holder">
-                <div class="playing-tab-img-div">
+                 <!-- <div class="playing-tab-img-div"> -->
                   <%#= image_tag asset_path('themes/youpra/img/Money-Bag.png'), width: '100%' %>
-                </div>
+               <!-- </div> -->
                 <h6>PLAYER PUT IN</h6>
               </div>
             </div>
@@ -27,9 +27,9 @@
           <div class="col-lg-4 col-md-4 col">
             <div class="playing-tabs-btn <%= @game.playing_purpose == 'Sponsor Prize' ?  'test-class-split-tabs' : '' %>" id="btn-sponsored" data-toggle="tab" href="#sponsored_prize" role="tab">
               <div class="playing-tabs-holder">
-                <div class="playing-tab-img-div">
+                  <!-- <div class="playing-tab-img-div"> -->
                   <%#= image_tag asset_path('themes/youpra/img/megaphone.png'), width: '100%' %>
-                </div>
+               <!-- </div> -->
                 <h6>sponsored Prize </h6>
               </div>
             </div>
