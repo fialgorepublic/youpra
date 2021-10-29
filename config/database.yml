@@ -1,7 +1,7 @@
 default: &default
   adapter: postgresql
-  username: postgres
-  password: 123
+  username: fahad
+  password: 11223344
   pool: 5
   host: localhost
   timeout: 5000
