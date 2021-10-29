@@ -269,7 +269,7 @@ class GamesController < ApplicationController
   end
 
   def create_bank_detail(game, params)
-    game.organizer.create_bank_detail(name: params['bank_name'], branch: params['bank_branch'], account_no: params['bank_account_number'], references: params['bank_reference']) if params['bank_account_number']
+    game.organizer.create_bank_detail(name: params['bank_name'], branch: params['bank_branch'], account_no: params['bank_account_number'], references: params['bank_reference'], account_name: params['bank_account_name'], others: params['bank_others']) if params['bank_account_number']
   end
 
   def set_hame_team_logo(params)
