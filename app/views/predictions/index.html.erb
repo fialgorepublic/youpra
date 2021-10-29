@@ -3,6 +3,9 @@
   <!-- End Header -->
   <div class="predictions-section">
     <div class="container-fluid">
+      <% if @match.match_status.nil? %>
+      <h3>Match not started yet</h3>
+      <% else %>
       <div class="row">
         <div class="col-md-12">
           <div class="advertise-banner">
@@ -147,6 +150,7 @@
           </div>
         </div>
       </div>
+      <% end %>
     </div>
   </div>
 </main>
