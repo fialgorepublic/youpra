@@ -48,10 +48,21 @@ Rails.application.configure do
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   # config.force_ssl = true
+  config.action_mailer.raise_delivery_errors = true
 
   # Use the lowest log level to ensure availability of diagnostic information
   # when problems arise.
   config.log_level = :debug
+  config.action_mailer.default_url_options = { host: 'http://3.135.2.202' }
+  config.action_mailer.smtp_settings = { 
+    address: 'in-v3.mailjet.com',
+    port: 587,
+    user_name: '43a06e35ad2587b47f2d319e5c5b9ace',
+    password: '112806e0ff5c7ef482af6ced3f6053df',
+    authentication: :login,
+    enable_starttls_auto: true
+  }
+
 
   # Prepend all log lines with the following tags.
   config.log_tags = [ :request_id ]
@@ -67,7 +78,7 @@ Rails.application.configure do
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
-  # config.action_mailer.raise_delivery_errors = false
+  # config.action_mailer.raise_delivery_errors = true
 
   # Enable locale fallbacks for I18n (makes lookups for any locale fall back to
   # the I18n.default_locale when a translation cannot be found).

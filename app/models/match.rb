@@ -11,6 +11,10 @@ class Match < ApplicationRecord
   accepts_nested_attributes_for :away_team
   accepts_nested_attributes_for :players
 
+  enum match_status: {
+    match_start: '1',
+    match_end: '2'
+  }
   def set_match_result
     self.create_match_result if self.match_result.blank?
   end

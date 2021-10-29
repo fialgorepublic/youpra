@@ -17,10 +17,10 @@
               <div class="col-lg-2 col-sm-12">
                 <div class="score-time">
                   <div class="score-status">
-                    <label></label>
+                    <label><%= @match.match_start? ? 'Live' : '' %></label>
                   </div>
                   <div class="match-time">
-                    <p> 0<sup></sup></p>
+                    <p> <%= @match.match_time.present? ? @match.match_time : 'N/A' %><sup></sup></p>
                   </div>
                 </div>
               </div>
@@ -40,7 +40,7 @@
                     <h3><%= @match.home_team&.title %></h3>
                   </div>
                   <div class="team-score-winner">
-                    <p>0</p>
+                    <p><%= @match.match_result.home_team ? @match.match_result.home_team : 'N/A' %></p>
                   </div>
                 </div>
               </div>
@@ -48,7 +48,7 @@
               <div class="col-lg-3 col-sm-12">
                 <div class="team-info info-team-mobile-view">
                   <div class="team-score-looser">
-                    <p>0</p>
+                    <p><%= @match.match_result.away_team? ? @match.match_result.away_team : 'N/A' %></p>
                   </div>
                   <div class="team-title">
                     <h3><%= @match.away_team&.title %></h3>

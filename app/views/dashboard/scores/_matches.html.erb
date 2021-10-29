@@ -23,7 +23,7 @@
           <td><%= match.start_time %></td>
           <td><%= match.match_result.present? ? "home: #{match.match_result.home_team } - away: #{match.match_result.away_team }" : '' %></td>
           <td>
-            <%= link_to 'Edit', edit_dashboard_score_path(match), class: 'btn btn-outline-primary' %>
+            <%= link_to 'Edit', edit_dashboard_score_path(match), class: 'btn btn-outline-primary', data: {turbolinks: false} %>
             <%= link_to 'delete', dashboard_score_path(match), method: :delete, class: 'btn btn-outline-danger' %>
           </td>
         </tr>

@@ -2,6 +2,7 @@ class MatchResult < ApplicationRecord
 	belongs_to :match
 	has_many :type_three_details
 	before_save :match_actual_result
+	accepts_nested_attributes_for :match
 
 	enum actual_result: {
 		home: 1,
