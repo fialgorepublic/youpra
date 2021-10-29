@@ -1,5 +1,5 @@
 class GamesController < ApplicationController
-  before_action :set_game, only: %i[ show edit update destroy predict invite_user ]
+  before_action :set_game, only: %i[ show edit update destroy predict invite_user approve_banner]
   before_action :set_preloaded_games_param, only: %i[ create ]
   before_action :session_remove_prize_attr, only: %i[ create ]
 
@@ -39,7 +39,8 @@ class GamesController < ApplicationController
     end
   end
 
-  def create
+    def create
+    code = rand(100009...999999)
     @home_logo = set_hame_team_logo(params)
     @away_logo = set_away_team_logo(params)
     @advertise_banner = set_advertise_banner(params)
@@ -61,25 +62,26 @@ class GamesController < ApplicationController
     if @game.valid?
       if params[:back_button]
         @game.current_step = params[:back_button]
-      # else    # @code = rand(100009...999999)
-    # @organizer.update(password: @code)
+      # else
       elsif @game.current_step == "fourth"
         if @game.all_valid?
-
           @game.matches.first.home_team.logo_cache = home_logo
           @game.matches.first.away_team.logo_cache = away_logo
           # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
           if @game.save!
             if current_user.present?
+              current_user.update(password: code)
               @game.update(organizer: current_user)
+              sign_in(:user, @game.organizer)
             elsif @organizer.present?
+              @organizer.update(password: code)
                 @game.update(organizer: @organizer)
                  sign_in(:user, @organizer)
             else
               @game.update(user_id: @game.organizer.id)
+              @game.organizer.update(password: code)
               sign_in(:user, @game.organizer)
             end
-            # ApplicationMailer.send_organizer_password(@game.organizer).deliver_later
             create_bank_detail(@game, session[:game_params])
           end
         end
@@ -100,6 +102,7 @@ class GamesController < ApplicationController
     else
       session[:game] = session[:game_params] = nil
       @game.next_step
+      ApplicationMailer.send_organizer_password(@game.organizer, code).deliver_later
       redirect_to new_game_path(game_id: @game.id)
     end
   end
@@ -162,9 +165,7 @@ class GamesController < ApplicationController
         # begin
         ActiveRecord::Base.transaction do
           if game.update(pay_now_params)
-            if game.advertise.banner.present?
-              # ApplicationMailer.approve_banner(game).deliver_later
-            end
+            
             total_charge = game.advertise.plan.total_charge
             if total_charge
               response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
@@ -177,6 +178,9 @@ class GamesController < ApplicationController
                   payment.yoco_response_id = response_body[:id]
                   payment.yoco_detail = response_body
                   if payment.save
+                    if game.advertise.banner.present?
+                      ApplicationMailer.approve_banner(game, request.base_url).deliver_later
+                    end
                     return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                   else
                     return json_response(false, "Oops failed to save payment.", payment.errors)
@@ -206,6 +210,12 @@ class GamesController < ApplicationController
       end
     else
       json_response(false, "Please select advertise tab.")
+    end
+  end
+
+  def approve_banner
+    if params[:approved] == true
+      @game.update(approved: true)
     end
   end
 
@@ -243,8 +253,11 @@ class GamesController < ApplicationController
   def set_preloaded_games_param
     if params[:game] && params[:game][:preload_games] == "true" && !params[:back_button]
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
+      # debugger
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
+      params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
+       params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] =  preload_game.away_team_logo
       params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
       params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
       params[:game][:matches_attributes][:"0"][:start_time] = preload_game.match_time

@@ -1,5 +1,6 @@
 class PredictionsController < ApplicationController
   before_action :find_match, only: %i[ index new create bank_details full_game_detail ]
+  before_action :check_predictors, only: %i[ create ]
 
   def index
     if @match.predictions.present? && @match.match_result.present? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
@@ -37,7 +38,9 @@ class PredictionsController < ApplicationController
                   payment.yoco_detail = response_body
                   if payment.save
                     puts "+++++++++++++++++++Done+++++++++++++++++++"
-                    return redirect_to match_predictions_path(@match.id)
+                    ApplicationMailer.leaderboard_link(@match, base_url).deliver_now
+                    flash[:success] = 'please check your email to get leaderboard link'
+                    return redirect_to new_match_prediction_path(@match.id)
                   else
                     return json_response(false, "Oops failed to save payment.", payment.errors)
                   end
@@ -62,11 +65,13 @@ class PredictionsController < ApplicationController
         @prediction.user.update(predictor_id: @match.id)
         if @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner"
           @prediction.update(payment_status: false)
+          flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
           redirect_to bank_details_match_predictions_path(@match.id)
-          # ApplicationMailer.leaderboard_link(@prediction, base_url).deliver_now
+          ApplicationMailer.leaderboard_link(@match, base_url).deliver_now
         else
-          # ApplicationMailer.leaderboard_link(@prediction, base_url).deliver_now
-          redirect_to match_predictions_path(@match.id)
+          ApplicationMailer.leaderboard_link(@match, base_url).deliver_now
+          flash[:success] = 'please check your email to get leaderboard link'
+          redirect_to new_match_prediction_path(@match.id)
         end
       end
     end
@@ -304,5 +309,13 @@ class PredictionsController < ApplicationController
       end
     end
     mod_ranks
+  end
+
+  def check_predictors
+    return if @match.game.advertise.nil?
+    if @match.predictions.count >= @match.game.advertise.plan.no_of_users
+      flash[:alert] = 'sorry your prediction not saved due to plan exceeded'
+      redirect_to new_match_prediction_path(@match.id)
+    end
   end
 end

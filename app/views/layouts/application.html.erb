@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
 </head>
 <body id="home-screen" class="<%= controller_name == 'home' ? 'new-class' : '' %>">
+  <%= toastr_flash %>
 <% if controller_name == 'home' %>
   <%= render partial: 'shared/header' %>
 <% end %>

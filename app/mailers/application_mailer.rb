@@ -1,22 +1,23 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: 'from@example.com'
+  default from: 'fahadishfaq18@gmail.com'
   layout 'mailer'
 
-  def approve_banner(game)
+  def approve_banner(game, base_url)
     @game = game
-    mail(to: 'addapprove@gmail.com', subject: 'Here is banner approve')
+    @base_url = base_url
+    mail(to: 'adprove@youpra.com', subject: 'Here is banner approve')
   end
 
-  def send_organizer_password(organizer)
-    @organizer = organizer
-    @code = rand(100009...999999)
-    @organizer.update(password: @code)
-    mail(to: 'organizer@gmail.com', subject: 'Here is organizer password')
+  def send_organizer_password(organizer, code)
+    @password = code
+    mail(to: organizer.email, subject: 'Here is organizer password')
   end
 
-  def leaderboard_link(prediction, base_url)
-      @url = "#{base_url}/matches/#{prediction.id}/predictions"
-      mail(to: 'leaderboardlink@gmail.com', subject: 'Here is leaderboard link')
+  def leaderboard_link(match, base_url)
+    match_id = match.id
+    @url = "#{base_url}/matches/#{match_id}/predictions"
+    email = match.game.organizer.email
+    mail(to: 'leaderboardlink@gmail.com', subject: 'Here is leaderboard link')
   end
 
 end
