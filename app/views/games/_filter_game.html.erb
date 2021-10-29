@@ -13,7 +13,7 @@
     </div>
     <% preload_games.where(match_date: date).each do |game| %>
       <div class="match-fixes-schdule <%= @game.present? && @game.preload_game_id == game.id ? 'match-fixes-schdule-active' : '' %>" data-preloaded-game-id="<%= game.id %>">
-        <div class="container-fluid">
+        <div class="jumborton">
           <div class="row">
           <div class="col-lg-1 col-md-1 col-12">
                 <!-- <span>Time</span> -->
@@ -39,7 +39,7 @@
                     <%= image_tag game.home_team_logo.url, width: '100%' %>
                   <% else %>
                    <div class="name-holder home-color-holder">
-                      <h5 id="home-team-text"><%= home_team_text(game)  %> </h5>
+<!--                      <h5 id="home-team-text"><%#= home_team_text(game)  %> </h5>-->
                     </div>
                     <%#= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
                   <% end %>

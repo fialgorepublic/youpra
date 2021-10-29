@@ -10,42 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_09_17_124229) do
+ActiveRecord::Schema.define(version: 2021_10_29_123118) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
-
-  create_table "active_storage_attachments", force: :cascade do |t|
-    t.string "name", null: false
-    t.string "record_type", null: false
-    t.bigint "record_id", null: false
-    t.bigint "blob_id", null: false
-    t.datetime "created_at", null: false
-    t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
-    t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
-  end
-
-  create_table "active_storage_blobs", force: :cascade do |t|
-    t.string "key", null: false
-    t.string "filename", null: false
-    t.string "content_type"
-    t.text "metadata"
-    t.bigint "byte_size", null: false
-    t.string "checksum", null: false
-    t.datetime "created_at", null: false
-    t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
-  end
 
   create_table "advertises", force: :cascade do |t|
     t.string "business_name"
     t.string "vat_no"
     t.string "competation_name"
     t.string "website"
+    t.string "banner"
     t.text "further_detail"
     t.integer "game_id"
     t.integer "plan_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "approved", default: false
   end
 
   create_table "bank_details", force: :cascade do |t|
@@ -57,19 +38,40 @@ ActiveRecord::Schema.define(version: 2021_09_17_124229) do
     t.integer "user_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "account_name"
   end
 
   create_table "games", force: :cascade do |t|
-    t.string "title"
     t.string "playing_purpose"
     t.string "player_contribution"
     t.string "amount"
-    t.string "how_to_pay"
+    t.string "pay_option"
+    t.string "sponsor_pay_option"
+    t.string "pay_option_type"
     t.string "other_contribution"
     t.string "prize_split"
     t.string "tie_prize"
     t.string "entry_fee"
+    t.text "collect_from_sponsor"
     t.string "advertise_brand"
+    t.string "sponsor_detail_option"
+    t.boolean "sponsored_game", default: false
+    t.boolean "preload_games"
+    t.integer "preload_game_id"
+    t.integer "user_id"
+    t.integer "organizer_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "sport_id"
+    t.bigint "league_id"
+    t.index ["league_id"], name: "index_games_on_league_id"
+    t.index ["sport_id"], name: "index_games_on_sport_id"
+  end
+
+  create_table "leagues", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "gs_id"
+    t.string "gs_gid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -86,7 +88,7 @@ ActiveRecord::Schema.define(version: 2021_09_17_124229) do
 
   create_table "matches", force: :cascade do |t|
     t.date "start_date"
-    t.time "start_time"
+    t.datetime "start_time"
     t.string "vanue"
     t.boolean "game_start", default: false
     t.string "duration"
@@ -98,6 +100,19 @@ ActiveRecord::Schema.define(version: 2021_09_17_124229) do
     t.integer "game_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "match_status"
+    t.integer "match_time"
+  end
+
+  create_table "payments", force: :cascade do |t|
+    t.string "yoco_request_id"
+    t.string "yoco_response_id"
+    t.text "yoco_detail"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "paymentable_type"
+    t.bigint "paymentable_id"
+    t.index ["paymentable_type", "paymentable_id"], name: "index_payments_on_paymentable_type_and_paymentable_id"
   end
 
   create_table "plans", force: :cascade do |t|
@@ -108,6 +123,16 @@ ActiveRecord::Schema.define(version: 2021_09_17_124229) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "players", force: :cascade do |t|
+    t.string "name"
+    t.string "country"
+    t.string "country_flag"
+    t.bigint "match_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["match_id"], name: "index_players_on_match_id"
+  end
+
   create_table "predictions", force: :cascade do |t|
     t.integer "match_id"
     t.integer "user_id"
@@ -115,26 +140,48 @@ ActiveRecord::Schema.define(version: 2021_09_17_124229) do
     t.integer "away_score"
     t.integer "predicted_result"
     t.integer "ranking"
+    t.float "points"
+    t.boolean "payment_status", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "player_one_id"
+    t.bigint "player_two_id"
+    t.index ["player_one_id"], name: "index_predictions_on_player_one_id"
+    t.index ["player_two_id"], name: "index_predictions_on_player_two_id"
   end
 
   create_table "preload_games", force: :cascade do |t|
     t.string "home_team"
     t.string "away_team"
     t.date "match_date"
-    t.time "match_time"
+    t.datetime "match_time"
     t.string "match_id"
-    t.string "sport"
     t.string "venue"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.bigint "league_id"
+    t.bigint "sport_id"
+    t.string "home_team_logo"
+    t.string "away_team_logo"
+    t.index ["league_id"], name: "index_preload_games_on_league_id"
+    t.index ["sport_id"], name: "index_preload_games_on_sport_id"
+  end
+
+  create_table "prizes", force: :cascade do |t|
+    t.string "tie_type"
+    t.string "tie_note"
+    t.string "split_type"
+    t.string "split_detail"
+    t.integer "game_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
-  create_table "prizes", force: :cascade do |t|
-    t.string "prize_type"
-    t.string "amount"
-    t.integer "game_id"
+  create_table "sports", force: :cascade do |t|
+    t.string "name"
+    t.string "short_name"
+    t.integer "sport_type"
+    t.string "image"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -144,8 +191,17 @@ ActiveRecord::Schema.define(version: 2021_09_17_124229) do
     t.string "name"
     t.string "team_color"
     t.string "team_letters"
+    t.string "logo"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "type_three_details", force: :cascade do |t|
+    t.integer "actual_points_awarded"
+    t.bigint "player_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["player_id"], name: "index_type_three_details_on_player_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -156,12 +212,16 @@ ActiveRecord::Schema.define(version: 2021_09_17_124229) do
     t.string "business_name"
     t.string "competition_name"
     t.integer "game_id"
-    t.integer "organizer_id"
     t.integer "predictor_id"
     t.integer "sponsor_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "encrypted_password", default: "", null: false
+    t.string "reset_password_token"
+    t.datetime "reset_password_sent_at"
+    t.datetime "remember_created_at"
+    t.index ["email"], name: "index_users_on_email"
+    t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
-  add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
 end
