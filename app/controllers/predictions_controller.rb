@@ -2,7 +2,8 @@ class PredictionsController < ApplicationController
   before_action :find_match, only: %i[ index new create bank_details full_game_detail ]
   before_action :check_advertise_plan, only: %i[ create ]
   before_action :check_predictors, only: %i[ create ]
-  def index 
+
+  def index
     if @match.predictions.present? && @match.match_result.present? && @match.match_end? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
       @predictions = @match.predictions.where(payment_status: true).order(:ranking)
       @data = get_predictions_hash(@predictions, @match)
@@ -22,44 +23,51 @@ class PredictionsController < ApplicationController
     @prediction = @match.predictions.new(prediction_params)
     @prediction.predicted(params[:prediction][:home_score].to_i, params[:prediction][:away_score].to_i)
     if yoco_request_token.present?
-      begin
-        if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction"
-          if @match.game&.amount.present?
-            total_charge = @match.game.amount
-            if total_charge
-              response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
-              if response
-                response_code = response.code
-                if response_code == "201"
-                  response_body = JSON.parse(response.body, symbolize_names: true)
-                  payment = @prediction.build_payment
-                  payment.yoco_request_id = yoco_request_token
-                  payment.yoco_response_id = response_body[:id]
-                  payment.yoco_detail = response_body
-                  if payment.save
-                    puts "+++++++++++++++++++Done+++++++++++++++++++"
-                    ApplicationMailer.leaderboard_link(@match, base_url).deliver_later
-                    flash[:success] = 'please check your email to get leaderboard link'
-                    return redirect_to new_match_prediction_path(@match.id)
+      # begin
+      ActiveRecord::Base.transaction do
+        if @prediction.save
+          if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction"
+            if @match.game&.amount.present?
+              total_charge = @match.game.amount
+              if total_charge
+                response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
+                if response
+                  response_code = response.code
+                  if response_code == "201"
+                    response_body = JSON.parse(response.body, symbolize_names: true)
+                    payment = @prediction.build_payment
+                    payment.yoco_request_id = yoco_request_token
+                    payment.yoco_response_id = response_body[:id]
+                    payment.yoco_detail = response_body
+                    if payment.save
+                      puts "+++++++++++++++++++Done+++++++++++++++++++"
+                      ApplicationMailer.leaderboard_link(@match, base_url).deliver_later
+                      flash[:success] = 'please check your email to get leaderboard link'
+                      return redirect_to new_match_prediction_path(@match.id)
+                    else
+                      return json_response(false, "Oops failed to save payment.", payment.errors)
+                    end
                   else
-                    return json_response(false, "Oops failed to save payment.", payment.errors)
+                    return json_response(false, "Oops something went wrong on YOCO.", response.body)
                   end
                 else
-                  return json_response(false, "Oops something went wrong on YOCO.", response.body)
+                  return json_response(false, "Oops something went wrong on YOCO.")
                 end
               else
-                return json_response(false, "Oops something went wrong on YOCO.")
+                return json_response(false, "Invalid charge amount.")
               end
             else
-              return json_response(false, "Invalid charge amount.")
+              return json_response(false, "Oops, invalid charge.")
             end
-          else
-            return json_response(false, "Oops, invalid charge.")
           end
+        else
+          raise ActiveRecord::Rollback
+          # return json_response(false, "Oops, something went wrong.")
         end
-      rescue => e
-        json_response(false, "Oops, control in rescue block.", e)
       end
+      # rescue => e
+      #   json_response(false, "Oops, control in rescue block.", e)
+      # end
     else
       if @prediction.save
         @prediction.user.update(predictor_id: @match.id)
