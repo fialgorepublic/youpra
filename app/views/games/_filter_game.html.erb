@@ -39,7 +39,7 @@
                     <%= image_tag game.home_team_logo.url, width: '100%' %>
                   <% else %>
                    <div class="name-holder home-color-holder">
-<!--                      <h5 id="home-team-text"><%#= home_team_text(game)  %> </h5>-->
+                      <h5 id="home-team-text"><%= home_team_text(game)  %> </h5>
                     </div>
                     <%#= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
                   <% end %>
