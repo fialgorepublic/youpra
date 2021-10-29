@@ -106,6 +106,23 @@ namespace :score_update do
       if sport_type.present?
         puts "debug: match_result updated #{match_result.id}"
         match_result.update(match_update_attributes(sport_type, match))
+        youpra_match = match_result.match
+        if youpra_match.present?
+          y_match_params = {}
+          status = match[:status]
+          if status == "Not Started"
+            y_match_params[:match_status] = nil
+          elsif status == "Finished"
+            y_match_params[:match_status] = '2'
+          else
+            y_match_params[:match_status] = '1'
+            if youpra_match.start_time.present? && youpra_match.start_time <= DateTime.now
+              y_match_params[:match_time] = ((DateTime.now - youpra_match.start_time.to_datetime) * 24 * 60).ceil
+            end
+          end
+          puts "debug: match updated #{youpra_match.id}"
+          youpra_match.update(y_match_params)
+        end
       end
     end
   end
