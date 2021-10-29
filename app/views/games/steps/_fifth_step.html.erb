@@ -76,28 +76,28 @@
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Business Name</label>
                         <% if Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>
-                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Business name", value: @game.sponsor.business_name %>
+                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Business name", value: @game.sponsor.business_name, id: "business-name-input" %>
                         <% else %>
-                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Business name", required: true %>
+                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Business name", required: false, id: "business-name-input" %>
                         <% end %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">VAT No.</label>
-                        <%= ff.text_field :vat_no, class: "form-control custom-form-input-style", placeholder: "12345678", required: true %>
+                        <%= ff.text_field :vat_no, class: "form-control custom-form-input-style", placeholder: "12345678", required: false, id: "vat-no-input" %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Competition Name</label>
-                        <%= ff.text_field :competation_name, class: "form-control custom-form-input-style", placeholder: "Competition name", required: true %>
+                        <%= ff.text_field :competation_name, class: "form-control custom-form-input-style", placeholder: "Competition name", required: false, id: "competition-name-input" %>
                       </div>
                     </div>
                     <div class="form-row">
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Website</label>
-                        <%= ff.text_field :website, class: "form-control custom-form-input-style", placeholder: "https://", required: true %>
+                        <%= ff.text_field :website, class: "form-control custom-form-input-style", placeholder: "https://", required: false, id: "website-input" %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Further Details</label>
-                        <%= ff.text_field :further_detail, class: "form-control custom-form-input-style", placeholder: "Further details", required: true %>
+                        <%= ff.text_field :further_detail, class: "form-control custom-form-input-style", placeholder: "Further details", required: false, id: "further-detail-input" %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Upload Banner</label>
@@ -105,7 +105,7 @@
                           <div class="file upload-btn btn btn-info">
                             <i class="fa fa-upload" aria-hidden="true"></i> Upload
                             <!-- <input type="file" name="file"> -->
-                            <%= ff.file_field :banner, required: true %>
+                            <%= ff.file_field :banner, required: false, id: "banner-input" %>
 
                           </div>
                         </div>
@@ -149,7 +149,7 @@
                       <tr class="checkbox-radio-btn">
                         <td colspan="3">
                           <div class="custom-checkbox">
-                            <%= ff.radio_button :plan_id, type.id, required: true, data: { charge: Payment::Yoco.cents_to_rands(type.total_charge) } %>
+                            <%= ff.radio_button :plan_id, type.id, required: false, data: { charge: Payment::Yoco.cents_to_rands(type.total_charge) }, id: "plan-input" %>
                             <span><%= ff.label type.name %></span>
                           </div>
                         </td>
@@ -289,22 +289,67 @@
       $("#pay-now-btn").on("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
+
+          var business_name_input = $("#business-name-input").val();
+          var vat_no_input = $("#vat-no-input").val();
+          var competition_name_input = $("#competition-name-input").val();
+          var website_input = $("#website-input").val();
+          var further_detail_input = $("#further-detail-input").val();
+          var banner_input = $("#banner-input")[0].files.length;
+          var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
+
+          if (!business_name_input) {
+              toastr.error("Business Name is required.");
+              return false;
+          }
+
+          if (!vat_no_input) {
+              toastr.error("Vat No is required.");
+              return false;
+          }
+
+          if (!competition_name_input) {
+              toastr.error("Competition Name is required.");
+              return false;
+          }
+
+          if (!website_input) {
+              toastr.error("Website Name is required.");
+              return false;
+          }
+
+          if (!further_detail_input) {
+              toastr.error("Further Detail is required.");
+              return false;
+          }
+
+          if (banner_input === 0) {
+              toastr.error("Banner Image is required.");
+              return false;
+          }
+
+          if (!plan_input) {
+              toastr.error("Plan is required.");
+              return false;
+          }
+
+          $("#pay-button").attr("disabled", false);
           <% if @game.present? %>
           const game_id = "<%= @game.id %>";
           const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
           if (total_charge) {
               const inline = yoco_instance(parseFloat(total_charge));
               const payment_form = $("#payment-form");
-              const submitButton = $("#pay-button");
               payment_form.on('submit', function (event) {
                   event.preventDefault();
                   event.stopPropagation();
-                  submitButton.attr("disabled", true);
+                  $("#pay-button").attr("disabled", true);
                   inline.createToken().then(function (result) {
-                      submitButton.attr("disabled", false);
                       if (result.error) {
                           const errorMessage = result.error.message;
                           errorMessage && console.log("error occurred: " + errorMessage);
+                          toastr.error(errorMessage);
+                          $("#pay-button").attr("disabled", false);
                       } else {
                           const token = result;
                           if (token) {
@@ -321,38 +366,51 @@
                                   contentType: false,
                                   success: function (response) {
                                       if (!response) {
-                                          $("#pay-now-btn").click();
-                                          alert("Oops, something went wrong.");
+                                          // $("#pay-now-btn").click();
+                                          toastr.error("Oops, something went wrong.");
                                       } else {
                                           if (response.success === true) {
-                                              // alert(response.message);
                                               if (response.data.redirect_url) {
-                                                  console.log("Payment success.");
+                                                  toastr.success("Payment success.");
                                                   window.location.replace(response.data.redirect_url);
                                               }
                                           } else {
-                                              alert("Oops, something went wrong.");
+                                              if (response.success === false) {
+                                                  var errorMessage = JSON.parse(response.data).errorMessage
+                                                  if (errorMessage) {
+                                                      toastr.error(errorMessage);
+                                                  } else {
+                                                      toastr.error(response.message);
+                                                  }
+                                              }
                                           }
                                       }
+                                      $("#pay-button").attr("disabled", false);
                                   },
                                   error: function (error) {
+                                      toastr.error("Oops, something went wrong.");
+                                      $("#pay-button").attr("disabled", false);
                                   }
                               });
                           } else {
-                              alert("Oops, something went wrong.");
+                              toastr.error("Oops, something went wrong.");
+                              $("#pay-button").attr("disabled", false);
                           }
                       }
-                      $("#pay-now-btn").click();
+                      // $("#pay-now-btn").click();
                   }).catch(function (error) {
-                      submitButton.attr("disabled", false);
+                      toastr.error("Oops, something went wrong.");
+                      $("#pay-button").attr("disabled", false);
                       console.log("error occurred in catch: " + error);
                   });
               });
               show_payment_container();
           } else {
-              console.log("Oop, invalid charge.");
+              $("#pay-button").attr("disabled", false);
+              toastr.error("Oop, invalid charge.");
           }
           <% else %>
+          $("#pay-button").attr("disabled", false);
           console.log("game_id not passed.")
           <% end %>
       })
