@@ -124,7 +124,7 @@
                           <div class="form-group row">
                             <label class="col-sm-4 form-data-title-label">Team Title</label>
                             <div class="col-sm-8">
-                              <%= fff.text_field :title, class: "form-control", placeholder: "Alpha", required: true %>
+                              <%= fff.text_field :title, class: "form-control", placeholder: "Alpha", required: true, value: @game.preload_game.present? ? '' : '' %>
                             </div>
                           </div>
                         </div>
@@ -150,7 +150,7 @@
 
                                   <i class="fa fa-times"></i>
                                 </div>
-                                <%= fff.text_field :team_letters, class: "form-control", id: 'home-team-letter', maxlength: '2', placeholder: "TA", required: true %>
+                                <%= fff.text_field :team_letters, class: "form-control", id: 'home-team-letter', maxlength: '2', placeholder: "TA", required: true, value: @game.preload_game.present? ? '' : '' %>
                               </div>
                               <%= fff.hidden_field :team_color, id: 'home-team-color' %>
                             </div>
@@ -193,7 +193,7 @@
                           <div class="form-group row">
                             <label class="col-sm-4 form-data-title-label">Team Title</label>
                             <div class="col-sm-8">
-                              <%= fff.text_field :title, class: "form-control", placeholder: "Beta", required: true %>
+                              <%= fff.text_field :title, class: "form-control", placeholder: "Beta", required: true, value: @game.preload_game.present? ? '' : '' %>
                             </div>
                           </div>
                         </div>
@@ -219,7 +219,7 @@
 
                                   <i class="fa fa-times"></i>
                                 </div>
-                                <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "TA", required: true %>
+                                <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "TA", required: true, value: @game.preload_game.present? ? '' : '' %>
                                 <!-- <input type="text" class="form-control" placeholder="TA" /> -->
                                 <%= fff.hidden_field :team_color, id: 'away-team-color' %>
                               </div>
@@ -292,7 +292,7 @@
                   <div class="col-md-3">
                     <label class="container-label">Date</label>
                     <div class="date-container input-container">
-                      <%= ff.date_field :start_date, id: 'date', required: true %>
+                      <%= ff.date_field :start_date, id: 'date', required: true, value: @game.preload_game.present? ? '' : '' %>
                       <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
                     </div>
                   </div>

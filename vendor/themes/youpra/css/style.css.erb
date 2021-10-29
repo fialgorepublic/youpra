@@ -250,7 +250,18 @@
             color: #fff !important;
         }
 
+#Choose-plan-table .custom-checkbox{
+    display:block !important;
+}
 
+
+.winner-takesall-background-image{
+    height:200px !important;
+}
+
+.winner-content-div h3{
+    font-size:16px !important;
+}
 
 .new-class .mobile-nav-toggle{
     position: fixed !important;
@@ -381,9 +392,8 @@
         padding: 0px !important;
     }
     .custom-save-notes-column {
-        top: 125% !important;
+        top: 128% !important;
         right:15px !important;
-        z-index: 9999 !important;
     }
     .match-preload-info-section .match-fixes-schdule .teams-name-icon span {
         padding-left: 5px !important;
@@ -589,12 +599,20 @@
     }
     .promote-choose-plan-section #Choose-plan-table td {
         font-size: 10px !important;
+        padding:10px !important;
+        vertical-align: middle !important;
     }
+
+    .custom-choos-plan-table{
+        padding:0px 10px !important;
+    }
+
     .promote-choose-plan-section #Choose-plan-table td .custom-checkbox span {
         padding-left: 0px !important;
     }
     .promote-choose-plan-section .custom-notice-section p {
         font-size: 10px !important;
+        padding:10px;
     }
     .choose-plan-option-category-btn .custom-btn-holder .btn-demo {
         margin: 10px 0px !important;
@@ -1644,6 +1662,11 @@ section {
     color: #0180f5 !important;
 }
 
+
+.players-label-checkbox{
+    line-height:1.9;
+}
+
 .playing-sidebar-section-holder {
     border-radius: 3px;
     /* width: 235px; */
@@ -1733,7 +1756,7 @@ section {
 .playing-tabs-btn {
     border: 1px solid #0180F5;
     background-color: #fff;
-    padding: 25px 5px;
+    padding: 40px 5px;
     margin: 0px auto;
     cursor: pointer;
     text-align: center;
@@ -1838,6 +1861,11 @@ section {
     background-color: #fff;
     font-family: "Poppins", sans-serif;
 }
+
+.players-put-in-section .puts-in-form-section .btn-group .player-put-in-toggle-button:focus{
+    box-shadow:none !important;
+}
+
 
 .players-put-in-section .puts-in-form-section .toggle-text {
     padding: 5px 5px;
@@ -2038,6 +2066,7 @@ section {
     font-size: 14px;
     color: #6B6B6B;
     width: 80%;
+    z-index:999;
     font-family: "Poppins", sans-serif;
 }
 
@@ -2221,7 +2250,7 @@ section {
 .name-holder h5 {
     color: #fff;
     font-size: 16px;
-    line-height: 1.9;
+    line-height: 2;
     margin-bottom: 0px;
     font-family: "Poppins", sans-serif;
 }
@@ -3758,12 +3787,7 @@ section {
     width: 50px;
     margin: 10px auto;
 }
-
-.prediction-team-score img {
-    /*object-fit: cover;*/
-    width: 26%;
-    /*height: 100%;*/
-}
+ 
 /* *************************************/
 
 .score-leaderboard {
@@ -3934,15 +3958,15 @@ section {
     text-align: center;
 }
 
-.leaderboard tbody tr:nth-child(2) {
+/*.leaderboard tbody tr:nth-child(2) {
     background-color: #0180F4;
     color: #fff;
-}
+}*/
 
-.leaderboard tbody tr:nth-child(6) {
+/*.leaderboard tbody tr:nth-child(6) {
     background-color: #0180F4;
     color: #fff;
-}
+}*/
 /* ************************************** */
 
 .view-details-section .detail-section {
@@ -4121,11 +4145,11 @@ z-index: 999999 !important;}
 .checkbox-radio-btn input[type="radio"]{
    appearance: none;
    border: 1px solid #d3d3d3;
-   width: 20px;
-   height: 20px;
+   width: 19px;
+   height: 19px;
    content: none;
    outline: none;
-   line-height: 1;
+   line-height: 0.9;
    /*margin: 0px;*/
    /*box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;*/
 }
@@ -4135,8 +4159,8 @@ z-index: 999999 !important;}
   outline: none;
   padding: 0;
   content: none;
-  line-height: 1;
-  border-color:transparent;
+  line-height: 0.9;
+border:1px solid transparent;
 }
 
 .checkbox-radio-btn input[type="radio"]:checked::before{
@@ -4144,12 +4168,11 @@ z-index: 999999 !important;}
   color: #0180f5 !important;
   /*content: "\00A0\2713\00A0" !important;*/
   content:"\f14a" !important;
-  border: 1px solid #d3d3d3;
+  <%# border: 1px solid transparent; %>
   font-weight: bolder;
-  font-size: 22px;
+  font-size: 21px;
   font-family: "Font Awesome 5 Pro";
-  line-height: 1;
-  border-color:transparent;
+  line-height: 0.95;
 }
 
  
@@ -4314,3 +4337,29 @@ color: #0180f5;
 .btn-youpra-primary:hover{
     color:  #fff !important;
 }
+
+/***************************************/
+
+.create-game-team-logo-upload{
+    height:35px;
+    width:35px;
+}
+
+.custom-create-game-dropdown .form-control:focus{
+    box-shadow:none !important;
+}
+
+.form-control:focus{
+box-shadow:none !important;
+}
+
+#Choose-plan-table thead {
+    position: sticky;
+    background-color: #e9e9e9;
+    top:0;
+}
+
+
+ #Choose-plan-table .custom-checkbox{
+     display:flex;
+ }

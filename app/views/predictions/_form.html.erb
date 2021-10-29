@@ -62,7 +62,9 @@
                   </div>
                   <div class="prediction-team-score">
                     <% if @match.away_team.logo.present? %>
+                      <div class="player-team-img">
                       <%= image_tag @match.away_team&.logo&.url&.present? ? @match.away_team.logo.url : "" %>
+                      </div>
                     <% else %>
                       <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color %>">
                         <h5 id="home-team-text"><%= @match.away_team.team_letters %> </h5>
