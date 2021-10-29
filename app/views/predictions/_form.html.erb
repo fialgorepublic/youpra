@@ -3,7 +3,7 @@
     <div class="row">
       <div class="col-md-12">
         <!-- <div class="advertise-banner"> -->
-          <%#= image_tag @match.game.advertise&.banner.present? ? @match.game.advertise.banner.url : asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
+        <%#= image_tag @match.game.advertise&.banner.present? ? @match.game.advertise.banner.url : asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
         <!-- </div> -->
         <div class="prediction-heading">
           <h3>You've been invited to a score prediction competition,organized by
@@ -279,15 +279,15 @@
           // console.log("player_two_input", player_two_input);
 
           if (!player_one_input) {
-              alert("Please select player one");
+              toastr.error("Please select player one");
               return false;
           }
           if (!player_two_input) {
-              alert("Please select player two");
+              toastr.error("Please select player two");
               return false;
           }
           if (player_one_input === player_two_input) {
-              alert("Please select different players");
+              toastr.error("Please select different players");
               return false;
           }
 
@@ -296,26 +296,26 @@
           const home_score_input = $("#home-score-input").val();
           const away_score_input = $("#away-score-input").val();
           if (!home_score_input) {
-              alert("Please fill home team score input");
+              toastr.error("Please fill home team score input");
               return false;
           }
           if (!away_score_input) {
-              alert("Please fill away team score input");
+              toastr.error("Please fill away team score input");
               return false;
           }
           <% else %>
-          alert("Oops, something went wrong.");
+          toastr.error("Oops, something went wrong.");
           return false;
           <% end %>
 
           const user_name_input = $("#user-name-input").val();
           const user_email_input = $("#user-email-input").val();
           if (!user_name_input) {
-              alert("Please fill user name input");
+              toastr.error("Please fill user name input");
               return false;
           }
           if (!user_email_input) {
-              alert("Please fill user email input");
+              toastr.error("Please fill user email input");
               return false;
           }
           // console.log("home_score_input", home_score_input);
@@ -323,6 +323,8 @@
           // console.log("user_name_input", user_name_input);
           // console.log("user_email_input", user_email_input);
 
+          $("#yoco-paynow-btn").attr("disabled", false);
+          $(".final-step-submit-btn").attr("disabled", false);
           <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction" %>
           event.preventDefault();
           event.stopPropagation();
@@ -344,7 +346,7 @@
                           errorMessage && console.log("error occurred: " + errorMessage);
                           $("#yoco-paynow-btn").attr("disabled", false);
                           $(".final-step-submit-btn").attr("disabled", false);
-                          alert(errorMessage);
+                          toastr.error(errorMessage);
                       } else {
                           const token = result;
                           if (token) {
@@ -359,50 +361,48 @@
                                   contentType: false,
                                   success: function (response) {
                                       if (response.success === true) {
-                                          // alert(response.message);
+                                          toastr.success(response.message);
                                       } else {
                                           if (response.success === false) {
                                               var errorMessage = JSON.parse(response.data).errorMessage
                                               if (errorMessage) {
-                                                  alert(errorMessage);
+                                                  toastr.error(errorMessage);
                                               } else {
-                                                  alert(response.message);
+                                                  toastr.error(response.message);
                                               }
                                           }
-                                          $("#yoco-paynow-btn").attr("disabled", false);
-                                          $(".final-step-submit-btn").attr("disabled", false);
                                       }
+                                      $("#yoco-paynow-btn").attr("disabled", false);
+                                      $(".final-step-submit-btn").attr("disabled", false);
                                   },
                                   error: function (error) {
                                       $("#yoco-paynow-btn").attr("disabled", false);
                                       $(".final-step-submit-btn").attr("disabled", false);
-                                      alert("Oops, something went wrong.");
-                                      console.log(error);
+                                      toastr.error("Oops, something went wrong.");
                                   }
                               });
                           } else {
                               $("#yoco-paynow-btn").attr("disabled", false);
                               $(".final-step-submit-btn").attr("disabled", false);
-                              alert("Oops, something went wrong.");
-                              console.log("Oops, something went wrong.");
+                              toastr.error("Oops, something went wrong.");
                           }
                       }
                   }).catch(function (error) {
                       $("#yoco-paynow-btn").attr("disabled", false);
                       $(".final-step-submit-btn").attr("disabled", false);
-                      alert("Oops, something went wrong.");
+                      toastr.error("Oops, something went wrong.");
                       console.log("error occurred in catch: " + error);
                   });
               });
           } else {
-              console.log("Oop, invalid charge.");
               $("#yoco-paynow-btn").attr("disabled", false);
               $(".final-step-submit-btn").attr("disabled", false);
+              toastr.error("Oop, invalid charge.");
           }
           <% else %>
-          console.log("Oops, invalid amount in db.");
           $("#yoco-paynow-btn").attr("disabled", false);
           $(".final-step-submit-btn").attr("disabled", false);
+          toastr.error("Oops, invalid amount in db.");
           <% end %>
           <% end %>
       })
