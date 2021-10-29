@@ -12,11 +12,12 @@ class ApplicationMailer < ActionMailer::Base
     mail(to: organizer.email, from: 'organiser@youpra.com', subject: 'Here is organizer password')
   end
 
-  def leaderboard_link(match, base_url)
+  def leaderboard_link(match, prediction, base_url)
     match_id = match.id
     @url = "#{base_url}/matches/#{match_id}/predictions"
-    email = match.game.organizer.email
-    mail(from: 'adprove@youpra.com', to: email, subject: 'Here is leaderboard link')
+    
+    predictor_email = prediction.user.email
+    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Here is leaderboard link')
   end
 
 end
