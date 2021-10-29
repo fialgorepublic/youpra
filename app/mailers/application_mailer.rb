@@ -16,7 +16,7 @@ class ApplicationMailer < ActionMailer::Base
     match_id = match.id
     @url = "#{base_url}/matches/#{match_id}/predictions"
     email = match.game.organizer.email
-    mail(from: 'adprove@youpra.com', to: 'fahadishfaq18@gmail.com', subject: 'Here is leaderboard link')
+    mail(from: 'adprove@youpra.com', to: email, subject: 'Here is leaderboard link')
   end
 
 end

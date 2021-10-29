@@ -38,7 +38,10 @@
                   <% if game.home_team_logo? %>
                     <%= image_tag game.home_team_logo.url, width: '100%' %>
                   <% else %>
-                    <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
+                   <div class="name-holder home-color-holder">
+                      <h5 id="home-team-text"><%= home_team_text(game)  %> </h5>
+                    </div>
+                    <%#= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
                   <% end %>
                   <span><%= game.home_team %></span>
                 </div>
@@ -49,7 +52,10 @@
                   <% if game.away_team_logo? %>
                     <%= image_tag game.away_team_logo.url, width: '100%' %>
                   <% else %>
-                    <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
+                    <%#= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
+                    <div class="name-holder home-color-holder">
+                      <h5 id="home-team-text"><%= game.away_team.first(2)%> </h5>
+                    </div>
                 <% end %>
                   <span><%= game.away_team %></span>
                 </div>
