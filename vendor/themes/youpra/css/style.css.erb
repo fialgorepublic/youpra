@@ -281,7 +281,7 @@
     }
     .playing-tabs-btn h6 {
         /* padding: 4px 0px 0px 0px !important; */
-        font-size: 10px !important;
+        font-size: 9px !important;
     }
     .fun-content-holder {
         padding: 30px 0px 30px 0px !important;
@@ -394,6 +394,8 @@
     .custom-save-notes-column {
         top: 128% !important;
         right:15px !important;
+       width:120px;
+       z-index: 9999;
     }
     .match-preload-info-section .match-fixes-schdule .teams-name-icon span {
         padding-left: 5px !important;
@@ -2174,6 +2176,7 @@ section {
 
 .match-preload-info-section .match-fixes-schdule .teams-name-icon {
     display: flex;
+   align-items: center;
 }
 
 .match-preload-info-section .match-fixes-schdule .teams-name-icon img {
@@ -4363,3 +4366,29 @@ box-shadow:none !important;
  #Choose-plan-table .custom-checkbox{
      display:flex;
  }
+
+ .teams-name-icon .name-holder{
+     width:25px;
+     height:25px;
+     margin:0px;
+     background-color:#0180f5;
+ }
+
+ .teams-name-icon .name-holder h5{
+     font-size: 12px;
+    line-height: 0.5;
+ }
+
+ .match-fixes-schdule .row{
+        align-items: center;
+        padding:0px 20px;
+ }
+
+
+ .match-fixes-schdule-active  .teams-name-icon .name-holder{
+     background-color:#fff;
+ }
+
+ .match-fixes-schdule-active  .teams-name-icon .name-holder h5{
+     color:#0180f5;
+  }
