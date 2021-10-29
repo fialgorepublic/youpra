@@ -66,7 +66,11 @@ module ApplicationHelper
 
   def get_local_time(obj)
     begin
-      obj.localtime&.strftime('%H:%M') if obj.present?
+      if ENV["PRELOAD_GAME_LISTING_TIME_ZONE"].present?
+        obj.in_time_zone(ENV["PRELOAD_GAME_LISTING_TIME_ZONE"])&.strftime('%H:%M') if obj.present?
+      else
+        obj.strftime('%H:%M') if obj.present?
+      end
     rescue
       return nil
     end
