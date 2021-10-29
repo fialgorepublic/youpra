@@ -37,6 +37,15 @@ module ApplicationHelper
     end
   end
 
+  def home_team_text(game)
+    split_text = game.home_team.split(' ')
+    if split_text.count == 2
+      split_text.first.first + split_text.second.first
+    else
+      split_text.first.first(2).upcase
+    end
+  end
+
   def generate_qr_code(game)
     @qrcode = RQRCode::QRCode.new(game)
     @svg = @qrcode.as_svg(
