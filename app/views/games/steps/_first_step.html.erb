@@ -5,12 +5,12 @@
         <div class="row tab-row">
           <div class="col-lg-4 col-md-4 col">
             <div class="custom-which-game-btn-container <%= @game.preload_games.nil? || @game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-select-preaload" data-toggle="tab" href="#game-preload-box" role="tab">
-              <a class="btn-option-categore"> SELECT PRELOADED</a>
+              <a class="btn-option-categore"> SELECT A PRE-LOADED GAME</a>
             </div>
           </div>
           <div class="col-lg-4 col-md-4 col">
             <div class="custom-which-game-btn-container <%= !@game.preload_games.nil? && !@game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-create-game" data-toggle="tab" href="#create-own-game-box" role="tab">
-              <a class="btn-option-categore"> CREATE OWN GAME</a>
+              <a class="btn-option-categore"> CREATE YOUR OWN GAME</a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2 col custom-save-notes-column">
@@ -156,7 +156,7 @@
                             </div>
                             <div class="col-sm-2">
                               <div class="name-holder home-color-holder">
-                                <h5 id="home-team-text">TA </h5>
+                                <h5 id="home-team-text-new">TA </h5>
                               </div>
                             </div>
                           </div>
@@ -451,17 +451,19 @@
 
       $("#away-team-letter").on('change keyup paste', function () {
           if (this.value == '') {
-              $('#away-tea-text').text('TA')
+              $('#away-team-text').text('TA')
           } else {
               $('#away-team-text').text(this.value);
           }
       })
 
       $("#home-team-letter").on('change keyup paste', function () {
+          console.log("here")
           if (this.value == '') {
-              $('#home-tea-text').text('TA')
+              $('#home-team-text-new').text('TA')
           } else {
-              $('#home-team-text').text(this.value);
+            console.log(this.value);
+              $('#home-team-text-new').text(this.value);
           }
       })
 
