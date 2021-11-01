@@ -1,4 +1,4 @@
-<div class="col-md-10">
+<div class="col-lg-10 col-md-12">
   <div class="category-item-content-holder">
     <div class="button-holder-div">
       <div class="container-fluid">
@@ -138,7 +138,7 @@
                                 <i class="fa fa-upload" aria-hidden="true"></i> Upload
                                 <%= fff.file_field :logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo' %>
                               </div>
-                              <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/eng.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                              <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
                               <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
                             </div>
                           </div>
@@ -207,7 +207,7 @@
                                 <i class="fa fa-upload" aria-hidden="true"></i> Upload
                                 <%= fff.file_field :logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo' %>
                               </div>
-                              <a href="#" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                              <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
                               <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
                             </div>
                           </div>
@@ -358,7 +358,7 @@
               $(`#game_${team}_logo`).val('')
               var output = document.getElementById(`${team}LogoPreview`);
               if (team == 'home') {
-                  output.src = "<%= asset_path("themes/youpra/img/eng.png") %>"
+                  output.src = "<%= asset_path("themes/youpra/img/dummy-img.png") %>"
               } else {
                   output.src = "<%= asset_path("themes/youpra/img/dummy-img.png") %>"
               }
