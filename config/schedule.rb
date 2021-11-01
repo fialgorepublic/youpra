@@ -12,7 +12,7 @@ every :day, at: '12:20am' do
   rake "preloaded_games", :output => { :error => 'log/cron/preload_game_error.log', :standard => 'log/cron/preload_game_access.log' }
 end
 
-every '*/10 * * * *' do
+every '*/1 * * * *' do
   set :environment, 'production'
   rake "score_update:all", :output => { :error => 'log/cron/preload_game_score_update_error.log', :standard => 'log/cron/preload_game_score_update_access.log' }
 end

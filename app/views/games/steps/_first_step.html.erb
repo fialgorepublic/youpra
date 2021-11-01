@@ -48,7 +48,9 @@
                         LEAGUES</a>
                       <div class="dropdown-menu">
                         <% @leagues.each do |league| %>
-                          <%= link_to league&.name, filter_game_games_path(q: league.id, t: :league), class: 'dropdown-item preload-game-dropdown-item', remote: true %>
+                          <% if league&.name.present? %>
+                            <%= link_to league&.name, filter_game_games_path(q: league.id, t: :league), class: 'dropdown-item preload-game-dropdown-item', remote: true %>
+                          <% end %>
                         <% end %>
                       </div>
                     </li>
@@ -67,10 +69,10 @@
         </div>
         <div class="row justify-content-center">
           <div class="col-lg-4 text-center mt-4">
-         <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn #{@game.preload_games.nil? ? '' : 'save-and-next-active'}", id: "save-and-next-step-one" %>
+            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn #{@game.preload_games.nil? ? '' : 'save-and-next-active'}", id: "save-and-next-step-one" %>
+          </div>
+        </div>
       </div>
-      </div>
-    </div>
       <!-------------create Own Game Section------------>
       <div id="create-own-game-box" class="create-new-game-box xyz" style="<%= !@game.preload_games.nil? && !@game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
         <div class="custom-create-game-dropdown">
@@ -78,12 +80,12 @@
             <div class="row">
               <div class="col-md-5 col-8">
                 <div class="form-row">
-                <%= form.fields_for :league do |ff| %>
-                  <label class="col-md-4 custom-create-game-dropdown-label">Tournament</label>
-                  <div class="form-group col-md-8">
-                    <%= ff.text_field :name, class: "form-control", placeholder: "Tournament Name" %>
-                  </div>
-                <% end %> 
+                  <%= form.fields_for :league do |ff| %>
+                    <label class="col-md-4 custom-create-game-dropdown-label">Tournament</label>
+                    <div class="form-group col-md-8">
+                      <%= ff.text_field :name, class: "form-control", placeholder: "Tournament Name" %>
+                    </div>
+                  <% end %>
                 </div>
               </div>
               <div class="col-md-5">
@@ -96,16 +98,16 @@
                   </div>
                 </div>
               </div>
-<!--               <div class="col-md-2">
-                <input type="file" class="file upload-btn btn btn-info">
+              <!--               <div class="col-md-2">
+                              <input type="file" class="file upload-btn btn btn-info">
 
-                <div class="file upload-btn btn btn-info">
-                  <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                  <input type="file">
-                </div>
+                              <div class="file upload-btn btn btn-info">
+                                <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                                <input type="file">
+                              </div>
 
 
-              </div> -->
+                            </div> -->
             </div>
           </div>
         </div>
@@ -181,7 +183,7 @@
                     </div>
                   <% end %>
                 </div>
-                  <%# unless @game.matches.first.home_team.present? %>
+                <%# unless @game.matches.first.home_team.present? %>
                 <div class="col-lg-6 col-md-12 padding-left">
                   <div class="headding-div">
                     <h4>AWAY TEAM</h4>
@@ -324,10 +326,10 @@
             </div>
           </div>
           <div class="row justify-content-center">
-          <div class="col-md-4 text-center">
-          <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
-        </div>
-        </div>
+            <div class="col-md-4 text-center">
+              <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
+            </div>
+          </div>
         <% end %>
       </div>
     </div>
@@ -385,8 +387,8 @@
       };
 
       function show_team_container() {
-        $('#type-one :input').attr('required', true)
-        $('#away-team-logo, #home-team-logo').attr('required', false)
+          $('#type-one :input').attr('required', true)
+          $('#away-team-logo, #home-team-logo').attr('required', false)
           $("#game-player-container").hide();
           $("#game-team-container").show();
       }
@@ -490,12 +492,12 @@
       $("#create-own-game-sport-select-input").on("change", function () {
           const selected_sport = $("option:selected", this).data("sport-type");
           if (selected_sport && selected_sport === 3) {
-            $('#player-table :input').attr('disabled', false)
-            show_player_container();
+              $('#player-table :input').attr('disabled', false)
+              show_player_container();
           } else {
-            // $("#game-team-container input:required").attr("required", true)
-            $('#player-table :input').attr('disabled', true)
-            show_team_container();
+              // $("#game-team-container input:required").attr("required", true)
+              $('#player-table :input').attr('disabled', true)
+              show_team_container();
           }
       });
 
@@ -522,7 +524,7 @@
           $('.hideshowdiv').hide();
           // $('.xyz').hide();
           // $('#game-preload-box').show();
-           $('#player-table :input').attr('disabled', true)
+          $('#player-table :input').attr('disabled', true)
           $('#create-own-game-box :input').removeAttr('required')
           // $('#btn-select-preaload').addClass('active-which-games-tabs');
           // $('#btn-create-game').removeClass('active-which-games-tabs');
