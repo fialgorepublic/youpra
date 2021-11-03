@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  
+
   devise_for :users, controllers: {
     sessions: 'users/sessions'
   }
@@ -12,7 +12,7 @@ Rails.application.routes.draw do
       post :pay_now
       get :check_email
     end
-    member do 
+    member do
       get :approve_banner
       get :invite_user
     end
@@ -21,10 +21,10 @@ Rails.application.routes.draw do
 
   resources :matches, only: [] do
     resources :predictions do
-      collection do 
-     get :bank_details
-     get :full_game_detail
-   end
+      collection do
+        get :bank_details
+        get :full_game_detail
+      end
     end
   end
 

@@ -14,6 +14,10 @@ class PredictionsController < ApplicationController
   end
 
   def new
+    unless @match.match_status.nil?
+      flash[:info] = 'The game has started. You can not predict anymore.'
+      redirect_to match_predictions_path
+    end
     @prediction = @match.predictions.new
     @prediction.build_user
   end
