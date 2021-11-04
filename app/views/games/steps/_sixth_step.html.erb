@@ -5,13 +5,13 @@
         <div class="row justify-content-center">
           <div class="col-lg-8">
             <% game = find_game @game.id %>
-            <% get_qr_code = generate_qr_code(request.base_url + new_match_prediction_path(game.matches.first.id))%>
+            <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.id))%>
             <div class="qr-code-image">
               <%= get_qr_code.html_safe %>
             </div>
             <div class="shere-with-friends-text-holder mt-5">
               <h2>Share With Your Friend To Play</h2>
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla at lorem maximus ligula semper consectetur. Vivamus ut nibh ultricies,</p>
+              <p>You can ask your friend to either scan the QR code or you can share the game via Email, Whatsapp or Facebook.              </p>
             </div>
             <div class="shere-with-friends-inputs-holder">
               <label class="label-shere">Share URL</label>

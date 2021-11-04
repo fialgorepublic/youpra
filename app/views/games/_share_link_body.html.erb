@@ -48,7 +48,7 @@
       <div class="modal-content">
         <div class="modal-header text-center">
           <h4 class="modal-title w-100 font-weight-bold">Share Link</h4>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <button type="button" class="close" aria-label="Close" id='email-modal-hide'>
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
@@ -68,3 +68,9 @@
       </div>
   </div>
 </div>
+
+<script>
+  $('#email-modal-hide').click(function(){
+    $('#email-modal').modal('hide');
+  })
+</script>
