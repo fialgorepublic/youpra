@@ -29,18 +29,14 @@ namespace :score_update do
 
   def sport_path_wrapper(sport)
     case sport
-    when "basket"
-      return "bsktbl/home"
+    when "soccernew"
+      return "soccernew/live"
     when "cricket"
       return "cricket/livescore"
-    when "darts"
-      return "#{sport}/home"
-    when "hockey"
-      return "hockey/home"
+    when "golf"
+      return "#{sport}/live"
     when "rugbyleague"
-      return "rugby/home"
-    when "football"
-      return "football/home"
+      return "rugbyleague/home"
     else
       return "#{sport}/home"
     end
