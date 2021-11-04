@@ -47,7 +47,11 @@ namespace :score_update do
     case type
     when 1, 2
       match_hash[:home_team] = data.dig(:localteam, :totalscore).to_i if data.dig(:localteam, :totalscore).present?
-      match_hash[:away_team] = data.dig(:visitorteam, :totalscore).to_i if data.dig(:localteam, :totalscore).present?
+      if data.dig(:visitorteam, :totalscore).present?
+      match_hash[:away_team] = data.dig(:visitorteam, :totalscore).to_i
+      else
+        match_hash[:away_team] = data.dig(:awayteam, :totalscore).to_i
+      end
       if type == 2
         if data.dig(:matchinfo, :info).is_a? Array
           toss = data.dig(:matchinfo, :info).select { |info| info[:name] == "Toss" }.first
@@ -103,6 +107,11 @@ namespace :score_update do
         puts "debug: match_result updated #{match_result.id}"
         match_result.update(match_update_attributes(sport_type, match))
         youpra_match = match_result.match
+        if youpra_match.predictions.any?
+          @predictions = youpra_match.predictions.where(payment_status: true).order(:ranking)
+          @data = Ranking.get_predictions_hash(@predictions, youpra_match)
+          @calculate = Ranking.calculate_prediction(youpra_match.game.sport.sport_type, @data)
+        end
         if youpra_match.present?
           y_match_params = {}
           status = match[:status]

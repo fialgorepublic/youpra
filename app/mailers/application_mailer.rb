@@ -1,5 +1,6 @@
 class ApplicationMailer < ActionMailer::Base
   layout 'mailer'
+  helper ApplicationHelper
 
   def approve_banner(game, base_url)
     @game = game
@@ -12,12 +13,21 @@ class ApplicationMailer < ActionMailer::Base
     mail(to: organizer.email, from: 'organiser@youpra.com', subject: 'Here is organizer password')
   end
 
-  def leaderboard_link(match, prediction, base_url)
+  def leaderboard_link(match, user_email, base_url)
     match_id = match.id
+    @match = match
     @url = "#{base_url}/matches/#{match_id}/predictions"
     
-    predictor_email = prediction.user.email
-    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Here is leaderboard link')
+    email = user_email
+    mail(from: 'prediction@youpra.com', to: email, subject: 'Here is leaderboard link')
+  end
+
+  def invite_link(match, user_email, base_url)
+    match_id = match.id
+    @match = match
+    @url = "#{base_url}/matches/#{match_id}/predictions"
+    email = user_email
+    mail(from: @match.game.organizer.email, to: email, subject: 'You have received invitation link')
   end
 
   def user_prediction(match, prediction, base_url)

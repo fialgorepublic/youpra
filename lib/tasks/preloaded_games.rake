@@ -38,7 +38,7 @@ task preloaded_games: :environment do
         end
       elsif get_game["scores"]["category"]&.any?
         get_game["scores"]["category"].each do |category|
-          league = League.find_or_create_by(name: category["name"], gs_id: category["id"], gs_gid: category["gid"])
+          league = League.find_or_create_by(name: category["name"], gs_id: category["id"], gs_gid: category["gid"], sport_id: game['id'])
           if sport == "basketball" || sport == "hockey" || sport == "handball" || sport == "volleyball" || sport == "baseball" || sport == "football" || sport == "rugby" || sport == 'rugbyleague' || sport == "esports" || sport == "futsal" || sport == "mma" || sport == "tennis" || sport == 'soccer'
             category && category["matches"] && category["matches"]["match"].each_with_index do |match, index|
               unless match.is_a? Array
@@ -106,6 +106,12 @@ def local_file_path(sport)
     return "#{root_path}/cricket-teams/"
   when "rugbyleague", "rugby"
     return "#{root_path}/rygbi/"
+  when 'baseball'
+    return "#{root_path}/baseball/"
+  when 'basketball'
+    return "#{root_path}/basketball/"
+  when 'golf'
+    return "#{root_path}/golf/"
   else
     return nil
   end

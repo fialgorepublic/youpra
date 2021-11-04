@@ -13,7 +13,7 @@ Rails.application.configure do
   # Full error reports are disabled and caching is turned on.
   config.consider_all_requests_local       = false
   config.action_controller.perform_caching = true
-
+  config.action_mailer.asset_host = 'https://youpra.com/'
   # Ensures that a master key has been made available in either ENV["RAILS_MASTER_KEY"]
   # or in config/master.key. This key is used to decrypt credentials (and other encrypted files).
   # config.require_master_key = true
@@ -53,7 +53,7 @@ Rails.application.configure do
   # Use the lowest log level to ensure availability of diagnostic information
   # when problems arise.
   config.log_level = :debug
-  config.action_mailer.default_url_options = { host: 'http://3.135.2.202' }
+  config.action_mailer.default_url_options = { host: 'https://youpra.com/' }
   config.action_mailer.smtp_settings = { 
     address: 'in-v3.mailjet.com',
     port: 587,

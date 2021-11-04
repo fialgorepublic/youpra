@@ -31,7 +31,7 @@ class GamesController < ApplicationController
       @game.build_league unless @game.league.present?
       @game.current_step = session[:game]
       @dates = PreloadGame.comming_matches_dates
-      @preload_games = PreloadGame.where(match_date: @dates)
+      @preload_games = PreloadGame.where(match_date: @dates).where('match_time > ?', DateTime.now).order(:match_time)
       @sports = Sport.where.not(short_name: nil)
       @all_sports = Sport.all
       @leagues = League.all
@@ -108,6 +108,12 @@ class GamesController < ApplicationController
   end
 
   def update
+    if params[:email].present?
+      match = @game.matches.first
+      ApplicationMailer.invite_link(match, params[:email], request.base_url).deliver_later
+      flash[:success] = 'Invitation link sent successfully'
+      return redirect_to invite_user_game_path(@game.id)
+    end
     respond_to do |format|
       if @game.update(game_params)
         format.html { redirect_to invite_user_game_path(@game.id) }
@@ -132,6 +138,9 @@ class GamesController < ApplicationController
 
   def filter_game
     @dates = PreloadGame.comming_matches_dates
+    sport = Sport.find(params[:q]) rescue ''
+    @leagues = sport.leagues if sport.present?
+    
     case filter_params[:t]
     when "sport"
       @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q])
@@ -215,8 +224,10 @@ class GamesController < ApplicationController
   end
 
   def approve_banner
-    if params[:approved] == true
-      @game.update(approved: true)
+    if params[:approved] == 'true'
+      if @game.advertise.update(approved: true)
+        redirect_to root_path
+      end
     end
   end
 
@@ -254,7 +265,6 @@ class GamesController < ApplicationController
   def set_preloaded_games_param
     if params[:game] && params[:game][:preload_games] == "true" && !params[:back_button]
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
-      # debugger
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo

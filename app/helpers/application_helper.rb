@@ -21,6 +21,11 @@ module ApplicationHelper
     return as = "desktop"
   end
 
+  def find_organizer(match)
+    match = Match.find(match.to_i)
+    organizer = match.game.organizer.name
+  end
+
   def game_steps(step)
     if step == 'first'
       1

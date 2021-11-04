@@ -4,10 +4,11 @@
       <div class="share-imges-icon d-flex justify-content-center">
         <div class="icon-holder">
           <% device = check_device %>
+          
           <% if device == "desktop" %>
-            <a href="https://web.whatsapp.com/send?text=<img src='https://chart.googleapis.com/chart?chs=150x150&amp;cht=qr&amp;chl=<%= request.base_url + new_match_prediction_path(match) %>&amp;choe=UTF-8'>" target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
+            <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(match) %>%0aOrganizer Name: <%= find_organizer(match)%>" target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
             <% else %>
-            <a href="https://api.whatsapp.com/send?text=<%= request.base_url + new_match_prediction_path(match) %>" target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
+            <a href="https://api.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(match) %>%0aOrganizer Name: <%= find_organizer(match)%>" target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
           <% end %>
         </div>
         <div class="icon-holder">
@@ -15,8 +16,9 @@
             <%= image_tag asset_path('themes/youpra/img/facebook.png'), width: "100%" %>
           </a>
         </div>
+        
         <div class="icon-holder">
-          <%= mail_to "", subject: 'Here is prediction Link', body: "<img src='https://chart.googleapis.com/chart?chs=150x150&amp;cht=qr&amp;chl=#{request.base_url + new_match_prediction_path(match)}&amp;choe=UTF-8'>" , target: '_blank' do %>
+          <%= link_to 'javascript:void(0)', data: {toggle: 'modal', target: '#email-modal'} do %>
             <img src="<%= asset_path('themes/youpra/img/email.png') %>" width="100%">
           <% end %>
         </div>
@@ -37,3 +39,38 @@
     </div>
   </div>
 </div>
+
+
+
+<div class="modal fade" id="email-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+  aria-hidden="true">
+  <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header text-center">
+          <h4 class="modal-title w-100 font-weight-bold">Share Link</h4>
+          <button type="button" class="close" aria-label="Close" id='email-modal-hide'>
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body mx-3">
+          <div class="md-form mb-4">
+          <label data-error="wrong" data-success="right" for="form2">Enter Email address to send</label>
+            <%= text_field_tag :email, '', class: 'form-control validate', required: true %>
+          </div>
+
+        </div>
+        <div class="modal-footer d-flex justify-content-center">
+       
+        <%= button_tag type: 'Send', class: "btn btn-primary" do %>
+          Send<i class="fas fa-paper-plane-o ml-1">
+      <% end %>
+        </div>
+      </div>
+  </div>
+</div>
+
+<script>
+  $('#email-modal-hide').click(function(){
+    $('#email-modal').modal('hide');
+  })
+</script>

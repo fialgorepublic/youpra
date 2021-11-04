@@ -64,8 +64,8 @@
                     </li>
                     <li class="dropdown custom-search-dropdown league-dropdown">
                       <a class=" dropdown-toggle dropdown-headding" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        LEAGUES / TOURN</a>
-                      <div class="dropdown-menu">
+                        LEAGUES</a>
+                      <div class="dropdown-menu" id='league-dropdown'>
                         <% @leagues.each do |league| %>
                           <% if league&.name.present? %>
                             <%= link_to league&.name, filter_game_games_path(q: league.id, t: :league), class: 'dropdown-item preload-game-dropdown-item', remote: true %>

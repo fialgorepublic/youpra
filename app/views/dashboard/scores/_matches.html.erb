@@ -18,7 +18,7 @@
         <tr>
           <td><%= index + 1%></td>
           <td><%= match.home_team.title %></td>
-          <td><%= match.home_team.title %></td>
+          <td><%= match.away_team.title %></td>
           <td><%= match.start_date %></td>
           <td><%= match.start_time %></td>
           <td><%= match.match_result.present? ? "home: #{match.match_result.home_team } - away: #{match.match_result.away_team }" : '' %></td>

@@ -2,7 +2,7 @@ class Match < ApplicationRecord
   belongs_to :home_team, foreign_key: 'home_team_id', class_name: 'Team', dependent: :destroy, optional: true
   belongs_to :away_team, foreign_key: 'away_team_id', class_name: 'Team', dependent: :destroy, optional: true
   after_create :set_match_result
-  has_many :predictors, foreign_key: :predictor_id , class_name: "User"
+  has_many :predictors, foreign_key: :predictor_id, class_name: 'User'
   has_many :predictions, dependent: :destroy
   has_many :players, dependent: :destroy
   has_one :match_result, dependent: :destroy
@@ -21,6 +21,6 @@ class Match < ApplicationRecord
 
   def total_prize_pool
     predictions_count = self.predictions.count
-    (((self.game.amount.to_i / 100) * 94) * predictions_count) if predictions_count > 0 && self.game&.amount.present?
+    (((self.game.amount.to_i / 100) * 94) * predictions_count) if predictions_count.positive? && self.game&.amount.present?
   end
 end
