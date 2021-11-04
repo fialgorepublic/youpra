@@ -14,6 +14,7 @@ class ApplicationMailer < ActionMailer::Base
 
   def leaderboard_link(match, user_email, base_url)
     match_id = match.id
+    @match = match
     @url = "#{base_url}/matches/#{match_id}/predictions"
     
     email = user_email
