@@ -47,9 +47,9 @@ class PredictionsController < ApplicationController
                     payment.yoco_detail = response_body
                     if payment.save
                       puts "+++++++++++++++++++Done+++++++++++++++++++"
-                      ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later
-                      flash[:success] = 'please check your email to get leaderboard link'
-                      return redirect_to match_predictions_path(@match.id)
+                      flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
+                      ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
+                      return redirect_to new_match_prediction_path(@match.id)
                     else
                       return json_response(false, "Oops failed to save payment.", payment.errors)
                     end
@@ -83,9 +83,9 @@ class PredictionsController < ApplicationController
           redirect_to bank_details_match_predictions_path(@match.id)
           ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later
         else
-          ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later
-          flash[:success] = 'please check your email to get leaderboard link'
-          redirect_to match_predictions_path(@match.id)
+          flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
+          ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
+          redirect_to new_match_prediction_path(@match.id)
         end
       end
     end

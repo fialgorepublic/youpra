@@ -49,7 +49,7 @@
                 <div class="search-form-section">
                   <ul class="d-flex">
               <!--            <li class="search-form-text">
-                <span>Select from</span> <span class="right-border"> |</span>
+                      <span>Select from</span> <span class="right-border"> |</span>
                     </li>-->
                     <li class="dropdown custom-search-dropdown">
                       <a class="dropdown-toggle dropdown-headding" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">SPORTS</a>
@@ -145,7 +145,7 @@
                           <div class="form-group row">
                             <label class="col-sm-4 form-data-title-label">Team Name</label>
                             <div class="col-sm-8">
-                              <%= fff.text_field :title, class: "form-control", placeholder: "Alpha", required: true, value: @game.preload_game.present? ? '' : '' %>
+                              <%= fff.text_field :title, class: "form-control home-team-name", placeholder: "Alpha", required: true, value: @game.preload_game.present? ? '' : '' %>
                             </div>
                           </div>
                         </div>
@@ -164,20 +164,20 @@
                         </div>
                         <div class="form-data-holder" id="home-file-data">
                           <div class="form-group row">
-                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Add Letter's</label>
+                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
                             <div class="col-sm-4">
                               <div class="right-inner-addon input-container">
-                                <div onclick="removeLetter()">
+                                <%# <div onclick="removeLetter()">
 
                                   <i class="fa fa-times"></i>
-                                </div>
-                                <%= fff.text_field :team_letters, class: "form-control", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true, value: @game.preload_game.present? ? '' : '' %>
+                                </div> %>
+                                <%= fff.text_field :team_letters, class: "form-control home-team-letter-class", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true, value: @game.preload_game.present? ? '' : '' %>
                               </div>
                               <%= fff.hidden_field :team_color, id: 'home-team-color' %>
                             </div>
                             <div class="col-sm-2">
                               <div class="name-holder home-color-holder">
-                                <h5 id="home-team-text-new">HT </h5>
+                                <h5 id="home-team-text-new">HT</h5>
                               </div>
                             </div>
                           </div>
@@ -214,7 +214,7 @@
                           <div class="form-group row">
                             <label class="col-sm-4 form-data-title-label">Team Name</label>
                             <div class="col-sm-8">
-                              <%= fff.text_field :title, class: "form-control", placeholder: "Beta", required: true, value: @game.preload_game.present? ? '' : '' %>
+                              <%= fff.text_field :title, class: "form-control away-team-name", placeholder: "Beta", required: true, value: @game.preload_game.present? ? '' : '' %>
                             </div>
                           </div>
                         </div>
@@ -233,13 +233,9 @@
                         </div>
                         <div class="form-data-holder" id="away-file-data">
                           <div class="form-group row">
-                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Add Letter's</label>
+                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
                             <div class="col-sm-4">
                               <div class="right-inner-addon input-container">
-                                <div onclick="removeLetter()">
-
-                                  <i class="fa fa-times"></i>
-                                </div>
                                 <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true, value: @game.preload_game.present? ? '' : '' %>
                                 <!-- <input type="text" class="form-control" placeholder="TA" /> -->
                                 <%= fff.hidden_field :team_color, id: 'away-team-color' %>
@@ -469,11 +465,26 @@
               $('#pickcolor').val(codeHex);
           });
       });
+      $(".home-team-name").on('change keyup paste', function () {
+          if (this.value == '') {
+              $('#home-team-text-new').text('HT')
+          } else {
+              $('#home-team-text-new').text(getInitials(this.value));
+              $('#home-team-letter').val(getInitials(this.value));
+          }
+      })
 
-
+      $(".away-team-name").on('change keyup paste', function () {
+          if (this.value == '') {
+              $('#away-team-text').text('AT')
+          } else {
+              $('#away-team-text').text(getInitials(this.value));
+              $('#away-team-letter').val(getInitials(this.value));
+          }
+      })
       $("#away-team-letter").on('change keyup paste', function () {
           if (this.value == '') {
-              $('#away-team-text').text('TA')
+              $('#away-team-text').text('AT')
           } else {
               $('#away-team-text').text(this.value);
           }
@@ -482,7 +493,7 @@
       $("#home-team-letter").on('change keyup paste', function () {
           console.log("here")
           if (this.value == '') {
-              $('#home-team-text-new').text('TA')
+              $('#home-team-text-new').text('HT')
           } else {
             console.log(this.value);
               $('#home-team-text-new').text(this.value);
@@ -549,5 +560,13 @@
           // $('#btn-select-preaload').addClass('active-which-games-tabs');
           // $('#btn-create-game').removeClass('active-which-games-tabs');
       });
+      var getInitials = function (name) {
+      let rgx = new RegExp(/(\p{L}{1})\p{L}+/, 'gu');
+      let initials = [...name.matchAll(rgx)] || [];
+      initials = (
+        (initials.shift()?.[1] || '') + (initials.pop()?.[1] || '')
+      ).toUpperCase();
+      return initials;
+    }
   </script>
 <% end %>
