@@ -17,8 +17,6 @@
           </a>
         </div>
         
-        <% kit = IMGKit.new(File.new("#{Rails.root.join('email-template/index.html')}"))%>
-        
         <div class="icon-holder">
           <%= link_to 'javascript:void(0)', data: {toggle: 'modal', target: '#email-modal'} do %>
             <img src="<%= asset_path('themes/youpra/img/email.png') %>" width="100%">
@@ -57,7 +55,7 @@
         <div class="modal-body mx-3">
           <div class="md-form mb-4">
           <label data-error="wrong" data-success="right" for="form2">Enter Email address to send</label>
-            <%= text_field_tag :email, '', class: 'form-control validate' %>
+            <%= text_field_tag :email, '', class: 'form-control validate', required: true %>
           </div>
 
         </div>

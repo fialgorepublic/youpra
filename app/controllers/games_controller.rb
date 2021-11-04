@@ -110,7 +110,9 @@ class GamesController < ApplicationController
   def update
     if params[:email].present?
       match = @game.matches.first
-      ApplicationMailer.leaderboard_link(match, params[:email], request.base_url).deliver_later
+      ApplicationMailer.invite_link(match, params[:email], request.base_url).deliver_later
+      flash[:success] = 'Invitation link sent successfully'
+      return redirect_to invite_user_game_path(@game.id)
     end
     respond_to do |format|
       if @game.update(game_params)
@@ -219,8 +221,10 @@ class GamesController < ApplicationController
   end
 
   def approve_banner
-    if params[:approved] == true
-      @game.update(approved: true)
+    if params[:approved] == 'true'
+      if @game.advertise.update(approved: true)
+        redirect_to root_path
+      end
     end
   end
 
