@@ -1,6 +1,7 @@
 class Dashboard::ScoresController < Dashboard::BaseController
   before_action :find_match, only: %i[ edit destroy ]
   before_action :find_score, only: %i[ update ]
+  after_action :calculate_ranking, only: %i[ create update]
 
   def index
     @matches = current_user.organizer_games.joins(:matches)
@@ -17,8 +18,10 @@ class Dashboard::ScoresController < Dashboard::BaseController
   def edit
     if @match.match_result.present?
       @score = @match.match_result
+      @score.match
     else
       @score = @match.build_match_result
+      @score.match
     end
   end
 
@@ -48,6 +51,13 @@ class Dashboard::ScoresController < Dashboard::BaseController
     end
 
     def score_params
-      params.require(:match_result).permit(:home_team, :away_team, :bat_first)
+      params.require(:match_result).permit(:home_team, :away_team, :bat_first, match_attributes: [:id, :match_status, :match_time])
+    end
+
+    def calculate_ranking
+      match = @score.match
+      @predictions = match.predictions.where(payment_status: true).order(:ranking)
+      @data = Ranking.get_predictions_hash(@predictions, match)
+      @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data)
     end
 end

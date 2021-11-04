@@ -6,9 +6,9 @@
           <div class="col-lg-4 col-md-4 col">
             <div class="playing-tabs-btn <%= @game.playing_purpose.nil? || @game.playing_purpose == 'Fun (No physical prize)' ?  'test-class-split-tabs' : '' %>" id="btn-Fun" data-toggle="tab" href="#FUN" role="tab">
               <div class="playing-tabs-holder">
-                <div class="playing-tab-img-div">
-                  <%= image_tag asset_path('themes/youpra/img/fireworks.png'), width: '100%' %>
-                </div>
+               <!-- <div class="playing-tab-img-div"> -->
+                  <%#= image_tag asset_path('themes/youpra/img/fireworks.png'), width: '100%' %>
+               <!-- </div>-->
                 <h6>FUN</h6>
                 <%= form.hidden_field :playing_purpose %>
               </div>
@@ -17,9 +17,9 @@
           <div class="col-lg-4 col-md-4 col">
             <div class="playing-tabs-btn <%= @game.playing_purpose == 'Each Player Put in' ?  'test-class-split-tabs' : '' %>" id="btn-players-put-in" data-toggle="tab" href="#PLAYER_PUT" role="tab">
               <div class="playing-tabs-holder">
-                <div class="playing-tab-img-div">
-                  <%= image_tag asset_path('themes/youpra/img/Money-Bag.png'), width: '100%' %>
-                </div>
+                 <!-- <div class="playing-tab-img-div"> -->
+                  <%#= image_tag asset_path('themes/youpra/img/Money-Bag.png'), width: '100%' %>
+               <!-- </div> -->
                 <h6>PLAYER PUT IN</h6>
               </div>
             </div>
@@ -27,10 +27,10 @@
           <div class="col-lg-4 col-md-4 col">
             <div class="playing-tabs-btn <%= @game.playing_purpose == 'Sponsor Prize' ?  'test-class-split-tabs' : '' %>" id="btn-sponsored" data-toggle="tab" href="#sponsored_prize" role="tab">
               <div class="playing-tabs-holder">
-                <div class="playing-tab-img-div">
-                  <%= image_tag asset_path('themes/youpra/img/megaphone.png'), width: '100%' %>
-                </div>
-                <h6>sponsored <br>Prize </h6>
+                  <!-- <div class="playing-tab-img-div"> -->
+                  <%#= image_tag asset_path('themes/youpra/img/megaphone.png'), width: '100%' %>
+               <!-- </div> -->
+                <h6>sponsored Prize </h6>
               </div>
             </div>
           </div>
@@ -46,7 +46,7 @@
             <div class="row d-flex justify-content-center">
               <div class="col-lg-8">
                 <div class="fun-content-background-image">
-                  <%= image_tag(asset_path('themes/youpra/img/bragging-rights.jpg'), width: "100%") %>
+                  <%= image_tag(asset_path('themes/youpra/img/bragging-rights.png'), width: "100%") %>
                 <!-- <div class="fun-content-background-image" style='background-image: url("<%#= asset_path("themes/youpra/assets/img/fun-star.svg") %>");object-fit: cover;background-repeat:no-repeat;background-position: center;background-size: 100% 100%;'> -->
                 </div>
               </div>
@@ -54,10 +54,10 @@
             <div class="row justify-content-center">
               <div class="col-lg-10">
                 <div class="fun-paragraph-div">
-                  <h3>If your prediction game is for fun only, then you can click ‘Next’</h3>
+                  <h3>If your prediction game is for fun only, then you can click ‘Next’ </h3> 
                   <h3>if its for cash or other prizes, then click on the other options above</h3>
                   <div class="button-div-holder">
-                    <%= form.submit "Next", class: "fun-next-btn" %>
+                    <%= form.submit "Save & Next", class: "fun-next-btn" %>
                   </div>
                 </div>
               </div>
@@ -72,16 +72,16 @@
               <div class="row">
                 <div class="col-lg-12">
                   <div class="puts-in-form-section">
-                    <div class="form-group row">
+                    <div class="form-group row player-put-in-cash-other-tab">
                       <label for="staticEmail" class="col-sm-3 col-form-label">Each Player Put in?</label>
                       <div class="col-sm-9">
                         <div class="btn-group">
                           <a id="btn-cash" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' || @game.player_contribution.nil?) ? 'put-in-toggle-active' : '' %>" data-toggle="tab" href="#cash" role="tab">
-                            <%= image_tag asset_path('themes/youpra/img/cash.png') %>
-                        <%= form.hidden_field :player_contribution%>
+                            <%= show_svg(Rails.root.join('public').to_s + asset_path('themes/youpra/img/steps/cash-icon-empty.svg'), 24) %>
+                            <%= form.hidden_field :player_contribution%>
                              <span class="toggle-text"><%= Game.player_contributions.keys[0] %></span></a>
                           <a id="btn-other" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'other' ) ? 'put-in-toggle-active' : '' %>" data-toggle="tab" href="#other" role="tab">
-                            <%= image_tag asset_path('themes/youpra/img/gift-box.png') %>
+                            <%= show_svg(Rails.root.join('public').to_s + asset_path('themes/youpra/img/steps/other-icon-fill.svg'), 24) %>
                              <span class="toggle-text"><%= Game.player_contributions.keys[1] %></span></a>
                         </div>
                       </div>
@@ -97,7 +97,7 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
                           <div class="col-sm-5">
-                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", min: 0, id: 'how_much', required: true, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"%>
+                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'how_much', required: true, min: 15, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57"%>
                           </div>
                         </div>
                         <div class="form-group row">
@@ -132,7 +132,7 @@
                 <div class="row">
                   <div class="col-lg-12">
                     <div class="banking-detail-header-section">
-                      <h4>BANKING DETAIL</h4>
+                      <h4>Provide your banking details below:</h4>
                     </div>
                   </div>
                 </div>
@@ -143,35 +143,55 @@
                     <div class="col-lg-6">
                       <div class="banking-form">
                         <div class="form-group row">
-                          <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Account Number</label>
-                          <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_account_number]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", disabled: true, required: true %>
-                          </div>
-                        </div>
-                        <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Name</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Maeceanas", disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Bank Name", value: @game.bank_name.present? ? @game.bank_name : '', disabled: true, required: true %>
                           </div>
                         </div>
                       </div>
+                      <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-6 form-label-custom">Account Name</label>
+                          <div class="col-sm-6">
+                            <%= text_field_tag 'game[bank_account_name]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "Account Name", value: @game.bank_account_name.present? ? @game.bank_account_name : '', disabled: true, required: true %>
+                          </div>
+                        </div>
                     </div>
                     <div class="col-lg-6">
                       <div class="banking-form">
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom ">Branch Name</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", placeholder: "Consectetur Adipiscing", disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", value: @game.bank_branch.present? ? @game.bank_branch : '', placeholder: "Bank Branch", disabled: true, required: true %>
                           </div>
                         </div>
                         <div class="form-group row">
-                          <label for="inputPassword" class="col-sm-6 form-label-custom ">Referrence</label>
+                          <label for="inputPassword" class="col-sm-6 form-label-custom">Account Number</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_reference]', '', class: "form-control banking-detail-input", placeholder: "Lorem Ipsum", disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_account_number]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_account_number.present? ? @game.bank_account_number : '', disabled: true, required: true %>
                           </div>
                         </div>
                       </div>
                     </div>
+
+                    <div class="col-lg-6">
+                      <div class="banking-form">
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-6 form-label-custom ">Referrence</label>
+                          <div class="col-sm-6">
+                            <%= text_field_tag 'game[bank_reference]', '', class: "form-control banking-detail-input", placeholder: "use name  surname", value: @game.bank_reference.present? ? @game.bank_reference : '', disabled: true, required: true %>
+                          </div>
+                        </div>
+                      </div>
+
+                    </div>
+                      <div class="col-md-6">
+                        <div class="form-group row">
+                          <label for="inputPassword" class="col-sm-6 form-label-custom">Others</label>
+                          <div class="col-sm-6">
+                            <%= text_field_tag 'game[bank_others]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_others.present? ? @game.bank_others : '', disabled: true, required: true %>
+                          </div>
+                        </div>
+                      </div>
                   </div>
                 </div>
               </div>
@@ -191,11 +211,11 @@
                   <div class="row justify-content-center text-center">
                     <div class="col-lg-10 checkbox-radio-btn">
                       <div class="form-check form-check-inline players-label-checkbox">
-                        <%= form.radio_button :pay_option_type, Game.pay_option_types.values[0], class: 'form-check-input', id: "inlineRadio2" %>
+                        <%= form.radio_button :pay_option_type, Game.pay_option_types.values[0], class: 'form-check-input', id: "inlineRadio2",  checked: @game.pay_option_type == Game.pay_option_types.keys[0] ? true : false  %>
                         <label class="form-check-label label-how-paid-radio-btn label-clr"><%= Game.pay_option_types.keys[0] %></label>
                       </div>
                       <div class="form-check form-check-inline players-label-checkbox">
-                        <%= form.radio_button :pay_option_type, Game.pay_option_types.values[1], class: 'form-check-input', id: "inlineRadio3" %>
+                        <%= form.radio_button :pay_option_type, Game.pay_option_types.values[1], class: 'form-check-input', id: "inlineRadio3", checked: @game.pay_option_type == Game.pay_option_types.keys[1] ? true : false %>
                         <label class="form-check-label label-how-paid-radio-btn label-clr"><%= Game.pay_option_types.keys[1] %></label>
                       </div>
                     </div>
@@ -221,7 +241,7 @@
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-6  col-form-label">Total Amount</label>
                         <div class="col-sm-6">
-                          <%= number_field_tag 'total_amount', {}, class: 'form-control', id: 'total-amount', step: "any" %>
+                          <%= number_field_tag 'total_amount', {}, class: 'form-control', id: 'total-amount', step: "any", min: 12, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                         </div>
                       </div>
                     </div>
@@ -241,16 +261,16 @@
               <div class="row">
                 <div class="col-lg-12">
                   <div class="puts-in-form-section">
-                    <div class="form-group row">
+                    <div class="form-group row sponsored-prize-cash-other-tab">
                       <label for="staticEmail" class="col-sm-3 col-form-label">Each Player Put in?</label>
                       <div class="col-sm-9">
                         <div class="btn-group">
                           <a id="btn-cash-sponsored" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution.nil? || @game.player_contribution == 'cash') ? 'sponsored-toggle-active' : '' %>" data-toggle="tab" href="#sponsored-cash" role="tab">
-                          <%= image_tag asset_path('themes/youpra/img/cash.png') %>
+                            <%= show_svg(Rails.root.join('public').to_s + asset_path('themes/youpra/img/steps/cash-icon-empty.svg'), 24) %>
                           <%= form.hidden_field :player_contribution, id: 'game_sponsored_contribution' %>
                           <span class="toggle-text"><%= Game.player_contributions.keys[0] %></span></a>
                           <a id="btn-other-sponsored" type="button" class="btn player-put-in-toggle-button <%= ( @game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'other') ? 'sponsored-toggle-active' : '' %>" data-toggle="tab" href="#sponsored-other" role="tab">
-                          <%= image_tag asset_path('themes/youpra/img/gift-box.png') %>
+                            <%= show_svg(Rails.root.join('public').to_s + asset_path('themes/youpra/img/steps/other-icon-fill.svg'), 24) %>
                            <span class="toggle-text"><%= Game.player_contributions.keys[1] %></span></a>
                         </div>
                       </div>
@@ -267,7 +287,7 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
                           <div class="col-sm-5">
-                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'sponsor-how-much', required: true %>
+                            <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'sponsor-how-much', required: true, min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                           </div>
                         </div>
                         <div class="form-group row">
@@ -451,10 +471,13 @@
     $('#sponsored_prize :input').attr("disabled", true);
     $('#game_playing_purpose').val('fun')
     $('.xyz').hide();
+
     $('#btn-players-put-in').removeClass('active');
     $('#btn-sponsored').removeClass('active');
     $('#btn-Fun').addClass('active');
     $('#FUN').show();
+    $('#btn-other').removeClass('active put-in-toggle-active')
+    $('#other').hide()
     $('#btn-sponsored').removeClass('test-class-split-tabs');
     $('#btn-players-put-in').removeClass('test-class-split-tabs');
     $('#btn-Fun').addClass('test-class-split-tabs');
@@ -488,6 +511,8 @@
   $("#btn-sponsored").on('click', function() {
     $('#btn-cash-sponsored').addClass('active sponsored-toggle-active')
     $('#sponsored-cash').show()
+    $('#btn-other-sponsored').removeClass('active sponsored-toggle-active')
+    $('#sponsored-other').hide()
     $('#PLAYER_PUT :input').attr("disabled", true);
     $('#sponsored_prize :input').attr("disabled", false);
     if ($('#btn-cash-sponsored').hasClass('sponsored-toggle-active')) {
@@ -513,7 +538,15 @@
   // ----------------players put in tabs btn other/cash ----------------//
 
   $("#btn-cash").on('click', function() {
+
+      $("#btn-cash svg g path").attr("fill", "#fff");
+      $("#btn-other svg g path").attr("fill", "#0180f5");
+
+
     $('#cash').show();
+    $('#other').addClass('active');
+    // $('#player-put-in-other').hide()
+    $('#game_other_contribution').attr('disabled', true)
     $('#game_player_contribution').val('1')
     $('#game_player_contribution').attr('disabled', false)
     $('#btn-other').removeClass('active');
@@ -532,7 +565,12 @@
   });
   
   $("#btn-other").on('click', function() {
+
+      $("#btn-cash svg g path").attr("fill", "#0180f5");
+      $("#btn-other svg g path").attr("fill", "#fff");
+
     $('#cash').hide();
+    $('#other').addClass('active')
     $('#player-put-in-other :input').attr('disabled', false)
     $('.banking-detail-input').prop('disabled', true)
     $('#cash :input').attr('disabled', true)
@@ -551,7 +589,12 @@
   // ----------------sponsored prize in tabs btn other/cash ----------------//
 
   $("#btn-cash-sponsored").on('click', function() {
+
+      $("#btn-cash-sponsored svg g path").attr("fill", "#fff");
+      $("#btn-other-sponsored svg g path").attr("fill", "#0180f5");
+
     $('#sponsored-cash').show()
+    $('#sponsor-put-in-other').hide()
     $('#sponsor-put-in-other :input').attr('disabled', true)
     $('#sponsored-cash :input').attr('disabled', false)
     $('#div_sponsoredcheck1').hide()
@@ -571,7 +614,13 @@
   });
   
   $("#btn-other-sponsored").on('click', function() {
+
+      $("#btn-cash-sponsored svg g path").attr("fill", "#0180f5");
+      $("#btn-other-sponsored svg g path").attr("fill", "#fff");
+
     $('#sponsored-cash').hide()
+    $('#sponsored-other').show()
+    $('#sponsor-put-in-other').show()
     $('#sponsor-put-in-other :input').attr('disabled', false)
     $('#sponsored-cash :input').attr('disabled', true)
     $('#btn-cash-sponsored').removeClass('active');

@@ -2,11 +2,12 @@
   <div class="container-fluid">
     <div class="row">
       <div class="col-md-12">
-        <div class="advertise-banner">
-          <%= image_tag @match.game.advertise&.banner.present? ?  @match.game.advertise.banner.url : asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
-        </div>
+        <!-- <div class="advertise-banner"> -->
+        <%#= image_tag @match.game.advertise&.banner.present? ? @match.game.advertise.banner.url : asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
+        <!-- </div> -->
         <div class="prediction-heading">
-          <h3>You've been invited to a score prediction competition,organized by <span><%= @match.game&.organizer&.business_name %></span></h3>
+          <h3>You've been invited to a score prediction competition,organized by
+            <span><%= @match.game&.organizer&.business_name %></span></h3>
         </div>
         <div class="row edit-column">
           <div class="col-md-4">
@@ -18,7 +19,7 @@
               <div class="prediction-card-inner">
                 <% if @match.game.sport.sport_type == 3 %>
                   <div class="prediction-team-score">
-                   <%= image_tag @match.home_team.logo.url.present? ? @match.home_team.logo.url : ""  %>
+                    <%= image_tag @match.home_team.logo.url.present? ? @match.home_team.logo.url : "" %>
                     <div class="prediction-team-title">
                       <h4>Player One</h4>
                     </div>
@@ -38,22 +39,22 @@
                       <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
                     </div>
                   </div>
-                <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
+                <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
                   <div class="prediction-team-score">
                     <% if @match.home_team.logo.present? %>
-                     <div class="player-team-img">
-                      <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : ""  %>
-                    </div>
+                      <div class="player-team-img">
+                        <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : "" %>
+                      </div>
                     <% else %>
-                      <div class="name-holder home-color-holder" style="background-color: <%= @match.home_team.team_color%>">
-                          <h5 id="home-team-text"><%= @match.home_team.team_letters%> </h5>
+                      <div class="name-holder home-color-holder" style="background-color: <%= @match.home_team.team_color %>">
+                        <h5 id="home-team-text"><%= @match.home_team.team_letters %> </h5>
                       </div>
                     <% end %>
                     <div class="prediction-team-title">
                       <h4><%= @match.home_team.title %></h4>
                     </div>
                     <div class="prediction-team-score">
-                      <%= f.number_field :home_score, placeholder: 'score?', id: "home-score-input" %>
+                      <%= f.number_field :home_score, placeholder: 'Score?', id: "home-score-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                     </div>
                   </div>
                   <div class="prediction-team-score middle-column">
@@ -61,25 +62,27 @@
                   </div>
                   <div class="prediction-team-score">
                     <% if @match.away_team.logo.present? %>
-                    <%= image_tag @match.away_team&.logo&.url&.present? ? @match.away_team.logo.url : "" %>
+                      <div class="player-team-img">
+                      <%= image_tag @match.away_team&.logo&.url&.present? ? @match.away_team.logo.url : "" %>
+                      </div>
                     <% else %>
-                     <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color%>">
-                          <h5 id="home-team-text"><%= @match.away_team.team_letters%> </h5>
+                      <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color %>">
+                        <h5 id="home-team-text"><%= @match.away_team.team_letters %> </h5>
                       </div>
                     <% end %>
                     <div class="prediction-team-title">
                       <h4><%= @match.away_team.title %></h4>
                     </div>
                     <div class="prediction-team-score">
-                      <%= f.number_field :away_score, placeholder: 'score?', id: "away-score-input" %>
+                      <%= f.number_field :away_score, placeholder: 'Score?', id: "away-score-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                     </div>
                   </div>
-                <% end  %>
+                <% end %>
               </div>
               <div class="match-detail">
                 <ul>
                   <li><%= @match.start_date %> </li>
-                  <li><%= @match.start_time.strftime("%H:%M")  %></li>
+                  <li><%= @match.start_time.strftime("%H:%M") %></li>
                   <li><%= @match.vanue %></li>
                   <li class="ml-auto"><%= @match.game.sport.name %></li>
                 </ul>
@@ -87,7 +90,9 @@
               <div class="prediction-info">
                 <div class="info-list">
                   <ul>
-                    <li>Type in your scores for both teams in the blue boxes above. For info on <b>how scoring works,</b> click on the info icon ></li>
+                    <li>Type in your scores for both teams in the blue boxes above. For info on
+                      <b>how scoring works,</b> click on the info icon >
+                    </li>
                   </ul>
                 </div>
                 <div class="info-icon">
@@ -99,107 +104,109 @@
           <div class="col-lg-3 col-xs-12">
             <div class="prediction-details-section">
               <% if @match.game.playing_purpose == "Fun (No physical prize)" %>
-                 <div class="details">
-                <label>You are playing for</label>
-                <p>FUN</p>
-                <span>[Bragging Rights]</span>
-              </div>
-              <div class="details">
-                <label>Your entrance fee is ….</label>
-                <p>FREE</p>
-              </div>
-              <div class="details">
-                <label></label>
-                <p></p>
-              </div>
+                <div class="details">
+                  <label>You are playing for</label>
+                  <p>FUN</p>
+                  <span>[Bragging Rights]</span>
+                </div>
+                <div class="details">
+                  <label>Your entrance fee is ….</label>
+                  <p>FREE</p>
+                </div>
+                <div class="details">
+                  <label></label>
+                  <p></p>
+                </div>
               <% else %>
-              <div class="details">
-                <label>You are playing for</label>
-                <p><%= @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" ? 'Cash' : 'Other' %></p>
-                <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash"%>
-                  <span>[each player puts in]</span>
-                <% end %>
-              </div>
-              <!--  -->
-              <div class="details">
-                <label>Your entrance fee is ….</label>
-                <p>$<%= @match.game.amount %></p>
-              </div>
-              <!--  -->
-              <div class="details">
-                <label>Payment method</label>
-                <% if @match.game.pay_option == "We're watching together and will settle in person" %>
-                  <p>Together, settling in person</p>
-                <% elsif @match.game.pay_option == "Winner will be responsible to collect from players" %>
-                  <p>Collect from players</p>
-                <% elsif @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner" %>
-                  <p>Pay into organizer's bank account</p>
+                <div class="details">
+                  <label>You are playing for</label>
+                  <p><%= @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" ? 'Cash' : 'Other' %></p>
+                  <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" %>
+                    <span>[each player puts in]</span>
+                  <% end %>
+                </div>
+                <!--  -->
+                <div class="details">
+                  <label>Your entrance fee is ….</label>
+                  <p>$<%= @match.game.amount %></p>
+                </div>
+                <!--  -->
+                <div class="details">
+                  <label>Payment method</label>
+                  <% if @match.game.pay_option == "We're watching together and will settle in person" %>
+                    <p>Together, settling in person</p>
+                  <% elsif @match.game.pay_option == "Winner will be responsible to collect from players" %>
+                    <p>Collect from players</p>
+                  <% elsif @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner" %>
+                    <p>Pay into organizer's bank account</p>
                   <% elsif @match.game.pay_option == "Players must pay online before they make prediction" %>
-                  <p>Pay here & now when you submit</p>
-                <% end %>
-              </div>
-                <% end %>
+                    <p>Pay here & now when you submit</p>
+                  <% end %>
+                </div>
+              <% end %>
               <div class="detail-btn">
                 <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match), class: 'btn', target: '_blank' %>
               </div>
             </div>
           </div>
           <%= f.fields_for :user do |ff| %>
-          <div class="col-md-4">
-            <div class="prediction-card">
-              <div class="heading">
-                <span>Step 2 <i class="far fa-chevron-right"></i></span>
-                <h4>WHO ARE YOU?</h4>
-              </div>
-              <div class="prediction-user-detail">
-                <form>
-                  <div class="container">
-                    <div class="mb-3 row">
-                      <div class="col-md-3">
-                        <label for="staticEmail" class="col-form-label">Name</label>
+            <div class="col-md-4">
+              <div class="prediction-card">
+                <div class="heading">
+                  <span>Step 2 <i class="far fa-chevron-right"></i></span>
+                  <h4>WHO ARE YOU?</h4>
+                </div>
+                <div class="prediction-user-detail">
+                  <form>
+                    <div class="container">
+                      <div class="mb-3 row">
+                        <div class="col-md-3">
+                          <label for="staticEmail" class="col-form-label">Name</label>
+                        </div>
+                        <div class="col-md-9">
+                          <%= ff.text_field :name, class: "form-control", placeholder: "Your Name", id: "user-name-input" %>
+                        </div>
                       </div>
-                      <div class="col-md-9">
-                        <%= ff.text_field :name, class: "form-control", placeholder: "Your Name", id: "user-name-input" %>
+                      <div class="mb-3 row">
+                        <div class="col-md-3">
+                          <label for="inputPassword" class="col-form-label">Email</label>
+                        </div>
+                        <div class="col-md-9">
+                          <%= ff.email_field :email, class: "form-control", placeholder: "Your Email", id: "user-email-input" %>
+                          <%= ff.hidden_field :password, value: '11223344' %>
+                        </div>
                       </div>
                     </div>
-                    <div class="mb-3 row">
-                      <div class="col-md-3">
-                        <label for="inputPassword" class="col-form-label">Email</label>
-                      </div>
-                      <div class="col-md-9">
-                        <%= ff.email_field :email, class: "form-control", placeholder: "Your Email", id: "user-email-input" %>
-                        <%= ff.hidden_field :password, value: '11223344' %>
-                      </div>
-                    </div>
+                  </form>
+                </div>
+                <div class="prediction-info">
+                  <div class="info-list">
+                    <ul>
+                      <li>You will receive an email confirming your prediction, the winner(s) and details of how to
+                        collect your prize(if you are a winner)
+                      </li>
+                    </ul>
                   </div>
-                </form>
-              </div>
-              <div class="prediction-info">
-                <div class="info-list">
-                  <ul>
-                    <li>You will receive an email confirming your prediction, the winner(s) and details of how to collect your prize(if you are a winner)</li>
-                  </ul>
                 </div>
               </div>
+              <div class="submit-btn-section">
+                <label>Final Step <i class="far fa-chevron-right"></i></label>
+                <!-- <button type="button" class="btn">Pay & Submit your prediction</button> -->
+                <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
+                  <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
+                <% else %>
+                  <% bank = @match.game.organizer.bank_detail %>
+                  <%= f.submit "Pay & Submit your prediction", class: 'btn final-step-submit-btn' %>
+                <% end %>
+              </div>
             </div>
-            <div class="submit-btn-section">
-              <label>Final Step <i class="far fa-chevron-right"></i></label>
-              <!-- <button type="button" class="btn">Pay & Submit your prediction</button> -->
-              <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
-                <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
-              <% else %>
-              <% bank = @match.game.organizer.bank_detail %>
-                <%= f.submit "Pay & Submit your prediction", class: 'btn final-step-submit-btn' %>
-              <% end %>
-            </div>
-          </div>
           <% end %>
         </div>
       </div>
     </div>
   </div>
 <% end %>
-<div id="payment-modal" class="modal" tabindex="-1" role="dialog">
+<div id="payment-modal" class="modal" tabindex="-1" role="dialog" data-keyboard="false" data-backdrop="static">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
       <div class="modal-header">
@@ -213,7 +220,7 @@
           <div class="one-liner">
             <div id="yoco-card-frame">
             </div>
-            <button id="yoco-paynow-btn" >
+            <button id="yoco-paynow-btn" class="btn btn-youpra-primary">
               PAY
             </button>
           </div>
@@ -274,15 +281,15 @@
           // console.log("player_two_input", player_two_input);
 
           if (!player_one_input) {
-              alert("Please select player one");
+              toastr.error("Please select player one");
               return false;
           }
           if (!player_two_input) {
-              alert("Please select player two");
+              toastr.error("Please select player two");
               return false;
           }
           if (player_one_input === player_two_input) {
-              alert("Please select different players");
+              toastr.error("Please select different players");
               return false;
           }
 
@@ -291,26 +298,26 @@
           const home_score_input = $("#home-score-input").val();
           const away_score_input = $("#away-score-input").val();
           if (!home_score_input) {
-              alert("Please fill home team score input");
+              toastr.error("Please fill home team score input");
               return false;
           }
           if (!away_score_input) {
-              alert("Please fill away team score input");
+              toastr.error("Please fill away team score input");
               return false;
           }
           <% else %>
-          alert("Oops, something went wrong.");
+          toastr.error("Oops, something went wrong.");
           return false;
           <% end %>
 
           const user_name_input = $("#user-name-input").val();
           const user_email_input = $("#user-email-input").val();
           if (!user_name_input) {
-              alert("Please fill user name input");
+              toastr.error("Please fill user name input");
               return false;
           }
           if (!user_email_input) {
-              alert("Please fill user email input");
+              toastr.error("Please fill user email input");
               return false;
           }
           // console.log("home_score_input", home_score_input);
@@ -318,28 +325,30 @@
           // console.log("user_name_input", user_name_input);
           // console.log("user_email_input", user_email_input);
 
+          $("#yoco-paynow-btn").attr("disabled", false);
+          $(".final-step-submit-btn").attr("disabled", false);
           <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction" %>
           event.preventDefault();
           event.stopPropagation();
-          console.log("payment required.");
           $("#payment-modal").modal('show');
           <% if @match.game&.amount.present? %>
-          const total_charge = <%= @match.game.amount %>;
+          const total_charge = <%= Payment::Yoco.cents_to_rands(@match.game.amount.to_i) %>;
           if (total_charge) {
               const inline = yoco_instance(parseInt(total_charge));
               const payment_form = $("#yoco-payment-form");
-              const submitButton = $(".final-step-submit-btn");
-              $("#yoco-paynow-btn").text(`PAY ZAR ${total_charge}`)
+              $("#yoco-paynow-btn").text(`PAY ZAR ${parseInt(parseInt(total_charge) / 100)}`)
               payment_form.on('submit', function (event) {
-                  console.log("yoco form submit start.")
                   event.preventDefault();
                   event.stopPropagation();
-                  submitButton.attr("disabled", true);
+                  $("#yoco-paynow-btn").attr("disabled", true);
+                  $(".final-step-submit-btn").attr("disabled", true);
                   inline.createToken().then(function (result) {
-                      submitButton.attr("disabled", false);
                       if (result.error) {
                           const errorMessage = result.error.message;
                           errorMessage && console.log("error occurred: " + errorMessage);
+                          $("#yoco-paynow-btn").attr("disabled", false);
+                          $(".final-step-submit-btn").attr("disabled", false);
+                          toastr.error(errorMessage);
                       } else {
                           const token = result;
                           if (token) {
@@ -354,29 +363,48 @@
                                   contentType: false,
                                   success: function (response) {
                                       if (response.success === true) {
-                                          alert(response.message);
+                                          toastr.success(response.message);
+                                      } else {
+                                          if (response.success === false) {
+                                              var errorMessage = JSON.parse(response.data).errorMessage
+                                              if (errorMessage) {
+                                                  toastr.error(errorMessage);
+                                              } else {
+                                                  toastr.error(response.message);
+                                              }
+                                          }
                                       }
-                                      console.log(response);
+                                      $("#yoco-paynow-btn").attr("disabled", false);
+                                      $(".final-step-submit-btn").attr("disabled", false);
                                   },
                                   error: function (error) {
-                                      console.log(error);
+                                      $("#yoco-paynow-btn").attr("disabled", false);
+                                      $(".final-step-submit-btn").attr("disabled", false);
+                                      toastr.error("Oops, something went wrong.");
                                   }
                               });
                           } else {
-                              console.log("Oops, something went wrong.");
+                              $("#yoco-paynow-btn").attr("disabled", false);
+                              $(".final-step-submit-btn").attr("disabled", false);
+                              toastr.error("Oops, something went wrong.");
                           }
                       }
-                      $("#pay-now-btn").click();
                   }).catch(function (error) {
-                      submitButton.attr("disabled", false);
+                      $("#yoco-paynow-btn").attr("disabled", false);
+                      $(".final-step-submit-btn").attr("disabled", false);
+                      toastr.error("Oops, something went wrong.");
                       console.log("error occurred in catch: " + error);
                   });
               });
           } else {
-              console.log("Oop, invalid charge.");
+              $("#yoco-paynow-btn").attr("disabled", false);
+              $(".final-step-submit-btn").attr("disabled", false);
+              toastr.error("Oop, invalid charge.");
           }
           <% else %>
-          console.log("Oops, invalid amount in db.")
+          $("#yoco-paynow-btn").attr("disabled", false);
+          $(".final-step-submit-btn").attr("disabled", false);
+          toastr.error("Oops, invalid amount in db.");
           <% end %>
           <% end %>
       })

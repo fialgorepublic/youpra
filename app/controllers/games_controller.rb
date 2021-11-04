@@ -1,6 +1,7 @@
 class GamesController < ApplicationController
-  before_action :set_game, only: %i[ show edit update destroy predict invite_user ]
+  before_action :set_game, only: %i[ show edit update destroy predict invite_user approve_banner]
   before_action :set_preloaded_games_param, only: %i[ create ]
+  before_action :session_remove_prize_attr, only: %i[ create ]
 
   def index
     @games = Game.all
@@ -38,7 +39,8 @@ class GamesController < ApplicationController
     end
   end
 
-  def create
+    def create
+    code = rand(100009...999999)
     @home_logo = set_hame_team_logo(params)
     @away_logo = set_away_team_logo(params)
     @advertise_banner = set_advertise_banner(params)
@@ -63,18 +65,21 @@ class GamesController < ApplicationController
       # else
       elsif @game.current_step == "fourth"
         if @game.all_valid?
-
           @game.matches.first.home_team.logo_cache = home_logo
           @game.matches.first.away_team.logo_cache = away_logo
           # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
           if @game.save!
             if current_user.present?
+              current_user.update(password: code)
               @game.update(organizer: current_user)
+              sign_in(:user, @game.organizer)
             elsif @organizer.present?
+              @organizer.update(password: code)
                 @game.update(organizer: @organizer)
                  sign_in(:user, @organizer)
             else
               @game.update(user_id: @game.organizer.id)
+              @game.organizer.update(password: code)
               sign_in(:user, @game.organizer)
             end
             create_bank_detail(@game, session[:game_params])
@@ -97,14 +102,18 @@ class GamesController < ApplicationController
     else
       session[:game] = session[:game_params] = nil
       @game.next_step
+      ApplicationMailer.send_organizer_password(@game.organizer, code).deliver_later
       redirect_to new_game_path(game_id: @game.id)
     end
   end
 
   def update
+    if params[:email].present?
+      match = @game.matches.first
+      ApplicationMailer.leaderboard_link(match, params[:email], request.base_url).deliver_later
+    end
     respond_to do |format|
       if @game.update(game_params)
-
         format.html { redirect_to invite_user_game_path(@game.id) }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -135,6 +144,7 @@ class GamesController < ApplicationController
     when "search"
       if filter_params[:q].present?
         @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
+        @dates = @preload_games.comming_matches_dates
       else
         @preload_games = PreloadGame.comming_matches
       end
@@ -160,6 +170,7 @@ class GamesController < ApplicationController
         # begin
         ActiveRecord::Base.transaction do
           if game.update(pay_now_params)
+            
             total_charge = game.advertise.plan.total_charge
             if total_charge
               response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
@@ -172,6 +183,9 @@ class GamesController < ApplicationController
                   payment.yoco_response_id = response_body[:id]
                   payment.yoco_detail = response_body
                   if payment.save
+                    if game.advertise.banner.present?
+                      ApplicationMailer.approve_banner(game, request.base_url).deliver_later
+                    end
                     return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                   else
                     return json_response(false, "Oops failed to save payment.", payment.errors)
@@ -201,6 +215,12 @@ class GamesController < ApplicationController
       end
     else
       json_response(false, "Please select advertise tab.")
+    end
+  end
+
+  def approve_banner
+    if params[:approved] == true
+      @game.update(approved: true)
     end
   end
 
@@ -238,19 +258,23 @@ class GamesController < ApplicationController
   def set_preloaded_games_param
     if params[:game] && params[:game][:preload_games] == "true" && !params[:back_button]
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
+      # debugger
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
+      params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
+       params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] =  preload_game.away_team_logo
       params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
       params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
       params[:game][:matches_attributes][:"0"][:start_time] = preload_game.match_time
       params[:game][:matches_attributes][:"0"][:start_date] = preload_game.match_date
       params[:game][:matches_attributes][:"0"][:duration] = nil
       params[:game][:matches_attributes][:"0"][:vanue] = preload_game.venue
+      params[:game][:sport_id] = preload_game.sport.id if preload_game.sport&.id.present?
     end
   end
 
   def create_bank_detail(game, params)
-    game.organizer.create_bank_detail(name: params['bank_name'], branch: params['bank_branch'], account_no: params['bank_account_number'], references: params['bank_reference']) if params['bank_account_number']
+    game.organizer.create_bank_detail(name: params['bank_name'], branch: params['bank_branch'], account_no: params['bank_account_number'], references: params['bank_reference'], account_name: params['bank_account_name'], others: params['bank_others']) if params['bank_account_number']
   end
 
   def set_hame_team_logo(params)
@@ -287,5 +311,11 @@ class GamesController < ApplicationController
   def get_advertise_banner(game, advertise_banner, session)
     game.advertise.banner = @advertise_banner
     session["advertise_attributes"]["banner"] = game.advertise.banner_cache
+  end
+
+  def session_remove_prize_attr
+    if params[:remove_prize_attributes].present? && params[:remove_prize_attributes].downcase == "true"
+      session['game_params']['prize_attributes']['split_detail'] = {} if session['game_params'].present? && session['game_params']['prize_attributes'].present?
+    end
   end
 end

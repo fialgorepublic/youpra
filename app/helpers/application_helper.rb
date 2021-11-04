@@ -21,6 +21,11 @@ module ApplicationHelper
     return as = "desktop"
   end
 
+  def find_organizer(match)
+    match = Match.find(match.to_i)
+    organizer = match.game.organizer.name
+  end
+
   def game_steps(step)
     if step == 'first'
       1
@@ -34,6 +39,15 @@ module ApplicationHelper
       5
     elsif step == 'sixth'
       6
+    end
+  end
+
+  def home_team_text(game)
+    split_text = game.home_team.split(' ')
+    if split_text.count == 2
+      split_text.first.first + split_text.second.first
+    else
+      split_text.first.first(2).upcase
     end
   end
 
@@ -66,7 +80,11 @@ module ApplicationHelper
 
   def get_local_time(obj)
     begin
-      obj.localtime&.strftime('%H:%M') if obj.present?
+      if ENV["PRELOAD_GAME_LISTING_TIME_ZONE"].present?
+        obj.in_time_zone(ENV["PRELOAD_GAME_LISTING_TIME_ZONE"])&.strftime('%H:%M') if obj.present?
+      else
+        obj.strftime('%H:%M') if obj.present?
+      end
     rescue
       return nil
     end

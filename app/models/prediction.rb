@@ -17,11 +17,11 @@ class Prediction < ApplicationRecord
 
 	def predicted(home, away)
 		if home > away
-  		self.predicted_result = "home"
-  	elsif home < away
-  		self.predicted_result = "away"
-  	elsif home = away
-  		self.predicted_result = "draw"
-  	end
+			self.predicted_result = "home"
+		elsif home < away
+			self.predicted_result = "away"
+		elsif home = away
+			self.predicted_result = "draw"
+		end
 	end
 end

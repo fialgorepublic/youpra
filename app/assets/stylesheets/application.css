@@ -13,5 +13,6 @@
 *
 *= require themes/youpra/vendor/bootstrap/css/bootstrap.min
 *= require themes/youpra/css/style
+*= require themes/dashboard/css/toastr.css
 */
 

@@ -9,12 +9,12 @@
           <div class="container-fluid">
             <div class="row justify-content-center">
               <div class="col-lg-4 col">
-                <div class="splits-tabs-holder-btn <%= @game.prize.split_type.nil? || @game.prize.split_type == 'winner take all' ? 'test-class-split-tabs' : '' %>" id="btn-winner-takes-all" data-toggle="tab" href="#winner-takesall" role="tab">
+                <div class="splits-tabs-holder-btn" id="btn-winner-takes-all" data-toggle="tab" href="#winner-takesall" role="tab">
                   <h5>WINNER TAKES ALL</h5>
                 </div>
               </div>
               <div class="col-lg-4 col">
-                <div class="splits-tabs-holder-btn active games-options-btn-action <%= @game.prize.split_type == 'equally split' || @game.prize.split_type == 'custom split' ? 'test-class-split-tabs' : '' %>" id="btn-split" data-toggle="tab" href="#split" role="tab">
+                <div class="splits-tabs-holder-btn active games-options-btn-action" id="btn-split" data-toggle="tab" href="#split" role="tab">
                   <h5>Split</h5>
                 </div>
               </div>
@@ -22,107 +22,108 @@
           </div>
         </div>
         <!----------- Winner takes all----------->
-        <div class="winner-content-section-container xyz" id="winner-takesall" style="<%= @game.prize.split_type.nil? || @game.prize.split_type == 'winner take all'  ? 'display: block' : 'display: none' %>">
+        <div class="winner-content-section-container xyz" id="winner-takesall">
           <div class="container-fluid">
             <div class="row justify-content-center">
               <div class="col-lg-8">
                 <div class="winner-takesall-background-image">
                   <%= image_tag(asset_path('themes/youpra/img/icon Winner take all.png'), width: "100%") %>
 
-<!--                 <div class="winner-content-background-image" style="background-image: url("<%#= asset_path("themes/youpra/img/fun-star.svg") %>
+                  <!--                 <div class="winner-content-background-image" style="background-image: url("<%#= asset_path("themes/youpra/img/fun-star.svg") %>
                 ");object-fit: cover;background-repeat:no-repeat;background-position: center;"> -->
+                </div>
               </div>
             </div>
-          </div>
-          <div class="row justify-content-center">
-            <div class="col-lg-12">
-              <div class="winner-content-div">
-                <h3>if the winner takes all, then click ‘Save & Next’ <br>
-or split the bragging rights / prizes?</h3><!-- 
+            <div class="row justify-content-center">
+              <div class="col-lg-12">
+                <div class="winner-content-div">
+                  <h3>if the winner takes all, then click ‘Save & Next’</h3>
+                  <h3>or split the bragging rights / prizes?</h3><!--
                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla at lorem maximus ligula semper
                   consectetur. Vivamus ut nibh ultricies, blandit orci vitae, euismod justo.</p> -->
-                <div class="split-save-btn-container justify-content-center">
-                  <%= form.submit "Save & Next", class: "split-save-button" %>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!----------- Split----------->
-      <div class="split-content-section-container" id="split" style="<%= @game.prize.split_type == 'equally split' || @game.prize.split_type == 'custom split'  ? 'display: block' : 'display: none' %>">
-        <div class="split-checkbox-select-option">
-          <div class="container-fluid">
-            <div class="row justify-content-center">
-              <div class="col-md-8">
-                <div class="form-row">
-                  <div class="form-group col-md-4 offset-lg-2">
-                    <div class="form-check players-label-checkbox">
-                      <input class="form-check-input" type="checkbox" id="split-equal-checkbox-input" <%= @game.prize.split_type == 'equally split' ? 'checked' : '' %>>
-                      <label class="form-check-label label-clr" for="inlineFormCheck">
-                        Split Equally
-                      </label>
-                    </div>
-                  </div>
-                  <div class="col-md-6">
-                    <div>
-                      <select class="form-control input-lg" id="split-equal-select-option" disabled>
-                        <option data-split="2">2</option>
-                        <option data-split="3">3</option>
-                        <option data-split="4">4</option>
-                        <option data-split="5">5</option>
-                      </select>
-                      <!-- <i class="fa fa-chevron-down"></i> -->
-                    </div>
+                  <div class="split-save-btn-container justify-content-center">
+                    <%= form.submit "Save & Next", class: "split-save-button" %>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
-        <div id="split-row-container">
+        <!----------- Split----------->
+        <div class="split-content-section-container" id="split">
+          <div class="split-checkbox-select-option">
+            <div class="container-fluid">
+              <div class="row justify-content-center">
+                <div class="col-md-8">
+                  <div class="form-row">
+                    <div class="form-group col-md-4 offset-lg-2">
+                      <div class="form-check players-label-checkbox">
+                        <input class="form-check-input" type="checkbox" id="split-equal-checkbox-input">
+                        <label class="form-check-label label-clr" for="inlineFormCheck">
+                          Split Equally
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div>
+                        <select class="form-control input-lg" id="split-equal-select-option" disabled>
+                          <option data-split="2">2</option>
+                          <option data-split="3">3</option>
+                          <option data-split="4">4</option>
+                          <option data-split="5">5</option>
+                        </select>
+                        <!-- <i class="fa fa-chevron-down"></i> -->
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="split-row-container">
 
-        </div>
-        <div class="split-add-more-btn-checkbox-section">
-          <div class="container-fluid">
-            <div class="row justify-content-center">
-              <div class="col-lg-4">
-                <div class="add-more-btn">
-                  <a href="" class="add-more-split-btn" id="add-more-row">Add More</a>
-                </div>
-              </div>
-            </div>
-            <div class="row mt-3">
-              <div class="col-lg-2">
-                <div class="If-Tie-text-div">
-                  <h6>If Tie?</h6>
-                </div>
-              </div>
-              <div class="col-lg-10">
-                <div class="match-tie-checkbox-holder" id="if-tie-container">
-                  <%= ff.hidden_field :tie_type, value: @game.prize.tie_type.present? ? @game.prize.tie_type : '' %>
-                  <% Prize.tie_types.each do |key, value| %>
-                    <div class="form-check form-check-inline players-label-checkbox">
-                      <input class="form-check-input" type="checkbox" name="game[prize_attributes][tie_type]" value= "<%= @game.prize.tie_type == 'on' ? key : '' %>" id="tie-type-<%= "#{value}" %>" data-tie-type="<%= "#{value}" %>" <%= @game.prize.tie_type == key ? 'checked' : '' %>>
-                      <label class="form-check-label label-clr" for="tie-type-<%= "#{value}" %>"><%= "#{key.humanize}" %></label>
-                    </div>
-                  <% end %>
-                </div>
-              </div>
-            </div>
-            <div class="row" style="height:125px">
-              <div class="col-lg-12">
-                <div class="we-will-do-following-textarea tie-note-field" style="<%= @game.prize.tie_type == 'we will do the following'  ? 'display: block' : 'display: none' %>">
-                  <div class="form-group">
-                    <%= ff.text_area :tie_note, class: "form-control", id: "tie-note-input", placeholder: "Enter Details Here" %>
+          </div>
+          <div class="split-add-more-btn-checkbox-section">
+            <div class="container-fluid">
+              <div class="row justify-content-center">
+                <div class="col-lg-4">
+                  <div class="add-more-btn">
+                    <a href="" class="add-more-split-btn" id="add-more-row">Add More</a>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="row justify-content-center">
-              <div class="col-lg-6">
-                <div class="split-save-btn-container justify-content-center">
-                  <%= form.submit "Save & Next", class: "split-save-button", id: "split-save-btn" %>
+              <div class="row mt-3">
+                <div class="col-lg-2">
+                  <div class="If-Tie-text-div">
+                    <h6>If Tie?</h6>
+                  </div>
+                </div>
+                <div class="col-lg-10">
+                  <div class="match-tie-checkbox-holder" id="if-tie-container">
+                    <%= ff.hidden_field :tie_type %>
+                    <% Prize.tie_types.each do |key, value| %>
+                      <div class="form-check form-check-inline players-label-checkbox">
+                        <input class="form-check-input" type="checkbox" name="game[prize_attributes][tie_type]" id="tie-type-<%= "#{value}" %>" data-tie-type="<%= "#{value}" %>">
+                        <label class="form-check-label label-clr" for="tie-type-<%= "#{value}" %>"><%= "#{key.humanize}" %></label>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+              <div class="row" style="height:125px">
+                <div class="col-lg-12">
+                  <div class="we-will-do-following-textarea tie-note-field">
+                    <div class="form-group">
+                      <%= ff.text_area :tie_note, class: "form-control", id: "tie-note-input", placeholder: "Enter Details Here" %>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="row justify-content-center">
+                <div class="col-lg-6">
+                  <div class="split-save-btn-container justify-content-center">
+                    <%= form.submit "Save & Next", class: "split-save-button", id: "split-save-btn" %>
+                  </div>
                 </div>
               </div>
             </div>
@@ -130,7 +131,6 @@ or split the bragging rights / prizes?</h3><!--
         </div>
       </div>
     </div>
-  </div>
   </div>
 <% end %>
 <% content_for :custom_javascript do %>
@@ -264,6 +264,23 @@ or split the bragging rights / prizes?</h3><!--
           $("#split-detail-container").empty();
       }
 
+      function update_if_tie_value(if_tie_value, detail_text = null) {
+          switch (if_tie_value) {
+              case "1":
+                  $("#tie-type-1").click();
+                  break;
+              case "2":
+                  $("#tie-type-2").click();
+                  break;
+              case "3":
+                  $("#tie-type-3").click();
+                  break;
+          }
+          if (detail_text) {
+              $("#tie-note-input").text(detail_text);
+          }
+      }
+
       $('input:checkbox').on('click', function () {
           var $box = $(this);
           var id = $($box).attr('id');
@@ -354,7 +371,7 @@ or split the bragging rights / prizes?</h3><!--
 
       $("#split-save-btn").on("click", function (e) {
           let current_split_type = $("#split-type-hidden-input").val();
-          if (current_split_type.toString() === "3") {
+          if (current_split_type.toString() === "2" || current_split_type.toString() === "3") {
               clear_split_detail_container();
               $('#split-row-container > div.percentage-tabs-container').each(function (i, obj) {
                   const current_index = i + 1;
@@ -367,18 +384,63 @@ or split the bragging rights / prizes?</h3><!--
           }
       })
 
-      $(document).ready(function (e) {
-          if ("<%= @game.prize.split_type.nil? || @game.prize.split_type == 'winner take all' %>" == 'true') {
-          change_split_type("1");
+      $("#game-form").on('submit', function () {
+          $("<input />").attr("type", "hidden")
+              .attr("name", "remove_prize_attributes")
+              .attr("value", true)
+              .appendTo("#game-form");
+          return true;
+      });
 
+      $(document).ready(function (e) {
+
+          // Restore state from session...
+          <% session_attributes ||= session&.as_json&.with_indifferent_access&.dig(:game_params, :prize_attributes) %>
+          <% if session_attributes.present? %>
+
+          <% if session_attributes[:split_type] == "2" || session_attributes[:split_type] == "3"%>
+          $('.xyz').hide();
+          $('#btn-winner-takes-all').removeClass('active');
+          $('#btn-split').addClass('active');
+          $('#split').show();
+          $('#btn-winner-takes-all').removeClass('games-options-btn-action');
+          $('#btn-split').addClass('games-options-btn-action');
+          $('#btn-winner-takes-all').removeClass('test-class-split-tabs');
+          $('#btn-split').addClass('test-class-split-tabs');
+
+          const if_tie_type = "<%= session_attributes[:tie_type] %>";
+          const if_tie_note = "<%= session_attributes[:tie_note] %>";
+          if (if_tie_type) {
+              update_if_tie_value(if_tie_type, if_tie_note);
           }
-          // $('.hideshowdiv').hide();
-          // $('.xyz').hide();
-          // $('#winner-takesall').show();
-          $('#btn-winner-takes-all').addClass('games-options-btn-action');
-          $('#btn-split').removeClass('games-options-btn-action');
-          // $('#btn-winner-takes-all').addClass('test-class-split-tabs');
-          // $('#btn-split').removeClass('test-class-split-tabs');
+
+          <% end %>
+
+          <% if session_attributes[:split_type] == "1" %>
+          $("#btn-winner-takes-all").click();
+          <% elsif session_attributes[:split_type] == "2" %>
+          $('#split-equal-checkbox-input').click();
+          const split_by = <%= session_attributes[:split_detail]&.size %>;
+          if (split_by) {
+              $(`#split-equal-select-option option[data-split=${split_by}]`).prop('selected', true);
+              $(`#split-equal-select-option option[data-split=${split_by}]`).trigger('change');
+              add_more_btn_change_state();
+          }
+          <% elsif session_attributes[:split_type] == "3" %>
+          add_split_rows({1: custom_split_default[1]});
+          <% data_size = session_attributes[:split_detail].keys.size %>
+          <% session_attributes[:split_detail].keys.each_with_index do |value, index| %>
+          $("#split-row-container .percentage-tabs-container:last-child .percentage-tabs a").removeClass("badge-tab-active");
+          $("#split-row-container .percentage-tabs-container:last-child .percentage-tabs a:contains(\"<%= session_attributes[:split_detail][value] %>%\"):last").addClass("badge-tab-active");
+          <% if index != data_size - 1 %>
+          $("#add-more-row").click();
+          <% end %>
+          <% end %>
+          <% end %>
+          <% else %>
+          $("#btn-winner-takes-all").click();
+          <% end %>
+
       })
   </script>
-<% end %>xyz
+<% end %>

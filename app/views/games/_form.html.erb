@@ -1,4 +1,4 @@
-<main id="main" class="custom-main-background-div custom-category-siidebar-screen">
+<main id="main" class="custom-main-background-div custom-category-siidebar-screen" style="background-image: url('<%= asset_path(@game.sport.present? ? "themes/youpra/img/#{@game.sport.name.downcase}.jpg" : "themes/youpra/img/stadium.jpg") %>');">
   <%= render partial: 'shared/games_header' %>
   <%= form_for(user_signed_in? ? @game : game, local: true, html: { id: "game-form" }) do |form| %>
   <div class="playing-category-option-section">
@@ -28,7 +28,7 @@
           $('#btn-create-game').removeClass('games-options-btn-action');
           $('#btn-select-preaload').addClass('test-class');
           $('#btn-create-game').removeClass('test-class');
-          $('#save-and-next-step-one').removeClass('save-and-next-active')
+          $('.save-and-next-btn').removeClass('save-and-next-active')
           $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
       });
 
@@ -41,7 +41,7 @@
           $('#btn-create-game').addClass('games-options-btn-action');
           $('#btn-select-preaload').removeClass('test-class');
           $('#btn-create-game').addClass('test-class');
-          $('#save-and-next-step-one').addClass('save-and-next-active')
+          $('.save-and-next-btn').addClass('save-and-next-active')
           $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
       });
 
@@ -52,7 +52,7 @@
       //     e.stopPropagation();
       // })
 
-      $('#save-and-next-step-one').on('click', function (e) {
+      $('.save-and-next-btn').on('click', function (e) {
           var preload_games = $('#preload-game-val').val();
           var preload_game_id = $('#preload-game-id-val').val();
           if ('<%= !@game.preload_game_id.nil? %>' == 'true') {

@@ -12,17 +12,17 @@
       </div>
     </div>
     <% preload_games.where(match_date: date).each do |game| %>
-      <div class="match-fixes-schdule <%= @game.preload_game_id == game.id ? 'match-fixes-schdule-active' : '' %>" data-preloaded-game-id="<%= game.id %>">
-        <div class="container-fluid">
+      <div class="match-fixes-schdule <%= @game.present? && @game.preload_game_id == game.id ? 'match-fixes-schdule-active' : '' %>" data-preloaded-game-id="<%= game.id %>">
+        <div class="jumborton">
           <div class="row">
-          <div class="col-lg-1 col-md-1 ">
+          <div class="col-lg-1 col-md-1 col-12">
                 <!-- <span>Time</span> -->
                 <div class="preloader-time">
                 <span><%= get_local_time(game.match_time) || "N/A" %></span>
             </div>
           </div>
 
-            <div class="col-lg-2 col-md-2 col">
+            <div class="col-lg-2 col-md-2 col-12">
               <div class="game-icon ml-mr">
                 <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
                   <%= image_tag "#{game.sport}.png", width: '100%' %>
@@ -32,13 +32,16 @@
                 <% end %>
               </div>
             </div>
-            <div class="col-lg-4 col-md-4 col">
+            <div class="col-lg-5 col-md-5 col-12">
               <div class="teams-name-section row">
                 <div class="teams-name-icon col-5">
                   <% if game.home_team_logo? %>
                     <%= image_tag game.home_team_logo.url, width: '100%' %>
                   <% else %>
-                    <%= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
+                   <div class="name-holder home-color-holder">
+                      <h5 id="home-team-text"><%= home_team_text(game)  %> </h5>
+                    </div>
+                    <%#= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
                   <% end %>
                   <span><%= game.home_team %></span>
                 </div>
@@ -49,14 +52,17 @@
                   <% if game.away_team_logo? %>
                     <%= image_tag game.away_team_logo.url, width: '100%' %>
                   <% else %>
-                    <%= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
+                    <%#= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
+                    <div class="name-holder home-color-holder">
+                      <h5 id="home-team-text"><%= game.away_team.first(2)%> </h5>
+                    </div>
                 <% end %>
                   <span><%= game.away_team %></span>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-5 col-md-5">
+            <div class="col-lg-4 col-md-4 col-12">
               <div class="time-vanue-section">
                 <p><%= game.venue || "N/A" %></p>
               </div>
@@ -74,10 +80,12 @@
           $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
           $(this).addClass('match-fixes-schdule-active');
           $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
-          $('#save-and-next-step-one').addClass('save-and-next-active')
+          $('.save-and-next-btn').addClass('save-and-next-active')
       })
-      if ('<%= !@game.preload_game_id.nil? %>' == 'true') {
-        $('#save-and-next-step-one').addClass('save-and-next-active')
-      }
+      <% if @game.present?  %>
+        if ('<%= !@game.preload_game_id.nil? %>' === 'true') {
+          $('.save-and-next-btn').addClass('save-and-next-active')
+        }
+      <% end %>
   </script>
 <%# end %>

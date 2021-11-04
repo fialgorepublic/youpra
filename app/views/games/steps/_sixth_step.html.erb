@@ -17,10 +17,10 @@
               <label class="label-shere">Share URL</label>
               <div class="input-group mb-3">
                 <% game.matches.each do |match| %>
-                <input type="text" class="form-control" id="prediction-link" value= <%= request.base_url + new_match_prediction_path(match) %>>
+                <input type="text" class="form-control" id="prediction-link" value= <%= request.base_url + match_predictions_path(match) %> readonly>
                 <% end %>
                 <div class="input-group-append">
-                  <span class="input-group-text input-group-text-btn-shere" id="basic-addon2" onclick="copyLink()"><i class="fal fa-clone"></i></span>
+                  <span class="input-group-text input-group-text-btn-shere js-textareacopybtn" id="basic-addon2" onclick="copyLink()"><i class="fal fa-clone"></i></span>
                 </div>
               </div>
             </div>
@@ -35,6 +35,7 @@
     </div>
   </div>
 </div>
+
 <div class="modal fade custom-share-model" id="share-data" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered" role="document">
     <div class="modal-content">
@@ -47,10 +48,9 @@
 
 <script type="text/javascript">
   function copyLink() {
-    var copyText = document.getElementById("prediction-link");
-    copyText.select();
-    copyText.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(copyText.value);
-    alert("Link Coppied: " + copyText.value);
+     var copyText = document.getElementById("prediction-link");
+     copyText.select();
+     document.execCommand("Copy");
+     alert("Copied the text: " + copyText.value);
   }
 </script>

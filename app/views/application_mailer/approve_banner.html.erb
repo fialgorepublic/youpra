@@ -1,0 +1,5 @@
+
+<h1>Here is attached banner you will approve or disapprove</h1>
+<%= image_tag @base_url + @game.advertise.banner.url %>
+
+<%= link_to 'Approve Banner', invite_user_game_path(@game, approved: true) %> | <%= link_to 'Not Approve Banner', invite_user_game_path(@game, approved: false) %> 

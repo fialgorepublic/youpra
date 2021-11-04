@@ -19,17 +19,17 @@
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Your Name</label>
-                      <%= ff.text_field :name, class: "form-control custom-form-input-style organizer_0", placeholder: "John", required: true, value: current_user.present? ? current_user.name : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.text_field :name, class: "form-control custom-form-input-style organizer_0", placeholder: "Your name", required: true, value: current_user.present? ? current_user.name : '', disabled: current_user.present? ? true : false %>
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Your Surname</label>
-                      <%= ff.text_field :surname, class: "form-control custom-form-input-style organizer_1", placeholder: "Smith", required: true, value: current_user.present? ? current_user.surname : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.text_field :surname, class: "form-control custom-form-input-style organizer_1", placeholder: "Your surname", required: true, value: current_user.present? ? current_user.surname : '', disabled: current_user.present? ? true : false %>
                     </div>
                   </div>
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Your Email Address</label>
-                      <%= ff.email_field :email, class: "form-control custom-form-input-style organizer_2", id: 'organizer_email', placeholder: "Jhon.smith@xyz.com", required: true, value: current_user.present? ? current_user.email : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.email_field :email, class: "form-control custom-form-input-style organizer_2", id: 'organizer_email', placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.email : '', disabled: current_user.present? ? true : false %>
                       <!-- <span class="error" id="organizer-email-error" style="display: none; color: red">*Email already Exist</span> -->
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
@@ -45,13 +45,13 @@
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Your Business Name <span class="optional">(Optional)</span></label>
-                      <%= ff.text_field :business_name, class: "form-control custom-form-input-style organizer_4", placeholder: "Suspendisse felis", value: current_user.present? ? current_user.business_name : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.text_field :business_name, class: "form-control custom-form-input-style organizer_4", placeholder: "Business Name", value: current_user.present? ? current_user.business_name : '', disabled: current_user.present? ? true : false %>
                     </div>
                   </div>
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-12">
                       <label class="input-label">Your Competition Name <span class="optional">(Optional)</span> </label>
-                      <%= ff.text_field :competition_name, class: "form-control custom-form-input-style organizer_5", placeholder: "Apartment, studio, or floor", value: current_user.present? ? current_user.competition_name : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.text_field :competition_name, class: "form-control custom-form-input-style organizer_5", placeholder: "Your Competition name", value: current_user.present? ? current_user.competition_name : '', disabled: current_user.present? ? true : false %>
                     </div>
                   </div>
               </div>
@@ -98,11 +98,11 @@
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Name</label>
-                      <%= ff.text_field :name, class: "form-control custom-form-input-style sponsor_detail", placeholder: "John", required: true %>
+                      <%= ff.text_field :name, class: "form-control custom-form-input-style sponsor_detail", placeholder: "name", required: true %>
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Surname</label>
-                      <%= ff.text_field :surname, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Smith", required: true %>
+                      <%= ff.text_field :surname, class: "form-control custom-form-input-style sponsor_detail", placeholder: "email", required: true %>
                     </div>
                   </div>
                   <%= ff.hidden_field :password, value: '1234asdf' %>
@@ -120,7 +120,7 @@
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-12">
                       <label class="input-label">Business Name <span class="optional">(Optional)</span></label>
-                      <%= ff.text_field :business_name, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Suspendisse felis" %>
+                      <%= ff.text_field :business_name, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Business name" %>
                     </div>
                   </div>
               </div>
@@ -172,17 +172,6 @@
           $('#organizer-password-error').hide()
         }
    });
-
-    $("#organizer_email").on('change keyup paste',function(){
-    $.get('/games/check_email?organizer=organizer&email='+$("#organizer_email").val(),function(data){
-      if (data.email_exists == true) {
-        $('#organizer-email-error').show();
-      }
-      else{
-        $('#organizer-email-error').hide();
-      }
-    });
-  });
 
     $("#sponsor_email").on('change keyup paste',function(){
     $.get('/games/check_email?organizer=sponsor&email='+$("#sponsor_email").val(),function(data){

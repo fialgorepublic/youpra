@@ -8,8 +8,13 @@
 # set :output, "/path/to/my/cron_log.log"
 #
 every :day, at: '12:20am' do
-  set :environment, 'development'
-  rake "preloaded_games", :output => {:error => 'preload_game_error.log', :standard => 'preload_game_access.log'}
+  set :environment, 'production'
+  rake "preloaded_games", :output => { :error => 'log/cron/preload_game_error.log', :standard => 'log/cron/preload_game_access.log' }
+end
+
+every '*/1 * * * *' do
+  set :environment, 'production'
+  rake "score_update:all", :output => { :error => 'log/cron/preload_game_score_update_error.log', :standard => 'log/cron/preload_game_score_update_access.log' }
 end
 #
 # every 4.days do

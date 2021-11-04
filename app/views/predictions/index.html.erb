@@ -1,28 +1,44 @@
 <main id="main" class="main-section custom-category-siidebar-screen">
   <%= render partial: 'shared/games_header' %>
   <!-- End Header -->
+  <% if @match.match_status.nil? %>
+    <div class="predictions-section">
+      <%= render 'form', prediction: @prediction %>
+    </div>
+    <% else %>
   <div class="predictions-section">
     <div class="container-fluid">
       <div class="row">
         <div class="col-md-12">
-          <div class="advertise-banner">
-            <%= image_tag @match.game.advertise&.banner.present? ?  @match.game.advertise.banner.url : asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
-          </div>
-          <div class="score-leaderboard">
-            <div class="row">
-              <div class="col-lg-2 col-sm-12">
-                <div class="score-time">
-                  <div class="score-status">
-                    <label>Live</label>
-                  </div>
-                  <div class="match-time">
-                    <p>60 <sup>'</sup></p>
+            <div class="advertise-banner">
+              <% if @match.game.advertise&.approved? %>
+                <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner' %>
+              <% else %>
+                <%= image_tag asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
+              <% end %>
+            </div>
+            <div class="score-leaderboard">
+              <div class="row">
+                <div class="col-lg-2 col-sm-12">
+                  <div class="score-time">
+                    <div class="score-status">
+                      <label><%= @match.match_start? ? 'Live' : '' %></label>
+                    </div>
+                    <div class="match-time">
+                      <p>
+                        <% if @match.match_end? %>
+                          FT
+                        <% else %>
+                          <%= @match.match_time.present? ? @match.match_time : 'N/A' %>
+                        <% end %>
+                        <sup></sup>
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <!--  -->
-              <div class="col-lg-3 col-sm-12">
-                <div class="team-info">
+                <!--  -->
+                <div class="col-lg-3 col-sm-12">
+                  <div class="team-info">
                     <% if @match.home_team.logo.present? %>
                       <div class="team-logo">
                         <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
@@ -32,68 +48,68 @@
                         <h5 id="home-team-text"><%= @match.home_team.team_letters%> </h5>
                       </div>
                     <% end %>
-                  <div class="team-title">
-                    <h3><%= @match.home_team&.title %></h3>
-                  </div>
-                  <div class="team-score-winner">
-                    <p>28</p>
+                    <div class="team-title">
+                      <h3><%= @match.home_team&.title %></h3>
+                    </div>
+                    <div class="team-score-winner">
+                      <p><%= @match.match_result.home_team ? @match.match_result.home_team : 'N/A' %></p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <!--  -->
-              <div class="col-lg-3 col-sm-12">
-                <div class="team-info info-team-mobile-view">
-                  <div class="team-score-looser">
-                    <p>22</p>
-                  </div>
-                  <div class="team-title">
-                    <h3><%= @match.home_team&.title %></h3>
-                  </div>
-                  <% if @match.away_team.logo.present? %>
-                  <div class="team-logo">
-                    <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
-                  </div>
-                  <% else %>
-                    <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color%>">
+                <!--  -->
+                <div class="col-lg-3 col-sm-12">
+                  <div class="team-info info-team-mobile-view">
+                    <div class="team-score-looser">
+                      <p><%= @match.match_result.away_team? ? @match.match_result.away_team : 'N/A' %></p>
+                    </div>
+                    <div class="team-title">
+                      <h3><%= @match.away_team&.title %></h3>
+                    </div>
+                    <% if @match.away_team.logo.present? %>
+                      <div class="team-logo">
+                        <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
+                      </div>
+                    <% else %>
+                      <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color%>">
                         <h5 id="away-team-text"><%= @match.away_team.team_letters%> </h5>
                       </div>
-                  <% end %>
+                    <% end %>
+                  </div>
                 </div>
-              </div>
-              <!--  -->
-              <div class="col-lg-4 col-sm-12">
-                <div class="match-detail">
-                  <ul>
-                    <li><%= @match.start_date %></li>
-                    <li><%= @match.start_time.strftime("%H:%M")%></li>
-                    <li><%= @match.vanue %></li>
-                    <li class="ml-auto"><%= @match.game&.sport&.name %></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!--  -->
-          <div class="leaderboard-heading">
-            <div class="row">
-              <div class="col-lg-6 col-4">
-                <h3>Leaderboard</h3>
-              </div>
-              <div class="col-lg-6 col-8">
-                <div class="prize-pool">
-                  <label>Total Prize Pool:</label>
-                  <div class="prize-amount">
-                    <h3><%= "ZAR: #{@match.total_prize_pool || "0" }" %></h3>
+                <!--  -->
+                <div class="col-lg-4 col-sm-12">
+                  <div class="match-detail">
+                    <ul>
+                      <li><%= @match.start_date %></li>
+                      <li><%= @match.start_time.strftime("%H:%M")%></li>
+                      <li><%= @match.vanue %></li>
+                      <li class="ml-auto"><%= @match.game&.sport&.name %></li>
+                    </ul>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-          <!--  -->
-          <div class="leaderboard">
-            <div class="match-leaderboard">
-              <table class="table">
-                <thead>
+            <!--  -->
+            <div class="leaderboard-heading">
+              <div class="row">
+                <div class="col-lg-6 col-4">
+                  <h3>Leaderboard</h3>
+                </div>
+                <div class="col-lg-6 col-8">
+                  <div class="prize-pool">
+                    <label>Total Prize Pool:</label>
+                    <div class="prize-amount">
+                      <h3><%= "ZAR: #{@match.total_prize_pool || "0" }" %></h3>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--  -->
+            <div class="leaderboard">
+              <div class="match-leaderboard">
+                <table class="table">
+                  <thead>
                   <tr>
                     <th>
                       Player
@@ -108,41 +124,42 @@
                       Rank
                     </th>
                   </tr>
-                </thead>
-                <tbody>
+                  </thead>
+                  <tbody>
                   <% @predictions.each do |prediction| %>
-                  <tr>
-                    <td>
-                      <%= prediction.user.name %>
-                    </td>
-                    <td>
-                      <% if @match.game.sport.sport_type == 3 %>
-                        <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
-                      <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
-                        <%= prediction.home_score %> - <%= prediction.away_score %>
-                      <% end %>
-                    </td>
-                    <td>
-                      <%= prediction.points&.round(4) %>
-                    </td>
-                    <td>
-                      <%= prediction.ranking %>
-                    </td>
-                  </tr>
-                 <% end %> 
-                </tbody>
-              </table>
-            </div>
-            <div class="row">
-              <div class="col-md-6">
-                <div class="table-view-details-btn">
-                  <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match), class: 'btn', target: '_blank' %>
+                    <tr>
+                      <td>
+                        <%= prediction.user.name %>
+                      </td>
+                      <td>
+                        <% if @match.game.sport.sport_type == 3 %>
+                          <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
+                        <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
+                          <%= prediction.home_score %> - <%= prediction.away_score %>
+                        <% end %>
+                      </td>
+                      <td>
+                        <%= prediction.points&.round(4) %>
+                      </td>
+                      <td>
+                        <%= prediction.ranking %>
+                      </td>
+                    </tr>
+                  <% end %>
+                  </tbody>
+                </table>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="table-view-details-btn">
+                    <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match), class: 'btn', target: '_blank' %>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
         </div>
       </div>
     </div>
   </div>
+  <% end %>
 </main>
