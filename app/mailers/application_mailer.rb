@@ -20,4 +20,11 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Here is leaderboard link')
   end
 
+  def user_prediction(match, prediction, base_url)
+    match_id = match.id
+    @prediction = prediction
+    predictor_email = prediction.user.email
+    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction')
+  end
+
 end
