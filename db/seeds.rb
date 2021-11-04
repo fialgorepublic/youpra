@@ -14,7 +14,7 @@ Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_
 
 sport = Sport.find_or_create_by(
   name: "American Football",
-  short_name: nil,
+  short_name: "football",
   sport_type: 1
 )
 sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 18.svg")}")
@@ -22,7 +22,7 @@ sport.save!
 
 sport = Sport.find_or_create_by(
   name: "Ausie Rules Football",
-  short_name: nil,
+  short_name: "afl",
   sport_type: 1
 )
 sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 18.svg")}")
@@ -30,7 +30,7 @@ sport.save!
 
 sport = Sport.find_or_create_by(
   name: "Baseball",
-  short_name: nil,
+  short_name: "baseball",
   sport_type: 1
 )
 sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 19.svg")}")
@@ -38,7 +38,7 @@ sport.save!
 
 sport = Sport.find_or_create_by(
   name: "Basketball",
-  short_name: "basket",
+  short_name: "bsktbl",
   sport_type: 1
 )
 sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 22.svg")}")
@@ -52,17 +52,17 @@ sport = Sport.find_or_create_by(
 sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 2.svg")}")
 sport.save!
 
-# sport = Sport.find_or_create_by(
-#   name: "Darts",
-#   short_name: "darts",
-#   sport_type: 3
-# )
-# sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 17.svg")}")
-# sport.save!
-#
+sport = Sport.find_or_create_by(
+  name: "Darts",
+  short_name: "darts",
+  sport_type: 3
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 17.svg")}")
+sport.save!
+
 sport = Sport.find_or_create_by(
   name: "Golf",
-  short_name: nil,
+  short_name: "golf",
   sport_type: 3
 )
 sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 11.svg")}")
@@ -111,7 +111,7 @@ sport.save!
 #
 sport = Sport.find_or_create_by(
   name: "Soccer",
-  short_name: "football",
+  short_name: "soccernew",
   sport_type: 1
 )
 sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 18.svg")}")
