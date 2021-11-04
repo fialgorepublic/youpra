@@ -49,7 +49,7 @@ class PredictionsController < ApplicationController
                       puts "+++++++++++++++++++Done+++++++++++++++++++"
                       flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
                       ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
-                      return redirect_to new_match_prediction_path(@match.id)
+                      return redirect_to match_predictions_path(@match.id)
                     else
                       return json_response(false, "Oops failed to save payment.", payment.errors)
                     end
@@ -85,7 +85,7 @@ class PredictionsController < ApplicationController
         else
           flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
           ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
-          redirect_to new_match_prediction_path(@match.id)
+          redirect_to match_predictions_path(@match.id)
         end
       end
     end
