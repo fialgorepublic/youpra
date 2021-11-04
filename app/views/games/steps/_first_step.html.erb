@@ -64,7 +64,7 @@
                     </li>
                     <li class="dropdown custom-search-dropdown league-dropdown">
                       <a class=" dropdown-toggle dropdown-headding" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        LEAGUES</a>
+                        LEAGUES / TOURN</a>
                       <div class="dropdown-menu" id='league-dropdown'>
                         <% @leagues.each do |league| %>
                           <% if league&.name.present? %>
@@ -235,10 +235,6 @@
                             <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
                             <div class="col-sm-4">
                               <div class="right-inner-addon input-container">
-                                <%# <div onclick="removeLetter()">
-
-                                  <i class="fa fa-times"></i>
-                                </div> %>
                                 <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true, value: @game.preload_game.present? ? '' : '' %>
                                 <!-- <input type="text" class="form-control" placeholder="TA" /> -->
                                 <%= fff.hidden_field :team_color, id: 'away-team-color' %>
