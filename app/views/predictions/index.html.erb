@@ -104,6 +104,26 @@
                 </div>
               </div>
             </div>
+
+            <% if @match.match_end? %>
+              <div style="margin-top: 20px;" class="score-leaderboard">
+                <div class="row" style="padding: 15px">
+                  <!--                <div class="col-lg-1 col-sm-12">-->
+                  <%= image_tag asset_path('win.png'), style: 'width: 100px; height: 100px' %>
+                  <!--                </div>-->
+                  <div class="col-lg-5 col-sm-12">
+                    <h5 style="color: #5687ED">Congratulations to our winners …</h5>
+                    <% @predictions.where(ranking: 1).each do |prediction| %>
+                      <div style="display: flex; width: 250px; justify-content: space-between;margin-left: 10px">
+                        <div><%= prediction.user&.name %></div>
+                        <div><small>who wins</small> $ 120</div>
+                      </div>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+
             <!--  -->
             <div class="leaderboard-heading">
               <div class="row">
@@ -142,7 +162,7 @@
                   </thead>
                   <tbody>
                   <% @predictions.each do |prediction| %>
-                    <tr>
+                    <tr<%= " class=winner-row" if @match.match_end? && prediction.ranking == 1 %>>
                       <td>
                         <%= prediction.user.name %>
                       </td>
