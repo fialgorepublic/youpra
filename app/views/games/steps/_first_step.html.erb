@@ -21,20 +21,36 @@
       <!-------------Preaload Game------------>
       <div id="game-preload-box" class="game-preload-content-section xyz" style="<%= @game.preload_games.nil? || @game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
         <div class="searchbar-section-preload">
-          <div class="container-fluid">
+          <div class="jomborton">
             <div class="row">
-              <div class="col-lg-5 col-8">
+            <div class="col-lg-2">
+              <div class="label-row">
+                <label>pick from list below</label>
+                  <div class="label-or-text">
+                  <span>or</span>
+                </div>
+              </div>
+            </div>
+              <div class="col-lg-4 col-12">
                 <div class="form-group has-search">
                   <span class="fa fa-search form-control-feedback"></span>
                   <input id="preloaded-games-search-input" type="text" class="form-control" placeholder="Search Game?">
                 </div>
               </div>
-              <div class="col-lg-7">
+               <div class="col-lg-2">
+              <div class="filter-row-label">
+              <div class="label-or-text">
+                  <span>or</span>
+                </div>
+                <label>filter list by:</label>
+              </div>
+            </div>
+              <div class="col-lg-4">
                 <div class="search-form-section">
-                  <ul class="d-flex justify-content-end">
-                    <li class="search-form-text">
-                      <span>Select from</span> <span class="right-border"> |</span>
-                    </li>
+                  <ul class="d-flex">
+              <!--            <li class="search-form-text">
+                <span>Select from</span> <span class="right-border"> |</span>
+                    </li>-->
                     <li class="dropdown custom-search-dropdown">
                       <a class="dropdown-toggle dropdown-headding" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">SPORTS</a>
                       <div class="dropdown-menu">
@@ -43,9 +59,12 @@
                         <% end %>
                       </div>
                     </li>
-                    <li class="dropdown custom-search-dropdown">
+                    <li>
+                    <label class="divider">& / or</label>
+                    </li>
+                    <li class="dropdown custom-search-dropdown league-dropdown">
                       <a class=" dropdown-toggle dropdown-headding" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        LEAGUES</a>
+                        LEAGUES / TOURN</a>
                       <div class="dropdown-menu" id='league-dropdown'>
                         <% @leagues.each do |league| %>
                           <% if league&.name.present? %>
@@ -152,13 +171,13 @@
 
                                   <i class="fa fa-times"></i>
                                 </div>
-                                <%= fff.text_field :team_letters, class: "form-control", id: 'home-team-letter', maxlength: '2', placeholder: "TA", required: true, value: @game.preload_game.present? ? '' : '' %>
+                                <%= fff.text_field :team_letters, class: "form-control", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true, value: @game.preload_game.present? ? '' : '' %>
                               </div>
                               <%= fff.hidden_field :team_color, id: 'home-team-color' %>
                             </div>
                             <div class="col-sm-2">
                               <div class="name-holder home-color-holder">
-                                <h5 id="home-team-text-new">TA </h5>
+                                <h5 id="home-team-text-new">HT </h5>
                               </div>
                             </div>
                           </div>
@@ -221,14 +240,14 @@
 
                                   <i class="fa fa-times"></i>
                                 </div>
-                                <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "TA", required: true, value: @game.preload_game.present? ? '' : '' %>
+                                <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true, value: @game.preload_game.present? ? '' : '' %>
                                 <!-- <input type="text" class="form-control" placeholder="TA" /> -->
                                 <%= fff.hidden_field :team_color, id: 'away-team-color' %>
                               </div>
                             </div>
                             <div class="col-sm-2">
                               <div class="name-holder away-color-holder">
-                                <h5 id="away-team-text">TA </h5>
+                                <h5 id="away-team-text">AT </h5>
                               </div>
                             </div>
                           </div>
@@ -333,6 +352,7 @@
         <% end %>
       </div>
     </div>
+    <!-------------------------------------------------------------------->
   </div>
 </div>
 
