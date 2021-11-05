@@ -114,7 +114,7 @@
 <body>
 <div class="ticket-wrapper">
   <div class="ticket-logo">
-    <%= image_tag asset_path 'logo-white.png' %>
+    <%= image_tag(attachments.inline['logo.png'].url, width: "180px", alt: "image") %>
   </div>
   <div class="ticket-invite-text">
     <p>You’ve been invited to a SCORE PREDICTION competition organized by <%= @match.game&.organizer&.business_name %></p>
@@ -128,7 +128,7 @@
     <div class="team-A">
       <div class="team-logo">
         <% if @match.home_team.logo.present? %>
-          <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
+          <%= image_tag(attachments.inline["home_logo.png"].url, width: "180px", alt: "image") %>
         <% else %>
           <%= @match.home_team.team_letters %>
         <% end %>
@@ -143,7 +143,8 @@
     <div class="team-B">
       <div class="team-logo">
         <% if @match.away_team.logo.present? %>
-          <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
+          <%#= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
+          <%= image_tag(attachments.inline["away_logo.png"].url, width: "180px", alt: "image") %>
         <% else %>
           <%= @match.away_team.team_letters %>
         <% end %>
@@ -171,10 +172,9 @@
   </div>
   <div class="ticket-qr-code">
     <label>Make it official</label>
-            <% get_qr_code = generate_qr_code(@url)%>
-            
+    <% get_qr_code = generate_qr_code(@url)%>
     <div class="ticket-qr-img">
-    <%= get_qr_code.html_safe %>
+      <%= get_qr_code.html_safe %>
     </div>
   </div>
 </div>
