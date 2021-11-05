@@ -70,7 +70,7 @@
                         <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
                       </div>
                     <% else %>
-                      <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color%>">
+                      <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.away_team.team_color%>">
                         <h5 id="away-team-text"><%= @match.away_team.team_letters%> </h5>
                       </div>
                     <% end %>
@@ -90,12 +90,10 @@
               </div>
             </div>
 
-            <% if @match.match_end? %>
+           <!--  <% if @match.match_end? %>
               <div style="margin-top: 20px;" class="score-leaderboard">
                 <div class="row" style="padding: 15px">
-                  <!--                <div class="col-lg-1 col-sm-12">-->
                   <%= image_tag asset_path('win.png'), style: 'width: 100px; height: 100px' %>
-                  <!--                </div>-->
                   <div class="col-lg-5 col-sm-12">
                     <h5 style="color: #5687ED">Congratulations to our winners …</h5>
                     <% @predictions.where(ranking: 1).each do |prediction| %>
@@ -107,7 +105,7 @@
                   </div>
                 </div>
               </div>
-            <% end %>
+            <% end %> -->
 
             <!--  -->
             <div class="leaderboard-heading">
