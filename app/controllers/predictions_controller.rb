@@ -4,15 +4,9 @@ class PredictionsController < ApplicationController
   before_action :check_predictors, only: %i[ create ]
 
   def index
-    if @match.predictions.present? && @match.match_result.present? && @match.match_end? && (@match.match_result.home_team.present? && @match.match_result.away_team.present?)
-      @predictions = @match.predictions.where(payment_status: true).order(:ranking)
-      @data = get_predictions_hash(@predictions, @match)
-      @calculate = calculate_prediction(@match.game.sport.sport_type, @data)
-    else
-      @prediction = @match.predictions.new
-      @prediction.build_user
-      @predictions = @match.predictions.where(payment_status: true)
-    end
+    @prediction = @match.predictions.new
+    @prediction.build_user
+    @predictions = @match.predictions.where(payment_status: true)
   end
 
   def new
