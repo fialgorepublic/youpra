@@ -61,6 +61,35 @@ module ApplicationHelper
     )
   end
 
+  def home_team(match)
+    match = Match.find(match.to_i)
+    match.home_team.title
+  end
+
+  def og_image_path
+    asset_path('themes/youpra/img/youpra-logo.png')
+  end
+
+  def away_team(match)
+    match = Match.find(match.to_i)
+    match.away_team.title
+  end
+
+  def sport_name(match)
+    match = Match.find(match.to_i)
+    match.game.sport.name
+  end
+
+  def match_date(match)
+    match = Match.find(match.to_i)
+    match.start_date.strftime('%d %B %Y')
+  end
+
+  def match_time(match)
+    match = Match.find(match.to_i)
+    match.start_time.strftime("%H:%M")
+  end
+
   def link_to_add_row(name, f, association, **args)
     new_object = f.object.send(association).klass.new
     id = new_object.object_id
