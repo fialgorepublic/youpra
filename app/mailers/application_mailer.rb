@@ -1,8 +1,6 @@
 class ApplicationMailer < ActionMailer::Base
   layout 'mailer'
   helper ApplicationHelper
-  require "RMagick"
-
 
   def approve_banner(game, base_url)
     @game = game
@@ -33,12 +31,6 @@ class ApplicationMailer < ActionMailer::Base
     attachments.inline["home_logo.png"] = File.read("#{Rails.root}/public/#{match.home_team.logo.url}") if match.home_team.logo.present?
     attachments.inline["away_logo.png"] = File.read("#{Rails.root}/public/#{match.away_team.logo.url}") if match.away_team.logo.present?
     attachments.inline["banner.png"] = File.read("#{Rails.root}/public/#{match.game.advertise.banner.url}") if match.game.advertise.present? && match.game.advertise.approved?
-    qr_code = generate_qr_code(@url)
-    img = Magick::Image.from_blob(qr_code) {
-      self.format = 'SVG'
-      self.background_color = 'transparent'
-    }
-    debugger
     mail(to: email, from: 'organiser@youpra.com', subject: 'You have received invitation link')
   end
 
@@ -48,15 +40,4 @@ class ApplicationMailer < ActionMailer::Base
     predictor_email = prediction.user.email
     mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction')
   end
-
-  def generate_qr_code(game)
-    @qrcode = RQRCode::QRCode.new(game)
-    @svg = @qrcode.as_svg(
-      offset: 0,
-      color: '000',
-      shape_rendering: 'crispEdges',
-      module_size: 4
-    )
-  end
-
 end
