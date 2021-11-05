@@ -112,6 +112,10 @@ def local_file_path(sport)
     return "#{root_path}/basketball/"
   when 'golf'
     return "#{root_path}/golf/"
+  when 'football'
+    return "#{root_path}/football/"
+  when 'darts'
+    return "#{root_path}/darts/"
   else
     return nil
   end

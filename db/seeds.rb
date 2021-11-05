@@ -17,7 +17,7 @@ sport = Sport.find_or_create_by(
   short_name: "football",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 18.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 21.svg")}")
 sport.save!
 
 sport = Sport.find_or_create_by(
@@ -25,7 +25,7 @@ sport = Sport.find_or_create_by(
   short_name: "afl",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 18.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 25.svg")}")
 sport.save!
 
 sport = Sport.find_or_create_by(
