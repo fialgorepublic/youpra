@@ -30,7 +30,7 @@ class ApplicationMailer < ActionMailer::Base
     attachments.inline["logo.png"] = File.read("#{Rails.root}/vendor/themes/youpra/img/logo-white.png")
     attachments.inline["home_logo.png"] = File.read("#{Rails.root}/public/#{match.home_team.logo.url}") if match.home_team.logo.present?
     attachments.inline["away_logo.png"] = File.read("#{Rails.root}/public/#{match.away_team.logo.url}") if match.away_team.logo.present?
-
+    attachments.inline["banner.png"] = File.read("#{Rails.root}/public/#{match.game.advertise.banner.url}") if match.game.advertise.present? && match.game.advertise.approved?
     mail(to: email, from: 'organiser@youpra.com', subject: 'You have received invitation link')
   end
 

@@ -121,7 +121,7 @@
   </div>
   <div class="ticket-adv-banner">
   <% if @match.game.advertise&.approved? %>
-  <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner' %>
+  <%= link_to image_tag(attachments.inline["banner.png"].url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner' %>
   <% end %>
   </div>
   <div class="ticket-team-match">
@@ -143,7 +143,6 @@
     <div class="team-B">
       <div class="team-logo">
         <% if @match.away_team.logo.present? %>
-          <%#= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
           <%= image_tag(attachments.inline["away_logo.png"].url, width: "180px", alt: "image") %>
         <% else %>
           <%= @match.away_team.team_letters %>
