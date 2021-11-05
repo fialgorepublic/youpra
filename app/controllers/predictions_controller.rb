@@ -77,7 +77,7 @@ class PredictionsController < ApplicationController
     else
       if @prediction.save
         @prediction.user.update(predictor_id: @match.id)
-        if @match.game.pay_option == "Players must pay into organizers bank account & organizer pays winner"
+        if @match.game.pay_option == "Provide your banking details below"
           @prediction.update(payment_status: false)
           flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
           redirect_to bank_details_match_predictions_path(@match.id)

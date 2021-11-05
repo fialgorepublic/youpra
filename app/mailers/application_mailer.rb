@@ -40,5 +40,4 @@ class ApplicationMailer < ActionMailer::Base
     predictor_email = prediction.user.email
     mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction')
   end
-
 end
