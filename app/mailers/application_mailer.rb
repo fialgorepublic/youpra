@@ -27,7 +27,7 @@ class ApplicationMailer < ActionMailer::Base
     @match = match
     @url = "#{base_url}/matches/#{match_id}/predictions"
     email = user_email
-    mail(from: @match.game.organizer.email, to: email, subject: 'You have received invitation link')
+    mail(to: email, from: 'organiser@youpra.com', subject: 'You have received invitation link')
   end
 
   def user_prediction(match, prediction, base_url)
