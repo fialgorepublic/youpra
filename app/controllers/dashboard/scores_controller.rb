@@ -56,8 +56,10 @@ class Dashboard::ScoresController < Dashboard::BaseController
 
     def calculate_ranking
       match = @score.match
-      @predictions = match.predictions.where(payment_status: true).order(:ranking)
-      @data = Ranking.get_predictions_hash(@predictions, match)
-      @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data)
+      if match.predictions.any?
+        @predictions = match.predictions.where(payment_status: true).order(:ranking)
+        @data = Ranking.get_predictions_hash(@predictions, match)
+        @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data)
+      end
     end
 end

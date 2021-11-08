@@ -39,11 +39,13 @@ class Ranking
           predicted_result: Prediction.predicted_results[prediction.predicted_result]
         }
       end
+      home_team_score = match.match_result&.home_team.present? ? match.match_result&.home_team : 0
+      away_team_score = match.match_result&.away_team.present? ? match.match_result&.away_team : 0 
       return {
         result: {
           score: {
-            home_team: match.match_result&.home_team,
-            away_team: match.match_result&.away_team
+            home_team: home_team_score,
+            away_team: away_team_score
           },
           actual_result: MatchResult.actual_results[match.match_result.actual_result],
           bat_first: MatchResult.bat_firsts[match.match_result.bat_first]
