@@ -8,24 +8,24 @@ task preloaded_games_v2: :environment do
   previous_games.destroy_all
   games.each do |game|
     begin
-    # get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game}_10&ts=#{Time.now.beginning_of_day.to_i}")
-    get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game["short_name"]}_10")
-    sport = get_game["scores"]["sport"]
-    puts "================================Sport=====================#{sport}"
-    if get_game["scores"]["match"]&.any?
-      get_game["scores"]["match"].each do |match|
-        goal_serve_match_handler(match, sport)
-      end
-    elsif get_game["scores"]["category"]&.any?
-      category = get_game["scores"]["category"]
-      if category.is_a? Array
-        category.each do |value|
-          goal_serve_category_handler(value, game, sport)
+      # get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game}_10&ts=#{Time.now.beginning_of_day.to_i}")
+      get_game = HTTParty.get("http://www.goalserve.com/getfeed/eb78e45cd42f493af6b608d97118738d/getodds/soccer?cat=#{game["short_name"]}_10")
+      sport = get_game["scores"]["sport"]
+      puts "================================Sport=====================#{sport}"
+      if get_game["scores"]["match"]&.any?
+        get_game["scores"]["match"].each do |match|
+          goal_serve_match_handler(match, sport)
         end
-      elsif category.is_a? Hash
-        goal_serve_category_handler(category, game, sport)
+      elsif get_game["scores"]["category"]&.any?
+        category = get_game["scores"]["category"]
+        if category.is_a? Array
+          category.each do |value|
+            goal_serve_category_handler(value, game, sport)
+          end
+        elsif category.is_a? Hash
+          goal_serve_category_handler(category, game, sport)
+        end
       end
-    end
     rescue
       puts "debug: error => preloaded_games #{game}"
       next
@@ -95,7 +95,11 @@ def goal_serve_match_handler(match, game, league = nil)
   if match["date"].present? && match["time"].present?
     match_time = DateTime.strptime("#{match["date"]} #{match["time"]}", "%d.%m.%Y %H:%M")
   end
-  preloaded_game = PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], league: league)
+  venue = nil
+  if match.dig("matchinfo", "info").present? && match["matchinfo"]["info"][3].present? && match["matchinfo"]["info"][3].key?("value")
+    venue = match["matchinfo"]["info"][3]["value"]
+  end
+  preloaded_game = PreloadGame.find_or_create_by(match_id: match_id, home_team: home_team, away_team: away_team, match_date: match_date, match_time: match_time, sport_id: game["id"], league: league, venue: venue)
   home_logo_path = get_logo_file(game["short_name"], match.dig("localteam", "id"))
   if home_logo_path.present?
     preloaded_game.home_team_logo = File.open(home_logo_path)
