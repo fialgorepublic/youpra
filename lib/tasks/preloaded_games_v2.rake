@@ -102,7 +102,11 @@ def goal_serve_match_handler(match, game, league = nil)
     preloaded_game.save!
     puts "home image attached: #{game["short_name"]}"
   end
-  away_logo_path = get_logo_file(game["short_name"], match.dig("awayteam", "id"))
+  if match.key?("visitorteam")
+    away_logo_path = get_logo_file(game["short_name"], match.dig("visitorteam", "id"))
+  else
+    away_logo_path = get_logo_file(game["short_name"], match.dig("awayteam", "id"))
+  end
   if away_logo_path.present?
     preloaded_game.away_team_logo = File.open(away_logo_path)
     preloaded_game.save!
