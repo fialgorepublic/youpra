@@ -83,7 +83,7 @@
                      <div class="match-detail">
                         <ul>
                            <li><%= @match.start_date %> </li>
-                           <li><%= get_local_time(@match.start_time) || "N/A" %></li>
+                           <li><%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
                            <li><%= @match.vanue %></li>
                            <li class="ml-auto"><%= @match.game.sport.name %></li>
                         </ul>

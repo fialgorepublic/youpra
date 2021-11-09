@@ -38,6 +38,6 @@ class ApplicationMailer < ActionMailer::Base
     match_id = match.id
     @prediction = prediction
     predictor_email = prediction.user.email
-    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction')
+    mail(from: 'predict@youpra.com', to: predictor_email, subject: 'Your Prediction')
   end
 end

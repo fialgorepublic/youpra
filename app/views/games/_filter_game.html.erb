@@ -18,7 +18,7 @@
           <div class="col-lg-1 col-md-1 col-12">
                 <!-- <span>Time</span> -->
                 <div class="preloader-time">
-                <span><%= get_local_time(game.match_time) || "N/A" %></span>
+                <span><%= local_time(game.match_time, '%H:%M') || "N/A" %></span>
             </div>
           </div>
 
