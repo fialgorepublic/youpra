@@ -19,6 +19,7 @@ gem 'devise'
 gem 'whenever', require: false
 gem 'toastr-rails'
 gem 'bootsnap', '>= 1.1.0', require: false
+gem 'local_time'
 
 group :development, :test do
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]

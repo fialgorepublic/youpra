@@ -102,7 +102,7 @@ class GamesController < ApplicationController
     else
       session[:game] = session[:game_params] = nil
       @game.next_step
-      ApplicationMailer.send_organizer_password(@game.organizer, code).deliver_later
+      ApplicationMailer.game_detail(@game, code).deliver_later
       redirect_to new_game_path(game_id: @game.id)
     end
   end
@@ -151,7 +151,7 @@ class GamesController < ApplicationController
         @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
         @dates = @preload_games.comming_matches_dates
       else
-        @preload_games = PreloadGame.comming_matches
+        @preload_games = PreloadGame.comming_matches.order(:match_time)
       end
     else
       @preload_games = nil
@@ -189,6 +189,7 @@ class GamesController < ApplicationController
                   payment.yoco_detail = response_body
                   if payment.save
                     if game.advertise.banner.present?
+                      flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
                       ApplicationMailer.approve_banner(game, request.base_url).deliver_later
                     end
                     return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })

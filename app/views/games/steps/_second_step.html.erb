@@ -165,9 +165,9 @@
                     <div class="col-lg-6">
                       <div class="banking-form">
                         <div class="form-group row">
-                          <label for="inputPassword" class="col-sm-6 form-label-custom ">Branch Name</label>
+                          <label for="inputPassword" class="col-sm-6 form-label-custom ">Branch Code</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", value: @game.bank_branch.present? ? @game.bank_branch : '', placeholder: "Bank Branch", disabled: true, required: true %>
+                            <%= number_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57", value: @game.bank_branch.present? ? @game.bank_branch : '', placeholder: "Branch Code", disabled: true, required: true %>
                           </div>
                         </div>
                         <div class="form-group row">
@@ -177,9 +177,9 @@
                           </div>
                         </div>
                         <div class="form-group row">
-                          <label for="inputPassword" class="col-sm-6 form-label-custom">Other Details</label>
+                          <label for="inputPassword" class="col-sm-6 form-label-custom">Other Details (optional)</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_others]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_others.present? ? @game.bank_others : '', disabled: true, required: true %>
+                            <%= text_field_tag 'game[bank_others]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_others.present? ? @game.bank_others : '', disabled: true %>
                           </div>
                         </div>
                       </div>
