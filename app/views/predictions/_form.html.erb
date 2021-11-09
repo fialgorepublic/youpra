@@ -3894,7 +3894,7 @@
           event.stopPropagation();
           $("#payment-modal").modal('show');
           <% if @match.game&.amount.present? %>
-          const total_charge = <%= Payment::Yoco.cents_to_rands(@match.game.amount.to_i) %>;
+          const total_charge = <%= Payment::Yoco.rands_to_cents(@match.game.amount.to_i) %>;
           if (total_charge) {
               const inline = yoco_instance(parseInt(total_charge));
               const payment_form = $("#yoco-payment-form");
