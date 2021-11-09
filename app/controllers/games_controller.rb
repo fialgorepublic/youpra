@@ -148,13 +148,13 @@ class GamesController < ApplicationController
       @reset_sports = Sport.where.not(short_name: nil)
       @leagues = League.all
     when "sport"
-      @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q])
+      @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q]).order(:match_time)
     when "league"
-      @preload_games = PreloadGame.comming_matches.where(league_id: params[:q])
+      @preload_games = PreloadGame.comming_matches.where(league_id: params[:q]).order(:match_time)
       @empty_league_menu = false
     when "search"
       if filter_params[:q].present?
-        @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
+        @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%").order(:match_time)
         @dates = @preload_games.comming_matches_dates
       else
         @preload_games = PreloadGame.comming_matches.order(:match_time)
