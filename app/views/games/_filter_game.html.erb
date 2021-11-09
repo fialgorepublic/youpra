@@ -82,7 +82,6 @@
 <%# content_for :custom_javascript do %>
   <script>
       $('.match-fixes-schdule').on('click', function () {
-          console.log("match fixes schedule clicked.")
           $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
           $(this).addClass('match-fixes-schdule-active');
           $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
