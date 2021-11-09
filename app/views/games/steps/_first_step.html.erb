@@ -31,7 +31,7 @@
                 </div>
               </div>
             </div>
-              <div class="col-lg-4 col-12">
+              <div class="col-lg-3 col-12">
                 <div class="form-group has-search">
                   <span class="fa fa-search form-control-feedback"></span>
                   <input id="preloaded-games-search-input" type="text" class="form-control" placeholder="Search Game?">
@@ -45,7 +45,7 @@
                 <label>filter list by:</label>
               </div>
             </div>
-              <div class="col-lg-4">
+              <div class="col-lg-5">
                 <div class="search-form-section">
                   <ul class="d-flex">
               <!--            <li class="search-form-text">
@@ -84,7 +84,11 @@
                         <% end %>
                       </div>
                     </li>
+                    <li>
+                      <button class="btn btn-primary" id="clear-search-filter">CLEAR</button>
+                    </li>
                   </ul>
+
                   <%= form.hidden_field :preload_games, id: 'preload-game-val', value: true %>
                   <%= form.hidden_field :preload_game_id, id: 'preload-game-id-val', value: 0 %>
                 </div>
@@ -577,6 +581,22 @@
           return true;
       });*/
 
+      $('#clear-search-filter').on('click', function () {
+          var url = new URL("<%= filter_game_games_url(format: :js) %>");
+          url.searchParams.append("t", "clear");
+          Rails.ajax({
+              url: url.toString(),
+              type: "get",
+              success: function (data) {
+                  $("#preloaded-games-search-input").val('');
+                  console.log("Search success")
+              },
+              error: function (data) {
+                  console.log("Search error")
+              }
+          })
+          return false
+      });
 
       $(document).ready(function () {
           $('.hideshowdiv').hide();

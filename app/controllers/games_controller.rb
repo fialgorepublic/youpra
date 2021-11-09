@@ -39,13 +39,13 @@ class GamesController < ApplicationController
     end
   end
 
-    def create
+  def create
     code = rand(100009...999999)
     @home_logo = set_hame_team_logo(params)
     @away_logo = set_away_team_logo(params)
     @advertise_banner = set_advertise_banner(params)
     @organizer = User.where(email: params[:game][:organizer_attributes][:email]).first if params[:game] && params[:game][:organizer_attributes] && params[:game][:organizer_attributes][:email]
-    
+
     session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
     if current_user.present?
       @game = current_user.organizer_games.new(session[:game_params])
@@ -62,7 +62,7 @@ class GamesController < ApplicationController
     if @game.valid?
       if params[:back_button]
         @game.current_step = params[:back_button]
-      # else
+        # else
       elsif @game.current_step == "fourth"
         if @game.all_valid?
           @game.matches.first.home_team.logo_cache = home_logo
@@ -143,6 +143,10 @@ class GamesController < ApplicationController
     @empty_league_menu = true
 
     case filter_params[:t]
+    when "clear"
+      @preload_games = PreloadGame.comming_matches.order(:match_time)
+      @reset_sports = Sport.where.not(short_name: nil)
+      @leagues = League.all
     when "sport"
       @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q])
     when "league"
@@ -166,10 +170,9 @@ class GamesController < ApplicationController
     @match_id = params[:match_id]
   end
 
-
   def check_email
     @user = User.search_organizer(params[:email].downcase, params[:organizer])
-    render :json => {email_exists: @user.present?}
+    render :json => { email_exists: @user.present? }
   end
 
   def pay_now
@@ -179,7 +182,7 @@ class GamesController < ApplicationController
         # begin
         ActiveRecord::Base.transaction do
           if game.update(pay_now_params)
-            
+
             total_charge = game.advertise.plan.total_charge
             if total_charge
               response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
@@ -279,7 +282,7 @@ class GamesController < ApplicationController
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
-       params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] =  preload_game.away_team_logo
+      params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] = preload_game.away_team_logo
       params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
       params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
       params[:game][:matches_attributes][:"0"][:start_time] = preload_game.match_time
