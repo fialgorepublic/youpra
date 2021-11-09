@@ -140,12 +140,14 @@ class GamesController < ApplicationController
     @dates = PreloadGame.comming_matches_dates
     sport = Sport.find(params[:q]) rescue ''
     @leagues = sport.leagues if sport.present?
-    
+    @empty_league_menu = true
+
     case filter_params[:t]
     when "sport"
       @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q])
     when "league"
       @preload_games = PreloadGame.comming_matches.where(league_id: params[:q])
+      @empty_league_menu = false
     when "search"
       if filter_params[:q].present?
         @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
@@ -153,6 +155,8 @@ class GamesController < ApplicationController
       else
         @preload_games = PreloadGame.comming_matches.order(:match_time)
       end
+      @reset_sports = Sport.where.not(short_name: nil)
+      @leagues = League.all
     else
       @preload_games = nil
     end
