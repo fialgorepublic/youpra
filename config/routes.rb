@@ -13,6 +13,7 @@ Rails.application.routes.draw do
       get :check_email
     end
     member do
+      get :check_advertise
       get :approve_banner
       get :invite_user
     end

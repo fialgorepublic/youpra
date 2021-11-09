@@ -44,7 +44,7 @@
                         <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
                       </div>
                     <% else %>
-                      <div class="name-holder home-color-holder" style="background-color: <%= @match.home_team.team_color%>">
+                      <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.home_team.team_color%>">
                         <h5 id="home-team-text"><%= @match.home_team.team_letters%> </h5>
                       </div>
                     <% end %>
@@ -99,7 +99,7 @@
                     <% @predictions.where(ranking: 1).each do |prediction| %>
                       <div style="display: flex; width: 250px; justify-content: space-between;margin-left: 10px">
                         <div><%= prediction.user&.name %></div>
-                        <div><small>who wins</small> $ 120</div>
+                        <div><small>who wins</small> R 120</div>
                       </div>
                     <% end %>
                   </div>

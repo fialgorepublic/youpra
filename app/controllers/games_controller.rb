@@ -1,5 +1,5 @@
 class GamesController < ApplicationController
-  before_action :set_game, only: %i[ show edit update destroy predict invite_user approve_banner]
+  before_action :set_game, only: %i[ show edit update destroy predict invite_user approve_banner check_advertise]
   before_action :set_preloaded_games_param, only: %i[ create ]
   before_action :session_remove_prize_attr, only: %i[ create ]
 
@@ -70,16 +70,16 @@ class GamesController < ApplicationController
           # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
           if @game.save!
             if current_user.present?
-              current_user.update(password: code)
+              # current_user.update(password: code)
               @game.update(organizer: current_user)
               sign_in(:user, @game.organizer)
             elsif @organizer.present?
-              @organizer.update(password: code)
-              @game.update(organizer: @organizer)
-              sign_in(:user, @organizer)
+              # @organizer.update(password: code)
+                @game.update(organizer: @organizer)
+                 sign_in(:user, @organizer)
             else
               @game.update(user_id: @game.organizer.id)
-              @game.organizer.update(password: code)
+              # @game.organizer.update(password: code)
               sign_in(:user, @game.organizer)
             end
             create_bank_detail(@game, session[:game_params])
@@ -234,10 +234,16 @@ class GamesController < ApplicationController
   def approve_banner
     if params[:approved] == 'true'
       if @game.advertise.update(approved: true)
+        flash[:success] = 'Banner is approved'
         redirect_to root_path
       end
+    else
+      flash[:error] = 'Banner is not approved'
+      redirect_to root_path
     end
   end
+
+  def check_advertise; end
 
   private
 

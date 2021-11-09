@@ -1,3 +1,38 @@
-<h3>Congratulations</h3>
-<span>You have sucessfully placed your prediction. Use the same link to view the leaderboard when the game starts.</span>
-<h3>Here is your prediction <br> Home team: <%= @prediction.home_score %><br> Away Team: <%= @prediction.away_score %></h3>
+<div class="wrapper" style="width: 750px; margin:100px auto; font-family: sans-serif;">
+  <table border="1" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="10">
+    <tbody>
+			<tr>
+					<td colspan="2"  style="color: #0180F4; text-align: center; font-size: 14px; font-weight: 600;">
+					You’re in the game … 
+					</td>
+			</tr>
+			<tr>
+					<td colspan="2" style="background-color: #eaeaea; text-align: center;">You have successfully captured your predicted scores as:</td>
+			</tr>
+			<tr>
+					<td  style="text-align: center; font-size:18px;"><%= @prediction.match.home_team.title	%>:</td>
+					<td  style="text-align: center; font-size:18px;"><%= @prediction.match.away_team.title	%>:</td>
+			</tr>
+			<tr>
+					<td style="color: #0180F4; font-size:18px; text-align: center;"><%= @prediction.home_score	%></td>
+					<td style="color: #0180F4; font-size:18px; text-align: center;"><%= @prediction.away_score	%></td>
+			</tr>
+			<tr>
+					<td colspan="2" style="background-color: #eaeaea; text-align: center;">You can change your score from your Dashboard once you’ve logged into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %></td>
+			</tr>
+			<tr>
+					<td colspan="2">Follow the score + your progress on the leaderboard from the same link that was sent on the invite.
+					or simply click here:<%= link_to 'Leaderboard', match_predictions_url(@prediction.match.id), target: '_blank' %></td>
+			</tr>
+			<tr>
+					<td colspan="2">You will only see everyone else’s predictions (& the live leaderboard) once the game has started.</td>
+			</tr>
+			<tr>
+					<td colspan="2" style="background-color: #eaeaea; color: #0180F4; text-align: center; font-size: 14px; font-weight: 600;">Enjoy the game!</td>
+			</tr>
+			<tr>
+					<td colspan="2" style="text-align: center;"><img src="https://youpra.com/assets/themes/youpra/img/logo-03f96285ef7ff54fa0bcfa3df6999a2fc35e8ae3f59d062c304dd5c4ac38c2a5.svg" width="30%"> </td>
+			</tr>
+    </tbody>
+  </table>
+</div>
