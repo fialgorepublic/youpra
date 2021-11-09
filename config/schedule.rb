@@ -9,7 +9,7 @@
 #
 every :day, at: '12:20am' do
   set :environment, 'production'
-  rake "preloaded_games", :output => { :error => 'log/cron/preload_game_error.log', :standard => 'log/cron/preload_game_access.log' }
+  rake "preloaded_games_v2", :output => { :error => 'log/cron/preload_game_error.log', :standard => 'log/cron/preload_game_access.log' }
 end
 
 every '*/1 * * * *' do

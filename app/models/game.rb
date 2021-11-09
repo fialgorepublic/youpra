@@ -40,7 +40,7 @@ class Game < ApplicationRecord
   }
 
   enum pay_option_type: {
-    'Calculate entry fee to include admin fee?': '1',
+    'Calculate entry fee to include Transaction Fee?': '1',
     'Deduct from prize pool': '2',
   }
 
