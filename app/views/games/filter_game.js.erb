@@ -1,5 +1,12 @@
 <% if @leagues.present? %>
 $('#league-dropdown').html('<%= j render :partial => "league_dropdown", :locals => { leagues: @leagues } %>');
+<% else %>
+<% if @empty_league_menu.present? %>
+$('#league-dropdown').empty();
+<% end %>
+<% end %>
+<% if @reset_sports.present? %>
+$('#sports-dropdown').html('<%= j render :partial => "sports_dropdown", :locals => { sports: @reset_sports } %>');
 <% end %>
 <% if @preload_games.present? %>
 $('#preloaded-games-list').html('<%= j render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>');
