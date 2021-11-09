@@ -589,6 +589,9 @@
               type: "get",
               success: function (data) {
                   $("#preloaded-games-search-input").val('');
+                  $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+                  $('#preload-game-id-val').val('');
+                  $('.save-and-next-btn').removeClass('save-and-next-active');
                   console.log("Search success")
               },
               error: function (data) {

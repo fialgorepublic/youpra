@@ -154,7 +154,7 @@ class GamesController < ApplicationController
       @empty_league_menu = false
     when "search"
       if filter_params[:q].present?
-        @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%").order(:match_time)
+        @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
         @dates = @preload_games.comming_matches_dates
       else
         @preload_games = PreloadGame.comming_matches.order(:match_time)
