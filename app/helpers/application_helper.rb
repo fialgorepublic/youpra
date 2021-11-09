@@ -23,7 +23,15 @@ module ApplicationHelper
 
   def find_organizer(match)
     match = Match.find(match.to_i)
-    organizer = match.game.organizer.name
+    if match.game&.organizer&.business_name.present?
+      match.game&.organizer&.business_name
+    else
+      match.game.organizer.name + ' ' + match.game.organizer.surname
+    end
+  end
+
+  def organizer_name(game)
+    game.organizer.name + ' ' + game.organizer.surname
   end
 
   def game_steps(step)
@@ -117,6 +125,10 @@ module ApplicationHelper
     rescue
       return nil
     end
+  end
+
+  def organizer_full_name(organizer)
+    organizer.name + ' ' + organizer.surname
   end
 
   def show_svg(path, size = nil)

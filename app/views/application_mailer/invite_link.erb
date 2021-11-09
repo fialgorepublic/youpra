@@ -117,7 +117,7 @@
     <%= image_tag(attachments.inline['logo.png'].url, width: "180px", alt: "image") %>
   </div>
   <div class="ticket-invite-text">
-    <p>You’ve been invited to a SCORE PREDICTION competition organized by <%= @match.game&.organizer&.business_name %></p>
+    <p>You’ve been invited to a SCORE PREDICTION competition organized by <%= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : organizer_full_name(@match.game.organizer) %></p>
   </div>
   <div class="ticket-adv-banner">
   <% if @match.game.advertise&.approved? %>
