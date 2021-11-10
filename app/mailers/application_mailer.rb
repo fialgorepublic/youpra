@@ -2,7 +2,8 @@ class ApplicationMailer < ActionMailer::Base
   layout 'mailer'
   helper ApplicationHelper
 
-  def approve_banner(game, base_url)
+  def approve_banner(game, base_url, amount)
+    @amount = amount
     @game = game
     @base_url = base_url
     mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
@@ -41,5 +42,13 @@ class ApplicationMailer < ActionMailer::Base
     @prediction = prediction
     predictor_email = prediction.user.email
     mail(from: 'predict@youpra.com', to: predictor_email, subject: 'Your Prediction')
+  end
+
+  def winner_email(match)
+    emails = []
+    match.predictions.where(ranking: 1).each do |prediction|
+      emails << prediction.user.email
+    end
+    mail(from: 'results@youpra.com', to: emails, subject: 'Congratulation You won.')
   end
 end

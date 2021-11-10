@@ -87,7 +87,7 @@ class GamesController < ApplicationController
           end
         end
       else
-        @game.next_step if @game.current_step == "second" && @game.playing_purpose_before_type_cast == "fun"
+        @game.next_step if @game.current_step == "second" && (@game.playing_purpose_before_type_cast == "fun" || @game.playing_purpose_before_type_cast == "each_player_contribute" )
         @game.next_step
       end
       if @game.new_record? && @game.current_step == "fourth"
@@ -198,7 +198,7 @@ class GamesController < ApplicationController
                   if payment.save
                     if game.advertise.banner.present?
                       flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
-                      ApplicationMailer.approve_banner(game, request.base_url).deliver_later
+                      ApplicationMailer.approve_banner(game, request.base_url, total_charge).deliver_later
                     end
                     return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                   else
