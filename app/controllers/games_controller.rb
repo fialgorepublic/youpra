@@ -21,9 +21,11 @@ class GamesController < ApplicationController
       @game.matches.build unless @game.matches.any?
       @game.matches.first.build_home_team unless @game.matches.first.home_team.present?
       @game.matches.first.build_away_team unless @game.matches.first.away_team.present?
-      @game.matches.first.players.build
-      @game.matches.first.players.build
-      @game.matches.first.players.build
+      unless @game.matches.first.players.present?
+        @game.matches.first.players.build
+        @game.matches.first.players.build
+        @game.matches.first.players.build
+      end
       @game.build_prize unless @game.prize.present?
       @game.build_advertise
       @game.build_organizer
@@ -35,7 +37,6 @@ class GamesController < ApplicationController
       @sports = Sport.where.not(short_name: nil)
       @all_sports = Sport.all
       @leagues = League.all
-
     end
   end
 
@@ -244,6 +245,14 @@ class GamesController < ApplicationController
   end
 
   def check_advertise; end
+
+  def reset_session
+    if Game.game_reset_able?(session["game"].blank? ? 'first' : session["game"]).present?
+      session[:game_params] = nil
+      session[:game] = nil
+      redirect_to new_game_path
+    end
+  end
 
   private
 
