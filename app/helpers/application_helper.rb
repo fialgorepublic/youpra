@@ -151,4 +151,8 @@ module ApplicationHelper
       ""
     end
   end
+
+  def reset_session_button(current_step)
+    link_to("RESET GAME", reset_session_games_path(format: :js), class: "btn btn-clr-playing", id: "reset-session-btn", method: :post) if Game.game_reset_able?(current_step)
+  end
 end

@@ -11,6 +11,7 @@ Rails.application.routes.draw do
       get :filter_game
       post :pay_now
       get :check_email
+      post :reset_session
     end
     member do
       get :check_advertise

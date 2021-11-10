@@ -5,7 +5,7 @@ class Game < ApplicationRecord
   belongs_to :league
   belongs_to :preload_game, optional: true
   belongs_to :organizer, class_name: "User", optional: true
-  has_one :sponsor, foreign_key: :sponsor_id , class_name: "User"
+  has_one :sponsor, foreign_key: :sponsor_id, class_name: "User"
   has_one :prize, dependent: :destroy
   has_many :matches, dependent: :destroy
   has_one :advertise, dependent: :destroy
@@ -65,11 +65,11 @@ class Game < ApplicationRecord
   end
 
   def next_step
-    self.current_step = steps[steps.index(current_step)+1]
+    self.current_step = steps[steps.index(current_step) + 1]
   end
 
   def previous_step
-    self.current_step = steps[steps.index(current_step)-1]
+    self.current_step = steps[steps.index(current_step) - 1]
   end
 
   def first_step?
@@ -85,6 +85,12 @@ class Game < ApplicationRecord
       self.current_step = step
       valid?
     end
+  end
+
+  def self.game_reset_able?(step = nil)
+    return nil if step.blank? || !step.is_a?(String)
+
+    %w[first second third fourth].include?(step)
   end
 
 end

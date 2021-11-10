@@ -17,6 +17,11 @@
                 <%= link_to 'Login', new_user_session_path, class: "btn-clr-playing" %>
             </li>
             <% end %>
+            <% if @game.present? %>
+              <li class="admin-login-btn text-center">
+                <%= reset_session_button(@game.current_step) %>
+              </li>
+            <% end %>
           </ul>
         </nav>
       </div>
