@@ -174,7 +174,7 @@
       <div class="row justify-content-center text-center">
          <div class="col-md-2">
             <div class="start-btn">
-               <a type="button" class="btn btn-primary landingPage-btn"> Start Your Own </a>
+               <%= link_to 'Start Your Own', new_game_path, class: 'btn btn-primary landingPage-btn', data: {turbolinks: false} %>
             </div>
          </div>
       </div>

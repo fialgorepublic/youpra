@@ -197,7 +197,7 @@ class GamesController < ApplicationController
                   if payment.save
                     if game.advertise.banner.present?
                       flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
-                      ApplicationMailer.approve_banner(game, request.base_url).deliver_later
+                      ApplicationMailer.approve_banner(game, request.base_url, total_charge).deliver_later
                     end
                     return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                   else
