@@ -6,7 +6,7 @@ class PredictionsController < ApplicationController
   def index
     @prediction = @match.predictions.new
     @prediction.build_user
-    @predictions = @match.predictions.where(payment_status: true)
+    @predictions = @match.predictions.where(payment_status: true).order(:ranking)
   end
 
   def new
