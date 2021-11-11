@@ -53,7 +53,16 @@ module ApplicationHelper
   def home_team_text(game)
     split_text = game.home_team.split(' ')
     if split_text.count == 2
-      split_text.first.first + split_text.second.first
+      split_text.first.first.upcase + split_text.second.first.upcase
+    else
+      split_text.first.first(2).upcase
+    end
+  end
+
+  def away_team_text(game)
+    split_text = game.away_team.split(' ')
+    if split_text.count == 2
+      split_text.first.first.upcase + split_text.second.first.upcase
     else
       split_text.first.first(2).upcase
     end
@@ -67,6 +76,19 @@ module ApplicationHelper
       shape_rendering: 'crispEdges',
       module_size: 4
     )
+  end
+
+  def calculate_player_prize_amount(match, predictions)
+    amount = match.game.amount.to_i
+    total_predictions = predictions.count
+    total_amount = amount * total_predictions
+    if (@match.game.playing_purpose_before_type_cast == "each_player_contribute" && match.game.pay_option_before_type_cast == "4")  || (@match.game.playing_purpose_before_type_cast == "sponsor_prize" && match.game.sponsor_pay_option_before_type_cast == "1" )
+      calculate_bank_fee = 6.0/100.0 * total_amount
+      remaining_amount = total_amount - calculate_bank_fee
+      remaining_amount
+    else
+      total_amount
+    end
   end
 
   def home_team(match)

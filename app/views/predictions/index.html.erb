@@ -90,24 +90,31 @@
               </div>
             </div>
 
-           <!--  <% if @match.match_end? %>
+            <% if @match.match_end? %>
               <div style="margin-top: 20px;" class="score-leaderboard">
                 <div class="row" style="padding: 15px">
                   <%= image_tag asset_path('win.png'), style: 'width: 100px; height: 100px' %>
-                  <div class="col-lg-5 col-sm-12">
+                  <div class="col-lg-10 col-sm-12">
                     <h5 style="color: #5687ED">Congratulations to our winners …</h5>
                     <% @predictions.where(ranking: 1).each do |prediction| %>
-                      <div style="display: flex; width: 250px; justify-content: space-between;margin-left: 10px">
+                      <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
                         <div><%= prediction.user&.name %></div>
-                        <div><small>who wins</small> R 120</div>
+                        <div><small>who wins</small>
+                        <% if @match.game.playing_purpose_before_type_cast == "fun" %> 
+                        Nothing because You are playing for fun
+                        <% elsif @match.game.player_contribution == "other"%>
+                        <%= @match.game.other_contribution %>
+                        <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
+                        <%= "R #{calculate_player_prize_amount(@match, @predictions)}" %>
+                        <% end %>
+                       </div>
                       </div>
                     <% end %>
                   </div>
                 </div>
               </div>
-            <% end %> -->
+            <% end %>
 
-            <!--  -->
             <div class="leaderboard-heading">
               <div class="row">
                 <div class="col-lg-6 col-4">

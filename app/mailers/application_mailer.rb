@@ -47,7 +47,13 @@ class ApplicationMailer < ActionMailer::Base
 
   def winner_email(match)
     emails = []
-    match.predictions.where(ranking: 1).each do |prediction|
+    winners = match.predictions.where(ranking: 1)
+    if match.game.pay_option_before_type_cast == "4"
+      code = rand(100009...999999)
+      winners.update(claim_code: code)
+      @code = code
+    end
+    winners.each do |prediction|
       emails << prediction.user.email
     end
     mail(from: 'results@youpra.com', to: emails, subject: 'Congratulation You won.')

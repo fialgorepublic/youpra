@@ -226,7 +226,7 @@
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-3 col-form-label">Deduct Fee</label>
                         <div class="col-sm-7">
-                          <input type="email" class="form-control custom-input-clr" placeholder="-6%" disabled>
+                          <input type="email" class="form-control custom-input-clr" placeholder="" id="deduct-fee" disabled>
                         </div>
                       </div>
                     </div>
@@ -234,7 +234,7 @@
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-3 col-form-label">Total Amount</label>
                         <div class="col-sm-7">
-                          <%= number_field_tag 'total_amount', {}, class: 'form-control', id: 'total-amount', step: "any", min: 12, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                          <%= number_field_tag 'total_amount', {}, disabled: true, class: 'form-control', disabled: true %>
                         </div>
                       </div>
                     </div>
@@ -336,7 +336,7 @@
                   <div class="row ">
                     <div class="col-lg-4">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-3 col-form-label">Fee</label>
+                        <label class="col-sm-3 col-form-label">Player Entry Fee</label>
                         <div class="col-sm-7">
                           <input type="text" class="form-control" name="email" id="sponsor-entry-fee" disabled>
                         </div>
@@ -344,7 +344,7 @@
                     </div>
                     <div class="col-lg-4">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-6 col-form-label">Deduct Fee</label>
+                        <label class="col-sm-6 col-form-label">Transaction Fee</label>
                         <div class="col-sm-5">
                           <input type="email" class="form-control custom-input-clr" placeholder="-6%" disabled>
                         </div>
@@ -352,7 +352,7 @@
                     </div>
                     <div class="col-lg-4">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-6  col-form-label">Total Amount</label>
+                        <label class="col-sm-6  col-form-label">Net amount per player (to prize pool)</label>
                         <div class="col-sm-6">
                           <input type="number" class="form-control" name="email" id="sponsor-total-amount" step= "any" disabled>
                         </div>
@@ -661,9 +661,11 @@
   })
   $("#how_much").on('change keyup paste', function () {
     $("#entry_fee").val(this.value)
-    value = (6/100) * $("#entry_fee").val()
-    calculate_percent = $("#entry_fee").val() - value
-    $('#total-amount').val(calculate_percent)
+    percentage_count = calculate_percentage(this.value)
+    $('#deduct-fee').val(percentage_count*100)
+    value =  percentage_count * $("#entry_fee").val()
+    percentage_value = $("#entry_fee").val() - value
+    $('#total-amount').val(percentage_value)
   })
 
   $("#sponsor-entry-fee").on('change keyup paste', function () {
@@ -677,4 +679,23 @@
     calculate_percent = $("#sponsor-entry-fee").val() - value
     $('#sponsor-total-amount').val(calculate_percent)
   })
+
+  function calculate_percentage(amount) {
+    if (parseInt(amount) <= 20){
+      total_amount = 10.0/100.0
+    }
+  else if (parseInt(amount) > 20 && parseInt(amount) < 50 ){
+    total_amount = 8.50/100.0
+    }
+  else if (parseInt(amount) > 50 && parseInt(amount) < 200 ){
+    total_amount = 7.50/100.0
+    }
+  else if (parseInt(amount) > 200 && parseInt(amount) < 300 ){
+    total_amount = 7.0/100.0
+    }
+  else if (parseInt(amount) > 300 ){
+    total_amount = 6.50/100.0
+  }
+  return total_amount
+  }
 </script>
