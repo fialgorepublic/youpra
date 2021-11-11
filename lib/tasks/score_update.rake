@@ -110,7 +110,7 @@ namespace :score_update do
         if youpra_match.predictions.any?
           @predictions = youpra_match.predictions.where(payment_status: true).order(:ranking)
           @data = Ranking.get_predictions_hash(@predictions, youpra_match)
-          @calculate = Ranking.calculate_prediction(youpra_match.game.sport.sport_type, @data)
+          @calculate = Ranking.calculate_prediction(youpra_match.game.sport.sport_type, @data) if (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0)
         end
         if youpra_match.present?
           y_match_params = {}
