@@ -6,7 +6,8 @@ class ApplicationMailer < ActionMailer::Base
     @amount = amount
     @game = game
     @base_url = base_url
-    mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
+    # mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
+    mail(to: 'freakwatson3@gmail.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
   end
 
   def game_detail(game, code)
@@ -41,7 +42,7 @@ class ApplicationMailer < ActionMailer::Base
     match_id = match.id
     @prediction = prediction
     predictor_email = prediction.user.email
-    mail(from: 'predict@youpra.com', to: predictor_email, subject: 'Your Prediction')
+    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction')
   end
 
   def winner_email(match)
