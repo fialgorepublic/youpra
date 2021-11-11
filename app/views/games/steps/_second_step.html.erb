@@ -193,7 +193,7 @@
                 <div class="row">
                   <div class="col-lg-12">
                     <div class="player-how-paid-header-section">
-                      <h4>we will deduct a Transaction Fee from the from each player's entry fee, which is calculated as follows:</h4>
+                      <h4>we will deduct a Transaction Fee from each player's entry fee, which is calculated as follows:</h4>
                     </div>
                   </div>
                 </div>
@@ -234,7 +234,7 @@
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-3 col-form-label">Total Amount</label>
                         <div class="col-sm-7">
-                          <%= number_field_tag 'total_amount', {}, disabled: true, class: 'form-control', disabled: true %>
+                          <%= number_field_tag 'total_amount', {}, disabled: true, class: 'form-control' %>
                         </div>
                       </div>
                     </div>
@@ -665,7 +665,7 @@
     $('#deduct-fee').val(percentage_count*100)
     value =  percentage_count * $("#entry_fee").val()
     percentage_value = $("#entry_fee").val() - value
-    $('#total-amount').val(percentage_value)
+    $('#total_amount').val(percentage_value)
   })
 
   $("#sponsor-entry-fee").on('change keyup paste', function () {
