@@ -31,7 +31,7 @@ end
 # ========================================= gs_cricket helper methods : start =========================================
 
 def gs_cricket_file_path(team_id)
-  "#{Rails.root.join("public", "goal_serve", "assets", "all")}/#{team_id}.*"
+  "#{Rails.root.join("public", "goal_serve", "assets", "cricket-teams")}/#{team_id}.*"
 end
 
 def gs_cricket_get_file(file_path)
