@@ -6,20 +6,24 @@ namespace :gs_cricket do
     puts "debug: info => schedule_url: #{schedule_url}"
     sports = Sport.find_by(short_name: 'cricket')
     schedule_response = HTTParty.get(schedule_url)
-    if schedule_response.code == 200
-      schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
-      schedule_body.find_all_values_for(:category).flatten.each do |gs_category|
-        league = League.find_or_initialize_by(gs_id: gs_category[:id])
-        league.sport = sports
-        league.name = gs_category[:name]
-        league.save
+    begin
+      if schedule_response.code == 200
+        schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
+        schedule_body.find_all_values_for(:category).flatten.each do |gs_category|
+          league = League.find_or_initialize_by(gs_id: gs_category[:id])
+          league.sport = sports
+          league.name = gs_category[:name]
+          league.save
 
-        gs_category.find_all_values_for(:match).each do |gs_match|
-          gs_cricket_save_match(gs_match, sports, league)
+          gs_category.find_all_values_for(:match).each do |gs_match|
+            gs_cricket_save_match(gs_match, sports, league)
+          end
         end
+      else
+        puts "debug: error #{sports.name} => schedule response code error"
       end
-    else
-      puts "debug: error #{sports.name} => schedule response code error"
+    rescue => e
+      puts "debug: error #{sports.name} => gs_mix rescue #{e}"
     end
   end
 end
@@ -43,7 +47,7 @@ def gs_cricket_save_match(match, sports, league)
   data = {}
   data[:sport] = sports
   data[:league] = league
-  data[:venue] = match.dig(:matchinfo, :info)&.select { |i| i[:name] == "Venue" }.first&.dig(:value).strip || ""
+  data[:venue] = match.dig(:matchinfo, :info)&.select { |i| i[:name] == "Venue" }&.first&.dig(:value)&.strip || ""
   data[:match_id] = match.dig(:id)
   data[:home_team] = match.dig(:localteam, :name)
   data[:away_team] = match.dig(:visitorteam, :name)
