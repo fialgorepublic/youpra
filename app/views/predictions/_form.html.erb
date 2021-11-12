@@ -2,9 +2,9 @@
    <div class="container-fluid">
       <div class="row">
          <div class="col-md-12">
-            <!-- <div class="advertise-banner"> -->
-            <%#= image_tag @match.game.advertise&.banner.present? ? @match.game.advertise.banner.url : asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
-            <!-- </div> -->
+             <div class="advertise-banner prediction-banner"> 
+            <%= image_tag @match.game.advertise&.banner.present? ? @match.game.advertise.banner.url : asset_path('themes/youpra/img/Gif-Banner/YOUPRA_Advertising.gif'), alt: 'Advertise Banner' %>
+            </div> 
             <div class="prediction-heading">
                <h3>You've been invited to a score prediction competition,organized by
                   <span><%= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : organizer_full_name(@match.game.organizer) %></span>

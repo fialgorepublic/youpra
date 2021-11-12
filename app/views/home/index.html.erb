@@ -3,14 +3,22 @@
       <div id="heroCarousel" class="carousel slide carousel-fade" data-ride="carousel">
          <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
          <div class="carousel-inner" role="listbox">
+           <!-- <div class="carousel-item active">
+               <video class="img-fluid d-block w-100" autoplay loop>
+                     <source src="http://localhost:3000/landingpage-video.mp4" type="video/mp4" />
+                  </video>
+               </div> --->
             <div class="carousel-item active">
-               <%= image_tag asset_path('themes/youpra/img/home-slider.jpg'), class: "d-block w-100", alt: "First slide", height: "100%" %>
+               <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-1.jpg'), class: "d-block w-100", alt: "First slide", height: "100%" %>
             </div>
             <div class="carousel-item">
-               <%= image_tag asset_path('themes/youpra/img/main-slider-reflect-img.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
+               <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-2.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
             </div>
             <div class="carousel-item">
-               <%= image_tag asset_path('themes/youpra/img/main-slider-img.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
+               <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-3.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
+            </div>
+             <div class="carousel-item">
+               <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-4.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
             </div>
          </div>
          <a class="carousel-control-prev" href="#heroCarousel" role="button" data-slide="prev">
@@ -306,4 +314,5 @@ to the OGP Competition
    });
 
 
+ 
 </script>
