@@ -110,7 +110,7 @@ namespace :score_update do
         if youpra_match.predictions.any?
           @predictions = youpra_match.predictions.where(payment_status: true).order(:ranking)
           @data = Ranking.get_predictions_hash(@predictions, youpra_match)
-          @calculate = Ranking.calculate_prediction(youpra_match.game.sport.sport_type, @data)
+          @calculate = Ranking.calculate_prediction(youpra_match.game.sport.sport_type, @data) if (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0)
         end
         if youpra_match.present?
           y_match_params = {}
@@ -119,6 +119,7 @@ namespace :score_update do
             y_match_params[:match_status] = nil
           elsif status == "Finished"
             y_match_params[:match_status] = '2'
+            ApplicationMailer.winner_email(youpra_match).deliver_later if @match.predictions.any?
           else
             y_match_params[:match_status] = '1'
             if youpra_match.start_time.present? && youpra_match.start_time <= DateTime.now

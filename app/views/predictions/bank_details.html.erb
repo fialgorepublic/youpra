@@ -27,7 +27,7 @@
              <div class="col-md-6">
               <div class="prediction-card">
                 <div class="heading">
-                  <h4>Bank Branch</h4>
+                  <h4>Branch Code</h4>
                 </div>
                 <div class="match-detail">
                    <h2 class="text-center"><%= @match.game&.organizer&.bank_detail&.branch %></h2>
@@ -55,6 +55,29 @@
                 </div>
                 <div class="match-detail">
                    <h2 class="text-center"><%= @match.game&.organizer&.bank_detail&.references	 %></h2>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row ">
+           <div class="col-md-6">
+              <div class="prediction-card">
+                <div class="heading">
+                  <h4>Account Name</h4>
+                </div>
+                <div class="match-detail">
+                   <h2 class="text-center"><%= @match.game&.organizer&.bank_detail&.account_name	 %></h2>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="prediction-card">
+                <div class="heading">
+                  <h4>Other Details</h4>
+                </div>
+                <div class="match-detail">
+                   <h2 class="text-center"><%= @match.game&.organizer&.bank_detail&.others	 %></h2>
                 </div>
               </div>
             </div>

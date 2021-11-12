@@ -2,7 +2,7 @@ class Dashboard::ScoresController < Dashboard::BaseController
   before_action :find_match, only: %i[ edit destroy ]
   before_action :find_score, only: %i[ update ]
   after_action :calculate_ranking, only: %i[ create update]
-
+  after_action :inform_winner, only: %i[ update ]
   def index
     @matches = current_user.organizer_games.joins(:matches)
   end
@@ -58,8 +58,15 @@ class Dashboard::ScoresController < Dashboard::BaseController
       match = @score.match
       if match.predictions.any?
         @predictions = match.predictions.where(payment_status: true).order(:ranking)
-        @data = Ranking.get_predictions_hash(@predictions, match)
-        @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data)
+        if match.match_status == 'match_start'
+          @data = Ranking.get_predictions_hash(@predictions, match)
+          @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data) if (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0) && @predictions.any?
+        end
       end
+    end
+
+    def inform_winner
+      return if @score.match.match_status == 'match_start' || @score.match.match_status.nil?
+      ApplicationMailer.winner_email(@score.match).deliver_later if @score.match.predictions.any?
     end
 end

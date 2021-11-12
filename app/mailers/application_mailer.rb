@@ -2,10 +2,12 @@ class ApplicationMailer < ActionMailer::Base
   layout 'mailer'
   helper ApplicationHelper
 
-  def approve_banner(game, base_url)
+  def approve_banner(game, base_url, amount)
+    @amount = amount
     @game = game
     @base_url = base_url
-    mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
+    # mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
+    mail(to: 'freakwatson3@gmail.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
   end
 
   def game_detail(game, code)
@@ -24,6 +26,11 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'prediction@youpra.com', to: email, subject: 'Here is leaderboard link')
   end
 
+  def banner_invoice(game)
+    @game = game
+    mail(from: 'freakwatson3@gmail.com', to: @game.organizer.email , subject: 'Here is Banner invoice')
+  end
+
   def invite_link(match, user_email, base_url)
     match_id = match.id
     @match = match
@@ -40,6 +47,20 @@ class ApplicationMailer < ActionMailer::Base
     match_id = match.id
     @prediction = prediction
     predictor_email = prediction.user.email
-    mail(from: 'predict@youpra.com', to: predictor_email, subject: 'Your Prediction')
+    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction')
+  end
+
+  def winner_email(match)
+    emails = []
+    winners = match.predictions.where(ranking: 1)
+    if match.game.pay_option_before_type_cast == "4"
+      code = rand(100009...999999)
+      winners.update(claim_code: code)
+      @code = code
+    end
+    winners.each do |prediction|
+      emails << prediction.user.email
+    end
+    mail(from: 'results@youpra.com', to: emails, subject: 'Congratulation You won.')
   end
 end

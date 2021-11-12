@@ -41,7 +41,7 @@
                     <%= image_tag game.home_team_logo.url, width: '100%' %>
                   <% else %>
                 
-                   <div class="name-holder home-color-holder">
+                   <div class="name-holder home-color-holders">
                       <h5 id="home-team-text"><%= home_team_text(game)  %> </h5>
                     </div>
                     <%#= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
@@ -58,8 +58,8 @@
                     <%= image_tag game.away_team_logo.url, width: '100%' %>
                   <% else %>
                     <%#= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
-                    <div class="name-holder home-color-holder">
-                      <h5 id="home-team-text"><%= game.away_team.first(2)%> </h5>
+                    <div class="name-holder home-color-holders">
+                      <h5 id="home-team-text"><%= away_team_text(game) %> </h5>
                     </div>
                 <% end %>
                 </div>
@@ -86,6 +86,7 @@
           $(this).addClass('match-fixes-schdule-active');
           $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
           $('.save-and-next-btn').addClass('save-and-next-active')
+          $('#save-and-next-step-one').prop("disabled", false);
       })
       <% if @game.present?  %>
         if ('<%= !@game.preload_game_id.nil? %>' === 'true') {

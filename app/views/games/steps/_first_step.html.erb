@@ -14,7 +14,7 @@
             </div>
           </div>
           <div class="col-lg-2 col-md-2 col custom-save-notes-column">
-            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
+            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one", disabled: true %>
           </div>
         </div>
       </div>
@@ -85,7 +85,7 @@
                       </div>
                     </li>
                     <li>
-                      <button class="btn btn-primary" id="clear-search-filter">CLEAR</button>
+                      <button class="btn btn-primary btn-sm" id="clear-search-filter">CLEAR</button>
                     </li>
                   </ul>
 
@@ -116,7 +116,7 @@
                   <%= form.fields_for :league do |ff| %>
                     <label class="col-md-4 custom-create-game-dropdown-label">Tournament</label>
                     <div class="form-group col-md-8">
-                      <%= ff.text_field :name, class: "form-control", placeholder: "Tournament Name" %>
+                      <%= ff.text_field :name, class: "form-control required", placeholder: "Tournament Name" %>
                     </div>
                   <% end %>
                 </div>
@@ -126,7 +126,7 @@
                   <div class="form-row">
                     <label class="col-md-4 custom-create-game-dropdown-label">Sports</label>
                     <div class="form-group col-md-8">
-                      <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {prompt: 'Please select sport'}, class: "form-control", id: "create-own-game-sport-select-input" %>
+                      <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {prompt: 'Please select sport'}, class: "form-control required", id: "create-own-game-sport-select-input" %>
                     </div>
                   </div>
                 </div>
@@ -159,7 +159,7 @@
                           <div class="form-group row">
                             <label class="col-sm-4 form-data-title-label">Team Name</label>
                             <div class="col-sm-8">
-                              <%= fff.text_field :title, class: "form-control home-team-name", placeholder: "Alpha", required: true, value: @game.preload_game.present? ? '' : '' %>
+                              <%= fff.text_field :title, class: "form-control home-team-name type-one-required required", placeholder: "Alpha", required: true, value: @game.preload_game.present? ? '' : '' %>
                             </div>
                           </div>
                         </div>
@@ -185,7 +185,7 @@
 
                                   <i class="fa fa-times"></i>
                                 </div> %>
-                                <%= fff.text_field :team_letters, class: "form-control home-team-letter-class", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true, value: @game.preload_game.present? ? '' : '' %>
+                                <%= fff.text_field :team_letters, class: "form-control home-team-letter-class type-one-required required", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true, value: @game.preload_game.present? ? '' : '' %>
                               </div>
                               <%= fff.hidden_field :team_color, id: 'home-team-color' %>
                             </div>
@@ -227,7 +227,7 @@
                           <div class="form-group row">
                             <label class="col-sm-4 form-data-title-label">Team Name</label>
                             <div class="col-sm-8">
-                              <%= fff.text_field :title, class: "form-control away-team-name", placeholder: "Beta", required: true, value: @game.preload_game.present? ? '' : '' %>
+                              <%= fff.text_field :title, class: "form-control away-team-name type-one-required required", placeholder: "Beta", required: true, value: @game.preload_game.present? ? '' : '' %>
                             </div>
                           </div>
                         </div>
@@ -249,7 +249,7 @@
                             <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
                             <div class="col-sm-4">
                               <div class="right-inner-addon input-container">
-                                <%= fff.text_field :team_letters, class: "form-control", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true, value: @game.preload_game.present? ? '' : '' %>
+                                <%= fff.text_field :team_letters, class: "form-control type-one-required required", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true, value: @game.preload_game.present? ? '' : '' %>
                                 <!-- <input type="text" class="form-control" placeholder="TA" /> -->
                                 <%= fff.hidden_field :team_color, id: 'away-team-color' %>
                               </div>
@@ -321,7 +321,7 @@
                   <div class="col-md-3">
                     <label class="container-label">Date</label>
                     <div class="date-container input-container">
-                      <%= ff.date_field :start_date, id: 'date', required: true, value: @game.preload_game.present? ? '' : '' %>
+                      <%= ff.date_field :start_date, class: 'required', id: 'date', required: true, value: @game.preload_game.present? ? '' : '' %>
                       <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
                     </div>
                   </div>
@@ -330,21 +330,21 @@
                     <label class="container-label">Start Time</label>
                     <div class="time-container input-container">
                       <!-- <span class="date-text">dd-mm-yyyy</span> -->
-                      <%= ff.time_field :start_time, class: "form-control", placeholder: "hh:mm AM", required: true %>
+                      <%= ff.time_field :start_time, class: "form-control required", placeholder: "hh:mm AM", required: true %>
                       <i class="fal fa-clock" aria-hidden="true"></i>
                     </div>
                   </div>
                   <div class="col-md-3">
                     <label class="container-label">Duration</label>
                     <div class="duration-container input-container">
-                      <%= ff.text_field :duration, class: "form-control", placeholder: "90 Minute", required: true %>
+                      <%= ff.text_field :duration, class: "form-control required", placeholder: "90 Minute", required: true %>
                       <i class="far fa-stopwatch"></i>
                     </div>
                   </div>
                   <div class="col-md-3">
                     <label class="container-label">Venue?</label>
                     <div class="vanue-container input-container">
-                      <%= ff.text_field :vanue, cols: "", rows: "", class: "form-control", placeholder: "Enter Venue here", required: true %>
+                      <%= ff.text_field :vanue, cols: "", rows: "", class: "form-control required", placeholder: "Enter Venue here", required: true %>
                       <i class="fa fa-map-marker-alt" aria-hidden="true"></i>
                     </div>
                   </div>
@@ -425,6 +425,8 @@
           $('#type-one :input').attr('required', false)
           $("#game-team-container").hide();
           $("#game-player-container").show();
+          $('#save-and-next-step-one').prop("disabled", true);
+          $('.save-and-next-btn').removeClass('save-and-next-active')
       }
       
       function league_dropdown_item_click_handler(obj) {
@@ -546,6 +548,7 @@
       $("#create-own-game-sport-select-input").on("change", function () {
           const selected_sport = $("option:selected", this).data("sport-type");
           if (selected_sport && selected_sport === 3) {
+            $('.type-one-required').removeClass('required')
               $('#player-table :input').attr('disabled', false)
               show_player_container();
           } else {
@@ -601,6 +604,28 @@
           return false
       });
 
+    $(document).on('change keyup', '.required', function(e){
+      let Disabled = true;
+      $(".required").each(function() {
+        let value = this.value
+        if ((value)&&(value.trim() !=''))
+            {
+              Disabled = false
+            }else{
+              Disabled = true
+              return false
+            }
+      });
+   
+      if(Disabled){
+        $('#save-and-next-step-one').prop("disabled", true);
+        $('.save-and-next-btn').removeClass('save-and-next-active')
+      }else{
+        $('#save-and-next-step-one').prop("disabled", false);
+        $('.save-and-next-btn').addClass('save-and-next-active')
+      }
+    })
+
       $(document).ready(function () {
           $('.hideshowdiv').hide();
           // $('.xyz').hide();
@@ -618,5 +643,6 @@
       ).toUpperCase();
       return initials;
     }
+    
   </script>
 <% end %>

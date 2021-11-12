@@ -53,7 +53,16 @@ module ApplicationHelper
   def home_team_text(game)
     split_text = game.home_team.split(' ')
     if split_text.count == 2
-      split_text.first.first + split_text.second.first
+      split_text.first.first.upcase + split_text.second.first.upcase
+    else
+      split_text.first.first(2).upcase
+    end
+  end
+
+  def away_team_text(game)
+    split_text = game.away_team.split(' ')
+    if split_text.count == 2
+      split_text.first.first.upcase + split_text.second.first.upcase
     else
       split_text.first.first(2).upcase
     end
@@ -67,6 +76,39 @@ module ApplicationHelper
       shape_rendering: 'crispEdges',
       module_size: 4
     )
+  end
+
+  def calculate_player_prize_amount(match, predictions)
+    amount = match.game.amount.to_i
+    total_predictions = predictions.count
+    total_amount = amount * total_predictions
+    get_percentage = player_put_in_amount(match.game.amount.to_i)
+    if (@match.game.playing_purpose_before_type_cast == "each_player_contribute" && match.game.pay_option_before_type_cast == "4")  || (@match.game.playing_purpose_before_type_cast == "sponsor_prize" && match.game.sponsor_pay_option_before_type_cast == "1" )
+      debugger
+      calculate_bank_fee = get_percentage * total_amount
+      remaining_amount = total_amount - calculate_bank_fee
+      remaining_amount
+    else
+      total_amount
+    end
+  end
+
+  def get_match_time(match)
+    local_time(match.start_time, '%H:%M') || "N/A"
+  end
+
+  def player_put_in_amount(amount)
+    if (amount <= 20)
+      total_amount = 10.0/100.0
+    elsif (amount > 20 && amount < 50 )
+      total_amount = 8.50/100.0
+    elsif (amount > 50 && amount < 200 )
+      total_amount = 7.50/100.0
+    elsif (amount > 200 && amount < 300 )
+      total_amount = 7.0/100.0
+    elsif amount > 300 
+      total_amount = 6.50/100.0
+    end
   end
 
   def home_team(match)
@@ -153,6 +195,6 @@ module ApplicationHelper
   end
 
   def reset_session_button(current_step)
-    link_to("RESET GAME", reset_session_games_path(format: :js), class: "btn btn-clr-playing", id: "reset-session-btn", method: :post) if Game.game_reset_able?(current_step)
+    link_to("RESET GAME", reset_session_games_path(format: :js), id: "reset-session-btn", method: :post) if Game.game_reset_able?(current_step)
   end
 end

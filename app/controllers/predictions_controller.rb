@@ -6,7 +6,7 @@ class PredictionsController < ApplicationController
   def index
     @prediction = @match.predictions.new
     @prediction.build_user
-    @predictions = @match.predictions.where(payment_status: true)
+    @predictions = @match.predictions.where(payment_status: true).order(:ranking)
   end
 
   def new
@@ -89,6 +89,14 @@ class PredictionsController < ApplicationController
 
   def full_game_detail; end
 
+  def update_prediction
+    prediction = Prediction.find(params[:prediction])
+    if prediction.update(home_score: params[:home_score], away_score: params[:away_score])
+      flash[:success] = 'Prediction Updated successfully'
+      redirect_to match_predictions_path
+    end
+  end
+
   private
 
   def find_match
@@ -107,16 +115,19 @@ class PredictionsController < ApplicationController
     return if @match.game.advertise.nil?
     if @match.predictions.count >= @match.game.advertise.plan.no_of_users
       flash[:alert] = 'sorry your prediction not saved due to plan exceeded'
-      redirect_to new_match_prediction_path(@match.id)
+      redirect_to match_predictions_path(@match.id)
     end
   end
 
   def check_predictors
     predictor_email = params[:prediction][:user_attributes][:email]
-    find_predictor = @match.predictors.where(email: predictor_email)
-    if find_predictor.any?
+    predictor = @match.predictors.where(email: predictor_email).first
+    prediction = @match.predictions.where(user_id: predictor.id).first if predictor.present?
+    home_score = params[:prediction][:home_score]
+      away_score = params[:prediction][:away_score]
+   if predictor.present? && !params[:update_prediction].present?
       flash[:alert] = 'sorry you have already predicted on this match'
-      redirect_to new_match_prediction_path(@match.id)
+      redirect_to match_predictions_path(@match.id, already_predicted: true, prediction_id: prediction.id, home_score: home_score, away_score: away_score)
     end
   end
 end
