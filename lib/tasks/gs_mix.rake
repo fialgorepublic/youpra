@@ -1,10 +1,12 @@
 namespace :gs_mix do
   desc "TODO"
   task all: :environment do
+    base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
+    # white_listed_sports = %w[baseball rugbyleague rugby hockey tennis_scores]
+    white_listed_sports = %w[baseball rugbyleague rugby hockey tennis_scores]
+    white_listed_sports = %w[hockey]
+    sports_list = Sport.where(short_name: white_listed_sports)
     begin
-      base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-      white_listed_sports = %w[baseball rugbyleague rugby]
-      sports_list = Sport.where(short_name: white_listed_sports)
       sports_list.each do |sports|
         if gs_mix_league_path_generator(sports.short_name).present?
           league_url = "#{base_url}/#{gs_mix_league_path_generator(sports.short_name)}"
@@ -42,9 +44,9 @@ namespace :gs_mix do
         else
           puts "debug: error #{sports.name} => sports #{sports.name} league path missing"
         end
+      rescue => e
+        puts "debug: error #{sports.name} => gs_mix rescue #{e}"
       end
-    rescue => e
-      puts "debug: error #{sports.name} => gs_mix rescue #{e}"
     end
   end
 end
@@ -58,6 +60,10 @@ def gs_mix_league_path_generator(sports)
   when 'rugbyleague'
     return "#{sports}/leagues/"
   when 'rugby'
+    return "#{sports}/leagues/"
+  when 'tennis_scores'
+    return "#{sports}/leagues/"
+  when 'hockey'
     return "#{sports}/leagues/"
   else
     nil
@@ -100,7 +106,7 @@ def gs_mix_save_match(match, sports, league)
       end
       awayteam_logo = gs_mix_get_file(gs_mix_file_path(match.dig(:awayteam, :id)))
       if awayteam_logo.present?
-        game.home_team_logo = awayteam_logo
+        game.away_team_logo = awayteam_logo
       else
         puts "debug: info #{sports.name} => : game #{game.match_id} awayteam_logo missing"
       end

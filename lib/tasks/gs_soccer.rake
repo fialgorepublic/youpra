@@ -79,7 +79,7 @@ def gs_soccer_save_match(match, sports, league)
         end
         visitorteam_logo = gs_soccer_get_file(gs_soccer_file_path(match.dig(:visitorteam, :id)))
         if visitorteam_logo.present?
-          game.home_team_logo = visitorteam_logo
+          game.away_team_logo = visitorteam_logo
         else
           puts "debug: info #{sports.name} => : game #{game.match_id} visitorteam_logo missing"
         end
