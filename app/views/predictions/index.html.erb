@@ -10,11 +10,11 @@
     <div class="container-fluid">
       <div class="row">
         <div class="col-md-12">
-            <div class="advertise-banner">
+            <div class="advertise-banner prediction-banner">
               <% if @match.game.advertise&.approved? %>
                 <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner' %>
               <% else %>
-                <%= image_tag asset_path('themes/youpra/img/youpra-advertise.jpg'), alt: 'Advertise Banner' %>
+                <%= image_tag asset_path('themes/youpra/img/Gif-Banner/YOUPRA_Multisport Banner.gif'), alt: 'Advertise Banner' %>
               <% end %>
             </div>
             <div class="score-leaderboard">
