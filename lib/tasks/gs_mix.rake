@@ -71,8 +71,19 @@ def gs_mix_league_path_generator(sports)
   end
 end
 
-def gs_mix_file_path(team_id)
-  "#{Rails.root.join("public", "goal_serve", "assets", "all")}/#{team_id}.*"
+def gs_mix_file_path(short_name, team_id)
+  case short_name
+  when 'baseball'
+    return "#{Rails.root.join("public", "goal_serve", "assets", "baseball")}/#{team_id}.*"
+  when 'rugbyleague'
+    return "#{Rails.root.join("public", "goal_serve", "assets", "rygbi")}/#{team_id}.*"
+  when 'rugby'
+    return "#{Rails.root.join("public", "goal_serve", "assets", "rygbi")}/#{team_id}.*"
+  when 'bsktbl'
+    return "#{Rails.root.join("public", "goal_serve", "assets", "basketball")}/#{team_id}.*"
+  else
+    nil
+  end
 end
 
 def gs_mix_get_file(file_path)
@@ -99,13 +110,13 @@ def gs_mix_save_match(match, sports, league)
     if data[:match_time] > DateTime.now
       game = PreloadGame.find_or_initialize_by(match_id: data[:match_id])
       game.assign_attributes(data)
-      localteam_logo = gs_mix_get_file(gs_mix_file_path(match.dig(:localteam, :id)))
+      localteam_logo = gs_mix_get_file(gs_mix_file_path(sports.short_name, match.dig(:localteam, :id)))
       if localteam_logo.present?
         game.home_team_logo = localteam_logo
       else
         puts "debug: info #{sports.name} => : game #{game.match_id} home_team_logo missing"
       end
-      awayteam_logo = gs_mix_get_file(gs_mix_file_path(match.dig(:awayteam, :id)))
+      awayteam_logo = gs_mix_get_file(gs_mix_file_path(sports.short_name, match.dig(:awayteam, :id)))
       if awayteam_logo.present?
         game.away_team_logo = awayteam_logo
       else

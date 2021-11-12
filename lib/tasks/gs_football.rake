@@ -33,7 +33,7 @@ end
 # ========================================= gs_football helper methods : start =========================================
 
 def gs_football_file_path(team_id)
-  "#{Rails.root.join("public", "goal_serve", "assets", "all")}/#{team_id}.*"
+  "#{Rails.root.join("public", "goal_serve", "assets", "football")}/#{team_id}.*"
 end
 
 def gs_football_get_file(file_path)
