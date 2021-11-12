@@ -2,9 +2,8 @@ namespace :gs_mix do
   desc "TODO"
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    # white_listed_sports = %w[baseball rugbyleague rugby hockey tennis_scores]
-    white_listed_sports = %w[baseball rugbyleague rugby hockey tennis_scores]
-    white_listed_sports = %w[hockey]
+    white_listed_sports = %w[baseball rugbyleague rugby hockey bsktbl] # tennis_scores: will add this later...
+    white_listed_sports = %w[bsktbl]
     sports_list = Sport.where(short_name: white_listed_sports)
     begin
       sports_list.each do |sports|
@@ -64,6 +63,8 @@ def gs_mix_league_path_generator(sports)
   when 'tennis_scores'
     return "#{sports}/leagues/"
   when 'hockey'
+    return "#{sports}/leagues/"
+  when 'bsktbl'
     return "#{sports}/leagues/"
   else
     nil
