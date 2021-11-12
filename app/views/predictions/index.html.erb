@@ -95,13 +95,16 @@
                 <div class="row" style="padding: 15px">
                   <%= image_tag asset_path('win.png'), style: 'width: 100px; height: 100px' %>
                   <div class="col-lg-10 col-sm-12">
-                    <h5 style="color: #5687ED">Congratulations to our winners …</h5>
+                    <% if (@predictions.where(ranking: 1).count == 1)%>
+                      <h5 style="color: #5687ED">Congratulations to our winner …</h5>
+                      <% else %>
+                      <h5 style="color: #5687ED">Congratulations to our winners …</h5>
+                      <% end %>
                     <% @predictions.where(ranking: 1).each do |prediction| %>
                       <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
                         <div><%= prediction.user&.name %></div>
-                        <div><small>who wins</small>
-                        <% if @match.game.playing_purpose_before_type_cast == "fun" %> 
-                        Nothing because You are playing for fun
+                        <% if @match.game.playing_purpose_before_type_cast != "fun" %> 
+                          <div><small>who wins</small>
                         <% elsif @match.game.player_contribution == "other"%>
                         <%= @match.game.other_contribution %>
                         <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
@@ -152,7 +155,7 @@
                   </thead>
                   <tbody>
                   <% @predictions.each do |prediction| %>
-                    <tr<%= " class=winner-row" if @match.match_end? && (prediction.ranking == 1) %>>
+                    <tr <%= "class=winner-row" if @match.match_end? && (prediction.ranking == 1) %> >
                       <td>
                         <%= prediction.user.name %>
                       </td>
