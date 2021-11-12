@@ -1,43 +1,52 @@
 require 'algo_deep_search'
 
-namespace :goal_serve_preload do
+namespace :gs_soccer do
   desc "GoalServe Fetch Soccer Upcoming Games"
-  task soccer: :environment do
+  task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}/soccerfixtures"
     mapping_url = "#{base_url}/data/mapping"
     puts "debug: info => mapping_url: #{mapping_url}"
+    sports = Sport.find_by(short_name: 'soccernew')
     mapping_response = HTTParty.get(mapping_url)
     if mapping_response.code == 200
-      sports = Sport.find_by(short_name: 'soccernew')
       mappings = Hash.from_xml(mapping_response.body).with_indifferent_access
       mappings[:fixtures][:mapping].each do |map|
-        league = soccer_save_league(map, sports)
+        league = gs_soccer_save_league(map, sports)
         league_path = map[:path].split('.').first
         league_url = "#{base_url}#{league_path}"
-        puts "debug: info => league_url: #{league_url}"
+        puts "debug: info #{sports.name} => league_url: #{league_url}"
         league_response = HTTParty.get(league_url)
         if league_response.code == 200
           results = Hash.from_xml(league_response.body).with_indifferent_access
           results.find_all_values_for(:match).flatten.each do |match|
-            soccer_save_match(match, sports, league)
+            gs_soccer_save_match(match, sports, league)
           end
         else
-          puts "debug: error => league response code error"
+          puts "debug: error #{sports.name} => league response code error"
         end
       end
     else
-      puts "debug: error => mapping response code error"
+      puts "debug: error #{sports.name} => mapping response code error"
     end
   end
 end
 
 # ========================================= soccer helper methods : start =========================================
 
-def local_file_path(team_id)
-  "#{Rails.root.join("public", "goal_serve", "assets")}/#{team_id}"
+def gs_soccer_file_path(team_id)
+  "#{Rails.root.join("public", "goal_serve", "assets", "all")}/#{team_id}.*"
 end
 
-def soccer_save_league(league, sports)
+def gs_soccer_get_file(file_path)
+  return nil if file_path.blank?
+
+  file_local_path = Dir.glob(file_path).first
+  return nil if file_local_path.blank?
+
+  File.open(file_local_path) || nil
+end
+
+def gs_soccer_save_league(league, sports)
   data = {}
   data[:sport] = sports
   data[:gs_id] = league.dig(:id)
@@ -46,7 +55,7 @@ def soccer_save_league(league, sports)
   League.find_or_create_by(data)
 end
 
-def soccer_save_match(match, sports, league)
+def gs_soccer_save_match(match, sports, league)
   data = {}
   data[:sport] = sports
   data[:league] = league
@@ -60,14 +69,25 @@ def soccer_save_match(match, sports, league)
     begin
       data[:match_time] = DateTime.strptime("#{data[:match_date]} #{data[:match_time]}", "%d.%m.%Y %H:%M")
       if data[:match_time] > DateTime.now
-        game = PreloadGame.find_or_create_by(data)
-        # if match.dig(:localteam, :id).present?
-        #
-        # end
-        puts "debug: info => : game created #{game.match_id}"
+        game = PreloadGame.find_or_initialize_by(match_id: data[:match_id])
+        game.assign_attributes(data)
+        localteam_logo = gs_soccer_get_file(gs_soccer_file_path(match.dig(:localteam, :id)))
+        if localteam_logo.present?
+          game.home_team_logo = localteam_logo
+        else
+          puts "debug: info #{sports.name} => : game #{game.match_id} home_team_logo missing"
+        end
+        visitorteam_logo = gs_soccer_get_file(gs_soccer_file_path(match.dig(:visitorteam, :id)))
+        if visitorteam_logo.present?
+          game.home_team_logo = visitorteam_logo
+        else
+          puts "debug: info #{sports.name} => : game #{game.match_id} visitorteam_logo missing"
+        end
+        game.save
+        puts "debug: info #{sports.name} => : game created #{game.match_id}"
       end
     rescue => e
-      puts "debug: error => soccer_save_match: #{e}"
+      puts "debug: error #{sports.name} => gs_soccer_save_match: #{e}"
       nil
     end
   end
