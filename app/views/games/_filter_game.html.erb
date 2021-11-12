@@ -86,6 +86,7 @@
           $(this).addClass('match-fixes-schdule-active');
           $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
           $('.save-and-next-btn').addClass('save-and-next-active')
+          $('#save-and-next-step-one').prop("disabled", false);
       })
       <% if @game.present?  %>
         if ('<%= !@game.preload_game_id.nil? %>' === 'true') {

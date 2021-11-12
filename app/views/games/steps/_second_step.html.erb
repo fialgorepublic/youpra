@@ -103,15 +103,18 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">Choose Pay Option</label>
                           <div class="col-sm-9 checkbox-radio-btn">
-                            <% Game.pay_options.each do |key, val| %>
+                            
+
+                            <% Game.pay_options.each do |key, value| %>
                               <div class="form-check players-label-checkbox">
-                              <%= form.radio_button :pay_option, val, class: 'form-check-input choose-pay-option', id: "defaultCheck#{val}", checked: @game.pay_option == key ? true : false, required: true %>
-                              <label class="form-check-label label-clr" for="defaultCheck1">
-                                <%= key %>
-                              </label>
-                            </div>
-                            <% end %>
+                             <%= form.radio_button :pay_option, value, class: 'form-check-input choose-pay-option', id: "defaultCheck#{value}", checked: @game.pay_option == key ? true : false, required: true %>
+                             <label class="form-check-label label-clr" for="defaultCheck4">
+                             <%= key %>
+                             </label>
+                           </div>
+                           <% end %>
                           </div>
+                         
                         </div>
                     </div>
                     <!-------- other tab content---------------->
@@ -216,25 +219,25 @@
                     <div class="col-lg-6">
                     <div class="col-lg-12">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-3 col-form-label">Fee</label>
+                        <label class="col-sm-3 col-form-label">Player Entry Fee</label>
                         <div class="col-sm-7">
-                        <input type="text" class="form-control" name="email2" id="entry_fee" disabled>
+                        <input type="text" class="form-control custom-input-clr" placeholder="" id="entry_fee" disabled>
                         </div>
                       </div>
                     </div>
                     <div class="col-lg-12">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-3 col-form-label">Deduct Fee</label>
+                        <label class="col-sm-3 col-form-label">Transaction Fee</label>
                         <div class="col-sm-7">
-                          <input type="email" class="form-control custom-input-clr" placeholder="" id="deduct-fee" disabled>
+                          <input type="text" class="form-control custom-input-clr" placeholder="" id="deduct-fee" disabled>
                         </div>
                       </div>
                     </div>
                     <div class="col-lg-12">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-3 col-form-label">Total Amount</label>
+                        <label class="col-sm-3 col-form-label">Net amount per player (to prize pool)</label>
                         <div class="col-sm-7">
-                          <%= number_field_tag 'total_amount', {}, disabled: true, class: 'form-control' %>
+                          <input type="text" class="form-control custom-input-clr" placeholder="" id="total_amount" disabled>
                         </div>
                       </div>
                     </div>
@@ -294,9 +297,7 @@
                           <div class="col-sm-9 checkbox-radio-btn">
                             <% Game.sponsor_pay_options.each do |key, value| %>
                                <div class="form-check players-label-checkbox">
-                              <!-- <input class="form-check-input custom-sponsored-checkbox" type="radio" name="game[sponsor_pay_option]" value="<%= value %>" id="sponsoredcheck<%= value %>"  checked= <%#= @game.sponsor_pay_option == key ? true : false %> required> -->
                               <%= form.radio_button :sponsor_pay_option, value, class: 'form-check-input custom-sponsored-checkbox', id: "sponsoredcheck#{value}", checked: @game.sponsor_pay_option == key ? true : false, required: true %>
-
                               <label class="form-check-label label-clr" for="defaultCheck4">
                               <%= key %>
                               </label>
@@ -336,7 +337,7 @@
                   <div class="row ">
                     <div class="col-lg-4">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-3 col-form-label">Player Entry Fee</label>
+                        <label class="col-sm-3 col-form-label"> Fee</label>
                         <div class="col-sm-7">
                           <input type="text" class="form-control" name="email" id="sponsor-entry-fee" disabled>
                         </div>
@@ -344,7 +345,7 @@
                     </div>
                     <div class="col-lg-4">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-6 col-form-label">Transaction Fee</label>
+                        <label class="col-sm-6 col-form-label">Deduct Fee</label>
                         <div class="col-sm-5">
                           <input type="email" class="form-control custom-input-clr" placeholder="-6%" disabled>
                         </div>
@@ -352,7 +353,7 @@
                     </div>
                     <div class="col-lg-4">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-6  col-form-label">Net amount per player (to prize pool)</label>
+                        <label class="col-sm-6  col-form-label">Total Amount</label>
                         <div class="col-sm-6">
                           <input type="number" class="form-control" name="email" id="sponsor-total-amount" step= "any" disabled>
                         </div>

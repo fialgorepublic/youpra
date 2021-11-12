@@ -26,6 +26,11 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'prediction@youpra.com', to: email, subject: 'Here is leaderboard link')
   end
 
+  def banner_invoice(game)
+    @game = game
+    mail(from: 'freakwatson3@gmail.com', to: @game.organizer.email , subject: 'Here is Banner invoice')
+  end
+
   def invite_link(match, user_email, base_url)
     match_id = match.id
     @match = match

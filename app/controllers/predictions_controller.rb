@@ -107,16 +107,25 @@ class PredictionsController < ApplicationController
     return if @match.game.advertise.nil?
     if @match.predictions.count >= @match.game.advertise.plan.no_of_users
       flash[:alert] = 'sorry your prediction not saved due to plan exceeded'
-      redirect_to new_match_prediction_path(@match.id)
+      redirect_to match_predictions_path(@match.id)
     end
   end
 
   def check_predictors
     predictor_email = params[:prediction][:user_attributes][:email]
-    find_predictor = @match.predictors.where(email: predictor_email)
-    if find_predictor.any?
+    find_predictor = @match.predictors.where(email: predictor_email).first
+    if find_predictor.present? && params[:update_prediction].present?
+      home_score = params[:prediction][:home_score]
+      away_score = params[:prediction][:away_score]
+      base_url = request.base_url
+      prediction = @match.predictions.where(user_id: find_predictor.id).first
+      prediction.update(home_score: home_score, away_score: away_score )
+      ApplicationMailer.user_prediction(@match, prediction, base_url).deliver_later
+      flash[:success] = 'Prediction Updated successfully'
+      redirect_to match_predictions_path
+    elsif find_predictor.present? && !params[:update_prediction].present?
       flash[:alert] = 'sorry you have already predicted on this match'
-      redirect_to new_match_prediction_path(@match.id)
+      redirect_to match_predictions_path(@match.id, already_predicted: true)
     end
   end
 end
