@@ -188,3 +188,30 @@
   </div>
   <% end %>
 </main>
+
+
+<div id="prediction-modal" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <!-- Modal content-->
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <h4>You have already prediction for this game. Do you update your prediction.</h4>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
+        <%= link_to 'Yes', update_prediction_match_predictions_path(@match, home_score: params[:home_score], away_score: params[:away_score], prediction: params[:prediction_id]), class: 'btn btn-success' %>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+$(window).on('load', function() {
+  <% if params[:already_predicted].present? %>
+  $('#prediction-modal').modal('show');
+  <% end %>
+});
+</script>

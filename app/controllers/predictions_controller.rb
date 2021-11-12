@@ -89,6 +89,14 @@ class PredictionsController < ApplicationController
 
   def full_game_detail; end
 
+  def update_prediction
+    prediction = Prediction.find(params[:prediction])
+    if prediction.update(home_score: params[:home_score], away_score: params[:away_score])
+      flash[:success] = 'Prediction Updated successfully'
+      redirect_to match_predictions_path
+    end
+  end
+
   private
 
   def find_match
@@ -113,19 +121,13 @@ class PredictionsController < ApplicationController
 
   def check_predictors
     predictor_email = params[:prediction][:user_attributes][:email]
-    find_predictor = @match.predictors.where(email: predictor_email).first
-    if find_predictor.present? && params[:update_prediction].present?
-      home_score = params[:prediction][:home_score]
+    predictor = @match.predictors.where(email: predictor_email).first
+    prediction = @match.predictions.where(user_id: predictor.id).first if predictor.present?
+    home_score = params[:prediction][:home_score]
       away_score = params[:prediction][:away_score]
-      base_url = request.base_url
-      prediction = @match.predictions.where(user_id: find_predictor.id).first
-      prediction.update(home_score: home_score, away_score: away_score )
-      ApplicationMailer.user_prediction(@match, prediction, base_url).deliver_later
-      flash[:success] = 'Prediction Updated successfully'
-      redirect_to match_predictions_path
-    elsif find_predictor.present? && !params[:update_prediction].present?
+   if predictor.present? && !params[:update_prediction].present?
       flash[:alert] = 'sorry you have already predicted on this match'
-      redirect_to match_predictions_path(@match.id, already_predicted: true)
+      redirect_to match_predictions_path(@match.id, already_predicted: true, prediction_id: prediction.id, home_score: home_score, away_score: away_score)
     end
   end
 end

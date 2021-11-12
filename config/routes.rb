@@ -22,10 +22,11 @@ Rails.application.routes.draw do
   resources :payments, only: :create
 
   resources :matches, only: [] do
-    resources :predictions do
+    resources :predictions do 
       collection do
         get :bank_details
         get :full_game_detail
+        get :update_prediction
       end
     end
   end
