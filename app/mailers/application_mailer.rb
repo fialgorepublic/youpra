@@ -14,7 +14,7 @@ class ApplicationMailer < ActionMailer::Base
     @password = code
     @game = game
     @organizer = game.organizer
-    mail(to: @organizer.email, from: 'organiser@youpra.com', subject: 'Your OGP Competition – 10 Nov 2021' + game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " - " + game.matches.first.start_date)
+    mail(to: @organizer.email, from: 'organiser@youpra.com', subject: 'Your OGP Competition – 10 Nov 2021' + game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " - " + game.matches.first.start_date.to_s)
   end
 
   def leaderboard_link(match, user_email, base_url)
