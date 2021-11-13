@@ -3,7 +3,7 @@ namespace :gs_mix do
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
     white_listed_sports = %w[baseball rugbyleague rugby hockey bsktbl] # tennis_scores: will add this later...
-    white_listed_sports = %w[bsktbl]
+    white_listed_sports = %w[rugbyleague rugby]
     sports_list = Sport.where(short_name: white_listed_sports)
     begin
       sports_list.each do |sports|
