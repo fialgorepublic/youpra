@@ -170,7 +170,7 @@ module ApplicationHelper
   end
 
   def organizer_full_name(organizer)
-    organizer.name + ' ' + organizer.surname
+    [organizer.name, organizer.surname].select(&:present?).join(' ').titleize
   end
 
   def show_svg(path, size = nil)

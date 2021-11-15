@@ -87,5 +87,15 @@
               location.href = location.href + '/new'
           }
       })
+
+      $('#save-and-next-step-one').click(function() {
+        if ($('#preload-game-val').val() == 'true'){
+          debugger
+          value = $('#preload-game-id-val').val()
+          $('#game-form').append(`<input type="hidden" name="game[preload_game_id]" value=`${value}` />`);
+
+        }
+        $('#preload-game-id-val').val($('#preload-game-id-val').val());
+      })
   </script>
 <% end %>
