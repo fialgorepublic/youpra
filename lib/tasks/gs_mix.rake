@@ -2,7 +2,7 @@ namespace :gs_mix do
   desc "TODO"
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    white_listed_sports = %w[baseball rugbyleague rugby hockey bsktbl] # tennis_scores: will add this later...
+    white_listed_sports = %w[baseball rugbyleague rugby hockey bsktbl tennis_scores]
     sports_list = Sport.where(short_name: white_listed_sports)
     begin
       sports_list.each do |sports|
@@ -100,8 +100,18 @@ def gs_mix_save_match(match, sports, league)
   data[:league] = league
   data[:venue] = match.dig(:venue) || ""
   data[:match_id] = match.dig(:id)
-  data[:home_team] = match.dig(:localteam, :name)
-  data[:away_team] = match.dig(:awayteam, :name)
+  if match.dig(:player).present?
+    if match.dig(:player).size == 2
+      data[:home_team] = match.dig(:player)[0][:name]
+      data[:away_team] = match.dig(:player)[1][:name]
+    else
+      puts "debug: error #{sports.name} => : game #{data[:match_id]} player are not two."
+      return
+    end
+  else
+    data[:home_team] = match.dig(:localteam, :name)
+    data[:away_team] = match.dig(:awayteam, :name)
+  end
   data[:match_date] = match.dig(:date)
   data[:match_time] = match.dig(:time)
   if data[:match_date].present? && data[:match_time].present?
@@ -109,18 +119,31 @@ def gs_mix_save_match(match, sports, league)
     if data[:match_time] > DateTime.now
       game = PreloadGame.find_or_initialize_by(match_id: data[:match_id])
       game.assign_attributes(data)
-      localteam_logo = gs_mix_get_file(gs_mix_file_path(sports.short_name, match.dig(:localteam, :id)))
+      if match.dig(:player).present?
+        if match.dig(:player).size == 2
+          localteam_id = match.dig(:player)[0][:id]
+          awayteam_id = match.dig(:player)[1][:id]
+        else
+          puts "debug: error #{sports.name} => : game #{data[:match_id]} player are not two."
+          return
+        end
+      else
+        localteam_id = match.dig(:localteam, :id)
+        awayteam_id = match.dig(:awayteam, :id)
+      end
+      localteam_logo = gs_mix_get_file(gs_mix_file_path(sports.short_name, localteam_id))
       if localteam_logo.present?
         game.home_team_logo = localteam_logo
       else
         puts "debug: info #{sports.name} => : game #{game.match_id} home_team_logo missing"
       end
-      awayteam_logo = gs_mix_get_file(gs_mix_file_path(sports.short_name, match.dig(:awayteam, :id)))
+      awayteam_logo = gs_mix_get_file(gs_mix_file_path(sports.short_name, awayteam_id))
       if awayteam_logo.present?
         game.away_team_logo = awayteam_logo
       else
         puts "debug: info #{sports.name} => : game #{game.match_id} awayteam_logo missing"
       end
+
       game.save
       puts "debug: info #{sports.name} => : game created #{game.match_id}"
     end
