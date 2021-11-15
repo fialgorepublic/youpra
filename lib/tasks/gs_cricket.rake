@@ -1,3 +1,6 @@
+require 'algo_deep_search'
+require 'gs_helpers'
+
 namespace :gs_cricket do
   desc "TODO"
   task all: :environment do
@@ -55,7 +58,7 @@ def gs_cricket_save_match(match, sports, league)
   data[:match_time] = match.dig(:time)
   if data[:match_date].present? && data[:match_time].present?
     data[:match_time] = DateTime.strptime("#{data[:match_date]} #{data[:match_time]}", "%d.%m.%Y %H:%M")
-    if data[:match_time] > DateTime.now
+    if preload_game_match_time_checker(data[:match_time])
       game = PreloadGame.find_or_initialize_by(match_id: data[:match_id])
       game.assign_attributes(data)
       localteam_logo = gs_cricket_get_file(gs_cricket_file_path(match.dig(:localteam, :id)))
