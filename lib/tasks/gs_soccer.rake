@@ -3,6 +3,7 @@ require 'gs_helpers'
 
 namespace :gs_soccer do
   desc "GoalServe Fetch Soccer Upcoming Games"
+  selectedLeagues = [1003,1005,1007,1204,1205,1198,1200,1399,1225,1229,1269,1420,1425,2664,1102,1323,1141,1109,1440,1457,1185,1407,1370,1394] #We are going to fetech data for only these leagues
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}/soccerfixtures"
     mapping_url = "#{base_url}/data/mapping"
@@ -12,20 +13,22 @@ namespace :gs_soccer do
     if mapping_response.code == 200
       mappings = Hash.from_xml(mapping_response.body).with_indifferent_access
       mappings[:fixtures][:mapping].each do |map|
-        league = gs_soccer_save_league(map, sports)
-        league_path = map[:path].split('.').first
-        league_url = "#{base_url}#{league_path}"
-        puts "debug: info #{sports.name} => league_url: #{league_url}"
-        league_response = HTTParty.get(league_url)
-        if league_response.code == 200
-          results = Hash.from_xml(league_response.body).with_indifferent_access
-          results.find_all_values_for(:match).flatten.each do |match|
-            gs_soccer_save_match(match, sports, league)
-          end
-        else
-          puts "debug: error #{sports.name} => league response code error"
+        if selectedLeagues.include? map[:id].to_i
+            gs_soccer_save_league(map, sports)
+            league_path = map[:path].split('.').first
+            league_url = "#{base_url}#{league_path}"
+            puts "debug: info #{sports.name} => league_url: #{league_url}"
+            league_response = HTTParty.get(league_url)
+            if league_response.code == 200
+              results = Hash.from_xml(league_response.body).with_indifferent_access
+              results.find_all_values_for(:match).flatten.each do |match|
+                gs_soccer_save_match(match, sports)
+              end
+            else
+              puts "debug: error #{sports.name} => league response code error"
+            end
         end
-      end
+    end
     else
       puts "debug: error #{sports.name} => mapping response code error"
     end
@@ -56,10 +59,9 @@ def gs_soccer_save_league(league, sports)
   League.find_or_create_by(data)
 end
 
-def gs_soccer_save_match(match, sports, league)
+def gs_soccer_save_match(match, sports)
   data = {}
   data[:sport] = sports
-  data[:league] = league
   data[:venue] = match.dig(:venue)
   data[:match_id] = match.dig(:id)
   data[:home_team] = match.dig(:localteam, :name)

@@ -26,7 +26,7 @@ namespace :gs_cricket do
         puts "debug: error #{sports.name} => schedule response code error"
       end
     rescue => e
-      puts "debug: error #{sports.name} => gs_mix rescue #{e}"
+      puts "debug: error #{sports.name} => gs_cricket rescue #{e}"
     end
   end
 end

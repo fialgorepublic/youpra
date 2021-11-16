@@ -5,7 +5,8 @@ namespace :gs_mix do
   desc "TODO"
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    white_listed_sports = %w[baseball rugbyleague rugby hockey bsktbl tennis_scores]
+    white_listed_sports = %w[rugbyleague rugby hockey bsktbl] # removed baseball, tennis_scores, 
+    white_listed_leagues = [1096,1088,1824,1847,1562,1023,1234,1021,1046, 1007] # includes only NBA,NHL & RUGBY
     sports_list = Sport.where(short_name: white_listed_sports)
     begin
       sports_list.each do |sports|
@@ -16,28 +17,30 @@ namespace :gs_mix do
           if leagues_response.code == 200
             leagues_body = Hash.from_xml(leagues_response.body).with_indifferent_access
             leagues_body.find_all_values_for(:league).flatten.each do |gs_league|
-              if gs_league[:fixture].present?
-                gs_league[:fixture].strip!
-                league = League.find_or_initialize_by(gs_id: gs_league[:id])
-                league.sport = sports
-                league.gs_gid = gs_league[:fixture]
-                league.name = gs_league[:name]
-                league.save
+              if white_listed_leagues.include? gs_league[:id].to_i
+                if gs_league[:fixture].present?
+                  gs_league[:fixture].strip!
+                  league = League.find_or_initialize_by(gs_id: gs_league[:id])
+                  league.sport = sports
+                  league.gs_gid = gs_league[:fixture]
+                  league.name = gs_league[:name]
+                  league.save
 
-                fixtures_url = "#{base_url}#{gs_league[:fixture]}"
-                puts "debug: info #{sports.name} => fixtures_url: #{fixtures_url}"
-                fixtures_response = HTTParty.get(fixtures_url)
-                if fixtures_response.code == 200
-                  fixtures_body = Hash.from_xml(fixtures_response.body).with_indifferent_access
-                  fixtures_body.find_all_values_for(:match).flatten.each do |gs_match|
-                    gs_mix_save_match(gs_match, sports, league)
+                  fixtures_url = "#{base_url}#{gs_league[:fixture]}"
+                  puts "debug: info #{sports.name} => fixtures_url: #{fixtures_url}"
+                  fixtures_response = HTTParty.get(fixtures_url)
+                  if fixtures_response.code == 200
+                    fixtures_body = Hash.from_xml(fixtures_response.body).with_indifferent_access
+                    fixtures_body.find_all_values_for(:match).flatten.each do |gs_match|
+                      gs_mix_save_match(gs_match, sports, league)
+                    end
+                  else
+                    puts "debug: error #{sports.name} => fixture response is not 200 #{league_url}"
                   end
                 else
-                  puts "debug: error #{sports.name} => fixture response is not 200 #{league_url}"
+                  puts "debug: error #{sports.name} => gs_league #{gs_league[:id]} fixture missing"
                 end
-              else
-                puts "debug: error #{sports.name} => gs_league #{gs_league[:id]} fixture missing"
-              end
+              end  
             end
           else
             puts "debug: error #{sports.name} => league response is not 200 #{league_url}"
@@ -83,6 +86,8 @@ def gs_mix_file_path(short_name, team_id)
     return "#{Rails.root.join("public", "goal_serve", "assets", "rygbi")}/#{team_id}.*"
   when 'bsktbl'
     return "#{Rails.root.join("public", "goal_serve", "assets", "basketball")}/#{team_id}.*"
+  when 'hockey'
+    return "#{Rails.root.join("public", "goal_serve", "assets", "hockey")}/#{team_id}.*"
   else
     nil
   end
