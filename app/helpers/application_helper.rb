@@ -84,7 +84,6 @@ module ApplicationHelper
     total_amount = amount * total_predictions
     get_percentage = player_put_in_amount(match.game.amount.to_i)
     if (@match.game.playing_purpose_before_type_cast == "each_player_contribute" && match.game.pay_option_before_type_cast == "4")  || (@match.game.playing_purpose_before_type_cast == "sponsor_prize" && match.game.sponsor_pay_option_before_type_cast == "1" )
-      debugger
       calculate_bank_fee = get_percentage * total_amount
       remaining_amount = total_amount - calculate_bank_fee
       remaining_amount

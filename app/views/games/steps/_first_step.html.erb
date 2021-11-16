@@ -618,10 +618,10 @@
       });
    
       if(Disabled){
-        $('#save-and-next-step-one').prop("disabled", true);
+        $('.save-and-next-btn').prop("disabled", true);
         $('.save-and-next-btn').removeClass('save-and-next-active')
       }else{
-        $('#save-and-next-step-one').prop("disabled", false);
+        $('.save-and-next-btn').prop("disabled", false);
         $('.save-and-next-btn').addClass('save-and-next-active')
       }
     })
@@ -643,6 +643,22 @@
       ).toUpperCase();
       return initials;
     }
+
+    $("#btn-create-game").on('click', function () {
+          $('#game-preload-box').hide();
+          $('#preload-game-val').val(false);
+          $('#preload-game-id-val').val('');
+          $('#create-own-game-box').show();
+          $('#btn-select-preaload').removeClass('games-options-btn-action');
+          $('#btn-create-game').addClass('games-options-btn-action');
+          $('#btn-select-preaload').removeClass('test-class');
+          $('#btn-create-game').addClass('test-class');
+          $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+          $('.type-two-required').removeClass('required')
+          $('.save-and-next-btn').prop("disabled", true);
+          $('.save-and-next-btn').removeClass('save-and-next-active')
+      });
+      
     
   </script>
 <% end %>

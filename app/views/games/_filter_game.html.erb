@@ -93,5 +93,15 @@
           $('.save-and-next-btn').addClass('save-and-next-active')
         }
       <% end %>
+
+      $('#save-and-next-step-one').click(function() {
+        if ($('#preload-game-val').val() == 'true'){
+          value = $('#preload-game-id-val').val()
+          hidden_field = `<input type='hidden' name='game[preload_game_id]' value=${value} />`
+          $('#game-form').append(hidden_field);
+
+        }
+        $('#preload-game-id-val').val($('#preload-game-id-val').val());
+      })
   </script>
 <%# end %>
