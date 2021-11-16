@@ -119,7 +119,7 @@ namespace :score_update do
             y_match_params[:match_status] = nil
           elsif status == "Finished"
             y_match_params[:match_status] = '2'
-            ApplicationMailer.winner_email(youpra_match).deliver_later if youpra_match.predictions.any?
+            ApplicationMailer.winner_email(youpra_match).deliver_later if youpra_match.predictions.any? && !youpra_match.winner_informed?
           else
             y_match_params[:match_status] = '1'
             if youpra_match.start_time.present? && youpra_match.start_time <= DateTime.now
