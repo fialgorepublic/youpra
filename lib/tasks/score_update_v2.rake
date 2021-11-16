@@ -41,7 +41,6 @@ namespace :score_update_v2 do
   def su_v2_match_handler(gs_match, sports)
     match_results = MatchResult.joins(match: { game: [:preload_game] }).where(preload_games: { match_id: gs_match[:id] })
     match_results.each do |match_result|
-      binding.pry
       begin
         match_data = {}
         result_data = {}
