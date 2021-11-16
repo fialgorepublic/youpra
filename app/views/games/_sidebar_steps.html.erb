@@ -33,7 +33,7 @@
       <% end %>
     </div>
     <div class="palying-category-item <%= game.current_step == "third" ? "category-active" : "" %>">
-      <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(@game.playing_purpose != 'Fun (No physical prize)' && game_steps(@game.current_step) > game_steps('third')) && @game.new_record? ? "goToPrevious('third')" : '' }" do %>
+      <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(@game.new_record? && @game.playing_purpose == 'Sponsor Prize' && (game_steps(@game.current_step) > game_steps('third'))) ? "goToPrevious('third')" : '' }" do %>
         <div class="category-img-holder">
           <% if game_steps(@game.current_step) > game_steps('third') %>
           <%= image_tag asset_path('themes/youpra/img/c_split.svg'), width: "100%" %>

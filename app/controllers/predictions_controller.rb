@@ -1,7 +1,8 @@
 class PredictionsController < ApplicationController
-  before_action :find_match, only: %i[ index new create bank_details full_game_detail ]
+  before_action :find_match, only: %i[ index create bank_details full_game_detail ]
   before_action :check_advertise_plan, only: %i[ create ]
   before_action :check_predictors, only: %i[ create ]
+
 
   def index
     @prediction = @match.predictions.new
@@ -43,7 +44,7 @@ class PredictionsController < ApplicationController
                       puts "+++++++++++++++++++Done+++++++++++++++++++"
                       flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
                       ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
-                      return redirect_to match_predictions_path(@match.id)
+                      return redirect_to root_path
                     else
                       return json_response(false, "Oops failed to save payment.", payment.errors)
                     end
@@ -74,12 +75,12 @@ class PredictionsController < ApplicationController
         if @match.game.pay_option == "Provide your banking details below"
           @prediction.update(payment_status: false)
           flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
-          redirect_to bank_details_match_predictions_path(@match.id)
+          redirect_to bank_details_match_predictions_path(@match.link_code)
           ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later
         else
           flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
           ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
-          redirect_to match_predictions_path(@match.id)
+          redirect_to root_path
         end
       end
     end
@@ -100,7 +101,7 @@ class PredictionsController < ApplicationController
   private
 
   def find_match
-    @match = Match.find(params[:match_id])
+    @match = Match.find_by(link_code: params[:match_id])
   end
 
   def prediction_params
@@ -127,7 +128,7 @@ class PredictionsController < ApplicationController
       away_score = params[:prediction][:away_score]
    if predictor.present? && !params[:update_prediction].present?
       flash[:alert] = 'sorry you have already predicted on this match'
-      redirect_to match_predictions_path(@match.id, already_predicted: true, prediction_id: prediction.id, home_score: home_score, away_score: away_score)
+      redirect_to match_predictions_path(@match.link_code, already_predicted: true, prediction_id: prediction.id, home_score: home_score, away_score: away_score)
     end
   end
 end

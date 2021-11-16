@@ -10,13 +10,20 @@ class Match < ApplicationRecord
   accepts_nested_attributes_for :home_team
   accepts_nested_attributes_for :away_team
   accepts_nested_attributes_for :players
+  after_create :generate_link_code
 
   enum match_status: {
     match_start: '1',
     match_end: '2'
   }
+
   def set_match_result
     self.create_match_result if self.match_result.blank?
+  end
+
+  def generate_link_code
+    code = rand(100009...999999)
+    self.update(link_code: code)
   end
 
   def total_prize_pool

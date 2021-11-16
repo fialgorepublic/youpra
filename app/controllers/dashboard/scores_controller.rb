@@ -67,6 +67,6 @@ class Dashboard::ScoresController < Dashboard::BaseController
 
     def inform_winner
       return if @score.match.match_status == 'match_start' || @score.match.match_status.nil?
-      ApplicationMailer.winner_email(@score.match).deliver_later if @score.match.predictions.any?
+      ApplicationMailer.winner_email(@score.match).deliver_later if @score.match.predictions.any? && !@score.match.winner_informed?
     end
 end

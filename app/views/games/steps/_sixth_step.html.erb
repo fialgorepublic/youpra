@@ -18,7 +18,7 @@
               <label class="label-shere">Share URL</label>
               <div class="input-group mb-3">
                 <% game.matches.each do |match| %>
-                <input type="text" class="form-control" id="prediction-link" value= <%= request.base_url + match_predictions_path(match) %> readonly>
+                <input type="text" class="form-control" id="prediction-link" value= <%= request.base_url + match_predictions_path(match.link_code) %> readonly>
                 <% end %>
                 <div class="input-group-append">
                   <span class="input-group-text input-group-text-btn-shere js-textareacopybtn" id="basic-addon2" onclick="copyLink()"><i class="fal fa-clone"></i></span>
