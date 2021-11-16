@@ -12,10 +12,16 @@ every :day, at: '12:20am' do
   rake "preloaded_games_v2", :output => { :error => 'log/cron/preload_game_error.log', :standard => 'log/cron/preload_game_access.log' }
 end
 
+# every '*/1 * * * *' do
+#   set :environment, 'production'
+#   rake "score_update:all", :output => { :error => 'log/cron/preload_game_score_update_error.log', :standard => 'log/cron/preload_game_score_update_access.log' }
+# end
+
 every '*/1 * * * *' do
   set :environment, 'production'
-  rake "score_update:all", :output => { :error => 'log/cron/preload_game_score_update_error.log', :standard => 'log/cron/preload_game_score_update_access.log' }
+  rake "score_update_v2:all", :output => { :error => 'log/cron/preload_game_score_update_error.log', :standard => 'log/cron/preload_game_score_update_access.log' }
 end
+
 #
 # every 4.days do
 #   runner "AnotherModel.prune_old_records"
