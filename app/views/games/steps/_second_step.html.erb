@@ -409,7 +409,7 @@
       </div>
       <div class="modal-body">
        <div class="transaction-calculated-preview">
-         <img src="/assets/themes/youpra/img/servicefees.png">
+         <%= image_tag(asset_path('themes/youpra/img/servicefees.png'), alt: "") %>
         </div>
       </div>
     </div>
@@ -682,19 +682,20 @@
   })
 
   function calculate_percentage(amount) {
-    if (parseInt(amount) <= 20){
+    new_amount = parseInt(amount)
+    if (new_amount <= 20){
       total_amount = 10.0/100.0
     }
-  else if (parseInt(amount) > 20 && parseInt(amount) < 50 ){
+  else if (new_amount > 20 && new_amount <= 50 ){
     total_amount = 8.50/100.0
     }
-  else if (parseInt(amount) > 50 && parseInt(amount) < 200 ){
+  else if (new_amount > 50 && new_amount <= 200 ){
     total_amount = 7.50/100.0
     }
-  else if (parseInt(amount) > 200 && parseInt(amount) < 300 ){
+  else if (new_amount > 200 && new_amount <= 300 ){
     total_amount = 7.0/100.0
     }
-  else if (parseInt(amount) > 300 ){
+  else if (new_amount > 300 ){
     total_amount = 6.50/100.0
   }
   return total_amount

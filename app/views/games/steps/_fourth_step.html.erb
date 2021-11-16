@@ -40,7 +40,7 @@
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6">
                       <label class="input-label">Your Password</label>
-                      <%= ff.password_field :password, class: "form-control custom-form-input-style", placeholder: "********", id: 'organizer-password' , value: current_user.present? ? current_user.password : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.password_field :password, class: "form-control custom-form-input-style", placeholder: "********", id: 'organizer-password' , value: current_user.present? ? current_user.password : '', disabled: current_user.present? ? true : false, required: true %>
                       <span class="error" id="organizer-password-error" style="display: none; color: red">*Minimum six character</span>
                     </div>
                     <div class="form-group custom-form-group-style col-md-6">

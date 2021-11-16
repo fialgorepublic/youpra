@@ -61,6 +61,7 @@ class ApplicationMailer < ActionMailer::Base
     winners.each do |prediction|
       emails << prediction.user.email
     end
+    match.update(winner_informed: true)
     mail(from: 'results@youpra.com', to: emails, subject: 'Congratulation You won.')
   end
 end

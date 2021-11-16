@@ -251,6 +251,7 @@ class GamesController < ApplicationController
     if Game.game_reset_able?(session["game"].blank? ? 'first' : session["game"]).present?
       session[:game_params] = nil
       session[:game] = nil
+      sign_out current_user if current_user.present?
       redirect_to new_game_path
     end
   end
