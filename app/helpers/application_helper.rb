@@ -96,6 +96,11 @@ module ApplicationHelper
     local_time(match.start_time, '%H:%M') || "N/A"
   end
 
+  def find_match(match)
+    match = Match.find(match.to_i)
+    link_code = match.link_code
+  end
+
   def player_put_in_amount(amount)
     if (amount <= 20)
       total_amount = 10.0/100.0

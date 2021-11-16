@@ -32,7 +32,7 @@ class ApplicationMailer < ActionMailer::Base
   end
 
   def invite_link(match, user_email, base_url)
-    match_id = match.id
+    match_id = match.link_code
     @match = match
     @url = "#{base_url}/matches/#{match_id}/predictions"
     email = user_email
