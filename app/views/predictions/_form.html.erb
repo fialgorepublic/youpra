@@ -148,7 +148,7 @@
                      </div>
                      <% end %>
                      <div class="detail-btn">
-                        <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match), class: 'btn', target: '_blank' %>
+                        <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match.link_code), class: 'btn', target: '_blank' %>
                      </div>
                   </div>
                </div>
@@ -3918,7 +3918,7 @@
                               prediction_form_data.append("yoco_request_id", token.id);
                               $.ajax({
                                   type: "POST",
-                                  url: "<%= match_predictions_path(match_id: @match.id) %>",
+                                  url: "<%= match_predictions_path(match_id: @match.link_code) %>",
                                   data: prediction_form_data,
                                   processData: false,
                                   contentType: false,

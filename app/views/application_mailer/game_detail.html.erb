@@ -12,7 +12,7 @@
          <td><%= @game.matches.first.start_date %></td>
       </tr>
       <tr>
-         <td><%= @game.matches.first.start_time.strftime('%H:%M') %></td>
+         <td><%= @game.matches.first.start_time.strftime('%H:%M') %> UTC</td>
       </tr>
       <tr>
          <td><%= @game.sport.name %></td>
