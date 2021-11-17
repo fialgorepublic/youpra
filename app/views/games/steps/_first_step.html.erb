@@ -60,29 +60,16 @@
                       </div>
                     </li>-->
                     <li class="dropdown custom-search-dropdown sports-dropdown">
-                      <a class="dropdown-toggle dropdown-headding" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">SPORTS</a>
-                      <div class="dropdown-menu" id="sports-dropdown" >
-                        <% if @sports.present? %>
-                          <%= raw render :partial => "sports_dropdown", :locals => { sports: @sports } %>
-                        <% end %>
-                      </div>
+                      <%= select_tag(:sport, options_for_select(@sports.collect {|sport| [sport.name&.humanize, sport.id] } ), prompt: 'SPORTS', class:"dropdown-toggle dropdown-headding", id: 'sport-drop-down-options') %>
                     </li>
                     <li>
                     <label class="divider">& / or</label>
                     </li>
                     <li class="dropdown custom-search-dropdown league-dropdown">
-                      <a class=" dropdown-toggle dropdown-headding" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                        LEAGUES / TOURN</a>
-                      <div class="dropdown-menu" id='league-dropdown'>
-                        <%# @leagues.each do |league| %>
-                          <%# if league&.name.present? %>
-                            <%#= link_to league&.name, filter_game_games_path(q: league.id, t: :league), class: 'dropdown-item preload-game-dropdown-item league-dropdown-item', remote: true %>
-                          <%# end %>
-                        <%# end %>
-                        <% if @leagues.present? %>
-                          <%= raw render :partial => "league_dropdown", :locals => { leagues: @leagues } %>
-                        <% end %>
-                      </div>
+                    <div class="" id='league-dropdown'>
+                    <%= select_tag(:league, options_for_select(@leagues.collect {|league| [league&.name.truncate(23), league.id] } ), prompt: 'LEAGUES / TOURN', class:"dropdown-toggle dropdown-headding", id: 'leagues-dropdown-options') %>
+                    </div>  
+                  
                     </li>
                     <li>
                       <button class="btn btn-primary btn-sm" id="clear-search-filter">CLEAR</button>
@@ -658,7 +645,6 @@
           $('.save-and-next-btn').prop("disabled", true);
           $('.save-and-next-btn').removeClass('save-and-next-active')
       });
-      
     
   </script>
 <% end %>

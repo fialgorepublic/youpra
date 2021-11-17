@@ -430,8 +430,8 @@
           }
           <% elsif session_attributes[:split_type] == "3" %>
           add_split_rows({1: custom_split_default[1]});
-          <% data_size = session_attributes[:split_detail].keys.size %>
-          <% session_attributes[:split_detail].keys.each_with_index do |value, index| %>
+          <% data_size = session_attributes[:split_detail].present? ? session_attributes[:split_detail].keys.size : '' %>
+          <% session_attributes[:split_detail].present? && session_attributes[:split_detail].keys.each_with_index do |value, index| %>
           $("#split-row-container .percentage-tabs-container:last-child .percentage-tabs a").removeClass("badge-tab-active");
           $("#split-row-container .percentage-tabs-container:last-child .percentage-tabs a:contains(\"<%= session_attributes[:split_detail][value] %>%\"):last").addClass("badge-tab-active");
           <% if index != data_size - 1 %>

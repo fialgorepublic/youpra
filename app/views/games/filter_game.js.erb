@@ -2,10 +2,16 @@ $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
 $('#preload-game-id-val').val('');
 $('.save-and-next-btn').removeClass('save-and-next-active');
 <% if @leagues.present? %>
-$('#league-dropdown').html('<%= j render :partial => "league_dropdown", :locals => { leagues: @leagues } %>');
+$('#leagues-dropdown-options').empty();
+$('#leagues-dropdown-options').append( $('<option>LEAGUES / TOURN</option>'));
+<% @leagues.each do |league| %>
+    $('#leagues-dropdown-options').append($('<option value="<%= league.id %>"><%= league.name.truncate(23) %></option>'));
+  <% end %>
+
 <% else %>
 <% if @empty_league_menu.present? %>
-$('#league-dropdown').empty();
+$('#leagues-dropdown-options').empty();
+$('#leagues-dropdown-options').append( $('<option>LEAGUES / TOURN</option>'));
 <% end %>
 <% end %>
 <% if @reset_sports.present? %>

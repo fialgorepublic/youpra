@@ -37,7 +37,7 @@ class GamesController < ApplicationController
       # @preload_games = PreloadGame.where(match_date: @dates).where('match_time > ?', DateTime.now).order(:match_time)
       @sports = Sport.where.not(short_name: nil)
       @all_sports = Sport.all
-      @leagues = League.all
+      @leagues = League.where.not(name: '')
     end
   end
 
