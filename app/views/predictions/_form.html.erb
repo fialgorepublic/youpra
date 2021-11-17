@@ -6,7 +6,7 @@
             <%= image_tag @match.game.advertise&.banner.present? ? @match.game.advertise.banner.url : asset_path('themes/youpra/img/Gif-Banner/YOUPRA_Multisport Banner.gif'), alt: 'Advertise Banner' %>
             </div> 
             <div class="prediction-heading">
-               <h3>You've been invited to a score prediction competition,organized by
+               <h3>You've been invited to a score prediction competition, organized by
                   <span><%= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : organizer_full_name(@match.game.organizer) %></span>
                </h3>
             </div>

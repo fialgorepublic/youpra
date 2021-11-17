@@ -59,8 +59,8 @@ class Dashboard::ScoresController < Dashboard::BaseController
       if match.predictions.any?
         @predictions = match.predictions.where(payment_status: true).order(:ranking)
         if match.match_status == 'match_start'
-          @data = Ranking.get_predictions_hash(@predictions, match)
-          @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data) if (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0) && @predictions.any?
+          @data = get_predictions_hash(@predictions, match)
+          @calculate = calculate_prediction(match.game.sport.sport_type, @data) if (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0) && @predictions.any?
         end
       end
     end

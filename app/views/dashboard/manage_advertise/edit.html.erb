@@ -11,7 +11,7 @@
                   <div class="col-sm-4">
                     <div class="form-radio">
                       <label class="form-check-label">
-                        <%= form.radio_button :advertise_brand, 'No', class: 'form-check-input', onclick: 'showHideAdvertise(this)' %>
+                        <%= form.radio_button :advertise_brand, 'No', class: 'form-check-input advertise-brand', onclick: 'showHideAdvertise(this)', required: true %>
                         No Thanks
                       </label>
                     </div>
@@ -19,7 +19,7 @@
                     <div class="col-sm-4">
                     <div class="form-radio">
                       <label class="form-check-label">
-                        <%= form.radio_button :advertise_brand, 'Yes', class: 'form-check-input', onclick: 'showHideAdvertise(this)' %>
+                        <%= form.radio_button :advertise_brand, 'Yes', class: 'form-check-input advertise-brand', onclick: 'showHideAdvertise(this)', required: true %>
                         Advertiser Detail
                       </label>
                     </div>
@@ -38,24 +38,24 @@
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Business Name</label>
                         <% if Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>
-                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Suspendisse felis", value: @game.sponsor.business_name %>
+                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Suspendisse felis", value: @game.sponsor.business_name, required: true %>
                         <% else %>
-                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Suspendisse felis" %>
+                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Suspendisse felis", required: true %>
                         <% end %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">VAT No</label>
-                        <%= ff.text_field :vat_no, class: "form-control custom-form-input-style", placeholder: "3423634" %>
+                        <%= ff.text_field :vat_no, class: "form-control custom-form-input-style advertise-brand", placeholder: "3423634", required: true %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Competition Name</label>
-                        <%= ff.text_field :competation_name, class: "form-control custom-form-input-style", placeholder: "Donec at ante magna" %>
+                        <%= ff.text_field :competation_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Donec at ante magna", required: true %>
                       </div>
                     </div>
                     <div class="form-row">
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Website</label>
-                        <%= ff.text_field :website, class: "form-control custom-form-input-style", placeholder: "https://" %>
+                        <%= ff.text_field :website, class: "form-control custom-form-input-style advertise-brand", placeholder: "https://", required: true %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Further Details</label>
@@ -67,7 +67,7 @@
                           <div class="file upload-btn btn btn-info">
                             <i class="fa fa-upload" aria-hidden="true"></i> Upload
                             <!-- <input type="file" name="file"> -->
-                            <%= ff.file_field :banner %>
+                            <%= ff.file_field :banner, required: @game.advertise.banner.present? ? false : true, class: 'advertise-brand' %>
 
                           </div>
                         </div>
@@ -110,7 +110,7 @@
                       <tr>
                         <td colspan="3">
                           <div class="custom-checkbox">
-                            <%= ff.radio_button :plan_id, type.id, data: { charge: type.total_charge } %>
+                            <%= ff.radio_button :plan_id, type.id, class: 'advertise-brand', data: { charge: type.total_charge }, require: true %>
                             <span><%= ff.label type.name %></span>
                           </div>
                         </td>
@@ -157,8 +157,10 @@
   function showHideAdvertise(e){
     if (e.value == "Yes") {
       $('#advertise-details').show();
+      $('.advertise-brand').attr('required', true)
     }else{
-      $('#advertise-details').hide();    
+      $('#advertise-details').hide();   
+      $('.advertise-brand').attr('required', false) 
     }
   }
 </script>
