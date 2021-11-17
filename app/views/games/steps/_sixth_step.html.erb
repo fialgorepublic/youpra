@@ -6,7 +6,7 @@
         <div class="row justify-content-center">
           <div class="col-lg-8">
             <% game = find_game @game.id %>
-            <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.id))%>
+            <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code))%>
             <div class="qr-code-image">
               <%= get_qr_code.html_safe %>
             </div>
