@@ -1,0 +1,38 @@
+<p id="notice"><%= notice %></p>
+
+<h1>Games</h1>
+
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      <th>Start date</th>
+      <th>Start time</th>
+      <th>Vanue</th>
+      <th>Duration</th>
+      <th colspan="3"></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <% @games.each do |game| %>
+      <tr>
+        <td></td>
+        <% game.matches.each do |match| %>
+        <td><%= match.start_date %></td>
+        <td><%= match.start_time %></td>
+        <td><%= match.vanue %></td>
+        <td><%= match.duration %></td>
+        <td><%= link_to 'Show', match.game %></td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <td><%= link_to 'Edit', edit_game_path(match.game) %></td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <td><%= link_to 'Destroy', match.game, method: :delete, data: { confirm: 'Are you sure?' } %></td>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+        <td><%= link_to "All Predictions", match_predictions_path(match.to_param) %></td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<br>
+
+<%= link_to 'New Game', new_game_path %>

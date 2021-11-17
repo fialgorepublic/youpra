@@ -1,0 +1,276 @@
+<main id="main" class="main-section custom-category-siidebar-screen">
+  <%= render partial: 'shared/games_header' %>
+  <div class="view-details-section">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="detail-section">
+            <div class="table-responsive">
+              <table class="table">
+                <tbody>
+                  <tr>
+                    <td style="width: 249px;" colspan="2" class="light-grey-bg">
+                      <p>Game ID:</p>
+                    </td>
+                    <td style="width: 325.6px;" colspan="4" class="blue-font-color">
+                      <p><%= @match.id %></p>
+                    </td>
+                    <td style="width: 304.6px;" colspan="2" class="blue-font-color">
+                      <p><%= @match.game.sport.name %></p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 249px;" colspan="2" class="light-grey-bg">
+                      <p>Organised by:</p>
+                    </td>
+                    <td style="width: 635.8px;" colspan="6" class="blue-font-color">
+                      <p><%= organizer_name(@match.game) %></p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 249px;" colspan="2" class="light-grey-bg">
+                      <p>Game selected:</p>
+                    </td>
+                    <td style="width: 325.6px;" colspan="4" class="<%= @match.game.preload_games? ? 'blue-bg' : '' %> text-center">
+                      <p>FROM LIST ON YOUPRA</p>
+                    </td>
+                    <td style="width: 304.6px;" colspan="2" class="<%= !@match.game.preload_games? ? 'blue-bg' : '' %> text-center">
+                      <p>CREATED OWN</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 890.4px;" colspan="8" class="blue-font-color">
+                      <p>Game:</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 890.4px;" colspan="8" class="blue-font-color dark-grey-bg">
+                      <p>Playing for &hellip;</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 249px;" class="<%= @match.game.playing_purpose == 'Fun (No physical prize)' ? 'blue-bg' : '' %> text-center">
+                      <p>FUN</p>
+                    </td>
+                    <td style="width: 149px;" colspan="2" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'cash' ? 'blue-bg' : '' %> text-center">
+                      <p>CASH</p>
+                      <p>[from each player]</p>
+                    </td>
+                    <td style="width: 171px;" class="<%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.player_contribution == 'cash' ? 'blue-bg' : '' %> text-center">
+                      <p>CASH</p>
+                      <p>[Sponsored]</p>
+                    </td>
+                    <td style="width: 149px;" colspan="3" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'other' ? 'blue-bg' : '' %> text-center">
+                      <p>OTHER</p>
+                      <p>[from each player]</p>
+                    </td>
+                    <td style="width: 150px;" class="<%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.player_contribution == 'other' ? 'blue-bg' : '' %> text-center">
+                      <p>OTHER</p>
+                      <p>[Sponsored]</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 890.4px;" colspan="8" class="blue-font-color dark-grey-bg">
+                      <p>Entry Fee &hellip;</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 249px;" class="<%= @match.game.playing_purpose == 'Fun (No physical prize)' ? 'blue-bg' : '' %> text-center">
+                      <p>FREE</p>
+                    </td>
+                    <td style="width: 149px;" colspan="2" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'cash' ? 'blue-bg' : '' %> text-center">
+                      <% if @match.game.playing_purpose == 'Each Player Put in' &&  @match.game.player_contribution == 'cash'%>
+                      <p> <%= @match.game.amount.present? ? "R #{@match.game.amount}" : '' %></p>
+                      <% end %>
+                    </td>
+                    <td style="width: 171px;" class="dark-grey-bg">
+                      <p>&nbsp;</p>
+                    </td>
+                    <td style="width: 149px;" colspan="3" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'other' ? 'blue-bg' : '' %> text-center">
+                      <p><%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'other' ? @match.game.other_contribution : '' %></p>
+                    </td>
+                    <td style="width: 150px;" class="dark-grey-bg">
+                      <p>&nbsp;</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 249px;" rowspan="5" class="blue-font-color light-grey-bg">
+                      <p>How will entry fee be paid &gt;</p>
+                      <p>&nbsp;</p>
+                    </td>
+                    <td style="width: 635.8px;" colspan="7" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.pay_option ==  "We're watching together and will settle in person" ? 'blue-bg' : '' %>">
+                      <p>We're watching together and will settle in person</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 635.8px;" colspan="7" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.pay_option ==  'Winner will be responsible to collect from players' ? 'blue-bg' : '' %>">
+                      <p>Winner will be responsible to collect from players</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 635.8px;" colspan="7" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.pay_option ==  'Provide your banking details below' ? 'blue-bg' : '' %>">
+                      <p>Players must pay into organizers bank account &amp; organizer pays winner</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 635.8px;" colspan="7" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.pay_option ==  'Players must pay online before they make prediction' ? 'blue-bg' : '' %>">
+                      <p>Players must pay online before they make prediction</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 635.8px;" colspan="7" class="<%= @match.game.playing_purpose == 'Sponsor Prize' ? 'blue-bg' : '' %>">
+                      <p>By the Sponsor</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 890.4px;" colspan="8" class="blue-font-color dark-grey-bg text-center">
+                      <p>Prize &hellip;</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 249px;" class="<%= @match.game.playing_purpose == 'Fun (No physical prize)' ? 'blue-bg' : '' %> text-center">
+                      <p>Bragging Rights</p>
+                    </td>
+                    <td style="width: 149px;" colspan="2" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'cash' ? 'blue-bg' : '' %> text-center">
+                      <p>Total Players</p>
+                      <p>x <%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'cash' ? "R #{@match.game.amount}" : '' %></p>
+                    </td>
+                    <td style="width: 171px;" class="<%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.player_contribution == 'cash' ? 'blue-bg' : '' %> text-center">
+                      <% if @match.game.playing_purpose == 'Sponsor Prize' && @match.game.player_contribution == 'cash' %>
+                      <p>R <%= @match.game.amount %></p>
+                      <% end %>
+                    </td>
+                    <td style="width: 149px;" colspan="3" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'other' ? 'blue-bg' : '' %> text-center">
+                      <p>Total Players</p>
+                      <p>x <%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.player_contribution == 'other' ? @match.game.other_contribution : '' %></p>
+                    </td>
+                    <td style="width: 150px;" class="<%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.player_contribution == 'other' ? 'blue-bg' : '' %> text-center">
+                      <p><%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.player_contribution == 'other' ? @match.game.other_contribution : '' %></p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 249px;" rowspan="<%= @match.game.prize.present? && @match.game.prize.split_detail.present? ? @match.game.prize.split_detail.count + 2 : 5 %>" class="blue-font-color">
+                      <p>Prize Split &gt;</p>
+                    </td>
+                    <td style="width: 635.8px;" colspan="7" class="<%= @match.game.prize.present? && @match.game.prize.split_type == 'winner take all' ? 'blue-bg' : '' %>">
+                      <p>Winner(s) takes all</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 149px;" colspan="2" rowspan="<%= @match.game.prize.present? && @match.game.prize.split_detail.present? ? @match.game.prize&.split_detail.count + 1 : 4 %>" class="<%= @match.game.prize.present? && @match.game.prize.split_type == 'equally split' || (@match.game.prize.present? && @match.game.prize.split_type == 'custom split') ? 'blue-bg' : '' %>">
+                      <p>Split</p>
+                    </td>
+                    <td style="width: 171px;" class="<%= @match.game.prize.present? && @match.game.prize.split_detail.present? ? 'blue-bg' : '' %>">
+                      <p>Between</p>
+                    </td>
+                    <td style="width: 149px;" colspan="3" class="<%= @match.game.prize.present? && @match.game.prize.split_detail.present? ? 'blue-bg' : '' %> text-center">
+                      <p><%= @match.game.prize.present? && @match.game.prize.split_detail.present? ? @match.game.prize.split_detail.count : 'x'%></p>
+                    </td>
+                    <td style="width: 150px;" class="<%= @match.game.prize.present? && @match.game.prize.split_detail.present? ? 'blue-bg' : '' %>">
+                      <p>Players</p>
+                    </td>
+                  </tr>
+                  <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
+                    <% @match.game.prize.split_detail.each do |key, value| %>
+                    <tr>
+                      <td style="width: 171px;">
+                        <p><%= key%><sup><%= key.to_i.ordinalize%></sup> Prize</p>
+                      </td>
+                      <td style="width: 149px;" colspan="3">
+                        <p><%= value %> %</p>
+                      </td>
+                      <td style="width: 150px;" class="dark-grey-bg">
+                        <p>&nbsp;</p>
+                      </td>
+                    </tr>
+                    <% end %>
+                  <% else %>
+                    <tr>
+                      <td style="width: 171px;">
+                        <p>1<sup>st</sup> Prize</p>
+                      </td>
+                      <td style="width: 149px;" colspan="3">
+                        <p>X %</p>
+                      </td>
+                      <td style="width: 150px;" class="dark-grey-bg">
+                        <p>&nbsp;</p>
+                      </td>
+                    </tr>
+                    <tr>
+                        <td style="width: 171px;">
+                            <p>2<sup>nd</sup> Prize</p>
+                        </td>
+                        <td style="width: 149px;" colspan="3">
+                            <p>X %</p>
+                        </td>
+                        <td style="width: 150px;" class="dark-grey-bg">
+                            <p>&nbsp;</p>
+                        </td>
+                    </tr>
+                    <tr>
+                      <td style="width: 171px;">
+                          <p>3<sup>rd</sup> Prize</p>
+                      </td>
+                      <td style="width: 149px;" colspan="3">
+                          <p>X %</p>
+                      </td>
+                      <td style="width: 150px;" class="dark-grey-bg">
+                        <p>&nbsp;</p>
+                      </td>
+                    </tr>
+                  <% end %>
+
+                  <tr>
+                    <td style="width: 249px;" rowspan="2" class="blue-font-color">
+                      <p>If there&rsquo;s a Tie &gt;</p>
+                    </td>
+                    <td style="width: 149px;" colspan="2" rowspan="2" class="<%= @match.game.prize.present? && @match.game.prize.tie_type == 'share victory' ? 'blue-bg' : '' %>">
+                      <p>Share Victory</p>
+                    </td>
+                    <td style="width: 171px;" rowspan="2" class="<%= @match.game.prize.present? && @match.game.prize.tie_type == 'each win the same prize' ? 'blue-bg' : '' %>" >
+                      <p>Each win the same</p>
+                    </td>
+                    <td style="width: 304.6px;" colspan="4" class="<%= @match.game.prize.present? && @match.game.prize.tie_type == 'we will do the following' ? 'blue-bg' : '' %>">
+                      <p>We do the following:</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 304.6px;" colspan="4" >
+                      <p><%= @match.game.prize.present? && @match.game.prize.tie_note.present? ? @match.game.prize.tie_note : '&nbsp;'.html_safe %></p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 890.4px;" colspan="8" class="blue-font-color light-grey-bg">
+                      <p>How will winnings be collected &hellip;</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 249px;" rowspan="2" class="text-center <%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.pay_option ==  'Provide your banking details below' ? 'blue-bg' : '' %>">
+                      <p>Organiser will pay you</p>
+                    </td>
+                    <td style="width: 149px;" colspan="2" rowspan="2" class="text-center <%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.pay_option ==  "We're watching together and will settle in person" ? 'blue-bg' : '' %>">
+                      <p>You collect from fellow players</p>
+                    </td>
+                    <td style="width: 171px;" colspan="2" rowspan="2" class="<%= @match.game.playing_purpose == 'Each Player Put in' && @match.game.pay_option ==  'Players must pay online before they make prediction' ? 'blue-bg' : '' %> text-center">
+                      <p>YOUPRA will pay you</p>
+                      <p>(You&rsquo;ll receive an email with instructions)</p>
+                    </td>
+                    <td style="width: 304.6px;" colspan="3" class="<%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.sponsor_pay_option == 'Winners to collect from sponsor' ? 'blue-bg' : '' %> text-center">
+                      <p>Collect from Sponsor as follows:</p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 304.6px;" colspan="3">
+                      <p><%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.sponsor_pay_option == 'Winners to collect from sponsor' ? @match.game.collect_from_sponsor : '&nbsp;'.html_safe %></p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <!--  -->
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

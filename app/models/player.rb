@@ -1,0 +1,5 @@
+class Player < ApplicationRecord
+  belongs_to :match
+  has_many :on_one_predictions, foreign_key: 'player_one_id'
+  has_many :on_two_predictions, foreign_key: 'player_two_id'
+end

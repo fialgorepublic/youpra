@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ticket Template</title>
+  <style type="text/css">
+      .ticket-wrapper{
+          margin: 100px;
+          width: 400px;
+          /*height: 700px;*/
+          margin: 0 auto;
+          /*background-color: red;*/
+      }
+      .ticket-logo{
+          margin: 0 auto;
+          /*height: 200px;*/
+          padding: 20px;
+          background-color: #0582f6;
+      }
+      .ticket-logo img{
+          height: 100%;
+          width: 100%;
+          object-fit: contain;
+      }
+      .ticket-invite-text{
+          background-color: #0582f6;
+          margin: 0 auto;
+          padding: 20px;
+          text-align: center;
+          border-top: 3px dashed #fff;
+      }
+      .ticket-invite-text p{
+          margin: 0 auto;
+          color: #fff;
+          line-height: 1.5;
+          font-family: sans-serif;
+      }
+      .ticket-adv-banner{
+          /*width: 340px;*/
+          margin: 20px auto;
+      }
+      .ticket-adv-banner img{
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+      }
+      .ticket-team-match{
+          display: flex;
+          justify-content: space-around;
+          text-align: center;
+      }
+      .ticket-team-match .team-logo{
+          width: 70px;
+          height: 70px;
+          margin: 0 auto;
+      }
+      .ticket-team-match .team-logo img{
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+      }
+      .ticket-team-match .team-A, .ticket-team-match .team-B, .ticket-team-match .team-vs{
+          font-family: sans-serif;
+          font-size: 14px;
+          margin: 10px;
+          text-align: center;
+      }
+      .ticket-team-match .team-vs {
+          color: #0582f6;
+      }
+      .team-footer-section{
+          display: flex;
+          padding: 10px 20px;
+          justify-content: space-between;
+          background-color: #eee;
+          border-radius: 10px;
+          font-family: sans-serif;
+          margin: 0 auto;
+      }
+      .ticket-note{
+          text-align: center;
+          margin: 20px;
+      }
+      .ticket-note p{
+          margin: 0px;
+          color: #0582f6;
+          font-family: sans-serif;
+      }
+      .ticket-qr-img{
+          height: 150px;
+          width: 150px;
+          margin:10px auto;
+      }
+      .ticket-qr-img img{
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+      }
+      .ticket-qr-code{
+          text-align: center;
+      }
+      .ticket-qr-code label{
+          font-family: sans-serif;
+          font-size: 32px;
+          color: #000;
+      }
+      .team-footer-section h3{
+          margin: 0px;
+      }
+      .team-footer-section p{
+          margin: 5px;
+      }
+  </style>
+</head>
+<body>
+<div class="ticket-wrapper">
+  <div class="ticket-logo">
+    <%= image_tag(attachments.inline['logo.png'].url, width: "180px", alt: "image") %>
+  </div>
+  <div class="ticket-invite-text">
+    <p>You’ve been invited to a SCORE PREDICTION competition organized by <%= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : organizer_full_name(@match.game.organizer) %></p>
+  </div>
+  <div class="ticket-adv-banner">
+  <% if @match.game.advertise&.approved? %>
+  <%= link_to image_tag(attachments.inline["banner.png"].url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner' %>
+  <% end %>
+  </div>
+  <div class="ticket-team-match">
+    <div class="team-A">
+      <div class="team-logo">
+        <% if @match.home_team.logo.present? %>
+          <%= image_tag(attachments.inline["home_logo.png"].url, width: "180px", alt: "image") %>
+        <% else %>
+          <%= @match.home_team.team_letters %>
+        <% end %>
+      </div>
+      <div class="team-Name">
+        <h3><%= @match.home_team&.title %></h3>
+      </div>
+    </div>
+    <div class="team-vs">
+      <h3>VS</h3>
+    </div>
+    <div class="team-B">
+      <div class="team-logo">
+        <% if @match.away_team.logo.present? %>
+          <%= image_tag(attachments.inline["away_logo.png"].url, width: "180px", alt: "image") %>
+        <% else %>
+          <%= @match.away_team.team_letters %>
+        <% end %>
+      </div>
+      <div class="team-Name">
+        <h3><%= @match.away_team&.title %></h3>
+      </div>
+    </div>
+  </div>
+  <div class="team-footer-section">
+    <div class="ticket-match-details">
+      <div class="date-time">
+        <p><%= @match.start_time.strftime("%d %b %Y @ %Hh%M") %> UTC</p>
+      </div>
+      <div class="venue">
+        <p><%= @match.vanue %></p>
+      </div>
+    </div>
+    <div class="sports-category">
+      <p>Sport: <%= @match.game&.sport&.name %></p>
+    </div>
+  </div>
+  <div class="ticket-note">
+    <p><%= link_to 'Click here (or scan QR code) to …', @url %></p>
+  </div>
+  <div class="ticket-qr-code">
+    <label>Make it official</label>
+    <% get_qr_code = generate_qr_code(@url)%>
+    <div class="ticket-qr-img">
+      <%= get_qr_code.html_safe %>
+    </div>
+  </div>
+</div>
+</body>
+</html>

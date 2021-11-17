@@ -1,0 +1,54 @@
+<div class="wrapper" style="width: 750px; margin:100px auto; font-family: sans-serif;">
+	<table border="1" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="10">
+		<tbody>
+			<tr>
+				<td colspan="2" style="background-color: #eaeaea; text-align: center;">A new banner advert has been uploaded and is awaiting your approval …</td>
+			</tr>
+			<tr>
+				<td colspan="2" style="background-color: #eaeaea; text-align: center;font-weight: 600;">OGP DETAILS</td>
+			</tr>
+			<tr>
+				<td>Game ID: </td>
+				<td style="color: #0180F4;"><%= "##{@game.id}" %></td>
+			</tr>
+			<tr>
+				<td>Organiser:</td>
+				<td style="color: #0180F4;"><%= organizer_name(@game)%></td>
+			</tr>
+			<tr>
+				<td>Business Name:</td>
+				<td style="color: #0180F4;"><%= @game.organizer.business_name %></td>
+			</tr>
+			<tr>
+				<td>Payment Method:</td>
+				<td style="color: #0180F4;">EFT</td>
+			</tr>
+			<tr>
+				<td>Paid status:</td>
+				<td style="color: #0180F4;">Paid</td>
+			</tr>
+			<tr>
+				<td>Game:</td>
+				<td style="color: #0180F4;"><%= @game.matches.first.home_team.title %> vs <%= @game.matches.first.away_team.title %></td>
+			</tr>
+			<tr>
+				<td>Date:</td>
+				<td style="color: #0180F4;"><%= @game.matches.first.start_date %></td>
+			</tr>
+			<tr>
+				<td>Time:</td>
+				<td style="color: #0180F4;"><%= @game.matches.first.start_time.strftime('%H:%M') %></td>
+			</tr>
+			<tr>
+				<td>Sport:</td>
+				<td style="color: #0180F4;"><%= @game.sport.name %></td>
+			</tr>
+			<tr>
+				<td colspan="2" style="background-color: #eaeaea; text-align: center; font-size: 14px;">Click on this link to view and approve/decline the advert: <%= link_to 'Advertise', check_advertise_game_url(@game), target: '_blank', style: 'color: #0180F4' %></td>
+			</tr>
+			<tr>
+				<td colspan="2" style="background-color: #eaeaea; color: #961d1d; font-size: 14px; text-align: center;">[this takes one to a page to view the banner where you can approve or decline + if EFT you will be able to click on EFT received which will release the payment (if CCard then it will be marked as paid]</td>
+			</tr>
+		</tbody>
+	</table>
+</div>

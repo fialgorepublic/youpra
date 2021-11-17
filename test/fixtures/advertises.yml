@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  business_name: MyString
+  vat_no: MyString
+  competation_name: MyString
+  website: MyString
+  further_detail: MyText
+  game_id: 1
+
+two:
+  business_name: MyString
+  vat_no: MyString
+  competation_name: MyString
+  website: MyString
+  further_detail: MyText
+  game_id: 1

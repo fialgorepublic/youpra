@@ -1,0 +1,149 @@
+# This file should contain all the record creation needed to seed the database with its default values.
+# The data can then be loaded with the rails db:seed command (or created alongside the database with db:setup).
+#
+# Examples:
+#
+#   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
+#   Character.create(name: 'Luke', movie: movies.first)
+Plan.find_or_create_by(name: 'Up to 250 players can play', price: '2.0', no_of_users: 250)
+Plan.find_or_create_by(name: 'Up to 1,000 players can play', price: '1.80', no_of_users: 1000)
+Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_of_users: 5000)
+Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_of_users: 10000)
+Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000)
+Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000)
+
+sport = Sport.find_or_create_by(
+  name: "American Football",
+  short_name: "football",
+  sport_type: 1
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 21.svg")}")
+sport.save!
+
+# sport = Sport.find_or_create_by(
+#   name: "Ausie Rules Football",
+#   short_name: "afl",
+#   sport_type: 1
+# )
+# sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 25.svg")}")
+# sport.save!
+#
+sport = Sport.find_or_create_by(
+  name: "Baseball",
+  short_name: "baseball",
+  sport_type: 1
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 19.svg")}")
+sport.save!
+
+sport = Sport.find_or_create_by(
+  name: "Basketball",
+  short_name: "bsktbl",
+  sport_type: 1
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 22.svg")}")
+sport.save!
+
+sport = Sport.find_or_create_by(
+  name: "Cricket",
+  short_name: "cricket",
+  sport_type: 2
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 2.svg")}")
+sport.save!
+
+# sport = Sport.find_or_create_by(
+#   name: "Darts",
+#   short_name: "darts",
+#   sport_type: 3
+# )
+# sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 17.svg")}")
+# sport.save!
+#
+# sport = Sport.find_or_create_by(
+#   name: "Golf",
+#   short_name: "golf",
+#   sport_type: 3
+# )
+# sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 11.svg")}")
+# sport.save!
+#
+sport = Sport.find_or_create_by(
+  name: "Ice Hockey",
+  short_name: "hockey",
+  sport_type: 1
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 3.svg")}")
+sport.save!
+
+# sport = Sport.find_or_create_by(
+#   name: "Rugby",
+#   short_name: "rugby",
+#   sport_type: 1
+# )
+# sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 1.svg")}")
+# sport.save!
+#
+sport = Sport.find_or_create_by(
+  name: "Rugby League",
+  short_name: "rugbyleague",
+  sport_type: 1
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 1.svg")}")
+sport.save!
+
+# sport = Sport.find_or_create_by(
+#   name: "Rugby Sevens",
+#   short_name: nil,
+#   sport_type: 1
+# )
+# sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 1.svg")}")
+# sport.save!
+#
+sport = Sport.find_or_create_by(
+  name: "Rugby Union",
+  short_name: "rugby",
+  sport_type: 1
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 1.svg")}")
+sport.save!
+
+sport = Sport.find_or_create_by(
+  name: "Soccer",
+  short_name: "soccernew",
+  sport_type: 1
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 18.svg")}")
+sport.save!
+
+#
+sport = Sport.find_or_create_by(
+  name: "Tennis",
+  short_name: "tennis_scores",
+  sport_type: 1
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 13.svg")}")
+sport.save!
+#
+# sport = Sport.find_or_create_by(
+#   name: "Race (excl. motorsport)",
+#   short_name: nil,
+#   sport_type: 3
+# )
+#
+# sport = Sport.find_or_create_by(
+#   name: "Motorsport",
+#   short_name: nil,
+#   sport_type: 3
+# )
+#
+# sport = Sport.find_or_create_by(
+#   name: "Other [one-on-many]",
+#   short_name: nil,
+#   sport_type: 3
+# )
+# sport = Sport.find_or_create_by(
+#   name: "Other [one-on-one]",
+#   short_name: nil,
+#   sport_type: 1
+# )
