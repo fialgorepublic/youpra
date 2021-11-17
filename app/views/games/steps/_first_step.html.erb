@@ -110,7 +110,7 @@
       <div id="create-own-game-box" class="create-new-game-box xyz" style="<%= !@game.preload_games.nil? && !@game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
         <div class="custom-create-game-dropdown">
           <div class="container">
-            <div class="row">
+            <div class="row justify-content-around">
               <div class="col-md-5 col-8">
                 <div class="form-row">
                   <%= form.fields_for :league do |ff| %>
