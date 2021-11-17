@@ -35,7 +35,7 @@
          <td colspan="2">Your <b> password </b> will be the same as the password you used when you first created an OGP (or if changed thereafter).</td>
       </tr>
       <tr>
-         <td colspan="2">Here is the<b> invitation link </b> (in case you did not share the link when you first created the game): <%= link_to "Invitation Link", match_predictions_url(@game.matches.first), target: '_blank', style: "color:#0180F4;" %> </td>
+         <td colspan="2">Here is the<b> invitation link </b> (in case you did not share the link when you first created the game): <%= link_to "Invitation Link", match_predictions_url(@game.matches.first.link_code), target: '_blank', style: "color:#0180F4;" %> </td>
       </tr>
       <tr>
          <td colspan="2">You & all the players can follow the score & the live leaderboard from the <b> same link.</b> You will only see everyone’s prediction once the game has started.

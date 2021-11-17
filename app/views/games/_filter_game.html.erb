@@ -103,5 +103,34 @@
         }
         $('#preload-game-id-val').val($('#preload-game-id-val').val());
       })
+
+      $('#sport-drop-down-options').change(function () {
+        debugger
+        value = this.value
+          Rails.ajax({
+            url: `/games/filter_game?q=${value}&t=sport`,
+            type: "get",
+            success: function (data) {
+                console.log("Search success")
+            },
+            error: function (data) {
+                console.log("Search error")
+            }
+        })
+      })
+  
+      $('#leagues-dropdown-options').change(function () {
+        value = this.value
+        Rails.ajax({
+          url: `/games/filter_game?q=${value}&t=league`,
+          type: "get",
+          success: function (data) {
+              console.log("Search success")
+          },
+          error: function (data) {
+              console.log("Search error")
+          }
+      })
+      })
   </script>
 <%# end %>

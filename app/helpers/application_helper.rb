@@ -26,12 +26,13 @@ module ApplicationHelper
     if match.game&.organizer&.business_name.present?
       match.game&.organizer&.business_name
     else
-      match.game.organizer.name + ' ' + match.game.organizer.surname
+      [match.game.organizer.name, match.game.organizer.surname].select(&:present?).join(' ').titleize
+      
     end
   end
 
   def organizer_name(game)
-    game.organizer.name + ' ' + game.organizer.surname
+    [game.organizer.name, game.organizer.surname].select(&:present?).join(' ').titleize
   end
 
   def game_steps(step)
