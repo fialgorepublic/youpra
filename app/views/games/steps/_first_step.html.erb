@@ -579,6 +579,8 @@
               type: "get",
               success: function (data) {
                   $("#preloaded-games-search-input").val('');
+                  $('#sport-drop-down-options').val('')
+                  $('#leagues-dropdown-options').val('LEAGUES / TOURN')
                   $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
                   $('#preload-game-id-val').val('');
                   $('.save-and-next-btn').removeClass('save-and-next-active');
