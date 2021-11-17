@@ -100,13 +100,17 @@
                         <%= ff.text_field :further_detail, class: "form-control custom-form-input-style", placeholder: "Further details", required: false, id: "further-detail-input" %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
-                        <label class="input-label">Upload Banner</label>
+                        <label class="input-label">Upload Banner <span style="font-size:12px;">Recommended (1920x300)</span></label>
                         <div class="form-group custom-form-group-style-advertiesment col-md-12 pl-0">
+                        <div class="d-flex">
                           <div class="file upload-btn btn btn-info">
                             <i class="fa fa-upload" aria-hidden="true"></i> Upload
                             <!-- <input type="file" name="file"> -->
                             <%= ff.file_field :banner, required: false, id: "banner-input" %>
-
+                          </div>
+                           <div class="banner-thumbnail">
+                              <img src="/assets/themes/youpra/img/logo-icon-6a824d448fbca28ebbbbe73addd3639cd52d05d529ebe6792e5bb90f7b610d72.svg">
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -155,7 +159,7 @@
                         </td>
                         <td> <%= type.no_of_users %></td>
                         <td><%= type.price %></td>
-                        <td><%= type.price.to_f * type.no_of_users %></td>
+                        <td>R <%= type.price.to_f * type.no_of_users %></td>
                       </tr>
                     <% end %>
                     </tbody>
@@ -318,10 +322,7 @@
               return false;
           }
 
-          if (!further_detail_input) {
-              toastr.error("Further Detail is required.");
-              return false;
-          }
+        
 
           if (banner_input === 0) {
               toastr.error("Banner Image is required.");

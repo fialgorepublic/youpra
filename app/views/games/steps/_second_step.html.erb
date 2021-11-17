@@ -103,16 +103,14 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">Choose Pay Option</label>
                           <div class="col-sm-9 checkbox-radio-btn">
-                            
-
-                            <% Game.pay_options.each do |key, value| %>
-                              <div class="form-check players-label-checkbox">
-                             <%= form.radio_button :pay_option, value, class: 'form-check-input choose-pay-option', id: "defaultCheck#{value}", checked: @game.pay_option == key ? true : false, required: true %>
-                             <label class="form-check-label label-clr" for="defaultCheck4">
-                             <%= key %>
-                             </label>
-                           </div>
-                           <% end %>
+                           <% Game.pay_options.each do |key, value| %>
+                            <div class="form-check players-label-checkbox">
+                           <%= form.radio_button :pay_option, value, class: 'form-check-input choose-pay-option', id: "defaultCheck#{value}", checked: @game.pay_option == key ? true : false, required: true %>
+                           <label class="form-check-label label-clr" for="defaultCheck<%= value %>">
+                           <%= key %>
+                           </label>
+                         </div>
+                         <% end %>
                           </div>
                          
                         </div>
@@ -292,7 +290,7 @@
                             <% Game.sponsor_pay_options.each do |key, value| %>
                                <div class="form-check players-label-checkbox">
                               <%= form.radio_button :sponsor_pay_option, value, class: 'form-check-input custom-sponsored-checkbox', id: "sponsoredcheck#{value}", checked: @game.sponsor_pay_option == key ? true : false, required: true %>
-                              <label class="form-check-label label-clr" for="defaultCheck4">
+                              <label class="form-check-label label-clr" for="sponsoredcheck<%= value %>">
                               <%= key %>
                               </label>
                             </div>
@@ -318,7 +316,7 @@
                 <div class="row">
                   <div class="col-lg-12">
                     <div class="player-how-paid-header-section">
-                      <h4>HOW PAID?</h4>
+                      <h4>we will deduct a Transaction Fee from each player's entry fee, which is calculated as follows:</h4>
                     </div>
                   </div>
                 </div>
@@ -329,30 +327,37 @@
                     <h5>Adjust cash prize</h5>
                   </div>
                   <div class="row ">
-                    <div class="col-lg-4">
+                    <div class="col-lg-6">
+                    <div class="col-lg-12">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-3 col-form-label"> Fee</label>
+                        <label class="col-sm-3 col-form-label">Sponsor Entry Fee</label>
                         <div class="col-sm-7">
-                          <input type="text" class="form-control" name="email" id="sponsor-entry-fee" disabled>
+                        <input type="text" class="form-control custom-input-clr" placeholder="" id="sponsor-entry-fee" readonly>
                         </div>
                       </div>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-12">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-6 col-form-label">Deduct Fee</label>
-                        <div class="col-sm-5">
-                          <input type="email" class="form-control custom-input-clr" placeholder="-6%" disabled>
+                        <label class="col-sm-3 col-form-label">Transaction Fee</label>
+                        <div class="col-sm-7">
+                          <input type="text" class="form-control custom-input-clr" placeholder="" id="sponsor-deduct-fee" readonly>
                         </div>
                       </div>
                     </div>
-                    <div class="col-lg-4">
+                    <div class="col-lg-12">
                       <div class="form-group custom-paid-amount-option row">
-                        <label class="col-sm-6  col-form-label">Total Amount</label>
-                        <div class="col-sm-6">
-                          <input type="number" class="form-control" name="email" id="sponsor-total-amount" step= "any" disabled>
+                        <label class="col-sm-3 col-form-label">Net amount (to prize pool)</label>
+                        <div class="col-sm-7">
+                          <input type="text" class="form-control custom-input-clr" placeholder="" id="sponsor-total-amount" readonly>
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div class="col-lg-6">
+                    <div class="transaction-calculated-preview">
+                      <a href="#" data-toggle="modal" data-target="#calculator-preview"> Click here to see how the Transaction Fees are calculated></a>
+                    </div>
+                  </div>
                   </div>
                 </div>
               </div>
@@ -659,7 +664,7 @@
   $("#how_much").on('change keyup paste', function () {
     $("#entry_fee").val(this.value)
     percentage_count = calculate_percentage(this.value)
-    get_percentage_value = `${(percentage_count*100).toFixed(2)} %`
+    get_percentage_value = `${(percentage_count*100).toFixed(2)}%`
     value =  percentage_count * $("#entry_fee").val()
     percentage_value = $("#entry_fee").val() - value
     if (this.value == "") {
@@ -667,7 +672,7 @@
       $('#total_amount').val('')
     }else {
       $('#deduct-fee').val(get_percentage_value)
-      $('#total_amount').val(percentage_value)
+      $('#total_amount').val(percentage_value.toFixed(2))
     }
   })
 
@@ -678,9 +683,17 @@
   })
   $("#sponsor-how-much").on('change keyup paste', function () {
     $("#sponsor-entry-fee").val(this.value)
-    value = (6/100) * $("#sponsor-entry-fee").val()
-    calculate_percent = $("#sponsor-entry-fee").val() - value
-    $('#sponsor-total-amount').val(calculate_percent)
+    percentage_count = calculate_percentage(this.value)
+    get_percentage_value = `${(percentage_count*100).toFixed(2)}%`
+    value =  percentage_count * $("#sponsor-entry-fee").val()
+    percentage_value = $("#sponsor-entry-fee").val() - value
+    if (this.value == "") {
+      $('#sponsor-deduct-fee').val('')
+      $('#sponsor-total-amount').val('')
+    }else {
+      $('#sponsor-deduct-fee').val(get_percentage_value)
+      $('#sponsor-total-amount').val(percentage_value.toFixed(2))
+    }
   })
 
   function calculate_percentage(amount) {
