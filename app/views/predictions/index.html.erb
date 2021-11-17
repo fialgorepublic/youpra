@@ -5,11 +5,11 @@
     <div class="predictions-section">
       <%= render 'form', prediction: @prediction %>
     </div>
-    <% else %>
-  <div class="predictions-section">
-    <div class="container-fluid">
-      <div class="row">
-        <div class="col-md-12">
+  <% else %>
+    <div class="predictions-section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-12">
             <div class="advertise-banner prediction-banner">
               <% if @match.game.advertise&.approved? %>
                 <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner' %>
@@ -25,11 +25,27 @@
                       <label><%= @match.match_start? ? 'Live' : '' %></label>
                     </div>
                     <div class="match-time">
-                      <p>
+                      <p id="live-time-box">
                         <% if @match.match_end? %>
                           FT
                         <% else %>
-                          <%= @match.match_time.present? ? @match.match_time : 'N/A' %>
+                          <%#= @match.match_time.present? ? @match.match_time : 'N/A' %>
+                          <% if @match.started_time_in_min.present? %>
+                            <%= @match.started_time_in_min %>
+                            <% content_for :custom_javascript do %>
+                              <script>
+                                  var current_time = parseInt(<%= @match.started_time_in_min %>);
+                                  var increaseCount = function () {
+                                      current_time = current_time + 1;
+                                      $('#live-time-box').text(current_time);
+                                      setTimeout(increaseCount, 60000);
+                                  };
+                                  setTimeout(increaseCount, 60000);
+                              </script>
+                            <% end %>
+                          <% else %>
+                            N/A
+                          <% end %>
                         <% end %>
                         <sup></sup>
                       </p>
@@ -44,8 +60,8 @@
                         <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
                       </div>
                     <% else %>
-                      <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.home_team.team_color%>">
-                        <h5 id="home-team-text"><%= @match.home_team.team_letters%> </h5>
+                      <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.home_team.team_color %>">
+                        <h5 id="home-team-text"><%= @match.home_team.team_letters %> </h5>
                       </div>
                     <% end %>
                     <div class="team-title">
@@ -70,8 +86,8 @@
                         <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
                       </div>
                     <% else %>
-                      <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.away_team.team_color%>">
-                        <h5 id="away-team-text"><%= @match.away_team.team_letters%> </h5>
+                      <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.away_team.team_color %>">
+                        <h5 id="away-team-text"><%= @match.away_team.team_letters %> </h5>
                       </div>
                     <% end %>
                   </div>
@@ -95,20 +111,20 @@
                 <div class="row" style="padding: 15px">
                   <%= image_tag asset_path('win.png'), style: 'width: 100px; height: 100px' %>
                   <div class="col-lg-10 col-sm-12">
-                    <% if (@predictions.where(ranking: 1).count == 1)%>
+                    <% if (@predictions.where(ranking: 1).count == 1) %>
                       <h5 style="color: #5687ED">Congratulations to our winner …</h5>
-                      <% else %>
+                    <% else %>
                       <h5 style="color: #5687ED">Congratulations to our winners …</h5>
-                      <% end %>
+                    <% end %>
                     <% @predictions.where(ranking: 1).each do |prediction| %>
                       <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
                         <div><%= prediction.user&.name %></div>
-                        <% if @match.game.player_contribution == "other"%>
+                        <% if @match.game.player_contribution == "other" %>
                           <%= @match.game.other_contribution %>
                         <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
                           <%= "R #{calculate_player_prize_amount(@match, @predictions)}" %>
                         <% end %>
-                       </div>
+                      </div>
                     <% end %>
                   </div>
                 </div>
@@ -159,7 +175,7 @@
                       <td>
                         <% if @match.game.sport.sport_type == 3 %>
                           <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
-                        <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
+                        <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
                           <%= prediction.home_score %> - <%= prediction.away_score %>
                         <% end %>
                       </td>
@@ -182,10 +198,10 @@
                 </div>
               </div>
             </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
   <% end %>
 </main>
 
@@ -209,9 +225,9 @@
   </div>
 </div>
 <script>
-$(window).on('load', function() {
-  // <% if params[:already_predicted].present? %>
-  // $('#prediction-modal').modal('show');
-  // <% end %>
-});
+    $(window).on('load', function () {
+        // <% if params[:already_predicted].present? %>
+        // $('#prediction-modal').modal('show');
+        // <% end %>
+    });
 </script>
