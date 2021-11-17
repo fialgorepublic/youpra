@@ -1,3 +1,0 @@
-<% sports.each do |sport| %>
-  <%= link_to sport.name&.humanize, filter_game_games_path(q: sport.id, t: :sport), class: 'dropdown-item preload-game-dropdown-item sports-dropdown-item', remote: true, onclick: "sports_dropdown_item_click_handler(this);" %>
-<% end %>
