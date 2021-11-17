@@ -30,4 +30,10 @@ class Match < ApplicationRecord
     predictions_count = self.predictions.count
     (((self.game.amount.to_i / 100) * 94) * predictions_count) if predictions_count.positive? && self.game&.amount.present?
   end
+
+  def started_time_in_min
+    return nil if self.start_time.blank?
+
+    ((DateTime.current - self.start_time.to_datetime) * 24 * 60).to_i if DateTime.current > self.start_time
+  end
 end

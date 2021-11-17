@@ -128,7 +128,7 @@ class PredictionsController < ApplicationController
       away_score = params[:prediction][:away_score]
    if predictor.present? && !params[:update_prediction].present?
       flash[:alert] = 'sorry you have already predicted on this match'
-      redirect_to match_predictions_path(@match.link_code, already_predicted: true, prediction_id: prediction.id, home_score: home_score, away_score: away_score)
+      redirect_to match_predictions_path(@match.link_code)
     end
   end
 end

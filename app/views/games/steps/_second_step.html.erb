@@ -220,19 +220,19 @@
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-4 col-form-label">Player Entry Fee</label>
                         <div class="col-sm-7">
-                        <input type="text" class="form-control custom-input-clr" placeholder="" id="entry_fee" disabled>
+                        <input type="text" class="form-control custom-input-clr" placeholder="" id="entry_fee" readonly>
                         </div>
                       </div>
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-4 col-form-label">Transaction Fee</label>
                         <div class="col-sm-7">
-                          <input type="text" class="form-control custom-input-clr" placeholder="" id="deduct-fee" disabled>
+                          <input type="text" class="form-control custom-input-clr" placeholder="" id="deduct-fee" readonly>
                         </div>
                       </div>
                       <div class="form-group custom-paid-amount-option row">
                         <label class="col-sm-4 col-form-label">Net amount per player (to prize pool)</label>
                         <div class="col-sm-7">
-                          <input type="text" class="form-control custom-input-clr" placeholder="" id="total_amount" disabled>
+                          <input type="text" class="form-control custom-input-clr" placeholder="" id="total_amount" readonly>
                         </div>
                       </div>
                   </div>
@@ -655,13 +655,20 @@
     calculate_percent = this.value - value
     $('#total-amount').val(calculate_percent)
   })
+ 
   $("#how_much").on('change keyup paste', function () {
     $("#entry_fee").val(this.value)
     percentage_count = calculate_percentage(this.value)
-    $('#deduct-fee').val(percentage_count*100)
+    get_percentage_value = `${(percentage_count*100).toFixed(2)} %`
     value =  percentage_count * $("#entry_fee").val()
     percentage_value = $("#entry_fee").val() - value
-    $('#total_amount').val(percentage_value)
+    if (this.value == "") {
+      $('#deduct-fee').val('')
+      $('#total_amount').val('')
+    }else {
+      $('#deduct-fee').val(get_percentage_value)
+      $('#total_amount').val(percentage_value)
+    }
   })
 
   $("#sponsor-entry-fee").on('change keyup paste', function () {

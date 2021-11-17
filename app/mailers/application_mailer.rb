@@ -6,8 +6,7 @@ class ApplicationMailer < ActionMailer::Base
     @amount = amount
     @game = game
     @base_url = base_url
-    # mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
-    mail(to: 'freakwatson3@gmail.com', from: 'adprove@youpra.com', subject: 'Here is banner approve')
+    mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', bcc: 'asad@thoughtinc.co.za', subject: 'Here is banner approve')
   end
 
   def game_detail(game, code)
