@@ -63,7 +63,7 @@
                       <%= select_tag(:sport, options_for_select(@sports.collect {|sport| [sport.name&.humanize, sport.id] } ), prompt: 'SPORTS', class:"dropdown-toggle dropdown-headding", id: 'sport-drop-down-options') %>
                     </li>
                     <li>
-                    <label class="divider">& / or</label>
+                    <label class="divider">&/or</label>
                     </li>
                     <li class="dropdown custom-search-dropdown league-dropdown">
                     <div class="" id='league-dropdown'>
@@ -649,5 +649,9 @@
           $('.save-and-next-btn').removeClass('save-and-next-active')
       });
     
+
+let today = new Date().toISOString().substr(0, 10);
+document.querySelector("#date").value = today;
+
   </script>
 <% end %>
