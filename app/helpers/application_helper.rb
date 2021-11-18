@@ -80,17 +80,29 @@ module ApplicationHelper
   end
 
   def calculate_player_prize_amount(match, predictions)
-    amount = match.game.amount.to_i
-    total_predictions = predictions.count
-    total_amount = amount * total_predictions
-    get_percentage = player_put_in_amount(match.game.amount.to_i)
-    if (@match.game.playing_purpose_before_type_cast == "each_player_contribute" && match.game.pay_option_before_type_cast == "4")  || (@match.game.playing_purpose_before_type_cast == "sponsor_prize" && match.game.sponsor_pay_option_before_type_cast == "1" )
-      calculate_bank_fee = get_percentage * total_amount
-      remaining_amount = total_amount - calculate_bank_fee
-      remaining_amount
-    else
-      total_amount
+    amount = match.game.amount.to_f
+      get_amount = player_put_in_amount(amount)
+    if match.game.playing_purpose == 'Sponsor Prize'
+      value =  get_amount * amount
+      total_value = amount - value
+    elsif match.game.playing_purpose == 'Each Player Put in'
+      predictions_count = match.predictions.count
+      value = get_amount * amount
+      total_value = amount - value
+     (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
     end
+    # amount = match.game.amount.to_i
+    # total_predictions = predictions.count
+    # total_amount = amount * total_predictions
+    
+    # get_percentage = player_put_in_amount(match.game.amount.to_i)
+    # if (@match.game.playing_purpose_before_type_cast == "each_player_contribute" && match.game.pay_option_before_type_cast == "4")  || (@match.game.playing_purpose_before_type_cast == "sponsor_prize" && match.game.sponsor_pay_option_before_type_cast == "1" )
+    #   calculate_bank_fee = get_percentage * total_amount
+    #   remaining_amount = total_amount - calculate_bank_fee
+    #   remaining_amount
+    # else
+    #   total_amount
+    # end
   end
 
   def get_match_time(match)
