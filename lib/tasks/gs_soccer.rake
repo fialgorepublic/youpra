@@ -22,7 +22,7 @@ namespace :gs_soccer do
             if league_response.code == 200
               results = Hash.from_xml(league_response.body).with_indifferent_access
               results.find_all_values_for(:match).flatten.each do |match|
-                gs_soccer_save_match(match, sports)
+                gs_soccer_save_match(match, sports, league)
               end
             else
               puts "debug: error #{sports.name} => league response code error"
@@ -59,10 +59,11 @@ def gs_soccer_save_league(league, sports)
   League.find_or_create_by(data)
 end
 
-def gs_soccer_save_match(match, sports)
+def gs_soccer_save_match(match, sports, league)
   data = {}
   data[:sport] = sports
   data[:venue] = match.dig(:venue)
+  data[:league] = league
   data[:match_id] = match.dig(:id)
   data[:home_team] = match.dig(:localteam, :name)
   data[:away_team] = match.dig(:visitorteam, :name)
