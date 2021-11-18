@@ -1,8 +1,5 @@
-
-alert('afasd')
-$('#preloaded-games-list')append('<%= j render partial: "filter_game", locals: { preload_games: @preload_games, dates: @dates } %>');
+$('.match-preload-info-section').append('<%= j render partial: "filter_pagination_game", locals: { preload_games: @preload_games, dates: @dates } %>');
 <% if @preload_games.next_page %>
-
   $('.pagination').replaceWith('<%= j will_paginate(@preload_games) %>');
 <% else %>
   $('.pagination').remove();
