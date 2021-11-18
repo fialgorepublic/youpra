@@ -137,6 +137,7 @@
 
     $('#leagues-dropdown-options').change(function () {
         value = this.value
+        sport = $('#sport-drop-down-options').val()
         Rails.ajax({
             url: `/games/filter_game?q=${value}&t=league`,
             type: "get",
