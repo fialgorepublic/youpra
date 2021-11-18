@@ -86,7 +86,8 @@
         <!----- proload match details information section------>
         <div class="custom-game-match-table" id="preloaded-games-list">
           <%= render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>
-        </div>
+          <%= will_paginate @preload_games %>
+          </div>
         <div class="row justify-content-center">
           <div class="col-lg-4 text-center mt-4">
             <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn #{@game.preload_games.nil? ? '' : 'save-and-next-active'}", id: "save-and-next-step-one" %>
@@ -653,5 +654,42 @@
 let today = new Date().toISOString().substr(0, 10);
 document.querySelector("#date").value = today;
 
+        $(document).ready(function(){
+  if ($('.pagination').length) {
+    $('#preloaded-games-list').scroll(function() {
+      var url;
+      url = $('.pagination .next_page').attr('href');
+      if (url && $('#preloaded-games-list').scrollTop() > 5000 - $('#preloaded-games-list').height()) {
+        $('.pagination').text("Fetching more products...")
+        return $.getScript(url);
+      }
+    });
+    return $('#preloaded-games-list').scroll();
+  }
+});
+
+$('#save-and-next-step-one').click(function() {
+  if ($('#preload-game-val').val() == 'true'){
+    value = $('#preload-game-id-val').val()
+    hidden_field = `<input type='hidden' name='game[preload_game_id]' value=${value} />`
+    $('#game-form').append(hidden_field);
+
+  }
+  $('#preload-game-id-val').val($('#preload-game-id-val').val());
+})
+
+$('#sport-drop-down-options').change(function () {
+  value = this.value
+    Rails.ajax({
+      url: `/games/filter_game?q=${value}&t=sport`,
+      type: "get",
+      success: function (data) {
+          console.log("Search success")
+      },
+      error: function (data) {
+          console.log("Search error")
+      }
+  })
+})
   </script>
 <% end %>
