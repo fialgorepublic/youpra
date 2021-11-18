@@ -43,7 +43,11 @@ namespace :score_update_v2 do
   end
 
   def su_v2_match_handler(gs_match, sports)
-    match_results = MatchResult.joins(match: { game: [:preload_game] }).where(preload_games: { match_id: gs_match[:id] })
+    if sports.short_name == "soccernew"
+      match_results = MatchResult.joins(match: { game: [:preload_game] }).where(preload_games: { match_id: gs_match[:fix_id] })
+    else
+      match_results = MatchResult.joins(match: { game: [:preload_game] }).where(preload_games: { match_id: gs_match[:id] })
+    end
     match_results.each do |match_result|
       begin
         match_data = {}
