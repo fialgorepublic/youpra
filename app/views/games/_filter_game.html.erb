@@ -105,7 +105,6 @@
       })
 
       $('#sport-drop-down-options').change(function () {
-        debugger
         value = this.value
           Rails.ajax({
             url: `/games/filter_game?q=${value}&t=sport`,
