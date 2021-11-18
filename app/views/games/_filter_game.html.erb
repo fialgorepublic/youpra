@@ -98,11 +98,11 @@
   
       $('#leagues-dropdown-options').change(function () {
         value = this.value
+        sport = $('#sport-drop-down-options').val()
         Rails.ajax({
-          url: `/games/filter_game?q=${value}&t=league`,
+          url: `/games/filter_game?s=${sport}&l=${value}&t=league`,
           type: "get",
           success: function (data) {
-              console.log("Search success")
           },
           error: function (data) {
               console.log("Search error")

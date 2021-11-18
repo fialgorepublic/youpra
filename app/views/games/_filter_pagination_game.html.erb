@@ -1,5 +1,5 @@
 
-  <% dates.last(2).each do |date| %>
+  <% dates.each do |date| %>
     <div class="match-date-header">
       <div class="jumbotron">
         <div class="row">
@@ -11,7 +11,7 @@
         </div>
       </div>
     </div>
-    <% preload_games.where(match_date: date).last(2).each do |game| %>
+    <% preload_games.where(match_date: date).each do |game| %>
       <div class="match-fixes-schdule <%= @game.present? && @game.preload_game_id == game.id ? 'match-fixes-schdule-active' : '' %>" data-preloaded-game-id="<%= game.id %>">
         <div class="jumborton">
           <div class="row">
@@ -98,7 +98,7 @@
       $('#leagues-dropdown-options').change(function () {
         value = this.value
         Rails.ajax({
-          url: `/games/filter_game?q=${value}&t=league`,
+          url: `/games/filter_game?l=${value}&t=league`,
           type: "get",
           success: function (data) {
               console.log("Search success")

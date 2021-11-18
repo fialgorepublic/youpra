@@ -140,26 +140,31 @@ class GamesController < ApplicationController
 
   def filter_game
     @dates = PreloadGame.comming_matches_dates
+    if params[:q]
     sport = Sport.find(params[:q]) rescue ''
     @leagues = sport.leagues if sport.present?
+    elsif params[:l]
+      sport = Sport.find(params[:s]) rescue ''
+      @leagues = sport.leagues if sport.present?
+    end
     @empty_league_menu = true
 
     case filter_params[:t]
     when "clear"
-      @preload_games = PreloadGame.comming_matches.paginate(page: params[:page], per_page: 10).order(:match_time)
+      @preload_games = PreloadGame.comming_matches.order(:match_time)
       @reset_sports = Sport.where.not(short_name: nil)
       @leagues = League.all
     when "sport"
-      @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q]).paginate(page: params[:page], per_page: 10).order(:match_time)
+      @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q]).order(:match_time)
     when "league"
-      @preload_games = PreloadGame.comming_matches.where(league_id: params[:q]).paginate(page: params[:page], per_page: 10).order(:match_time)
+      @preload_games = PreloadGame.comming_matches.where(league_id: params[:l]).order(:match_time)
       @empty_league_menu = false
     when "search"
       if filter_params[:q].present?
-        @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%").paginate(page: params[:page], per_page: 10).paginate(page: params[:page], per_page: 10)
+        @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
         @dates = @preload_games.comming_matches_dates
       else
-        @preload_games = PreloadGame.comming_matches.paginate(page: params[:page], per_page: 10).order(:match_time)
+        @preload_games = PreloadGame.comming_matches.order(:match_time)
       end
       @reset_sports = Sport.where.not(short_name: nil)
       @leagues = League.all
