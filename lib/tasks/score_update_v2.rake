@@ -137,10 +137,10 @@ namespace :score_update_v2 do
           gs_localteam = gs_match.dig(:localteam).dup
           gs_visitorteam = gs_match.dig(:visitorteam).dup
 
-          # if gs_match.dig(:localteam, :name) != match_result.match.home_team && gs_match.dig(:visitorteam, :name) != match_result.match.away_team
-          #   gs_localteam = gs_match.dig(:visitorteam).dup
-          #   gs_visitorteam = gs_match.dig(:localteam).dup
-          # end
+          if gs_match.dig(:localteam, :name) != match_result.match.home_team.title && gs_match.dig(:visitorteam, :name) != match_result.match.away_team.title
+            gs_localteam = gs_match.dig(:visitorteam).dup
+            gs_visitorteam = gs_match.dig(:localteam).dup
+          end
 
           toss = gs_match.dig(:matchinfo, :info)&.select { |info| info[:name] == "Toss" }.first
           if toss.present?
@@ -164,7 +164,7 @@ namespace :score_update_v2 do
           puts "debug: error #{sports.name} => su_v2_match_handler don't know how to handle #{sports.short_name}"
           next
         end
-
+        
         match_result.update(result_data)
         match_result.match.update(match_data)
         if match_result.match.predictions.any?
