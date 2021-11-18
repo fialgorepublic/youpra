@@ -27,8 +27,15 @@ class Match < ApplicationRecord
   end
 
   def total_prize_pool
-    predictions_count = self.predictions.count
+    if game.playing_purpose == 'Sponsor Prize'
+      amount = game.amount.to_f
+      get_amount = ApplicationController.helpers.player_put_in_amount(amount)
+      value =  get_amount * amount
+      total_value = amount - value
+    else
+      predictions_count = self.predictions.count
     (((self.game.amount.to_i / 100) * 94) * predictions_count) if predictions_count.positive? && self.game&.amount.present?
+    end
   end
 
   def started_time_in_min
