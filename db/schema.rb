@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_10_29_123118) do
+ActiveRecord::Schema.define(version: 2021_11_16_133828) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -74,6 +74,7 @@ ActiveRecord::Schema.define(version: 2021_10_29_123118) do
     t.string "gs_gid"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "sport_id"
   end
 
   create_table "match_results", force: :cascade do |t|
@@ -102,6 +103,9 @@ ActiveRecord::Schema.define(version: 2021_10_29_123118) do
     t.datetime "updated_at", null: false
     t.string "match_status"
     t.integer "match_time"
+    t.boolean "winner_informed", default: false
+    t.string "link_code"
+    t.index ["link_code"], name: "index_matches_on_link_code", unique: true
   end
 
   create_table "payments", force: :cascade do |t|
@@ -146,6 +150,7 @@ ActiveRecord::Schema.define(version: 2021_10_29_123118) do
     t.datetime "updated_at", null: false
     t.bigint "player_one_id"
     t.bigint "player_two_id"
+    t.string "claim_code"
     t.index ["player_one_id"], name: "index_predictions_on_player_one_id"
     t.index ["player_two_id"], name: "index_predictions_on_player_two_id"
   end
