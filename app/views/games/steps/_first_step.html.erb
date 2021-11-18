@@ -660,7 +660,7 @@ document.querySelector("#date").value = today;
       var url;
       url = $('.pagination .next_page').attr('href');
       if (url && $('#preloaded-games-list').scrollTop() > 5000 - $('#preloaded-games-list').height()) {
-        $('.pagination').text("Fetching more products...")
+        $('.pagination').text("Loading More Games...")
         return $.getScript(url);
       }
     });
