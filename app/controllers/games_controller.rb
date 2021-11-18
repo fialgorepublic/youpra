@@ -146,6 +146,7 @@ class GamesController < ApplicationController
     elsif params[:l]
       sport = Sport.find(params[:s]) rescue ''
       @leagues = sport.leagues if sport.present?
+      @league = League.find(params[:l])
     end
     @empty_league_menu = true
 
