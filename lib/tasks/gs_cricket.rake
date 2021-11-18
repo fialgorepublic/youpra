@@ -6,6 +6,7 @@ namespace :gs_cricket do
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
     schedule_url = "#{base_url}/cricket/schedule"
+    white_listed_leagues = [1019, 1147, 1026, 3200]
     puts "debug: info => schedule_url: #{schedule_url}"
     sports = Sport.find_by(short_name: 'cricket')
     schedule_response = HTTParty.get(schedule_url)
@@ -13,13 +14,15 @@ namespace :gs_cricket do
       if schedule_response.code == 200
         schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
         schedule_body.find_all_values_for(:category).flatten.each do |gs_category|
-          league = League.find_or_initialize_by(gs_id: gs_category[:id])
-          league.sport = sports
-          league.name = gs_category[:name]
-          league.save
+          if white_listed_leagues.include?(gs_category[:id].to_i)
+            league = League.find_or_initialize_by(gs_id: gs_category[:id])
+            league.sport = sports
+            league.name = gs_category[:name]
+            league.save
 
-          gs_category.find_all_values_for(:match).each do |gs_match|
-            gs_cricket_save_match(gs_match, sports, league)
+            gs_category.find_all_values_for(:match).each do |gs_match|
+              gs_cricket_save_match(gs_match, sports, league)
+            end
           end
         end
       else
