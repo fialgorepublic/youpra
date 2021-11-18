@@ -140,8 +140,13 @@ class GamesController < ApplicationController
 
   def filter_game
     @dates = PreloadGame.comming_matches_dates
+    if params[:q]
     sport = Sport.find(params[:q]) rescue ''
     @leagues = sport.leagues if sport.present?
+    elsif params[:l]
+      sport = Sport.find(params[:s]) rescue ''
+      @leagues = sport.leagues if sport.present?
+    end
     @empty_league_menu = true
 
     case filter_params[:t]
@@ -152,7 +157,7 @@ class GamesController < ApplicationController
     when "sport"
       @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q]).order(:match_time)
     when "league"
-      @preload_games = PreloadGame.comming_matches.where(league_id: params[:q]).order(:match_time)
+      @preload_games = PreloadGame.comming_matches.where(league_id: params[:l]).order(:match_time)
       @empty_league_menu = false
     when "search"
       if filter_params[:q].present?

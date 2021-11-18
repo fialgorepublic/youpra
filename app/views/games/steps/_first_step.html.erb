@@ -577,20 +577,20 @@
           var url = new URL("<%= filter_game_games_url(format: :js) %>");
           url.searchParams.append("t", "clear");
           Rails.ajax({
-              url: url.toString(),
-              type: "get",
-              success: function (data) {
-                  $("#preloaded-games-search-input").val('');
-                  $('#sport-drop-down-options').val('')
-                  $('#leagues-dropdown-options').val('LEAGUES / TOURN')
-                  $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
-                  $('#preload-game-id-val').val('');
-                  $('.save-and-next-btn').removeClass('save-and-next-active');
-                  console.log("Search success")
-              },
-              error: function (data) {
-                  console.log("Search error")
-              }
+            url: url.toString(),
+            type: "get",
+            success: function (data) {
+                $("#preloaded-games-search-input").val('');
+                $('#sport-drop-down-options').val('')
+                $('#leagues-dropdown-options').val('LEAGUES / TOURN')
+                $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+                $('#preload-game-id-val').val('');
+                $('.save-and-next-btn').removeClass('save-and-next-active');
+                console.log("Search success")
+            },
+            error: function (data) {
+                console.log("Search error")
+            }
           })
           return false
       });
