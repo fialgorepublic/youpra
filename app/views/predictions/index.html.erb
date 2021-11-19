@@ -1,7 +1,7 @@
 <main id="main" class="main-section custom-category-siidebar-screen">
   <%= render partial: 'shared/games_header' %>
   <!-- End Header -->
-  <% unless DateTime.current > @match.start_time || @match.match_start?  %>
+  <% unless DateTime.current > @match.start_time || @match.match_start? || @match.match_end?  %>
     <div class="predictions-section">
       <%= render 'form', prediction: @prediction %>
     </div>
@@ -46,6 +46,8 @@
                                   setTimeout(increaseCount, 60000);
                               </script>
                             <% end %>
+                            <% elsif @match.match_time.present? %>
+                            <%= @match.match_time %>
                           <% else %>
                             N/A
                           <% end %>

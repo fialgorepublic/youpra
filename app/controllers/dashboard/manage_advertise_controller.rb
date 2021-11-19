@@ -17,7 +17,7 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
 
   def update
     if @game.update(advertise_params)
-      flash[:success] = 'Match advertise details successfully'
+      flash[:success] = 'Match advertise details successfully updated.'
       redirect_to dashboard_manage_advertise_index_path
     end
   end

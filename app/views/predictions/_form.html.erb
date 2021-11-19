@@ -83,7 +83,11 @@
                      <div class="match-detail">
                         <ul>
                            <li><%= @match.start_date %> </li>
+                           <% if @match.game.preload_game.present?%>
                            <li><%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
+                           <% else %>
+                           <li><%= @match.start_time.strftime('%H:%M') || "N/A" %></li>
+                           <% end %>
                            <li><%= @match.vanue %></li>
                            <li class="ml-auto"><%= @match.game.sport.name %></li>
                         </ul>
@@ -195,7 +199,7 @@
                   <div class="submit-btn-section">
                      <label>Final Step <i class="far fa-chevron-right"></i></label>
                      <!-- <button type="button" class="btn">Pay & Submit your prediction</button> -->
-                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
+                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
                      <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
                      <% else %>
                      <% bank = @match.game.organizer.bank_detail %>

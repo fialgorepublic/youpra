@@ -503,7 +503,7 @@
       $('.home-call-picker').click(function (event) {
           event.stopPropagation();
           home_picker.fadeIn();
-          home_picker.children('li').hover(function () {
+          home_picker.children('li').click(function () {
               var codeHex = $(this).data('hex');
               $('.home-color-holder').css('background-color', codeHex);
               $('#home-team-color').val(codeHex)
@@ -514,7 +514,7 @@
       $('.away-call-picker').click(function (event) {
           event.stopPropagation();
           away_picker.fadeIn();
-          away_picker.children('li').hover(function () {
+          away_picker.children('li').click(function () {
               var codeHex = $(this).data('hex');
               $('.away-color-holder').css('background-color', codeHex);
               $('#away-team-color').val(codeHex)
@@ -739,5 +739,13 @@ $('#save-and-next-step-one').click(function() {
       }
   })
 })*/
+
+var dt= new Date();
+var yyyy = dt.getFullYear().toString();
+var mm = (dt.getMonth()+1).toString(); // getMonth() is zero-based
+var dd  = dt.getDate().toString();
+var min = yyyy +'-'+ (mm[1]?mm:"0"+mm[0]) +'-'+ (dd[1]?dd:"0"+dd[0]); // padding
+$('#date').prop('min',min);
   </script>
 <% end %>
+

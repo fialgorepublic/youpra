@@ -106,10 +106,10 @@
                           <div class="file upload-btn btn btn-info">
                             <i class="fa fa-upload" aria-hidden="true"></i> Upload
                             <!-- <input type="file" name="file"> -->
-                            <%= ff.file_field :banner, required: false, id: "banner-input",  accept: "image/*" %>
+                            <%= ff.file_field :banner, required: false, id: "banner-input",  accept: "image/*", onchange: 'loadBanner(event)' %>
                           </div>
                            <div class="banner-thumbnail">
-                              <img src="/assets/themes/youpra/img/logo-icon-6a824d448fbca28ebbbbe73addd3639cd52d05d529ebe6792e5bb90f7b610d72.svg">
+                              <img src="/assets/themes/youpra/img/logo-icon-6a824d448fbca28ebbbbe73addd3639cd52d05d529ebe6792e5bb90f7b610d72.svg" id='banner-placeholder'>
                             </div>
                           </div>
                         </div>
@@ -439,5 +439,15 @@
               $('#advertiser-details-checkbox').prop('checked', false);
           }
       });
+
+      var loadBanner = function (event) {
+        debugger
+        var reader = new FileReader();
+        reader.onload = function(){
+          var output = document.getElementById('banner-placeholder');
+          output.src = reader.result;
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    };
   </script>
 <% end %>
