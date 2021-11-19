@@ -4,8 +4,8 @@
       <title>Your OGP Prediction - <%= @prediction.match.home_team.title%> vs <%= @prediction.match.away_team.title	%></title>
    </head>
    <body>
-<div class="wrapper" style="width: 750px; margin:100px auto; font-family: sans-serif;">
-<table border="0" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="10">
+<div class="wrapper" style="30px auto; font-family: sans-serif;">
+<table border="0" width="100%" style="border-collapse: collapse; font-size:14px; display: block; border-color: #ccc; color: #444;" cellpadding="10">
     <tbody>
 			<tr>
 					<td colspan="2"  style="color: #0180F4;  font-size: 14px; font-weight: 600;">
@@ -16,12 +16,12 @@
 					<td colspan="2" >You have successfully captured your predicted scores as:</td>
 			</tr>
 			<tr>
-					<td  style=" font-size:18px;"><%= @prediction.match.home_team.title	%>:</td>
-					<td  style=" font-size:18px;"><%= @prediction.match.away_team.title	%>:</td>
+					<td  style=" font-size:18px; width: 300px;"><%= @prediction.match.home_team.title	%>:</td>
+					<td  style=" font-size:18px; width: 300px;"><%= @prediction.match.away_team.title	%>:</td>
 			</tr>
 			<tr>
-					<td style="color: #0180F4; font-size:18px; "><%= @prediction.home_score	%></td>
-					<td style="color: #0180F4; font-size:18px; "><%= @prediction.away_score	%></td>
+					<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.home_score	%></td>
+					<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.away_score	%></td>
 			</tr>
 			<tr>
 					<td colspan="2">You can change your score from your Dashboard once you’ve logged into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %></td>
@@ -37,7 +37,7 @@
 					<td colspan="2" style="color: #0180F4; font-size: 14px; font-weight: 600;">Enjoy the game!</td>
 			</tr>
 			<tr>
-					<td colspan="2"><img src="https://youpra.com/youpra.png" width="60%"> </td>
+					<td colspan="2"><img src="https://youpra.com/youpra.png" width="15%"> </td>
 			</tr>
     </tbody>
   </table>
