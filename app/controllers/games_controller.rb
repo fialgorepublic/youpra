@@ -144,6 +144,8 @@ class GamesController < ApplicationController
       if filter_params[:sports].present?
         @preload_games = @preload_games.where(sport_id: filter_params[:sports])
         @leagues = League.where(sport_id: filter_params[:sports])
+      else
+        @leagues = League.all
       end
       if filter_params[:league].present?
         @preload_games = @preload_games.where(league_id: filter_params[:league])
