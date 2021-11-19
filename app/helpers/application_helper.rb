@@ -134,7 +134,7 @@ module ApplicationHelper
   end
 
   def og_image_path
-    asset_path('themes/youpra/img/youpra-logo.png')
+    asset_path('/youpra-logo.png')
   end
 
   def away_team(match)
