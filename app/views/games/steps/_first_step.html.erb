@@ -661,7 +661,7 @@ document.querySelector("#date").value = today;
     $('#preloaded-games-list').scroll(function() {
       var url;
       url = $('.pagination .next_page').attr('href');
-      if (url && $('#preloaded-games-list').scrollTop() > 5000 - $('#preloaded-games-list').height()) {
+      if (url && $('#preloaded-games-list').scrollTop() > 3000 - $('#preloaded-games-list').height()) {
         $('.pagination').text("Loading More Games...")
         return $.getScript(url);
       }
