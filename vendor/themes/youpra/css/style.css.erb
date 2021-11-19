@@ -5327,3 +5327,34 @@ display: flex;
  .searchbar-section-preload .custom-search-dropdown select:focus{
 	 outline:none !important;
  }
+
+ #preload-paginate-loader{
+	 text-align: center;
+ }
+
+.ogp-loader {
+	display: inline-block;
+	width: 80px;
+	height: 80px;
+}
+
+.ogp-loader:after {
+	content: " ";
+	display: block;
+	width: 64px;
+	height: 64px;
+	margin: 8px;
+	border-radius: 50%;
+	border: 6px solid #fff;
+	border-color: #0180f5 transparent #0180f5 transparent;
+	animation: ogp-loader 1.2s linear infinite;
+}
+
+@keyframes ogp-loader {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}

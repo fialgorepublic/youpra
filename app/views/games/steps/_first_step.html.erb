@@ -656,19 +656,18 @@
 let today = new Date().toISOString().substr(0, 10);
 document.querySelector("#date").value = today;
 
-        $(document).ready(function(){
-  if ($('.pagination').length) {
-    $('#preloaded-games-list').scroll(function() {
-      var url;
-      url = $('.pagination .next_page').attr('href');
-      if (url && $('#preloaded-games-list').scrollTop() > 3000 - $('#preloaded-games-list').height()) {
-        $('.pagination').text("Loading More Games...")
-        return $.getScript(url);
-      }
-    });
-    return $('#preloaded-games-list').scroll();
-  }
-});
+      $(document).ready(function () {
+          if ($('.pagination').length) {
+              $('#preloaded-games-list').scroll(function () {
+                  var url;
+                  url = $('.pagination .next_page').attr('href');
+                  if (url && $('#preloaded-games-list').scrollTop() + $('#preloaded-games-list').innerHeight() >= $('#preloaded-games-list')[0].scrollHeight) {
+                      return $.getScript(url);
+                  }
+
+              });
+          }
+      });
 
 $('#save-and-next-step-one').click(function() {
   if ($('#preload-game-val').val() == 'true'){
