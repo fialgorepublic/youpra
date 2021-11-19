@@ -106,10 +106,10 @@
                </div>
                <div class="col-lg-3 col-xs-12">
                   <div class="prediction-details-section">
-                     <% if @match.game.playing_purpose == "Fun (No physical prize)" %>
+                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize"  %>
                      <div class="details">
                         <label>You are playing for</label>
-                        <p>FUN</p>
+                        <p><%= @match.game.playing_purpose == "Sponsor Prize" ? 'Sponsor Prize' : 'FUN'%></p>
                         <span>[Bragging Rights]</span>
                      </div>
                      <div class="details">

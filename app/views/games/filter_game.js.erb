@@ -3,7 +3,7 @@ $('#preload-game-id-val').val('');
 $('.save-and-next-btn').removeClass('save-and-next-active');
 <% if @leagues.present? %>
 $('#leagues-dropdown-options').empty();
-$('#leagues-dropdown-options').append( $('<option>LEAGUES / TOURN</option>'));
+$('#leagues-dropdown-options').append( $('<option><%= @league.present? ?  @league.name.truncate(23) : 'LEAGUES / TOURN' %></option>'));
 <% @leagues.each do |league| %>
     $('#leagues-dropdown-options').append($('<option value="<%= league.id %>"><%= league.name.truncate(23) %></option>'));
   <% end %>

@@ -86,7 +86,9 @@
         <!----- proload match details information section------>
         <div class="custom-game-match-table" id="preloaded-games-list">
           <%= render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>
+          <div style='display: none'>
           <%= will_paginate @preload_games %>
+          </div>
           </div>
         <div class="row justify-content-center">
           <div class="col-lg-4 text-center mt-4">
@@ -659,8 +661,8 @@ document.querySelector("#date").value = today;
     $('#preloaded-games-list').scroll(function() {
       var url;
       url = $('.pagination .next_page').attr('href');
-      if (url && $('#preloaded-games-list').scrollTop() > 5000 - $('#preloaded-games-list').height()) {
-        $('.pagination').text("Fetching more products...")
+      if (url && $('#preloaded-games-list').scrollTop() > 3000 - $('#preloaded-games-list').height()) {
+        $('.pagination').text("Loading More Games...")
         return $.getScript(url);
       }
     });

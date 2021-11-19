@@ -18,9 +18,13 @@
         </div>
         
         <div class="icon-holder">
-          <%= link_to 'javascript:void(0)', data: {toggle: 'modal', target: '#email-modal'} do %>
-            <img src="<%= asset_path('themes/youpra/img/email.png') %>" width="100%">
-          <% end %>
+          <%# <%= link_to 'javascript:void(0)', data: {toggle: 'modal', target: '#email-modal'} do %> 
+          <% subject  = "Invite for OGP competition - " + home_team(match) + " vs " + away_team(match) + " - " + match_date(match) %>
+          <% body  = "OGP competition is organised by " + find_organizer(match) + "%0D%0A%0D%0A" + home_team(match) + "%20%20vs%20%20" + away_team(match) + "%0D%0A%0D%0A"+ sport_name(match) + "%20-%20" +match_date(match)+"%20%0D%0A%0D%0A click the link below to participate: %20%0D%0A%0D%0A"+request.base_url + match_predictions_path(get_match)%>
+          <a href="mailto: ?subject=<%=subject%>&body=<%=body%>" >
+            <%= image_tag asset_path('themes/youpra/img/email.png'), width: "100%" %>
+          </a>
+          <%# <% end %> 
         </div>
       </div>
     </div>
