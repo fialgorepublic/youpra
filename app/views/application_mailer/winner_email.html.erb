@@ -1,5 +1,81 @@
-<h1>Congratulation you won the match</h1>
-<% if @code.present? %>
-<h2>Here is your claim code: <%= @code %></h2>
-<h3>Here are instructions to claim your prize: .....</h3>
-<% end %>
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Your OGP Prediction - <%= @match.home_team.title%> vs <%= @match.away_team.title	%></title>
+   </head>
+   <body>
+      <div class="wrapper" style="width: 750px; margin:100px auto; font-family: sans-serif;">
+         <table border="0" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="5">
+   <tbody>
+      <tr>
+         <td colspan="2" style="color: #0180F4; font-weight:600;">Congratulations!</td>
+      </tr>
+      <tr></tr>
+      <tr>
+         <td colspan="2">You are a winner … as your prediction in the abovementioned game was the closest.</td>
+      </tr>
+        <tr>
+            <td colspan="2">This is what you won: </td>
+         </tr>
+         <tr>
+            <% if @match.game.playing_purpose_before_type_cast == "fun" %>
+                <td colspan="2" style="color: #0180F4; font-weight:600;">Bragging Rights (you were playing for fun)</td>
+            <%elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize"%>
+                <td colspan="2" style="color: #0180F4; font-weight:600;">R <%@match.total_prize_pool%> </td>
+            <% end %>
+         </tr>
+         <tr></tr>
+      <tr>
+         <td colspan="2">This is how you claim the prize:</td>
+      </tr>
+      <tr>
+        <% if @match.game.playing_purpose_before_type_cast == "fun" %>
+            <td colspan="2" style="color: #0180F4; font-weight:600;">If you want to brag, make sure those you played with remember this, in your own special way of course :)</td>
+        <%elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.pay_option_before_type_cast == "1" %>
+            <td colspan="2" style="color: #0180F4; font-weight:600;">The organiser said that you were watching together and that you would settle in person, so make sure you collect from everyone before you leave :)</td>    
+        <%elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.pay_option_before_type_cast == "2" %>
+            <td colspan="2" style="color: #0180F4; font-weight:600;">The organiser set up the competition so that the winner will be responsible to collect from everyone, so we hope you’re up to it (or get some help from the organiser) :)</td>                
+        <%elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.pay_option_before_type_cast == "3" %>
+            <td colspan="2" style="color: #0180F4; font-weight:600;">The organiser of the competition requested that everyone pays their entry fees into his/her bank account. Therefor you need to claim your prize from the organiser. You can send this email as a reminder if you wish :)</td>
+        <%elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.pay_option_before_type_cast == "4" %>
+            <td colspan="2" style="color: #0180F4; font-weight:600;">You need to:</td>
+      </tr>
+      <tr>         
+        <td colspan="2">
+            <ul>
+               <li style="padding: 3px; color: #0180F4; font-weight:600;">1. Register an account on <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %> with the email address you used in your prediction (this email address), if you have not done so yet.</li>
+               <li style="padding: 3px; color: #0180F4; font-weight:600;">Go to your Dashboard and click on the ‘Claim your Prize’ menu option.</li>
+               <li style="padding: 3px; color: #0180F4; font-weight:600;">Capture your Winner’s Code: <%= @code %></li>
+               <li style="padding: 3px; color: #0180F4; font-weight:600;">Capture your bank details (If you are outside of South Africa, then please provide us with your SWIFT or BIC code).</li>
+               <li style="padding: 3px; color: #0180F4; font-weight:600;">Submit.</li>
+            </ul>
+         </td>
+      </tr>
+        <tr>
+            <td style="color: #0180F4; font-weight:100; font-style:italic">[Note: Please give us 24-48 hours to process your payment, as we still must receive the monies from the payment gateway company that processed the payment of the entry fees]</td>     
+        </tr>
+        <%end%>
+      <tr>
+         <td colspan="2" >To see the full leaderboard, click on the following link: <%= link_to "Leaderboard", match_predictions_url(@match.link_code), target: '_blank', style: "color:#0180F4;" %></td>
+      </tr>
+       <tr></tr> 
+      <tr>
+         <td colspan="2">Did you know that you can create a competition of your own?</td>
+      </tr>
+      <tr>
+         <td colspan="2">Simply go to <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %> and select ‘Start your own’.</td>
+      </tr>
+      <tr>
+         <td colspan="2" style="color: #0180F4; font-weight:600;">Again, well played!</td>
+      </tr>
+      <tr>
+         <td colspan="2">We hope to see you again.</td>
+      </tr>
+      <tr>
+         <td colspan="2"><img src="https://youpra.com/youpra.png" width="60%"> </td>
+      </tr>
+   </tbody>
+</table>
+</div>
+</body>
+</html>

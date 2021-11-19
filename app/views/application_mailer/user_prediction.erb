@@ -1,5 +1,11 @@
-<div class="wrapper" style="width: 600px; margin:100px auto; font-family: sans-serif;">
-<table border="0" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="5">
+<!DOCTYPE html>
+<html>
+   <head>
+      <title>Your OGP Prediction - <%= @prediction.match.home_team.title%> vs <%= @prediction.match.away_team.title	%></title>
+   </head>
+   <body>
+<div class="wrapper" style="width: 750px; margin:100px auto; font-family: sans-serif;">
+<table border="0" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="10">
     <tbody>
 			<tr>
 					<td colspan="2"  style="color: #0180F4;  font-size: 14px; font-weight: 600;">
@@ -7,7 +13,7 @@
 					</td>
 			</tr>
 			<tr>
-					<td colspan="2" style="background-color: #eaeaea; ">You have successfully captured your predicted scores as:</td>
+					<td colspan="2" >You have successfully captured your predicted scores as:</td>
 			</tr>
 			<tr>
 					<td  style=" font-size:18px;"><%= @prediction.match.home_team.title	%>:</td>
@@ -18,21 +24,23 @@
 					<td style="color: #0180F4; font-size:18px; "><%= @prediction.away_score	%></td>
 			</tr>
 			<tr>
-					<td colspan="2" style="background-color: #eaeaea; ">You can change your score from your Dashboard once you’ve logged into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %></td>
+					<td colspan="2">You can change your score from your Dashboard once you’ve logged into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %></td>
 			</tr>
 			<tr>
 					<td colspan="2">Follow the score + your progress on the leaderboard from the same link that was sent on the invite.
-					or simply click here: <%= link_to 'Leaderboard', match_predictions_url(@prediction.match.id), target: '_blank' %></td>
+					or simply click here: <%= link_to 'Leaderboard', match_predictions_url(@prediction.match.link_code) , target: '_blank' %></td>
 			</tr>
 			<tr>
 					<td colspan="2">You will only see everyone else’s predictions (& the live leaderboard) once the game has started.</td>
 			</tr>
 			<tr>
-					<td colspan="2" style="background-color: #eaeaea; color: #0180F4;  font-size: 14px; font-weight: 600;">Enjoy the game!</td>
+					<td colspan="2" style="color: #0180F4; font-size: 14px; font-weight: 600;">Enjoy the game!</td>
 			</tr>
 			<tr>
-					<td colspan="2" style=""><img src="https://youpra.com/assets/themes/youpra/img/logo-03f96285ef7ff54fa0bcfa3df6999a2fc35e8ae3f59d062c304dd5c4ac38c2a5.svg" width="30%"> </td>
+					<td colspan="2"><img src="https://youpra.com/youpra.png" width="60%"> </td>
 			</tr>
     </tbody>
   </table>
 </div>
+</body>
+</html>

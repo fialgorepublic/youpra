@@ -106,10 +106,10 @@
                </div>
                <div class="col-lg-3 col-xs-12">
                   <div class="prediction-details-section">
-                     <% if @match.game.playing_purpose == "Fun (No physical prize)" %>
+                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize"  %>
                      <div class="details">
                         <label>You are playing for</label>
-                        <p>FUN</p>
+                        <p><%= @match.game.playing_purpose == "Sponsor Prize" ? 'Sponsor Prize' : 'FUN'%></p>
                         <span>[Bragging Rights]</span>
                      </div>
                      <div class="details">
@@ -195,7 +195,7 @@
                   <div class="submit-btn-section">
                      <label>Final Step <i class="far fa-chevron-right"></i></label>
                      <!-- <button type="button" class="btn">Pay & Submit your prediction</button> -->
-                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
+                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
                      <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
                      <% else %>
                      <% bank = @match.game.organizer.bank_detail %>
