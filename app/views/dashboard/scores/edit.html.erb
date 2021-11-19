@@ -47,7 +47,7 @@
                 <% if @match.game.sport.sport_type == 2%>
                   <div class="form-group">
                   <label for="exampleInputEmail1">Bat First</label>
-                  <%= form.select :bat_first, options_for_select(MatchResult.bat_firsts.keys), {prompt: 'select team'},:class => 'form-control' %>
+                  <%= form.select :bat_first, options_for_select([[@match.home_team.title,MatchResult.bat_firsts.keys[0]], [@match.away_team.title, MatchResult.bat_firsts.keys[1]]]), {prompt: 'select team'},:class => 'form-control' %>
                 </div>
                 <% end %>
                 <%= form.submit 'Save', class: 'btn btn-success mr-2' %>

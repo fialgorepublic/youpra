@@ -21,7 +21,7 @@
           <td><%= match.away_team.title %></td>
           <td><%= match.start_date %></td>
           <td><%= local_time(match.start_time, '%H:%M') || "N/A" %>
-          <td><%= match.match_result.present? ? "home: #{match.match_result.home_team } - away: #{match.match_result.away_team }" : '' %></td>
+          <td><%= match.match_result.present? ? "#{match.home_team.title}: #{match.match_result.home_team } - #{match.away_team.title}: #{match.match_result.away_team }" : '' %></td>
           <td>
             <%= link_to 'Edit', edit_dashboard_score_path(match), class: 'btn btn-outline-primary', data: {turbolinks: false} %>
             <%= link_to 'delete', dashboard_score_path(match), method: :delete, class: 'btn btn-outline-danger' %>
