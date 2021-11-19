@@ -1,24 +1,39 @@
-$('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
-$('#preload-game-id-val').val('');
-$('.save-and-next-btn').removeClass('save-and-next-active');
+//$('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+//$('#preload-game-id-val').val('');
+//$('.save-and-next-btn').removeClass('save-and-next-active');
+<%# if @leagues.present? %>
+//$('#leagues-dropdown-options').empty();
+//$('#leagues-dropdown-options').append( $('<option><%#= @league.present? ?  @league.name.truncate(23) : 'LEAGUES / TOURN' %></option>'));
+<%# @leagues.each do |league| %>
+//    $('#leagues-dropdown-options').append($('<option value="<%#= league.id %>"><%#= league.name.truncate(23) %></option>'));
+<%# end %>
+
+<%# else %>
+<%# if @empty_league_menu.present? %>
+//$('#leagues-dropdown-options').empty();
+//$('#leagues-dropdown-options').append( $('<option>LEAGUES / TOURN</option>'));
+<%# end %>
+<%# end %>
+<%# if @reset_sports.present? %>
+//$('#sports-dropdown').html('<%#= j render :partial => "sports_dropdown", :locals => { sports: @reset_sports } %>');
+<%# end %>
+<%# if @preload_games.present? %>
+//$('#preloaded-games-list').html('<%#= j render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>');
+<%# else %>
+//$('#preloaded-games-list').html('Record not found!')
+<%# end %>
+
 <% if @leagues.present? %>
 $('#leagues-dropdown-options').empty();
-$('#leagues-dropdown-options').append( $('<option><%= @league.present? ?  @league.name.truncate(23) : 'LEAGUES / TOURN' %></option>'));
+$('#leagues-dropdown-options').append($('<option value="">LEAGUES / TOURN</option>'));
 <% @leagues.each do |league| %>
-    $('#leagues-dropdown-options').append($('<option value="<%= league.id %>"><%= league.name.truncate(23) %></option>'));
-  <% end %>
+$('#leagues-dropdown-options').append($('<option value="<%= league.id %>"  <%= @selected_league.present? && @selected_league.to_i == league.id ? "selected" : "" %>><%= league.name.truncate(23) %></option>'));
+<% end %>
+<% end %>
 
-<% else %>
-<% if @empty_league_menu.present? %>
-$('#leagues-dropdown-options').empty();
-$('#leagues-dropdown-options').append( $('<option>LEAGUES / TOURN</option>'));
-<% end %>
-<% end %>
-<% if @reset_sports.present? %>
-$('#sports-dropdown').html('<%= j render :partial => "sports_dropdown", :locals => { sports: @reset_sports } %>');
-<% end %>
 <% if @preload_games.present? %>
-$('#preloaded-games-list').html('<%= j render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>');
+$('#preloaded-games-list').html('<%= j render :partial => "filter_game", :locals => { preload_games: @preload_games } %>');
 <% else %>
 $('#preloaded-games-list').html('Record not found!')
 <% end %>
+

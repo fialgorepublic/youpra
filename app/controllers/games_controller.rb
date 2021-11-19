@@ -139,39 +139,19 @@ class GamesController < ApplicationController
   end
 
   def filter_game
-    @dates = PreloadGame.comming_matches_dates
-    if params[:q]
-    sport = Sport.find(params[:q]) rescue ''
-    @leagues = sport.leagues if sport.present?
-    elsif params[:l]
-      sport = Sport.find(params[:s]) rescue ''
-      @leagues = sport.leagues if sport.present?
-      @league = League.find(params[:l])
-    end
-    @empty_league_menu = true
-
-    case filter_params[:t]
-    when "clear"
-      @preload_games = PreloadGame.comming_matches.order(:match_time)
-      @reset_sports = Sport.where.not(short_name: nil)
-      @leagues = League.all
-    when "sport"
-      @preload_games = PreloadGame.comming_matches.where(sport_id: filter_params[:q]).order(:match_time)
-    when "league"
-      @preload_games = PreloadGame.comming_matches.where(league_id: params[:l]).order(:match_time)
-      @empty_league_menu = false
-    when "search"
-      if filter_params[:q].present?
-        @preload_games = PreloadGame.comming_matches.where("home_team ILIKE :q OR away_team ILIKE :q OR venue ILIKE :q", q: "%#{filter_params[:q]}%")
-        @dates = @preload_games.comming_matches_dates
-      else
-        @preload_games = PreloadGame.comming_matches.order(:match_time)
+    @preload_games = PreloadGame.comming_matches
+    if filter_params[:clear] == "false"
+      if filter_params[:sports].present?
+        @preload_games = @preload_games.where(sport_id: filter_params[:sports])
+        @leagues = League.where(sport_id: filter_params[:sports])
       end
-      @reset_sports = Sport.where.not(short_name: nil)
-      @leagues = League.all
-    else
-      @preload_games = nil
+      if filter_params[:league].present?
+        @preload_games = @preload_games.where(league_id: filter_params[:league])
+        @selected_league = filter_params[:league]
+      end
+      @preload_games = @preload_games.where("home_team ILIKE :search OR away_team ILIKE :search OR venue ILIKE :search", search: "%#{filter_params[:search]}%") if filter_params[:search].present?
     end
+    @preload_games = @preload_games.limit(10)
   end
 
   def share_link
@@ -289,9 +269,7 @@ class GamesController < ApplicationController
   end
 
   def filter_params
-    # :q -- query
-    # :t -- type [sport, league, search]
-    params.permit(:q, :t)
+    params.permit(:search, :sports, :league, :clear)
   end
 
   def set_preloaded_games_param

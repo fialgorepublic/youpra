@@ -60,16 +60,13 @@
                       </div>
                     </li>-->
                     <li class="dropdown custom-search-dropdown sports-dropdown">
-                      <%= select_tag(:sport, options_for_select(@sports.collect {|sport| [sport.name&.humanize, sport.id] } ), prompt: 'SPORTS', class:"dropdown-toggle dropdown-headding", id: 'sport-drop-down-options') %>
+                      <%= render partial: 'sports_dropdown', locals: { sports: @sports } %>
                     </li>
                     <li>
                     <label class="divider">&/or</label>
                     </li>
                     <li class="dropdown custom-search-dropdown league-dropdown">
-                    <div class="" id='league-dropdown'>
-                    <%= select_tag(:league, options_for_select(@leagues.collect {|league| [league&.name.truncate(23), league.id] } ), prompt: 'LEAGUES / TOURN', class:"dropdown-toggle dropdown-headding", id: 'leagues-dropdown-options') %>
-                    </div>  
-                  
+                      <%= render partial: 'league_dropdown', locals: { leagues: @leagues } %>
                     </li>
                     <li>
                       <button class="btn btn-primary btn-sm" id="clear-search-filter">CLEAR</button>
@@ -433,6 +430,47 @@
 
       }
 
+      function filter_record(clear = "false") {
+          let search = $("#preloaded-games-search-input");
+          let sports = $("#sport-drop-down-options");
+          let leagues = $("#leagues-dropdown-options");
+
+          // console.log(search.val());
+          // console.log(sports.val());
+          // console.log(leagues.val());
+
+          let url = new URL("<%= filter_game_games_url(format: :js) %>");
+          url.searchParams.append("search", search.val());
+          url.searchParams.append("sports", sports.val());
+          url.searchParams.append("league", leagues.val());
+          url.searchParams.append("clear", clear);
+          $.ajax({
+              url: url.toString(),
+              type: "GET",
+              header: {
+                  authenticity_token: Rails.csrfToken()
+              },
+              success: function (data) {
+
+              },
+              error: function (data) {
+
+              }
+          })
+      }
+
+      $("#preloaded-games-search-input").on('change keyup paste', function () {
+          filter_record();
+      });
+
+      $("#sport-drop-down-options").on('change', function () {
+          filter_record();
+      });
+
+      $("#leagues-dropdown-options").on('change', function () {
+          filter_record();
+      });
+
       $('body').click(function () {
           home_picker.fadeOut();
           away_picker.fadeOut();
@@ -516,12 +554,12 @@
           }
       })
 
-      $("#preloaded-games-search-input").on('change keyup paste', function () {
+      /*$("#preloaded-games-search-input").on('change keyup paste', function () {
           var input = $(this).val()
           if (!input) {
               input = ""
           }
-          var url = new URL("<%= filter_game_games_url(format: :js) %>");
+          var url = new URL("<%#= filter_game_games_url(format: :js) %>");
           url.searchParams.append("t", "search");
           url.searchParams.append("q", input);
           Rails.ajax({
@@ -534,7 +572,7 @@
                   console.log("Search error")
               }
           })
-      })
+      })*/
 
       $("#create-own-game-sport-select-input").on("change", function () {
           const selected_sport = $("option:selected", this).data("sport-type");
@@ -575,8 +613,8 @@
           return true;
       });*/
 
-      $('#clear-search-filter').on('click', function () {
-          var url = new URL("<%= filter_game_games_url(format: :js) %>");
+      /*$('#clear-search-filter').on('click', function () {
+          var url = new URL("<%#= filter_game_games_url(format: :js) %>");
           url.searchParams.append("t", "clear");
           Rails.ajax({
             url: url.toString(),
@@ -595,7 +633,7 @@
             }
           })
           return false
-      });
+      });*/
 
     $(document).on('change keyup', '.required', function(e){
       let Disabled = true;
@@ -679,7 +717,7 @@ $('#save-and-next-step-one').click(function() {
   $('#preload-game-id-val').val($('#preload-game-id-val').val());
 })
 
-$('#sport-drop-down-options').change(function () {
+/*$('#sport-drop-down-options').change(function () {
   value = this.value
     Rails.ajax({
       url: `/games/filter_game?q=${value}&t=sport`,
@@ -691,6 +729,6 @@ $('#sport-drop-down-options').change(function () {
           console.log("Search error")
       }
   })
-})
+})*/
   </script>
 <% end %>

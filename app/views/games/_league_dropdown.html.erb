@@ -1,3 +1,5 @@
-<% leagues.each do |league| %>
-  <%= link_to league&.name, filter_game_games_path(q: league.id, t: :league), class: 'dropdown-item preload-game-dropdown-item league-dropdown-item', remote: true, onclick: "league_dropdown_item_click_handler(this);" %>
-<% end %>
+<%# leagues.each do |league| %>
+<%#= link_to league&.name, filter_game_games_path(q: league.id, t: :league), class: 'dropdown-item preload-game-dropdown-item league-dropdown-item', remote: true, onclick: "league_dropdown_item_click_handler(this);" %>
+<%# end %>
+
+<%= select_tag(:league, options_for_select(leagues.collect { |league| [league&.name.truncate(23), league.id] }), prompt: 'LEAGUES / TOURN', class: "dropdown-toggle dropdown-headding", id: 'leagues-dropdown-options') %>

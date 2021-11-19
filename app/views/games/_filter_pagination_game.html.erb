@@ -8,9 +8,9 @@
 
     $("#paginate-match-time-list time").each(function () {
         let game_header_id = `${$(this).text().split("---")[0].replace(/[^a-zA-Z0-9]/g, '')}`
-        console.log(game_header_id)
+        // console.log(game_header_id)
         if ($(`#${game_header_id}`).length === 0) {
-            console.log(`${$(this).text().split("---")[0]}`)
+            // console.log(`${$(this).text().split("---")[0]}`)
             $("#preload-listing-container").append(`
               <div class="match-date-header" id="${game_header_id}">
                   <div class="jumbotron">
@@ -115,19 +115,19 @@
     }
     <% end %>
 
-    $('#sport-drop-down-options').change(function () {
-        value = this.value
-        Rails.ajax({
-            url: `/games/filter_game?q=${value}&t=sport`,
-            type: "get",
-            success: function (data) {
-                console.log("Search success")
-            },
-            error: function (data) {
-                console.log("Search error")
-            }
-        })
-    })
+    // $('#sport-drop-down-options').change(function () {
+    //     value = this.value
+    //     Rails.ajax({
+    //         url: `/games/filter_game?q=${value}&t=sport`,
+    //         type: "get",
+    //         success: function (data) {
+    //             console.log("Search success")
+    //         },
+    //         error: function (data) {
+    //             console.log("Search error")
+    //         }
+    //     })
+    // })
 
     /*$('#save-and-next-step-one').click(function () {
         if ($('#preload-game-val').val() == 'true') {
