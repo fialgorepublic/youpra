@@ -83,7 +83,7 @@
         <!----- proload match details information section------>
         <div class="custom-game-match-table" id="preloaded-games-list">
           <%= render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>
-          <div style='display: none'>
+          <div id="will-paginate-container" style='display: none'>
           <%= will_paginate @preload_games %>
           </div>
           </div>
@@ -700,7 +700,16 @@ document.querySelector("#date").value = today;
                   var url;
                   url = $('.pagination .next_page').attr('href');
                   if (url && $('#preloaded-games-list').scrollTop() + $('#preloaded-games-list').innerHeight() >= $('#preloaded-games-list')[0].scrollHeight) {
-                      return $.getScript(url);
+                      url = new URL(`<%= request.base_url %>${url}`)
+
+                      let search = $("#preloaded-games-search-input");
+                      let sports = $("#sport-drop-down-options");
+                      let leagues = $("#leagues-dropdown-options");
+                      url.searchParams.set("search", search.val());
+                      url.searchParams.set("sports", sports.val());
+                      url.searchParams.set("league", leagues.val());
+                      console.log(url.toString())
+                      return $.getScript(url.toString());
                   }
 
               });

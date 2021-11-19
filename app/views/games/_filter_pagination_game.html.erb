@@ -100,7 +100,9 @@
     }
     <% end %>
 
+    <% if preload_games.next_page %>
     $('#preload-listing-container').append(`<%= j render partial: 'filter_pagination_loader' %>`);
+    <% end %>
 
     $('.match-fixes-schdule').on('click', function () {
         $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');

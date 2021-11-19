@@ -33,7 +33,11 @@ class GamesController < ApplicationController
       @game.build_league unless @game.league.present?
       @game.current_step = session[:game]
       @dates = PreloadGame.comming_matches_dates
-      @preload_games = PreloadGame.comming_matches.paginate(page: params[:page], per_page: 10)
+      @preload_games = PreloadGame.comming_matches
+      @preload_games = @preload_games.where(sport_id: params[:sports]) if params[:sports].present?
+      @preload_games = @preload_games.where(league_id: params[:league]) if params[:league].present?
+      @preload_games = @preload_games.where("home_team ILIKE :search OR away_team ILIKE :search OR venue ILIKE :search", search: "%#{params[:search]}%") if params[:search].present?
+      @preload_games = @preload_games.paginate(page: params[:page], per_page: 10)
       # @preload_games = PreloadGame.where(match_date: @dates).where('match_time > ?', DateTime.now).order(:match_time)
       @sports = Sport.where.not(short_name: nil)
       @all_sports = Sport.all
@@ -153,7 +157,7 @@ class GamesController < ApplicationController
       end
       @preload_games = @preload_games.where("home_team ILIKE :search OR away_team ILIKE :search OR venue ILIKE :search", search: "%#{filter_params[:search]}%") if filter_params[:search].present?
     end
-    @preload_games = @preload_games.limit(10)
+    @preload_games = @preload_games.paginate(page: params[:page], per_page: 10)
   end
 
   def share_link
