@@ -23,6 +23,11 @@
 //$('#preloaded-games-list').html('Record not found!')
 <%# end %>
 
+$('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+$('#preload-game-id-val').val('');
+$('.save-and-next-btn').removeClass('save-and-next-active');
+
+
 <% if @leagues.present? %>
 $('#leagues-dropdown-options').empty();
 $('#leagues-dropdown-options').append($('<option value="">LEAGUES / TOURN</option>'));
@@ -46,4 +51,8 @@ $('#preloaded-games-list').append(`
 <% else %>
 $('#preloaded-games-list').html('Record not found!')
 <% end %>
-
+<% if @clear_all.present? %>
+  $("#preloaded-games-search-input").val("");
+  $("#sport-drop-down-options").val("");
+  $("#leagues-dropdown-options").val("");
+<% end %>

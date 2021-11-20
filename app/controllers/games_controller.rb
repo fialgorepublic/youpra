@@ -156,6 +156,9 @@ class GamesController < ApplicationController
         @selected_league = filter_params[:league]
       end
       @preload_games = @preload_games.where("home_team ILIKE :search OR away_team ILIKE :search OR venue ILIKE :search", search: "%#{filter_params[:search]}%") if filter_params[:search].present?
+    else
+      @leagues = League.all
+      @clear_all = true
     end
     @preload_games = @preload_games.paginate(page: params[:page], per_page: 10)
   end

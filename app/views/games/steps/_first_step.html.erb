@@ -461,14 +461,22 @@
 
       $("#preloaded-games-search-input").on('change keyup paste', function () {
           filter_record();
+          return false;
       });
 
       $("#sport-drop-down-options").on('change', function () {
           filter_record();
+          return false;
       });
 
       $("#leagues-dropdown-options").on('change', function () {
           filter_record();
+          return false;
+      });
+
+      $('#clear-search-filter').on('click', function () {
+          filter_record("true");
+          return false
       });
 
       $('body').click(function () {
