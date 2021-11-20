@@ -119,7 +119,7 @@ module ApplicationHelper
       total_amount = 10.0/100.0
     elsif (amount > 20 && amount < 50 )
       total_amount = 8.50/100.0
-    elsif (amount => 50 && amount < 200 )
+    elsif (amount > 50 && amount < 200 )
       total_amount = 7.50/100.0
     elsif (amount > 200 && amount < 300 )
       total_amount = 7.0/100.0
