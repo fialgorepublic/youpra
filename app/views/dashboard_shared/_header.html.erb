@@ -9,7 +9,7 @@
       <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
         <span class="icon-menu"></span>
       </button>
-     <%= link_to image_tag(asset_path("themes/youpra/img/logo-white.png")), dashboard_games_path, class: 'navbar-brand topNav-Logo brand-logo' %>
+     <%= link_to image_tag(asset_path("themes/youpra/img/logo-white.png")), dashboard_games_path, class: 'navbar-brand topNav-Logo brand-logo', data: {turbolinks: false} %>
      <!--  <ul class="navbar-nav">
         <li class="nav-item dropdown d-none d-lg-flex">
           <a class="nav-link dropdown-toggle nav-btn" id="actionDropdown" href="#" data-toggle="dropdown">
