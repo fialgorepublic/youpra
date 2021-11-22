@@ -147,7 +147,7 @@ class Ranking
       end
       data[:predictions].each do |key, value|
         mod_ranks[:predictions][key][:unique_player_points] = (1 - (mod_ranks[:predictions][key][:total_runs_difference].to_f / mod_ranks[:combined_total_runs_difference].to_f)).abs
-        if (data[:result][:actual_result] == 2 && min_score_and_margin_difference == mod_ranks[:predictions][key][:score_and_margin_difference]) || (mod_ranks[:predictions][key][:result_point] == 1 && min_score_and_margin_difference == mod_ranks[:predictions][key][:score_and_margin_difference])
+        if mod_ranks[:predictions][key][:result_point] == 1 && min_score_and_margin_difference == mod_ranks[:predictions][key][:score_and_margin_difference]
           mod_ranks[:predictions][key][:score_plus_margin_point] = 1
         else
           mod_ranks[:predictions][key][:score_plus_margin_point] = 0
