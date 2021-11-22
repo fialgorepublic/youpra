@@ -336,16 +336,21 @@
           if (total_charge) {
               const inline = yoco_instance(parseFloat(total_charge));
               const payment_form = $("#payment-form");
+              const pay_now_text = `PAY R ${parseInt(parseInt(total_charge) / 100)}`
+              const please_wait_text = `PLEASE WAIT...`
+              $("#pay-button").text(pay_now_text);
               payment_form.on('submit', function (event) {
                   event.preventDefault();
                   event.stopPropagation();
                   $("#pay-button").attr("disabled", true);
+                  $("#pay-button").text(please_wait_text);
                   inline.createToken().then(function (result) {
                       if (result.error) {
                           const errorMessage = result.error.message;
                           errorMessage && console.log("error occurred: " + errorMessage);
                           toastr.error(errorMessage);
                           $("#pay-button").attr("disabled", false);
+                          $("#pay-button").text(pay_now_text);
                       } else {
                           const token = result;
                           if (token) {
@@ -382,21 +387,25 @@
                                           }
                                       }
                                       $("#pay-button").attr("disabled", false);
+                                      $("#pay-button").text(pay_now_text);
                                   },
                                   error: function (error) {
                                       toastr.error("Oops, something went wrong.");
                                       $("#pay-button").attr("disabled", false);
+                                      $("#pay-button").text(pay_now_text);
                                   }
                               });
                           } else {
                               toastr.error("Oops, something went wrong.");
                               $("#pay-button").attr("disabled", false);
+                              $("#pay-button").text(pay_now_text);
                           }
                       }
                       // $("#pay-now-btn").click();
                   }).catch(function (error) {
                       toastr.error("Oops, something went wrong.");
                       $("#pay-button").attr("disabled", false);
+                      $("#pay-button").text(pay_now_text);
                       console.log("error occurred in catch: " + error);
                   });
               });
@@ -441,7 +450,7 @@
       });
 
       var loadBanner = function (event) {
-        debugger
+        // debugger
         var reader = new FileReader();
         reader.onload = function(){
           var output = document.getElementById('banner-placeholder');
