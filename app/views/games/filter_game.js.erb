@@ -49,7 +49,7 @@ $('#preloaded-games-list').append(`
           `);
 <% end %>
 <% else %>
-$('#preloaded-games-list').html('Record not found!')
+$('#preloaded-games-list').html('<%= j render :partial => "filter_game_error" %>')
 <% end %>
 <% if @clear_all.present? %>
   $("#preloaded-games-search-input").val("");

@@ -148,12 +148,12 @@ class GamesController < ApplicationController
       if filter_params[:sports].present?
         @preload_games = @preload_games.where(sport_id: filter_params[:sports])
         @leagues = League.where(sport_id: filter_params[:sports])
+        if filter_params[:league].present?
+          @preload_games = @preload_games.where(league_id: filter_params[:league])
+          @selected_league = filter_params[:league]
+        end
       else
         @leagues = League.all
-      end
-      if filter_params[:league].present?
-        @preload_games = @preload_games.where(league_id: filter_params[:league])
-        @selected_league = filter_params[:league]
       end
       @preload_games = @preload_games.where("home_team ILIKE :search OR away_team ILIKE :search OR venue ILIKE :search", search: "%#{filter_params[:search]}%") if filter_params[:search].present?
     else

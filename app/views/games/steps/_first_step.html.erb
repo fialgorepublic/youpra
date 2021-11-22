@@ -444,6 +444,7 @@
           url.searchParams.append("sports", sports.val());
           url.searchParams.append("league", leagues.val());
           url.searchParams.append("clear", clear);
+          $('#preloaded-games-list').html(`<%= j render partial: 'filter_pagination_loader' %>`);
           $.ajax({
               url: url.toString(),
               type: "GET",
@@ -454,7 +455,7 @@
 
               },
               error: function (data) {
-
+                  $('#preloaded-games-list').html(`Oops, something went wrong`);
               }
           })
       }
