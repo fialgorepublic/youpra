@@ -30,11 +30,12 @@ class Match < ApplicationRecord
     amount = game.amount.to_f
     get_amount = ApplicationController.helpers.player_put_in_amount(amount)
     value =  get_amount * amount
+    remaining_amount = amount - value
     if game.playing_purpose == 'Sponsor Prize'
-      total_value = amount - value
+      total_value = remaining_amount
     else
     predictions_count = self.predictions.count
-    (value * predictions_count) if predictions_count.positive? && self.game&.amount.present?
+    (remaining_amount * predictions_count) if predictions_count.positive? && self.game&.amount.present?
     end
   end
 
