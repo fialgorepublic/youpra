@@ -83,7 +83,7 @@ class Ranking
       end
       data[:predictions].each do |key, value|
         mod_ranks[:predictions][key][:unique_player_points] = (1 - (mod_ranks[:predictions][key][:combined_difference].to_f / mod_ranks[:combined_difference_total].to_f)).abs
-        if min_combined_difference == mod_ranks[:predictions][key][:combined_difference]
+        if mod_ranks[:predictions][key][:result_point] == 1 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference]
           mod_ranks[:predictions][key][:closest_point] = 1
         else
           mod_ranks[:predictions][key][:closest_point] = 0
@@ -147,7 +147,7 @@ class Ranking
       end
       data[:predictions].each do |key, value|
         mod_ranks[:predictions][key][:unique_player_points] = (1 - (mod_ranks[:predictions][key][:total_runs_difference].to_f / mod_ranks[:combined_total_runs_difference].to_f)).abs
-        if min_score_and_margin_difference == mod_ranks[:predictions][key][:score_and_margin_difference]
+        if mod_ranks[:predictions][key][:result_point] == 1 && min_score_and_margin_difference == mod_ranks[:predictions][key][:score_and_margin_difference]
           mod_ranks[:predictions][key][:score_plus_margin_point] = 1
         else
           mod_ranks[:predictions][key][:score_plus_margin_point] = 0
