@@ -39,14 +39,14 @@ class ApplicationMailer < ActionMailer::Base
     attachments.inline["home_logo.png"] = File.read("#{Rails.root}/public/#{match.home_team.logo.url}") if match.home_team.logo.present?
     attachments.inline["away_logo.png"] = File.read("#{Rails.root}/public/#{match.away_team.logo.url}") if match.away_team.logo.present?
     attachments.inline["banner.png"] = File.read("#{Rails.root}/public/#{match.game.advertise.banner.url}") if match.game.advertise.present? && match.game.advertise.approved?
-    mail(to: email, from: 'organiser@youpra.com', subject: 'Invitation for OGP Competitoin Prediction - '+ match.home_team.title + " vs " + match.away_team.title+ " - " + match.start_date.strftime("%B %-d, %Y"))
+    mail(to: email, from: 'organiser@youpra.com', subject: 'Invitation for OGP Competition Prediction - '+ match.home_team.title + " vs " + match.away_team.title+ " - " + match.start_date.strftime("%B %-d, %Y"))
   end
 
   def user_prediction(match, prediction, base_url)
     match_id = match.id
     @prediction = prediction
     predictor_email = prediction.user.email
-    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction for OGP Competitoin - '+ match.home_team.title + " vs " + match.away_team.title+ " - " + match.start_date.strftime("%B %-d, %Y"))
+    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction for OGP Competition - '+ match.home_team.title + " vs " + match.away_team.title+ " - " + match.start_date.strftime("%B %-d, %Y"))
   end
 
   def winner_email(match)
