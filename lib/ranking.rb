@@ -236,4 +236,43 @@ class Ranking
     end
     mod_ranks
   end
+
+  def self.inform_winner(score)
+    return if score.match.match_status == 'match_start' || score.match.match_status.nil?
+    match = score.match
+    emails = []
+    winners_hash = {}
+    if match.game.prize.present?
+      if match.game.prize.split_type == 'custom split'
+        winners_count = match.game.prize.split_detail.keys.count
+        winners = match.predictions.where(ranking: [1..winners_count])
+        winners.each_with_index do |winner, index|
+          winners_hash[winner.user.email] = match.game.prize.split_detail[(index+1).to_s]
+        end
+      elsif match.game.prize.split_type == 'equally split'
+        winners_count = match.game.prize.split_detail.keys.count
+        winners = match.predictions.where(ranking: [1..winners_count])
+        winners.each_with_index do |winner, index|
+          winners_hash[winner.user.email] = match.game.prize.split_detail[(index+1).to_s]
+        end
+      elsif match.game.prize.split_type == 'winner take all'
+        
+        winners = match.predictions.where(ranking: 1)
+      winners.each do |winner|
+        emails << winner.user.email
+      end
+      ApplicationMailer.winner_email(match, emails, match.game.amount.to_f).deliver_later if score.match.predictions.any? && !score.match.winner_informed?
+      end
+      winners_hash.each do |winner|
+        @split_percent = winner[1]
+        ApplicationMailer.winner_email(match, winner[0], @split_percent).deliver_later if score.match.predictions.any? && !score.match.winner_informed?
+      end
+    else
+      winners = match.predictions.where(ranking: 1)
+      winners.each do |winner|
+        emails << winner.user.email
+      end
+      ApplicationMailer.winner_email(match, emails, '').deliver_later if score.match.predictions.any? && !score.match.winner_informed?
+    end
   end
+end
