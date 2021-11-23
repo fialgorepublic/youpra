@@ -38,8 +38,8 @@ namespace :score_update_v2 do
     end
   end
 
-  def su_v2_winner_email(match)
-    ApplicationMailer.winner_email(match).deliver_later if match.predictions.any? && !match.winner_informed?
+  def su_v2_winner_email(match_result)
+    winners = Ranking.inform_winner(match_result)
   end
 
   def su_v2_match_handler(gs_match, sports)
@@ -62,7 +62,7 @@ namespace :score_update_v2 do
             if %w[AET FT].include?(gs_match[:status])
               match_data[:match_status] = "2" # match ended
               match_data[:match_time] == nil
-              su_v2_winner_email(match_result.match)
+              su_v2_winner_email(match_result)
             else
               match_data[:match_status] = "1" # match started
               if gs_match[:status].match(/^(\d)+$/)

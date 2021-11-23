@@ -128,6 +128,23 @@ module ApplicationHelper
     end
   end
 
+  def calculate_equally_split(match, percentage)
+    return match.game.other_contribution if match.game.other_contribution.present?
+    if match.game.prize.split_type == 'winner take all'
+      amount_percent = player_put_in_amount(percentage)
+      value =  amount_percent * percentage
+      total_amount = percentage - value
+    else
+      amount = match.game.amount.to_f
+      amount_percent = player_put_in_amount(amount)
+      value =  amount_percent * amount
+      remaining_amount = amount - value
+      split_amount = percentage.to_f/100 * remaining_amount
+      total_amount = split_amount
+    end
+    "R #{total_amount}"
+  end
+
   def home_team(match)
     match = Match.find(match.to_i)
     match.home_team.title
