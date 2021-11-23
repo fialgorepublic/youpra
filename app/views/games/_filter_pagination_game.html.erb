@@ -2,7 +2,7 @@
     $("#paginate-match-time-list").empty();
     $("#preload-paginate-loader").remove();
     <% preload_games.each do |game| %>
-    $("#paginate-match-time-list").append('<%= local_time(game.match_time, "%B %e, %Y --- %l:%M %p") %>')
+    $("#paginate-match-time-list").append('<%= local_time(game.match_time, "%B %e, %Y --- %H:%M") %>')
     $("#paginate-match-time-list time:last").attr('data-game-id', '<%= game.id %>')
     <% end %>
 

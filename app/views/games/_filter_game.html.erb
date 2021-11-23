@@ -4,7 +4,7 @@
 </div>
 <script>
     <% preload_games.each do |game| %>
-    $("#match-time-list").append('<%= local_time(game.match_time, "%B %e, %Y --- %l:%M %p") %>')
+    $("#match-time-list").append('<%= local_time(game.match_time, "%B %e, %Y --- %H:%M") %>')
     $("#match-time-list time:last").attr('data-game-id', '<%= game.id %>')
     <% end %>
 
