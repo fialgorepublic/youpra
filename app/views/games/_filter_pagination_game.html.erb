@@ -6,19 +6,6 @@
     $("#paginate-match-time-list time:last").attr('data-game-id', '<%= game.id %>')
     <% end %>
 
-    $('.match-fixes-schdule').on('click', function () {
-        $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
-        $(this).addClass('match-fixes-schdule-active');
-        $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
-        $('.save-and-next-btn').addClass('save-and-next-active')
-        $('#save-and-next-step-one').prop("disabled", false);
-    })
-    <% if @game.present?  %>
-    if ('<%= !@game.preload_game_id.nil? %>' === 'true') {
-        $('.save-and-next-btn').addClass('save-and-next-active')
-    }
-    <% end %>
-
     // $('#sport-drop-down-options').change(function () {
     //     value = this.value
     //     Rails.ajax({
@@ -160,5 +147,19 @@
         $("#paginate-match-time-list time").each(function () {
             $(`span[data-spam-time-game-id="${$(this).data("game-id")}"]`).text($(this).text().split("---")[1])
         });
+
+        $('.match-fixes-schdule').on('click', function () {
+            $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+            $(this).addClass('match-fixes-schdule-active');
+            $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
+            $('.save-and-next-btn').addClass('save-and-next-active')
+            $('#save-and-next-step-one').prop("disabled", false);
+        })
+        <% if @game.present?  %>
+        if ('<%= !@game.preload_game_id.nil? %>' === 'true') {
+            $('.save-and-next-btn').addClass('save-and-next-active')
+        }
+        <% end %>
+        
     });
 </script>
