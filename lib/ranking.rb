@@ -62,6 +62,7 @@ class Ranking
       min_combined_difference = nil
       data[:predictions].each do |key, value|
         mod_ranks[:combined_difference_total] = 0 if mod_ranks[:combined_difference_total].nil?
+        mod_ranks[:combined_result_point] = 0 if mod_ranks[:combined_result_point].nil?
         mod_ranks[:predictions] = {} if mod_ranks[:predictions].blank?
         mod_ranks[:display] = []
         mod_ranks[:predictions][key] = {} if mod_ranks[:predictions][key].nil?
@@ -77,16 +78,34 @@ class Ranking
         mod_ranks[:combined_difference_total] += mod_ranks[:predictions][key][:combined_difference]
         if value[:predicted_result] == data[:result][:actual_result]
           mod_ranks[:predictions][key][:result_point] = 1
+          mod_ranks[:combined_result_point] = mod_ranks[:combined_result_point] + 1
         else
           mod_ranks[:predictions][key][:result_point] = 0
         end
       end
       data[:predictions].each do |key, value|
         mod_ranks[:predictions][key][:unique_player_points] = (1 - (mod_ranks[:predictions][key][:combined_difference].to_f / mod_ranks[:combined_difference_total].to_f)).abs
-        if (data[:result][:actual_result] == 2 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference]) || (mod_ranks[:predictions][key][:result_point] == 1 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference])
-          mod_ranks[:predictions][key][:closest_point] = 1
+        # if (data[:result][:actual_result] == 2 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference]) || (mod_ranks[:predictions][key][:result_point] == 1 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference])
+        #   mod_ranks[:predictions][key][:closest_point] = 1
+        # else
+        #   mod_ranks[:predictions][key][:closest_point] = 0
+        # end
+        if mod_ranks[:combined_result_point] > 0
+          if mod_ranks[:predictions][key][:result_point] == 0
+            mod_ranks[:predictions][key][:closest_point] = 0
+          else
+            if min_combined_difference == mod_ranks[:predictions][key][:combined_difference]
+              mod_ranks[:predictions][key][:closest_point] = 1
+            else
+              mod_ranks[:predictions][key][:closest_point] = 0
+            end
+          end
         else
-          mod_ranks[:predictions][key][:closest_point] = 0
+          if min_combined_difference == mod_ranks[:predictions][key][:combined_difference]
+            mod_ranks[:predictions][key][:closest_point] = 1
+          else
+            mod_ranks[:predictions][key][:closest_point] = 0
+          end
         end
         mod_ranks[:predictions][key][:total_points] = (mod_ranks[:predictions][key][:unique_player_points] + mod_ranks[:predictions][key][:result_point] + mod_ranks[:predictions][key][:closest_point])
       end
