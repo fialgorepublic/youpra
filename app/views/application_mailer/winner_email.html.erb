@@ -21,8 +21,10 @@
             <% if @match.game.playing_purpose_before_type_cast == "fun" %>
                 <td colspan="2" style="color: #0180F4; font-weight:600;">Bragging Rights (you were playing for fun)</td>
             <%elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize"%>
-               <% if @winners && @winners.any? %>
-                  <td colspan="2" style="color: #0180F4; font-weight:600;">R <%= calculate_equally_split(@match, @split_percent)/@winners.count %> </td>
+             
+            <% if @winners && @winners.any? %>
+               <% calculate_winners = calculate_equally_split(@match, '').split(" ")[1].to_f%>
+                  <td colspan="2" style="color: #0180F4; font-weight:600;">R <%= calculate_winners/@winners.count %> </td>
                <% elsif @match.game.prize.present? %>
                <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
                   <% end %>
