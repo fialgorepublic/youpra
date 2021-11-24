@@ -21,7 +21,7 @@ namespace :score_update_v2 do
           end
         end
       rescue => e
-        puts "debug: error #{sports.name} => score_update_v2 rescue #{e}"
+        puts "debug: error #{sports.name} => score_update_v2 rescue #{e&.inspect}"
         next
       end
     end
@@ -178,7 +178,7 @@ namespace :score_update_v2 do
         end
         puts "debug: info #{sports.name} => match: #{match_result.match.id} == #{gs_match[:id]} updated"
       rescue => e
-        puts "debug: error #{sports.name} => su_v2_match_handler rescue #{e}"
+        puts "debug: error #{sports.name} => su_v2_match_handler rescue #{e&.inspect}"
         next
       end
     end
