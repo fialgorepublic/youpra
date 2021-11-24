@@ -80,7 +80,7 @@ namespace :score_update_v2 do
           elsif gs_match[:status] == "Finished"
             match_data[:match_status] = "2" # match ended
             match_data[:match_time] == nil
-            su_v2_winner_email(match_result.match)
+            su_v2_winner_email(match_result)
           else
             match_data[:match_status] = "1" # match started
             if gs_match[:status]&.match(/^(\d)+$/)
@@ -96,7 +96,7 @@ namespace :score_update_v2 do
           elsif gs_match[:status] == "Finished"
             match_data[:match_status] = "2" # match ended
             match_data[:match_time] == nil
-            su_v2_winner_email(match_result.match)
+            su_v2_winner_email(match_result)
           else
             match_data[:match_status] = "1" # match started
             if gs_match[:status]&.match(/^(\d)+$/)
@@ -113,7 +113,7 @@ namespace :score_update_v2 do
           elsif gs_match[:status] == "Finished"
             match_data[:match_status] = "2" # match ended
             match_data[:match_time] == nil
-            su_v2_winner_email(match_result.match)
+            su_v2_winner_email(match_result)
           else
             match_data[:match_status] = "1" # match started
             if gs_match[:status]&.match(/^(\d)+$/)
@@ -130,7 +130,7 @@ namespace :score_update_v2 do
           elsif gs_match[:status] == "Finished"
             match_data[:match_status] = "2" # match ended
             match_data[:match_time] == nil
-            su_v2_winner_email(match_result.match)
+            su_v2_winner_email(match_result)
           else
             match_data[:match_status] = "1" # match started
             if gs_match[:status]&.match(/^(\d)+$/)
