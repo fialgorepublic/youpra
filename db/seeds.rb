@@ -84,13 +84,13 @@ sport.save!
 # sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 1.svg")}")
 # sport.save!
 #
-sport = Sport.find_or_create_by(
-  name: "Rugby League",
-  short_name: "rugbyleague",
-  sport_type: 1
-)
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 1.svg")}")
-sport.save!
+# sport = Sport.find_or_create_by(
+#   name: "Rugby League",
+#   short_name: "rugbyleague",
+#   sport_type: 1
+# )
+# sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 1.svg")}")
+# sport.save!
 
 # sport = Sport.find_or_create_by(
 #   name: "Rugby Sevens",
