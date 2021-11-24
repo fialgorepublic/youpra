@@ -65,7 +65,7 @@ namespace :score_update_v2 do
               su_v2_winner_email(match_result)
             else
               match_data[:match_status] = "1" # match started
-              if gs_match[:status].match(/^(\d)+$/)
+              if gs_match[:status]&.match(/^(\d)+$/)
                 match_data[:match_time] == gs_match[:status].to_i
               end
             end
@@ -83,7 +83,7 @@ namespace :score_update_v2 do
             su_v2_winner_email(match_result.match)
           else
             match_data[:match_status] = "1" # match started
-            if gs_match[:status].match(/^(\d)+$/)
+            if gs_match[:status]&.match(/^(\d)+$/)
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
@@ -99,7 +99,7 @@ namespace :score_update_v2 do
             su_v2_winner_email(match_result.match)
           else
             match_data[:match_status] = "1" # match started
-            if gs_match[:status].match(/^(\d)+$/)
+            if gs_match[:status]&.match(/^(\d)+$/)
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
@@ -116,7 +116,7 @@ namespace :score_update_v2 do
             su_v2_winner_email(match_result.match)
           else
             match_data[:match_status] = "1" # match started
-            if gs_match[:status].match(/^(\d)+$/)
+            if gs_match[:status]&.match(/^(\d)+$/)
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
@@ -133,7 +133,7 @@ namespace :score_update_v2 do
             su_v2_winner_email(match_result.match)
           else
             match_data[:match_status] = "1" # match started
-            if gs_match[:status].match(/^(\d)+$/)
+            if gs_match[:status]&.match(/^(\d)+$/)
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
