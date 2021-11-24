@@ -245,7 +245,7 @@ class Ranking
     if match.game.prize.present?
       if match.game.prize.split_type == 'custom split'
         winners_count = match.game.prize.split_detail.keys.count
-        winners = match.predictions.where(ranking: [1..winners_count])
+        winners = match.predictions.where(ranking: [1..winners_count]).order(:ranking)
         winners.each_with_index do |winner, index|
           winners_hash[winner.user.email] = match.game.prize.split_detail[(index+1).to_s]
         end
