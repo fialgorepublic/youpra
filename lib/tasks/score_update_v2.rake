@@ -72,6 +72,8 @@ namespace :score_update_v2 do
             result_data[:home_team] = gs_match.dig(:localteam, :goals)&.to_i
             result_data[:away_team] = gs_match.dig(:visitorteam, :goals)&.to_i
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
 
           # -------------------------- mix --------------------------
         when "baseball", "rugbyleague", "rugby", "hockey", "bsktbl"
@@ -87,6 +89,8 @@ namespace :score_update_v2 do
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_match.dig(:localteam, :totalscore)&.to_i
           result_data[:away_team] = gs_match.dig(:awayteam, :totalscore)&.to_i
           # -------------------------- football --------------------------
@@ -103,6 +107,8 @@ namespace :score_update_v2 do
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_match.dig(:hometeam, :totalscore)&.to_i
           result_data[:away_team] = gs_match.dig(:awayteam, :totalscore)&.to_i
 
@@ -120,6 +126,8 @@ namespace :score_update_v2 do
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_match.dig(:player)[0]&.dig(:totalscore)&.to_i
           result_data[:away_team] = gs_match.dig(:player)[1]&.dig(:totalscore)&.to_i
 
@@ -162,6 +170,8 @@ namespace :score_update_v2 do
               end
             end
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_localteam.dig(:totalscore)&.to_i
           result_data[:away_team] = gs_visitorteam.dig(:totalscore)&.to_i
         else

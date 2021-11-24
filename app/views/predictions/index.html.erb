@@ -19,45 +19,63 @@
             </div>
             <div class="score-leaderboard">
               <div class="row">
-                <div class="col-lg-2 col-sm-12">
-                  <div class="score-time">
-                    <div class="score-status">
-                      <label><%= @match.match_start? ? 'Live' : '' %></label>
-                    </div>
-                    <div class="match-time">
-                      <p id="live-time-box">
-                        <% if @match.match_end? %>
-                          <script>
-                          $('.match-time').css("background-color","grey");
-                          </script>
-                          FT
-                        <% else %>
-                          <%#= @match.match_time.present? ? @match.match_time : 'N/A' %>
-                          <% if @match.started_time_in_min.present? %>
-                            <%= @match.started_time_in_min %>
-                            <% content_for :custom_javascript do %>
-                              <script>
-                                  var current_time = parseInt(<%= @match.started_time_in_min %>);
-                                  var increaseCount = function () {
-                                      current_time = current_time + 1;
-                                      $('#live-time-box').text(current_time);
-                                      setTimeout(increaseCount, 60000);
-                                  };
-                                  setTimeout(increaseCount, 60000);
-                              </script>
-                            <% end %>
-                            <% elsif @match.match_time.present? %>
-                            <%= @match.match_time %>
-                          <% else %>
-                            N/A
-                          <% end %>
-                        <% end %>
-                        <sup></sup>
-                      </p>
+                <% if @match&.game&.preload_game_id&.present? %>
+                  <div class="col-lg-2 col-sm-12">
+                    <div class="score-time">
+                      <div class="score-status">
+                        <label><%= @match.match_start?.present? && @match.match_time_status.present? && !@match.match_time_status.include?(":") ? @match.match_time_status : 'LIVE' %></label>
+                      </div>
+                      <% unless @match.match_end? %>
+                        <div class="match-time">
+                          <p id="live-time-box">
+                            <label><%= @match.match_timer.present? ? @match.match_timer : '00' %></label>
+                            <sup></sup>
+                          </p>
+                        </div>
+                      <% end %>
                     </div>
                   </div>
-                </div>
-                <!--  -->
+                <% else %>
+                  <div class="col-lg-2 col-sm-12">
+                    <div class="score-time">
+                      <div class="score-status">
+                        <label><%= @match.match_start? ? 'Live' : '' %></label>
+                      </div>
+                      <div class="match-time">
+                        <p id="live-time-box">
+                          <% if @match.match_end? %>
+                            <script>
+                                $('.match-time').css("background-color", "grey");
+                            </script>
+                            FT
+                          <% else %>
+                            <%#= @match.match_time.present? ? @match.match_time : 'N/A' %>
+                            <% if @match.started_time_in_min.present? %>
+                              <%= @match.started_time_in_min %>
+                              <% content_for :custom_javascript do %>
+                                <script>
+                                    var current_time = parseInt(<%= @match.started_time_in_min %>);
+                                    var increaseCount = function () {
+                                        current_time = current_time + 1;
+                                        $('#live-time-box').text(current_time);
+                                        setTimeout(increaseCount, 60000);
+                                    };
+                                    setTimeout(increaseCount, 60000);
+                                </script>
+                              <% end %>
+                            <% elsif @match.match_time.present? %>
+                              <%= @match.match_time %>
+                            <% else %>
+                              N/A
+                            <% end %>
+                          <% end %>
+                          <sup></sup>
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                <% end %>
+
                 <div class="col-lg-3 col-sm-12">
                   <div class="team-info">
                     <% if @match.home_team.logo.present? %>
