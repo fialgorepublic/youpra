@@ -159,7 +159,7 @@ module ApplicationHelper
         total_amount = split_amount
       end
     end
-    "R #{total_amount}"
+    "R #{total_amount.round(2)}"
   end
 
   def home_team(match)
