@@ -52,6 +52,10 @@ class ApplicationMailer < ActionMailer::Base
   def winner_email(match, email, percent)
     @split_percent = percent
     @match = match
+    if @match.game.pay_option_before_type_cast == '4' ||  (@match.game.prize.present? && @match.game.prize.split_type == 'winner take all')
+      @winners = match.predictions.where(ranking: 1)
+    end
+
     if match.game.pay_option_before_type_cast == "4"
       @winners = match.predictions.where(ranking: 1)
       code = rand(100009...999999)
