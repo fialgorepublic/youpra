@@ -138,7 +138,7 @@
 
                     <% winners.each_with_index do |prediction, index| %>
                       <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
-                        <div><%= prediction.user&.name %></div>
+                        <div><%= prediction.user&.name.upcase %></div>
                         <% if @match.game.player_contribution == "other" %>
                           <%= @match.game.other_contribution %>
                         <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
@@ -202,7 +202,7 @@
                   <% @predictions.each do |prediction| %>
                     <tr <%= "class=winner-row" if prediction.ranking == 1 %> >
                       <td>
-                        <%= prediction.user.name %>
+                        <%= prediction.user.name.upcase %>
                       </td>
                       <td>
                         <% if @match.game.sport.sport_type == 3 %>
@@ -3821,6 +3821,6 @@
         // $('#prediction-modal').modal('show');
         // <% end %>
 
-        ()
+      //   ()
     });
 </script>
