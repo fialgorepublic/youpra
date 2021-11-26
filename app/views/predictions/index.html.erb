@@ -156,7 +156,7 @@
 
                     <% winners.each_with_index do |prediction, index| %>
                       <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
-                        <div><%= prediction.user&.name.upcase %></div>
+                        <div><%= prediction.user&.name&.titleize %></div>
                         <% if @match.game.player_contribution == "other" %>
                           <%= @match.game.other_contribution %>
                         <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
