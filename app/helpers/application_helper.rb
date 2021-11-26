@@ -130,19 +130,36 @@ module ApplicationHelper
 
   def calculate_equally_split(match, percentage)
     return match.game.other_contribution if match.game.other_contribution.present?
+    amount = match.game.amount.to_f
+    get_amount = player_put_in_amount(amount)
     if match.game.prize.split_type == 'winner take all'
-      amount_percent = player_put_in_amount(percentage)
-      value =  amount_percent * percentage
-      total_amount = percentage - value
+      if match.game.playing_purpose == 'Sponsor Prize'
+        value =  get_amount * amount
+        total_value = amount - value
+        total_amount = total_value
+      elsif match.game.playing_purpose == 'Each Player Put in'
+        predictions_count = match.predictions.count
+        value = get_amount * amount
+        total_value = amount - value
+        get_total_amount = (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
+        total_amount = get_total_amount
+      end
     else
-      amount = match.game.amount.to_f
-      amount_percent = player_put_in_amount(amount)
-      value =  amount_percent * amount
-      remaining_amount = amount - value
-      split_amount = percentage.to_f/100 * remaining_amount
-      total_amount = split_amount
+      if match.game.playing_purpose == 'Sponsor Prize'
+        value =  get_amount * amount
+        total_value = amount - value
+        split_amount = percentage.to_f/100 * total_value
+        total_amount = split_amount
+      elsif match.game.playing_purpose == 'Each Player Put in'
+        predictions_count = match.predictions.count
+        value = get_amount * amount
+        total_value = amount - value
+        get_total_amount = (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
+        split_amount = percentage.to_f/100 * get_total_amount
+        total_amount = split_amount
+      end
     end
-    "R #{total_amount}"
+    "R #{total_amount.round(2)}"
   end
 
   def home_team(match)

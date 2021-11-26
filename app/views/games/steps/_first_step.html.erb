@@ -506,6 +506,7 @@
           $('#btn-select-preaload').removeClass('active-which-games-tabs');
           $('#btn-create-game').addClass('active-which-games-tabs');
           $('#game_matches_attributes_0_start_time').val('')
+          $('#preload-game-id-val').val('0')
           $('#game_matches_attributes_0_vanue').val('')
       });
 
@@ -685,18 +686,19 @@
     }
 
     $("#btn-create-game").on('click', function () {
-          $('#game-preload-box').hide();
-          $('#preload-game-val').val(false);
-          $('#preload-game-id-val').val('');
-          $('#create-own-game-box').show();
-          $('#btn-select-preaload').removeClass('games-options-btn-action');
-          $('#btn-create-game').addClass('games-options-btn-action');
-          $('#btn-select-preaload').removeClass('test-class');
-          $('#btn-create-game').addClass('test-class');
-          $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
-          $('.type-two-required').removeClass('required')
-          $('.save-and-next-btn').prop("disabled", true);
-          $('.save-and-next-btn').removeClass('save-and-next-active')
+      $('#preload-game-val').val(false);
+      $('#preload-game-id-val').val('');
+      $('#create-own-game-sport-select-input').val('')
+      $('#game-preload-box').hide();
+      $('#create-own-game-box').show();
+      $('#btn-select-preaload').removeClass('games-options-btn-action');
+      $('#btn-create-game').addClass('games-options-btn-action');
+      $('#btn-select-preaload').removeClass('test-class');
+      $('#btn-create-game').addClass('test-class');
+      $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+      $('.type-two-required').removeClass('required')
+      $('.save-and-next-btn').prop("disabled", true);
+      $('.save-and-next-btn').removeClass('save-and-next-active')
       });
     
 
@@ -725,16 +727,6 @@ document.querySelector("#date").value = today;
           }
       });
 
-$('#save-and-next-step-one').click(function() {
-  if ($('#preload-game-val').val() == 'true'){
-    value = $('#preload-game-id-val').val()
-    hidden_field = `<input type='hidden' name='game[preload_game_id]' value=${value} />`
-    $('#game-form').append(hidden_field);
-
-  }
-  $('#preload-game-id-val').val($('#preload-game-id-val').val());
-})
-
 /*$('#sport-drop-down-options').change(function () {
   value = this.value
     Rails.ajax({
@@ -757,4 +749,3 @@ var min = yyyy +'-'+ (mm[1]?mm:"0"+mm[0]) +'-'+ (dd[1]?dd:"0"+dd[0]); // padding
 $('#date').prop('min',min);
   </script>
 <% end %>
-
