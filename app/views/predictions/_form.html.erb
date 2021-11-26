@@ -198,13 +198,86 @@
                   </div>
                   <div class="submit-btn-section">
                      <label>Final Step <i class="far fa-chevron-right"></i></label>
-                     <!-- <button type="button" class="btn">Pay & Submit your prediction</button> -->
                      <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
-                     <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
-                     <% else %>
-                     <% bank = @match.game.organizer.bank_detail %>
-                     <%= f.submit "Pay & Submit your prediction", class: 'btn final-step-submit-btn' %>
-                     <% end %>
+                      <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
+                    <% else %>
+                      <% if @match&.game&.currency&.name != "ZAR" %>
+                        <div id="paypal-button-container" class="ml-2"></div>
+                        <% content_for :custom_javascript do %>
+                          <script src="https://www.paypal.com/sdk/js?client-id=AfJS0sXYWPU5KDXIZa5UBuYL3Stulns-Uy9Xytub7UEuWYwOY7BJY8yyVdQi9hDXmuaabYennFrHLIw1"></script>
+                          <script>
+                              var actionStatus;
+                              paypal.Buttons({
+                                  style: {
+                                      layout: "horizontal",
+                                      color: 'blue',
+                                      shape: 'rect',
+                                  },
+                                  createOrder: function () {
+                                      const prediction_form = $("#prediction-form");
+                                      const prediction_form_data = new FormData(prediction_form[0]);
+                                      prediction_form_data.append("paypal_request", "true");
+                                      return fetch('<%= match_predictions_path(match_id: @match.link_code) %>', {
+                                          method: 'post',
+                                          body: prediction_form_data
+                                      }).then(function (res) {
+                                          return res.json();
+                                      }).then(function (response) {
+                                          let id = null;
+                                          if (response?.data?.paypal_response?.table?.status_code === 201) {
+                                              id = response?.data?.paypal_response?.table?.result?.table?.id
+                                          } else {
+                                              if (response) {
+                                                  if (response.success === false) {
+                                                      if (response.message) {
+                                                          toastr.error(response.message);
+                                                      }
+                                                  }
+                                              } else {
+                                                  toastr.error("Oops, something went wrong.");
+                                              }
+                                          }
+                                          return id;
+                                      });
+                                  },
+                                  onApprove: function (data, actions) {
+                                      return actions.order.capture().then(function (details) {
+                                          console.log("capture", data)
+                                          var form_data = new FormData();
+                                          form_data.append('authenticity_token', Rails.csrfToken())
+                                          form_data.append('order_id', data.orderID)
+                                          $.ajax({
+                                              type: "POST",
+                                              url: "<%= complete_paypal_checkout_predictions_path %>",
+                                              data: form_data,
+                                              processData: false,
+                                              contentType: false,
+                                              success: function (response) {
+                                                  toastr.success("Prediction saved successfully");
+                                              },
+                                              error: function (error) {
+                                                  console.log("Oops, something went wrong.");
+                                              }
+                                          });
+                                          toastr.success('Transaction completed by ' + details.payer.name.given_name);
+                                      });
+                                  },
+                                  onCancel: function (data) {
+                                      toastr.error('Payment process canceled.')
+                                  },
+                                  onError: function (data) {
+                                  },
+                                  onInit: function (data, actions) {
+                                  },
+                                  onClick: function () {
+                                  }
+                              }).render('#paypal-button-container');
+                          </script>
+                        <% end %>
+                      <% else %>
+                        <%= f.submit "Pay & Submit your prediction", class: 'btn final-step-submit-btn' %>
+                      <% end %>
+                    <% end %>
                   </div>
                </div>
                <% end %>

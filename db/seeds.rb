@@ -12,6 +12,15 @@ Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_
 Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000)
 Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000)
 
+Currency.find_or_create_by(name: 'ZAR')
+Currency.find_or_create_by(name: 'USD')
+Currency.find_or_create_by(name: 'AUD')
+Currency.find_or_create_by(name: 'NZD')
+Currency.find_or_create_by(name: 'EUR')
+Currency.find_or_create_by(name: 'GBR')
+
+
+
 sport = Sport.find_or_create_by(
   name: "American Football",
   short_name: "football",
@@ -147,3 +156,4 @@ sport.save!
 #   short_name: nil,
 #   sport_type: 1
 # )
+#
