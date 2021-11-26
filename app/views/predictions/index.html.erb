@@ -220,7 +220,7 @@
                   <% @predictions.each do |prediction| %>
                     <tr <%= "class=winner-row" if prediction.ranking == 1 %> >
                       <td>
-                        <%= prediction.user.name.upcase %>
+                        <%= prediction.user&.name&.titleize %>
                       </td>
                       <td>
                         <% if @match.game.sport.sport_type == 3 %>
