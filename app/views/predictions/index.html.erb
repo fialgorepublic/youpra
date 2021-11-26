@@ -23,7 +23,7 @@
                   <div class="col-lg-2 col-sm-12">
                     <div class="score-time">
                       <div class="score-status">
-                        <label><%= @match.match_start?.present? && @match.match_time_status.present? && !@match.match_time_status.include?(":") ? @match.match_time_status : 'LIVE' %></label>
+                        <label><%= @match.match_time_status %></label>
                       </div>
                       <% if !@match.match_end? %>
                         <div class="match-time">
