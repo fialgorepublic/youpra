@@ -19,13 +19,13 @@
             </div>
             <div class="score-leaderboard">
               <div class="row">
-                <% if @match&.game&.preload_game_id&.present? %>
+                <% if @match&.game&.preload_game_id&.present? && %w[soccernew rugby].include?(@match&.game&.sport&.short_name) %>
                   <div class="col-lg-2 col-sm-12">
                     <div class="score-time">
                       <div class="score-status">
                         <label><%= @match.match_start?.present? && @match.match_time_status.present? && !@match.match_time_status.include?(":") ? @match.match_time_status : 'LIVE' %></label>
                       </div>
-                      <% unless @match.match_end? %>
+                      <% if !@match.match_end? %>
                         <div class="match-time">
                           <p id="live-time-box">
                             <label><%= @match.match_timer.present? ? @match.match_timer : '00' %></label>
