@@ -17,7 +17,7 @@
           <div class="col-md-10 checkbox-radio-btn">
             <div class="brands-category-checkboxs advertisment-label-checkbox">
               <div class="form-check form-check-inline">
-                <%= form.radio_button :advertise_brand, "No", class: "form-check-input custom-no-thanks-input", id: "no-thanks-checkbox", checked: true %>
+                <%= form.radio_button :advertise_brand, "No", class: "form-check-input custom-no-thanks-input", id: "no-thanks-checkbox" %>
                 <label class="form-check-label label-clr-display">No Thanks</label>
               </div>
               <div class="form-check form-check-inline advertisment-label-checkbox">
@@ -56,7 +56,7 @@
           <div class="col-lg-10">
             <div class="advertising-brand-no-thanks-text-container">
               <div class="button-div-holder">
-                <%= form.submit "Save & Next", name: "", class: "advertiesment-next-btn" %>
+                <%= form.submit "Save & Next", name: "", class: "", id: 'no-thanks-section', disabled: true %>
               </div>
             </div>
           </div>
@@ -289,7 +289,11 @@
               $('#no-thanks-checkbox').prop('checked', true);
           }
       });
-
+    
+      $('#no-thanks-checkbox').click(function() {
+        $('#no-thanks-section').attr('disabled', false);
+        $('#no-thanks-section').addClass('advertiesment-next-btn')
+      })
       $("#pay-now-btn").on("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
@@ -444,7 +448,7 @@
               $('#div_advertiser-details :input').attr("disabled", false);
           } else {
               $('#div_advertiser-details :input').attr("disabled", true);
-              $('#no-thanks-checkbox').prop('checked', true);
+              //$('#no-thanks-checkbox').prop('checked', true);
               $('#advertiser-details-checkbox').prop('checked', false);
           }
       });

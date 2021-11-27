@@ -27,7 +27,7 @@ class ApplicationMailer < ActionMailer::Base
 
   def banner_invoice(game)
     @game = game
-    mail(from: 'asad@thoughtinc.co.za', to: @game.organizer.email , subject: 'OGP Competition Banner invoice - '+ game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " - " + game.matches.first.start_date.strftime("%B %-d, %Y"))
+    mail(from: 'invoices@youpra.com', to: @game.organizer.email , subject: 'OGP Competition Banner invoice - '+ game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " - " + game.matches.first.start_date.strftime("%B %-d, %Y"))
   end
 
   def invite_link(match, user_email, base_url)
