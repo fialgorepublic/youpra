@@ -27,9 +27,31 @@ class Dashboard::ScoresController < Dashboard::BaseController
   end
 
   def update
-    if @score.update(score_params)
-      flash[:success] = 'Score updated successfully'
+    if @score.match.game.sport.sport_type == 3
+      data_hash = {}
+      data_arr = []
+      params[:player].each do |player|
+        data_hash['player_id'] = player[0]
+        data_hash['actual_points_awarded'] = player[1]
+        data_arr << {'player_id' => data_hash['player_id'], 'actual_points_awarded' => data_hash['actual_points_awarded']}
+      end
+      if data_arr.count == @score.type_three_details.count
+        data_arr.each do |player|
+          @score.type_three_details.where(player_id: player['player_id']).update(actual_points_awarded: player['actual_points_awarded'])
+        end
+      else
+        data_arr.each do |player|
+          players_ranking = @score.type_three_details.create(player_id: player['player_id'], actual_points_awarded: player['actual_points_awarded'] )
+        end
+      end
+      @score.update(score_params)
+      flash[:success] = 'players updated successfully'
       redirect_to dashboard_scores_path
+    else
+      if @score.update(score_params)
+        flash[:success] = 'Score updated successfully'
+        redirect_to dashboard_scores_path
+      end
     end
   end
 
@@ -55,6 +77,10 @@ class Dashboard::ScoresController < Dashboard::BaseController
       params.require(:match_result).permit(:home_team, :away_team, :bat_first, match_attributes: [:id, :match_status, :match_time])
     end
 
+    def type_three_params
+      params.require(:player).permit(:player_id, :actual_points_awarded)
+    end
+
     def calculate_ranking
 
       match = @score.match
@@ -62,7 +88,13 @@ class Dashboard::ScoresController < Dashboard::BaseController
         @predictions = match.predictions.where(payment_status: true).order(:ranking)
         if match.match_status == 'match_start' || match.match_status == 'match_end'
           @data = Ranking.get_predictions_hash(@predictions, match)
-          @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data) if (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0) && @predictions.any?
+          if @predictions.any?
+            if match.game.sport.sport_type == 3
+              @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data)
+            elsif (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0)
+              @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data) 
+            end
+          end
         end
         winners = Ranking.inform_winner(@score) if match.match_status == 'match_end'
       end

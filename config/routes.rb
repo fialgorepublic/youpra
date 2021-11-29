@@ -27,6 +27,7 @@ Rails.application.routes.draw do
         get :bank_details
         get :full_game_detail
         get :update_prediction
+        get :player_image
       end
     end
   end
