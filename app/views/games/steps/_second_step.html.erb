@@ -97,7 +97,7 @@
                       <div class="form-group row">
                         <label for="inputPassword" class="col-sm-3 col-form-label">Currency?</label>
                         <div class="col-sm-5">
-                          <%= form.select :currency_id, options_for_select(@currencies.map { |currency| [currency.name, currency.id] }, @currencies.first.id), {}, class: 'form-control', id: 'currency-dropdown', required: true %>
+                          <%= form.select :currency_id, options_for_select(@currencies.map { |currency| [currency.name, currency.id] }, (@selected_currency.present? ? @selected_currency : nil)), { include_blank: false }, { class: 'form-control', id: 'currency-dropdown' } %>
                         </div>
                       </div>
                       <div class="form-group row">

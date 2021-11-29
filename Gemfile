@@ -45,3 +45,4 @@ end
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 gem 'dotenv-rails', '~> 2.7', '>= 2.7.6'
 gem 'paypal-checkout-sdk', '~> 1.0', '>= 1.0.4'
+gem 'geocoder', '~> 1.7'

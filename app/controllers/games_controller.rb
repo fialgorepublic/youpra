@@ -43,6 +43,14 @@ class GamesController < ApplicationController
       @all_sports = Sport.all
       @leagues = League.where.not(name: '')
       @currencies = Currency.all
+      if @game.current_step == "second"
+        if request&.location&.country == "ZA"
+          currency = @currencies.where(name: "ZAR").first
+        else
+          currency = @currencies.where(name: "USD").first
+        end
+        @selected_currency = currency.id if currency.present?
+      end
     end
   end
 
