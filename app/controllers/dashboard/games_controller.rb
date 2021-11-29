@@ -18,6 +18,9 @@ class Dashboard::GamesController < Dashboard::BaseController
   	elsif params[:match_detail]
   		@match_detail = true
   		@matches = @game.matches.first
+	elsif params[:share]
+		@match_share = true
+		@matches = @game.matches.first
   	end
   end
 end

@@ -39,6 +39,7 @@ Rails.application.routes.draw do
     resources :players
     resources :scores
     resources :manage_advertise
+    resources :share_games, only: :index
   end
 
 end

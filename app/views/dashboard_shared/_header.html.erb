@@ -12,32 +12,10 @@
      <span class="header-arrow"> < </span>
       </button>
      <%= link_to image_tag(asset_path("themes/youpra/img/logo-white.png")), dashboard_games_path, class: 'navbar-brand topNav-Logo brand-logo', data: {turbolinks: false} %>
-     <!--  <ul class="navbar-nav">
-        <li class="nav-item dropdown d-none d-lg-flex">
-          <a class="nav-link dropdown-toggle nav-btn" id="actionDropdown" href="#" data-toggle="dropdown">
-            <span class="btn">+ Create new</span>
-          </a>
-          <div class="dropdown-menu navbar-dropdown dropdown-left" aria-labelledby="actionDropdown">
-            <a class="dropdown-item" href="#">
-              <i class="icon-user text-primary"></i>
-              User Account
-            </a>
-            <div class="dropdown-divider"></div>
-            <a class="dropdown-item" href="#">
-              <i class="icon-user-following text-warning"></i>
-              Admin User
-            </a>
-            <div class="dropdown-divider"></div>
-            <a class="dropdown-item" href="#">
-              <i class="icon-docs text-success"></i>
-              Sales report
-            </a>
-          </div>
-        </li>
-      </ul> 
+    
       <ul class="navbar-nav navbar-nav-right">
         <li class="nav-item dropdown d-none d-lg-flex">
-            <%= link_to 'Logout', destroy_user_session_path, method: :delete, class: 'nav-link' %>
+            <%= link_to 'Logout & Return  to Main Site', destroy_user_session_path, method: :delete, class: 'nav-link' %>
             <!-- <i class="flag-icon flag-icon-gb"></i> -->
           <!-- <a class="nav-link" id="languageDropdown" href="#">
             Logout
@@ -62,7 +40,7 @@
               <i class="flag-icon flag-icon-ae"></i>
               Arabic
             </a>
-          </div> -->
+          </div> 
         </li>
        <!--  <li class="nav-item dropdown">
           <a class="nav-link count-indicator dropdown-toggle" id="notificationDropdown" href="#" data-toggle="dropdown">
