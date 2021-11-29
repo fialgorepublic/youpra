@@ -20,7 +20,7 @@ class Prediction < ApplicationRecord
 			self.predicted_result = "home"
 		elsif home < away
 			self.predicted_result = "away"
-		elsif home = away
+		elsif home == away
 			self.predicted_result = "draw"
 		end
 	end
