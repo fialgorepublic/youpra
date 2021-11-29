@@ -98,6 +98,33 @@ class PredictionsController < ApplicationController
     end
   end
 
+  def player_image
+    if params[:player_one]
+      @player = Player.find(params[:player_one])
+      @player_one = true
+    else
+      @player = Player.find(params[:player_two])
+      @player_two = true
+    end
+    player_id = @player.player_id
+    base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
+    tournament_players = "#{base_url}/golf/profile?id=#{player_id}"
+    players_response = HTTParty.get(tournament_players)
+    begin
+      if players_response.code == 200
+        players_response_body = Hash.from_xml(players_response.body)
+        if players_response_body.present?
+          response_body =  players_response_body.with_indifferent_access
+          player_image = response_body['profile']['player']['image']
+          if player_image.present?
+            @response =  player_image
+          end
+        end
+      end
+    rescue => e
+    end
+  end
+
   private
 
   def find_match

@@ -15,14 +15,25 @@
 			<tr>
 					<td colspan="2" >You have successfully captured your predicted scores as:</td>
 			</tr>
-			<tr>
-					<td  style=" font-size:18px; width: 300px;"><%= @prediction.match.home_team.title	%>:</td>
-					<td  style=" font-size:18px; width: 300px;"><%= @prediction.match.away_team.title	%>:</td>
-			</tr>
-			<tr>
-					<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.home_score	%></td>
-					<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.away_score	%></td>
-			</tr>
+			<% if @prediction.match.game.sport.sport_type == 3 %>
+				<tr>
+					<td  style=" font-size:18px; width: 300px;">Player One:</td>
+					<td  style=" font-size:18px; width: 300px;">Player Two:</td>
+				</tr>
+				<tr>
+						<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.player_one.name %></td>
+						<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.player_two.name %></td>
+				</tr>
+			<% else %>
+				<tr>
+						<td  style=" font-size:18px; width: 300px;"><%= @prediction.match.home_team.title	%>:</td>
+						<td  style=" font-size:18px; width: 300px;"><%= @prediction.match.away_team.title	%>:</td>
+				</tr>
+				<tr>
+						<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.home_score	%></td>
+						<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.away_score	%></td>
+				</tr>
+			<% end %>
 			<tr>
 					<td colspan="2">You can change your score from your Dashboard once you’ve logged into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %></td>
 			</tr>

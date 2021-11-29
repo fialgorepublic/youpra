@@ -114,6 +114,23 @@ module ApplicationHelper
     link_code = match.link_code
   end
 
+  def find_sport_type(match)
+    match = Match.find(match.to_i)
+    sport = match.game.sport
+  end
+
+  def league_name(match)
+    match = Match.find(match.to_i)
+    match.game.league.name
+  end
+
+  def find_player_num(match_result, player)
+    actual_points = match_result.type_three_details.where(player_id: player).first
+    if actual_points.present?
+      actual_points.actual_points_awarded
+    end
+  end
+
   def player_put_in_amount(amount)
     if (amount <= 20)
       total_amount = 10.0/100.0

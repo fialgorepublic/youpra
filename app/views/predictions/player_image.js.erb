@@ -1,0 +1,10 @@
+
+<% if @response.present? %>
+    <% if @player_one == true %>
+    $('#player-one').attr('src', `data:image/png;base64, <%= @response%>`)
+    $('#player-one').show()
+    <% else %>
+    $('#player-two').attr('src', `data:image/png;base64, <%= @response %>`)
+    $('#player-two').show()
+    <% end %>
+<% end %>

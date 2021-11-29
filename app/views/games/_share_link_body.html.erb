@@ -5,8 +5,9 @@
         <div class="icon-holder">
           <% device = check_device %>
           <% get_match = find_match(match) %>
+          <% sport = find_sport_type(match) %>
           <% if device == "desktop" %>
-            <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match)%>%0a<%= home_team(match) %> vs <%= away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match)%> " target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
+            <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match)%>%0a<%= sport.sport_type == 3 ? league_name(match) :  home_team(match) + ' vs ' + away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match)%> " target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
             <% else %>
             <a href="https://api.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match)%>%0a<%= home_team(match) %> vs <%= away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match)%> " target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
           <% end %>
@@ -19,8 +20,13 @@
         
         <div class="icon-holder">
           <%# <%= link_to 'javascript:void(0)', data: {toggle: 'modal', target: '#email-modal'} do %> 
+          <% if sport.sport_type == 3 %>
+            <% subject  = "Invite for OGP competition - " + league_name(match) + " - " + match_date(match) %>
+            <% body  = "OGP competition is organised by " + find_organizer(match) + "%0D%0A%0D%0A" + league_name(match) +  "%0D%0A%0D%0A"+ sport_name(match) + "%20-%20" +match_date(match)+"%20%0D%0A%0D%0A click the link below to participate: %20%0D%0A%0D%0A"+request.base_url + match_predictions_path(get_match)%>
+          <% else %>
           <% subject  = "Invite for OGP competition - " + home_team(match) + " vs " + away_team(match) + " - " + match_date(match) %>
-          <% body  = "OGP competition is organised by " + find_organizer(match) + "%0D%0A%0D%0A" + home_team(match) + "%20%20vs%20%20" + away_team(match) + "%0D%0A%0D%0A"+ sport_name(match) + "%20-%20" +match_date(match)+"%20%0D%0A%0D%0A click the link below to participate: %20%0D%0A%0D%0A"+request.base_url + match_predictions_path(get_match)%>
+            <% body  = "OGP competition is organised by " + find_organizer(match) + "%0D%0A%0D%0A" + home_team(match) + "%20%20vs%20%20" + away_team(match) + "%0D%0A%0D%0A"+ sport_name(match) + "%20-%20" +match_date(match)+"%20%0D%0A%0D%0A click the link below to participate: %20%0D%0A%0D%0A"+request.base_url + match_predictions_path(get_match)%>
+          <% end %>
           <a href="mailto: ?subject=<%=subject%>&body=<%=body%>" >
             <%= image_tag asset_path('themes/youpra/img/email.png'), width: "100%" %>
           </a>

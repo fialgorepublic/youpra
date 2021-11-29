@@ -17,8 +17,12 @@
                   <td colspan="2"></td>
          </tr>
       <tr>
-         <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.home_team.title %> vs <%= @game.matches.first.away_team.title %></td>
-      </tr>
+         <% if @game.sport.sport_type == 3 %>
+         <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.league.name %></td>
+         <% else %>
+            <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.home_team.title %> vs <%= @game.matches.first.away_team.title %></td>
+         <% end %>
+         </tr>
       <tr>
       <td><%= @game.matches.first.start_date.strftime("%B %-d, %Y") %></td>
       </tr>

@@ -284,12 +284,25 @@ class GamesController < ApplicationController
   def set_preloaded_games_param
     if params[:game] && params[:game][:preload_games] == "true" && !params[:back_button]
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
-      params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
-      params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
-      params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
-      params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] = preload_game.away_team_logo
-      params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
-      params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
+      
+      if params[:sport_type].present? && params[:sport_type] == '3'
+        players_data = {}
+        data = []
+        players = preload_game.players
+        players.each_with_index do |player, index|
+          players_data['players_data'] =  {'name' => player.name, player_id: player.player_id}
+          data << players_data['players_data']
+        end
+        params[:game][:league_attributes][:name] = preload_game.league.name
+        params[:game][:matches_attributes][:"0"].merge!(players_attributes: data)
+      else
+        params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
+        params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
+        params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
+        params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] = preload_game.away_team_logo
+        params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
+        params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
+      end
       params[:game][:matches_attributes][:"0"][:start_time] = preload_game.match_time
       params[:game][:matches_attributes][:"0"][:start_date] = preload_game.match_date
       params[:game][:matches_attributes][:"0"][:duration] = nil
