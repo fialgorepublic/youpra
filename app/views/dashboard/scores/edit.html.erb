@@ -28,21 +28,29 @@
                     </div>
                   </div>
                 </div>
-             
               <div class="form-group">
                   <label for="exampleInputEmail1">Match Time</label>
                   <%= ff.number_field :match_time , class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                 </div>
                 <% end %>
-
+                <% if @match.game.sport.sport_type == 3 %>
+                  <%@match.players.each_with_index do |player| %>
+                  <div class="form-group">
+                  <%#= actual_points = find_actual_points(@score, player.id)%>
+                    <label for="exampleInputEmail1"><%= player.name %></label>
+                    <%= number_field_tag "player[#{player.id}]" , '', class: 'form-control', value: find_player_num(@score, player.id), min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57", required: true %>
+                  </div>
+                  <% end %>
+                <% else %>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Home Score</label>
+                    <%= form.number_field :home_team , class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                  </div>
                 <div class="form-group">
-                  <label for="exampleInputEmail1">Home Score</label>
-                  <%= form.number_field :home_team , class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
-                </div>
-               <div class="form-group">
-                  <label for="exampleInputEmail1">Away Score</label>
-                  <%= form.number_field :away_team , class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
-                </div>
+                    <label for="exampleInputEmail1">Away Score</label>
+                    <%= form.number_field :away_team , class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                  </div>
+                <% end %>
                 <%= form.hidden_field :match_id, value: @match.id %>
                 <% if @match.game.sport.sport_type == 2%>
                   <div class="form-group">

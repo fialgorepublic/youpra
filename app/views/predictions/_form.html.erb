@@ -20,9 +20,11 @@
                      <div class="prediction-card-inner">
                         <% if @match.game.sport.sport_type == 3 %>
                         <div class="prediction-team-score">
-                           <%= image_tag @match.home_team.logo.url.present? ? @match.home_team.logo.url : "" %>
                            <div class="prediction-team-title">
                               <h4>Player One</h4>
+                           </div>
+                           <div class="player-team-img" >
+                           <img src="" alt="Red dot", id="player-one", style='display: none' />
                            </div>
                            <div class="prediction-team-score">
                               <%= f.select :player_one_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player One" }, id: "player-one-select-option", class: "form-control" %>
@@ -32,9 +34,11 @@
                            <span>vs</span>
                         </div>
                         <div class="prediction-team-score">
-                           <%= image_tag @match.away_team&.logo&.url&.present? ? @match.away_team.logo.url : "" %>
                            <div class="prediction-team-title">
                               <h4>Player Two</h4>
+                           </div>
+                           <div class="player-team-img">
+                           <img src="" alt="Red dot", id="player-two" style='display: none' />
                            </div>
                            <div class="prediction-team-score">
                               <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
@@ -198,7 +202,7 @@
                   </div>
                   <div class="submit-btn-section">
                      <label>Final Step <i class="far fa-chevron-right"></i></label>
-                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
+                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" || @match.game.player_contribution == "other" %>
                       <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
                     <% else %>
                       <% if @match&.game&.currency&.name != "ZAR" %>
@@ -3894,19 +3898,46 @@
       }
       
       $("#player-one-select-option").on("change", function () {
+         player_one_id = this.value
           const player_one = player_one_select_option().val();
           const player_two = player_two_select_option().val();
           if (player_one === player_two) {
+            $('#player-two').hide()
               player_two_select_option().val("");
           }
+          $.ajax({
+            type: "GET",
+            url: `predictions/player_image?player_one=${player_one_id}`,
+            success: function (response) {
+              console.log(response);
+            },
+            error: function (error) {
+              console.log(error);
+            }
+           });
       });
       
       $("#player-two-select-option").on("change", function () {
+         player_two_id = this.value
           const player_one = player_one_select_option().val();
           const player_two = player_two_select_option().val();
           if (player_one === player_two) {
-              player_one_select_option().val("");
+            $('#player-one').hide()
+            player_one_select_option().val("");
+              
           }
+
+          $.ajax({
+            type: "GET",
+            url: `predictions/player_image?player_two=${player_two_id}`,
+            success: function (response) {
+              console.log(response);
+            },
+            error: function (error) {
+              console.log(error);
+            }
+           });
+
       });
       
       $("form .final-step-submit-btn").on('click', function (event) {

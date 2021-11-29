@@ -72,7 +72,7 @@
         var header_id = $('time[data-game-id="<%=game.id%>"]').text().split("---")[0].replace(/[^a-zA-Z0-9]/g, '')
         if ($(`#${header_id}`).length !== 0) {
             $(`#${header_id}`).append(`
-              <div class="match-fixes-schdule <%= @game.present? && @game.preload_game_id == game.id ? 'match-fixes-schdule-active' : '' %>" data-preloaded-game-id="<%= game.id %>">
+              <div class="match-fixes-schdule <%= @game.present? && @game.preload_game_id == game.id ? 'match-fixes-schdule-active' : '' %>" data-preloaded-game-id="<%= game.id %>" data-sport-id="<%= game.sport.sport_type %>">
         <div class="jumborton">
           <div class="row">
             <div class="col-lg-1 col-md-1 col-12">
@@ -151,6 +151,7 @@
         $('.match-fixes-schdule').on('click', function () {
             $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
             $(this).addClass('match-fixes-schdule-active');
+            $('#sport_type').val($(this).attr('data-sport-id'))
             $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
             $('.save-and-next-btn').addClass('save-and-next-active')
             $('#save-and-next-step-one').prop("disabled", false);
