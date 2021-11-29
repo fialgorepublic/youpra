@@ -42,6 +42,15 @@ class GamesController < ApplicationController
       @sports = Sport.where.not(short_name: nil)
       @all_sports = Sport.all
       @leagues = League.where.not(name: '')
+      @currencies = Currency.all
+      if @game.current_step == "second"
+        if request&.location&.country == "ZA"
+          currency = @currencies.where(name: "ZAR").first
+        else
+          currency = @currencies.where(name: "USD").first
+        end
+        @selected_currency = currency.id if currency.present?
+      end
     end
   end
 
@@ -261,7 +270,7 @@ class GamesController < ApplicationController
   def game_params
     params.
       require(:game).
-      permit(:title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand, :sport_id,
+      permit(:title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand, :sport_id, :currency_id,
              matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters], players: [:name, :country, :country_flag, :_delete]],
              sponsor_attributes: [:id, :name, :surname, :email, :contact_no],
              organizer_attributes: [:id, :name, :surname, :email, :contact_no],
