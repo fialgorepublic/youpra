@@ -1,10 +1,18 @@
-<div class="content-wrapper">
+<div class="content-wrapper dashboard-wrapper">
   <div class="card">
     <div class="card-body">
-      <h4 class="card-title">Sports</h4>
+<!--      <h4 class="card-title">Sports</h4> -->
+      <div class="row">
+          <div class="create-ogp">
+            <button type="submit" class="btn btn-primary">+ Create a NEW OGP Competition </button>
+        </div>
+      </div>
+        <div class="row">
+            <p class="subheading">OR view the details of your previously created One Game Prediction Competitions</p>
+        </div>
       <div class="row">
           <div class="form-row">
-            <div class="form-group col-12">
+            <div class="form-group col-10">
               <%= select_tag :sport_id, options_for_select(@matches.collect { |match| ["#{match.created_at.strftime('%d.%m.%Y')}" + " - " + match.sport.name + " - " + match.matches.first.home_team.title + ' vs ' + match.matches.first.away_team.title  , match.id, data: { sport_type: match.sport.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "get_match" %>
             </div>
           </div>
@@ -32,8 +40,9 @@
 	})
 </script>
 
-<style type="text/css">
+<style >
 	.view-details-section .detail-section table tr td.blue-bg {
     background-color: #0180f5;
     color: #fff !important;
+
 </style>

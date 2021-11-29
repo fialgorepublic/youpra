@@ -17,9 +17,9 @@
           </li>
           <li class="nav-item">
             <a class="nav-link" href="/dashboard/games">
-              <i class="icon-rocket menu-icon"></i>
-              <span class="menu-title">Manage Games</span>
-            </a>
+            <i class="icon-check menu-icon"></i>
+              <span class="menu-title">Your OGP Competitions ></span>
+            </a> 
           </li>
           <li class="nav-item">
             <a class="nav-link" href="/dashboard/players">
@@ -41,3 +41,12 @@
           </li>
         </ul>
       </nav>
+
+
+      <script>
+
+      $('.nav li').click(function(){
+  	$('.nav li').removeClass('active');
+	$(this).addClass('active');
+})
+</script>
