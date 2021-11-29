@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   }
 
   root to: 'home#index'
+  get '/privacy_policy', to: 'home#privacy_policy'
   resources :games do
     collection do
       get :share_link
