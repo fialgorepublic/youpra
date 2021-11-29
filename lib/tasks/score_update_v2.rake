@@ -21,7 +21,7 @@ namespace :score_update_v2 do
           end
         end
       rescue => e
-        puts "debug: error #{sports.name} => score_update_v2 rescue #{e}"
+        puts "debug: error #{sports.name} => score_update_v2 rescue #{e&.inspect}"
         next
       end
     end
@@ -38,8 +38,8 @@ namespace :score_update_v2 do
     end
   end
 
-  def su_v2_winner_email(match)
-    ApplicationMailer.winner_email(match).deliver_later if match.predictions.any? && !match.winner_informed?
+  def su_v2_winner_email(match_result)
+    winners = Ranking.inform_winner(match_result)
   end
 
   def su_v2_match_handler(gs_match, sports)
@@ -62,16 +62,18 @@ namespace :score_update_v2 do
             if %w[AET FT].include?(gs_match[:status])
               match_data[:match_status] = "2" # match ended
               match_data[:match_time] == nil
-              su_v2_winner_email(match_result.match)
+              su_v2_winner_email(match_result)
             else
               match_data[:match_status] = "1" # match started
-              if gs_match[:status].match(/^(\d)+$/)
+              if gs_match[:status]&.match(/^(\d)+$/)
                 match_data[:match_time] == gs_match[:status].to_i
               end
             end
             result_data[:home_team] = gs_match.dig(:localteam, :goals)&.to_i
             result_data[:away_team] = gs_match.dig(:visitorteam, :goals)&.to_i
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
 
           # -------------------------- mix --------------------------
         when "baseball", "rugbyleague", "rugby", "hockey", "bsktbl"
@@ -80,13 +82,15 @@ namespace :score_update_v2 do
           elsif gs_match[:status] == "Finished"
             match_data[:match_status] = "2" # match ended
             match_data[:match_time] == nil
-            su_v2_winner_email(match_result.match)
+            su_v2_winner_email(match_result)
           else
             match_data[:match_status] = "1" # match started
-            if gs_match[:status].match(/^(\d)+$/)
+            if gs_match[:status]&.match(/^(\d)+$/)
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_match.dig(:localteam, :totalscore)&.to_i
           result_data[:away_team] = gs_match.dig(:awayteam, :totalscore)&.to_i
           # -------------------------- football --------------------------
@@ -96,13 +100,15 @@ namespace :score_update_v2 do
           elsif gs_match[:status] == "Finished"
             match_data[:match_status] = "2" # match ended
             match_data[:match_time] == nil
-            su_v2_winner_email(match_result.match)
+            su_v2_winner_email(match_result)
           else
             match_data[:match_status] = "1" # match started
-            if gs_match[:status].match(/^(\d)+$/)
+            if gs_match[:status]&.match(/^(\d)+$/)
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_match.dig(:hometeam, :totalscore)&.to_i
           result_data[:away_team] = gs_match.dig(:awayteam, :totalscore)&.to_i
 
@@ -113,13 +119,15 @@ namespace :score_update_v2 do
           elsif gs_match[:status] == "Finished"
             match_data[:match_status] = "2" # match ended
             match_data[:match_time] == nil
-            su_v2_winner_email(match_result.match)
+            su_v2_winner_email(match_result)
           else
             match_data[:match_status] = "1" # match started
-            if gs_match[:status].match(/^(\d)+$/)
+            if gs_match[:status]&.match(/^(\d)+$/)
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_match.dig(:player)[0]&.dig(:totalscore)&.to_i
           result_data[:away_team] = gs_match.dig(:player)[1]&.dig(:totalscore)&.to_i
 
@@ -130,10 +138,10 @@ namespace :score_update_v2 do
           elsif gs_match[:status] == "Finished"
             match_data[:match_status] = "2" # match ended
             match_data[:match_time] == nil
-            su_v2_winner_email(match_result.match)
+            su_v2_winner_email(match_result)
           else
             match_data[:match_status] = "1" # match started
-            if gs_match[:status].match(/^(\d)+$/)
+            if gs_match[:status]&.match(/^(\d)+$/)
               match_data[:match_time] == gs_match[:status].to_i
             end
           end
@@ -162,6 +170,8 @@ namespace :score_update_v2 do
               end
             end
           end
+          match_data[:match_time_status] = gs_match.dig(:status) || ""
+          match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_localteam.dig(:totalscore)&.to_i
           result_data[:away_team] = gs_visitorteam.dig(:totalscore)&.to_i
         else
@@ -178,7 +188,7 @@ namespace :score_update_v2 do
         end
         puts "debug: info #{sports.name} => match: #{match_result.match.id} == #{gs_match[:id]} updated"
       rescue => e
-        puts "debug: error #{sports.name} => su_v2_match_handler rescue #{e}"
+        puts "debug: error #{sports.name} => su_v2_match_handler rescue #{e&.inspect}"
         next
       end
     end

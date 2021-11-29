@@ -5,7 +5,8 @@ namespace :gs_football do
   desc "TODO"
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    schedule_urls = ["#{base_url}/football/nfl-shedule"]  #removed fbs for now as we only need nfl , "#{base_url}/football/fbs-shedule"
+    schedule_urls = ["#{base_url}/football/nfl-shedule"] #removed fbs for now as we only need nfl , "#{base_url}/football/fbs-shedule"
+    white_listed_leagues = [1]
     sports = Sport.find_by(short_name: 'football')
     begin
       schedule_urls.each do |schedule_url|
@@ -14,13 +15,15 @@ namespace :gs_football do
         if schedule_response.code == 200
           schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
           schedule_body.find_all_values_for(:tournament).flatten.each do |gs_tournament|
-            league = League.find_or_initialize_by(gs_id: gs_tournament[:id])
-            league.sport = sports
-            league.name = gs_tournament[:name]
-            league.save
+            if white_listed_leagues.include? gs_tournament[:id].to_i
+              league = League.find_or_initialize_by(gs_id: gs_tournament[:id])
+              league.sport = sports
+              league.name = gs_tournament[:name]
+              league.save
 
-            gs_tournament.find_all_values_for(:match).flatten.each do |gs_match|
-              gs_football_save_match(gs_match, sports, league)
+              gs_tournament.find_all_values_for(:match).flatten.each do |gs_match|
+                gs_football_save_match(gs_match, sports, league)
+              end
             end
           end
         else

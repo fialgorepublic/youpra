@@ -62,6 +62,7 @@ class Ranking
       min_combined_difference = nil
       data[:predictions].each do |key, value|
         mod_ranks[:combined_difference_total] = 0 if mod_ranks[:combined_difference_total].nil?
+        mod_ranks[:combined_result_point] = 0 if mod_ranks[:combined_result_point].nil?
         mod_ranks[:predictions] = {} if mod_ranks[:predictions].blank?
         mod_ranks[:display] = []
         mod_ranks[:predictions][key] = {} if mod_ranks[:predictions][key].nil?
@@ -77,16 +78,34 @@ class Ranking
         mod_ranks[:combined_difference_total] += mod_ranks[:predictions][key][:combined_difference]
         if value[:predicted_result] == data[:result][:actual_result]
           mod_ranks[:predictions][key][:result_point] = 1
+          mod_ranks[:combined_result_point] = mod_ranks[:combined_result_point] + 1
         else
           mod_ranks[:predictions][key][:result_point] = 0
         end
       end
       data[:predictions].each do |key, value|
         mod_ranks[:predictions][key][:unique_player_points] = (1 - (mod_ranks[:predictions][key][:combined_difference].to_f / mod_ranks[:combined_difference_total].to_f)).abs
-        if (data[:result][:actual_result] == 2 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference]) || (mod_ranks[:predictions][key][:result_point] == 1 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference])
-          mod_ranks[:predictions][key][:closest_point] = 1
+        # if (data[:result][:actual_result] == 2 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference]) || (mod_ranks[:predictions][key][:result_point] == 1 && min_combined_difference == mod_ranks[:predictions][key][:combined_difference])
+        #   mod_ranks[:predictions][key][:closest_point] = 1
+        # else
+        #   mod_ranks[:predictions][key][:closest_point] = 0
+        # end
+        if mod_ranks[:combined_result_point] > 0
+          if mod_ranks[:predictions][key][:result_point] == 0
+            mod_ranks[:predictions][key][:closest_point] = 0
+          else
+            if min_combined_difference == mod_ranks[:predictions][key][:combined_difference]
+              mod_ranks[:predictions][key][:closest_point] = 1
+            else
+              mod_ranks[:predictions][key][:closest_point] = 0
+            end
+          end
         else
-          mod_ranks[:predictions][key][:closest_point] = 0
+          if min_combined_difference == mod_ranks[:predictions][key][:combined_difference]
+            mod_ranks[:predictions][key][:closest_point] = 1
+          else
+            mod_ranks[:predictions][key][:closest_point] = 0
+          end
         end
         mod_ranks[:predictions][key][:total_points] = (mod_ranks[:predictions][key][:unique_player_points] + mod_ranks[:predictions][key][:result_point] + mod_ranks[:predictions][key][:closest_point])
       end
@@ -217,4 +236,43 @@ class Ranking
     end
     mod_ranks
   end
+
+  def self.inform_winner(score)
+    return if score.match.match_status == 'match_start' || score.match.match_status.nil?
+    match = score.match
+    emails = []
+    winners_hash = {}
+    if match.game.prize.present?
+      if match.game.prize.split_type == 'custom split'
+        winners_count = match.game.prize.split_detail.keys.count
+        winners = match.predictions.where(ranking: [1..winners_count]).order(:ranking)
+        winners.each_with_index do |winner, index|
+          winners_hash[winner.user.email] = match.game.prize.split_detail[(index+1).to_s]
+        end
+      elsif match.game.prize.split_type == 'equally split'
+        winners_count = match.game.prize.split_detail.keys.count
+        winners = match.predictions.where(ranking: [1..winners_count])
+        winners.each_with_index do |winner, index|
+          winners_hash[winner.user.email] = match.game.prize.split_detail[(index+1).to_s]
+        end
+      elsif match.game.prize.split_type == 'winner take all'
+        
+        winners = match.predictions.where(ranking: 1)
+      winners.each do |winner|
+        emails << winner.user.email
+      end
+      ApplicationMailer.winner_email(match, emails, match.game.amount.to_f).deliver_later if score.match.predictions.any? && !score.match.winner_informed?
+      end
+      winners_hash.each do |winner|
+        @split_percent = winner[1]
+        ApplicationMailer.winner_email(match, winner[0], @split_percent).deliver_later if score.match.predictions.any? && !score.match.winner_informed?
+      end
+    else
+      winners = match.predictions.where(ranking: 1)
+      winners.each do |winner|
+        emails << winner.user.email
+      end
+      ApplicationMailer.winner_email(match, emails, '').deliver_later if score.match.predictions.any? && !score.match.winner_informed?
+    end
   end
+end

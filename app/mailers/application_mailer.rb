@@ -27,7 +27,7 @@ class ApplicationMailer < ActionMailer::Base
 
   def banner_invoice(game)
     @game = game
-    mail(from: 'freakwatson3@gmail.com', to: @game.organizer.email , subject: 'OGP Competition Banner invoice - '+ game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " - " + game.matches.first.start_date.strftime("%B %-d, %Y"))
+    mail(from: 'invoices@youpra.com', to: @game.organizer.email , subject: 'OGP Competition Banner invoice - '+ game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " - " + game.matches.first.start_date.strftime("%B %-d, %Y"))
   end
 
   def invite_link(match, user_email, base_url)
@@ -49,19 +49,20 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction for OGP Competition - '+ match.home_team.title + " vs " + match.away_team.title+ " - " + match.start_date.strftime("%B %-d, %Y"))
   end
 
-  def winner_email(match)
-    emails = []
+  def winner_email(match, email, percent)
+    @split_percent = percent
     @match = match
-    winners = match.predictions.where(ranking: 1)
+    if @match.game.pay_option_before_type_cast == '4' ||  (@match.game.prize.present? && @match.game.prize.split_type == 'winner take all')
+      @winners = match.predictions.where(ranking: 1)
+    end
+
     if match.game.pay_option_before_type_cast == "4"
+      @winners = match.predictions.where(ranking: 1)
       code = rand(100009...999999)
-      winners.update(claim_code: code)
+      @winners.update(claim_code: code)
       @code = code
     end
-    winners.each do |winner|
-      emails << winner.user.email 
       match.update(winner_informed: true)
-      mail(from: 'results@youpra.com', to: emails, subject: 'You were the closest – ['+ match.home_team.title + " vs "+ match.away_team.title + "] – [" + match.start_date.strftime("%B %-d, %Y")+ ']' )
-    end
+      mail(from: 'results@youpra.com', to: email, subject: 'You were the closest – ['+ match.home_team.title + " vs "+ match.away_team.title + "] – [" + match.start_date.strftime("%B %-d, %Y")+ ']' )
   end
 end

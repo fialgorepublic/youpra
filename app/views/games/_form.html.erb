@@ -44,11 +44,7 @@
       $('.save-and-next-btn').on('click', function (e) {
           var preload_games = $('#preload-game-val').val();
           var preload_game_id = $('#preload-game-id-val').val();
-          if ('<%= !@game.preload_game_id.nil? %>' == 'true') {
-            game_id = '<%= @game.preload_game_id%>'
-            $('#preload-game-id-val').val(game_id);
-          }
-          else if ((preload_games === "true") && (preload_game_id === "0" || !preload_game_id)) {
+          if ((preload_games === "true") && (preload_game_id === "0" || !preload_game_id)) {
               e.preventDefault();
               e.stopPropagation();
               alert('Please select preloaded game!');
