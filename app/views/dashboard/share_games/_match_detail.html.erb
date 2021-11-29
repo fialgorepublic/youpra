@@ -1,0 +1,61 @@
+
+<div class="col-lg-10">
+<div class="category-item-content-holder h-100">
+  <div class="invite-container-holder">
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <% game = find_game @game.id %>
+          <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code))%>
+          <div class="qr-code-image">
+            <%= get_qr_code.html_safe %>
+          </div>
+          <div class="shere-with-friends-text-holder mt-5">
+            <h2>Share With Your Friend To Play</h2>
+            <p>You can ask your friend to either scan the QR code or you can share the game via Email, Whatsapp or Facebook.              </p>
+          </div>
+          <div class="shere-with-friends-inputs-holder">
+            <label class="label-shere">Share URL</label>
+            <div class="input-group mb-3">
+              <% game.matches.each do |match| %>
+              <input type="text" class="form-control" id="prediction-link" value= <%= request.base_url + match_predictions_path(match.link_code) %> readonly>
+              <% end %>
+              <div class="input-group-append">
+                <span class="input-group-text input-group-text-btn-shere js-textareacopybtn" id="basic-addon2" onclick="copyLink()"><i class="fal fa-clone"></i></span>
+              </div>
+            </div>
+          </div>
+          <div class="share-btn-holder">
+            <%= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: {toggle: 'modal', target: '#share-data', remote: true} do %>
+              <i class="fa fa-share-alt mr-2"></i>Share
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="modal fade custom-share-model" id="share-data" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+<div class="modal-dialog modal-dialog-centered" role="document">
+  <div class="modal-content">
+    <div class="modal-body" id="share-link-body">
+     
+    </div>
+  </div>
+</div>
+</div>
+
+<script type="text/javascript">
+function copyLink() {
+   var copyText = document.getElementById("prediction-link");
+   copyText.select();
+   document.execCommand("Copy");
+    toastr.success('Copied!')
+}
+
+$('#prediction-link').bind('keypress', false);
+
+
+</script>
