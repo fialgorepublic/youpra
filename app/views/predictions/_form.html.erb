@@ -258,6 +258,7 @@
                                               contentType: false,
                                               success: function (response) {
                                                   toastr.success("Prediction saved successfully");
+                                                  window.location.replace("<%= root_url %>");
                                               },
                                               error: function (error) {
                                                   console.log("Oops, something went wrong.");

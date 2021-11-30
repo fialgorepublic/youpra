@@ -96,6 +96,7 @@ class PredictionsController < ApplicationController
                         data[:predictor_email] = @prediction&.user&.email
                         data[:prediction_detail] = prediction_params.as_json
                         data[:checkout_request_detail] = co_response.as_json
+                        data[:is_used] = false
                         checkout_request = PaypalCheckoutRequest.new(data)
                         if checkout_request.save
                           puts "info: success => checkout_request created #{checkout_request}."
@@ -163,6 +164,8 @@ class PredictionsController < ApplicationController
         if match.present?
           prediction = match.predictions.new(checkout_request.prediction_detail)
           if prediction.save
+            checkout_request.is_used = true
+            checkout_request.save
             prediction.create_payment(paypal_checkout_request_id: checkout_request.id)
             puts "info: success => prediction create successfully."
           else
