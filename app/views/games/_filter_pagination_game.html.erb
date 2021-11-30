@@ -94,6 +94,7 @@
             </div>
             <div class="col-lg-1 col-md-1 col-12"></div>
             <div class="col-lg-5 col-md-5 col-12">
+            <% if game.sport.sport_type == 1 ||  game.sport.sport_type == 2%>
               <div class="teams-name-section row">
                 <div class="teams-name-icon col-5">
                   <div class="team-img-logo">
@@ -126,6 +127,13 @@
                   <span><%= game.away_team %></span>
                 </div>
               </div>
+              <% else %>
+                <div class="teams-name-section row">
+                  <div class="teams-name-icon col-10">
+                    <%= game.league.name %>
+                  </div>
+                </div>
+              <% end %>
             </div>
 
             <div class="col-lg-4 col-md-4 col-12">
