@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   }
 
   root to: 'home#index'
+  get '/privacy_policy', to: 'home#privacy_policy'
   resources :games do
     collection do
       get :share_link
@@ -46,6 +47,7 @@ Rails.application.routes.draw do
     resources :players
     resources :scores
     resources :manage_advertise
+    resources :share_games, only: :index
   end
 
 end
