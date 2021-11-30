@@ -17,7 +17,8 @@ Currency.find_or_create_by(name: 'USD')
 Currency.find_or_create_by(name: 'AUD')
 Currency.find_or_create_by(name: 'NZD')
 Currency.find_or_create_by(name: 'EUR')
-Currency.find_or_create_by(name: 'GBR')
+Currency.find_or_create_by(name: 'GBP')
+# Currency.find_or_create_by(name: 'GBR')
 
 
 

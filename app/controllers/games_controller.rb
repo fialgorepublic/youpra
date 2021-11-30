@@ -46,6 +46,12 @@ class GamesController < ApplicationController
       if @game.current_step == "second"
         if request&.location&.country == "ZA"
           currency = @currencies.where(name: "ZAR").first
+        elsif request&.location&.country == "AU"
+          currency = @currencies.where(name: "AUD").first
+        elsif request&.location&.country == "NZ"
+          currency = @currencies.where(name: "NZD").first
+        elsif request&.location&.state == "England"
+          currency = @currencies.where(name: "GBP").first
         else
           currency = @currencies.where(name: "USD").first
         end
