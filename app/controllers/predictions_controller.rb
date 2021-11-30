@@ -78,7 +78,7 @@ class PredictionsController < ApplicationController
       return json_response(false, "Please fill user email input.") if prediction_params[:user_attributes][:email].blank?
 
       if @prediction&.user&.email.present? && User.where(id: @match.predictions.pluck(:user_id), email: @prediction.user.email).count == 0
-        if PaypalCheckoutRequest.where('predictor_email ILIKE :email AND match_id = :match_id', email: @prediction.user.email.downcase, match_id: @match.id).count == 0
+        # if PaypalCheckoutRequest.where('predictor_email ILIKE :email AND match_id = :match_id', email: @prediction.user.email.downcase, match_id: @match.id).count == 0
           if @prediction.valid?
             if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction"
               if @match.game&.amount.present?
@@ -131,10 +131,10 @@ class PredictionsController < ApplicationController
             puts "info: error => prediction object is not valid #{prediction_params}."
             return json_response(false, "Oops, invalid fields.")
           end
-        else
-          puts "info: error => prediction checkout order already added by this user."
-          return json_response(false, "Oops, checkout already added by this email.")
-        end
+        # else
+        #   puts "info: error => prediction checkout order already added by this user."
+        #   return json_response(false, "Oops, checkout already added by this email.")
+        # end
       else
         puts "info: error => prediction already added by this user."
         return json_response(false, "Oops, prediction already created by this email.")
