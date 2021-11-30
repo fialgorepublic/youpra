@@ -271,6 +271,10 @@
                                       toastr.error('Payment process canceled.')
                                   },
                                   onError: function (data) {
+                                      console.log(data);
+                                      if (data && data.toString().toLowerCase().includes("expected currency from order api")) {
+                                          toastr.error("Your currency is not valid according to your location");
+                                      }
                                   },
                                   onInit: function (data, actions) {
                                   },
