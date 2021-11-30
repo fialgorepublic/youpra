@@ -6,6 +6,6 @@ class PreloadGame < ApplicationRecord
   belongs_to :sport, optional: true
   has_many :players, dependent: :destroy
   has_many :games, dependent: :restrict_with_error 
-  scope :comming_matches_dates, -> { where("match_time >= ?", DateTime.current).distinct(:match_date).order(:match_date).limit(7).pluck(:match_date) }
+  scope :comming_matches_dates, -> { where("match_time >= ?", DateTime.current).distinct(:match_date).order(:match_date).limit(60).pluck(:match_date) }
   scope :comming_matches, -> { where(match_date: comming_matches_dates).order(:match_time).where("match_time >= ?", DateTime.current) }
 end
