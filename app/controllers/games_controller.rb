@@ -82,6 +82,7 @@ class GamesController < ApplicationController
             elsif @organizer.present?
               # @organizer.update(password: code)
                 @game.update(organizer: @organizer)
+                @organizer.update(organizer_params)
                  sign_in(:user, @organizer)
             else
               @game.update(user_id: @game.organizer.id)
@@ -269,6 +270,9 @@ class GamesController < ApplicationController
              prize_attributes: [:id, :split_type, :tie_type, :tie_note, :game_id, split_detail: []], advertise_attributes: [:id, :business_name, :plan_id, :vat_no, :competation_name, :logo, :website, :further_detail])
   end
 
+  def organizer_params
+    params.require(:game).require(:organizer_attributes).permit(:name, :surname, :email, :contact_no, :password, :business_name, :competation_name)
+  end
   def pay_now_params
     params.require(:game).permit(:advertise_brand, advertise_attributes: [:business_name, :vat_no, :competation_name, :website, :further_detail, :plan_id, :banner])
   end
