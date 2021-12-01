@@ -180,7 +180,7 @@
                           <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
                           <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index + 1).to_s])} " %>
                            <% else %>
-                           <%= "R #{calculate_player_prize_amount(@match, @predictions) / winners.count}" %>
+                           <%= "#{calculate_player_prize_amount(@match, @predictions) / winners.count}" %>
                           <% end %>
                         <% end %>
                       </div>

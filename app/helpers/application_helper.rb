@@ -180,7 +180,8 @@ module ApplicationHelper
         total_amount = split_amount
       end
     end
-    "R #{total_amount.round(2)}"
+    # "R #{total_amount.round(2)}"
+    format_amount(match, total_amount.round(2)) || "R #{total_amount.round(2)}"
   end
 
   def home_team(match)
@@ -268,5 +269,14 @@ module ApplicationHelper
 
   def reset_session_button(current_step)
     link_to("RESET GAME", reset_session_games_path(format: :js), id: "reset-session-btn", method: :post) if Game.game_reset_able?(current_step)
+  end
+
+  # use parameter amount if present
+  def format_amount(match, amount = nil)
+    return nil if match.blank?
+    return nil if match.game&.amount.blank?
+    return nil if match.game&.currency&.name.blank?
+
+    "#{match.game&.currency&.name} #{ amount || match.game&.amount}"
   end
 end

@@ -139,7 +139,8 @@
                      <!--  -->
                      <div class="details">
                         <label>Your entrance fee is ….</label>
-                        <p>R<%= @match.game.amount %></p>
+                        <!--<p>R<%#= @match.game.amount %></p>-->
+                        <p><%= format_amount(@match) %></p>
                      </div>
                      <!--  -->
                      <div class="details">
