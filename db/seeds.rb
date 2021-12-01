@@ -17,7 +17,8 @@ Currency.find_or_create_by(name: 'USD')
 Currency.find_or_create_by(name: 'AUD')
 Currency.find_or_create_by(name: 'NZD')
 Currency.find_or_create_by(name: 'EUR')
-Currency.find_or_create_by(name: 'GBR')
+Currency.find_or_create_by(name: 'GBP')
+# Currency.find_or_create_by(name: 'GBR')
 
 
 
@@ -75,6 +76,14 @@ sport = Sport.find_or_create_by(
   sport_type: 3
 )
 sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 11.svg")}")
+sport.save!
+
+sport = Sport.find_or_create_by(
+  name: "Formula One",
+  short_name: "formula 1",
+  sport_type: 3
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/formula-1-blue.svg")}")
 sport.save!
 #
 sport = Sport.find_or_create_by(
