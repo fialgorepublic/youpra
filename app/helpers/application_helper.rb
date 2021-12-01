@@ -52,6 +52,8 @@ module ApplicationHelper
   end
 
   def home_team_text(game)
+    return nil if game.home_team.blank?
+
     split_text = game.home_team.split(' ')
     if split_text.count == 2
       split_text.first.first.upcase + split_text.second.first.upcase
@@ -61,6 +63,8 @@ module ApplicationHelper
   end
 
   def away_team_text(game)
+    return nil if game.away_team.blank?
+
     split_text = game.away_team.split(' ')
     if split_text.count == 2
       split_text.first.first.upcase + split_text.second.first.upcase
