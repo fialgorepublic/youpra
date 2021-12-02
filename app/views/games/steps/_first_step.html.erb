@@ -279,9 +279,9 @@
                       <table id="player-table" class="table">
                         <thead>
                         <tr class="">
-                          <th class="col-md-2">Player Name</th>
-                          <th class="col-md-2">Country</th>
-                          <th class="col-md-1">Country Flag</th>
+                          <th class="col-md-2">Player / Team / Competitor</th>
+                          <th class="col-md-2">Country / Team / Other</th>
+                          <th class="col-md-1">Image</th>
                           <th class="col-md-1"></th>
                         </tr>
                         </thead>
@@ -404,14 +404,12 @@
       };
 
       function show_team_container() {
-          $('#type-one :input').attr('required', true)
           $('#away-team-logo, #home-team-logo').attr('required', false)
           $("#game-player-container").hide();
           $("#game-team-container").show();
       }
 
       function show_player_container() {
-          $('#type-one :input').attr('required', false)
           $("#game-team-container").hide();
           $("#game-player-container").show();
           $('#save-and-next-step-one').prop("disabled", true);
@@ -499,7 +497,7 @@
           $('#game-preload-box').hide();
           $('#create-own-game-box').show();
           // $('#type-one :input').attr('required', true)
-          $('#create-own-game-box :input').attr('required', true)
+          //$('#create-own-game-box :input').attr('required', true)
           // $('#home-team-logo').attr('required', false)
           // $('#player-table :input').attr('disabled', true)
           $('#away-team-logo, #home-team-logo').attr('required', false)
@@ -592,7 +590,7 @@
               $('#player-table :input').attr('disabled', false)
               show_player_container();
           } else {
-              // $("#game-team-container input:required").attr("required", true)
+            $('.type-one-required').addClass('required')
               $('#player-table :input').attr('disabled', true)
               show_team_container();
           }
