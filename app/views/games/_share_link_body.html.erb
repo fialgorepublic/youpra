@@ -6,9 +6,9 @@
           <% device = check_device %>
           <% get_match = find_match(match) %>
           <% if device == "desktop" %>
-            <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match)%>%0a<%= home_team(match) %> vs <%= away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match)%>%0a1. Predict your score (BEFORE the game) %0a2. Flow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game)" target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
+            <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match)%>%0a<%= home_team(match) %> vs <%= away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match)%>%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game)" target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
             <% else %>
-            <a href="https://api.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match)%>%0a<%= home_team(match) %> vs <%= away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match)%>%0a1. Predict your score (BEFORE the game) %0a2. Flow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game) " target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
+            <a href="https://api.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match)%>%0a<%= home_team(match) %> vs <%= away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match)%>%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game) " target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
           <% end %>
         </div>
         <div class="icon-holder">
@@ -19,8 +19,10 @@
         
         <div class="icon-holder">
           <%# <%= link_to 'javascript:void(0)', data: {toggle: 'modal', target: '#email-modal'} do %> 
-          <% subject  = "Invite for OGP competition - " + home_team(match) + " vs " + away_team(match) + " - " + match_date(match) %>
-          <% body  = "OGP competition is organised by " + find_organizer(match) + "%0D%0A%0D%0A" + home_team(match) + "%20%20vs%20%20" + away_team(match) + "%0D%0A%0D%0A"+ sport_name(match) + "%20-%20" +match_date(match)+"%20%0D%0A%0D%0A click the link below to participate: %20%0D%0A%0D%0A"+request.base_url + match_predictions_path(get_match)%>
+          <% url = request.base_url + match_predictions_path(get_match) %>
+          <% image = asset_path('themes/youpra/img/logo.svg') %>
+          <% subject  = "You've been invited to a score prediction competition - " + home_team(match) + " vs " + away_team(match) + " - " + match_date(match) %>
+          <% body =  "<div style='padding: 0;'><div style='padding: 0;'><p>You’ve been challenged to claim some bragging rights.</p><p>You are invited to a <span style='color: #0180F4;'>score prediction competition</span> OGP competition organised by <span style='color: #0180F4;'>PREDISPORT (PTY) LTD.</span></p><h4 style= 'color: #0180F4; font-weight:600; font-size: 18px;'> #{home_team(match)}  vs #{away_team(match)} </h4><p>#{sport_name(match)} - #{match_date(match)}</p><p>1. Click the link below to participate:  <a href=#{url} > #{url} </a></p><p>2. Follow the score %26 live leaderboard (DURING the game - updated every minute)</p><p>3. See who was the closest (AFTER the game)</p><img src = #{request.base_url + image}></div></div>"%>
           <a href="mailto: ?subject=<%=subject%>&body=<%=body%>" >
             <%= image_tag asset_path('themes/youpra/img/email.png'), width: "100%" %>
           </a>

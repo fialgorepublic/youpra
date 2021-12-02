@@ -1,9 +1,9 @@
 <main id="main" class="main-section custom-category-siidebar-screen">
-  <%= render partial: 'shared/games_header' %>
+  <%= render partial: "shared/games_header" %>
   <!-- End Header -->
-  <% unless DateTime.current > @match.start_time || @match.match_start? || @match.match_end?  %>
+  <% unless DateTime.current > @match.start_time || @match.match_start? || @match.match_end? %>
     <div class="predictions-section">
-      <%= render 'form', prediction: @prediction %>
+      <%= render "form", prediction: @prediction %>
     </div>
   <% else %>
     <div class="predictions-section">
@@ -12,9 +12,9 @@
           <div class="col-md-12">
             <div class="advertise-banner prediction-banner">
               <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? %>
-                <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner' %>
+                <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: "_blank", alt: "Advertise Banner" %>
               <% else %>
-                <%= image_tag asset_path('themes/youpra/img/Gif-Banner/YOUPRA_Competition.gif'), alt: 'Advertise Banner' %>
+                <%= image_tag asset_path("themes/youpra/img/Gif-Banner/YOUPRA_Competition.gif"), alt: "Advertise Banner" %>
               <% end %>
             </div>
             <div class="score-leaderboard">
@@ -28,7 +28,7 @@
                       <% if !@match.match_end? %>
                         <div class="match-time">
                           <p id="live-time-box">
-                            <label><%= @match.match_timer.present? ? @match.match_timer : '00' %></label>
+                            <label><%= @match.match_timer.present? ? @match.match_timer : "00" %></label>
                             <sup></sup>
                           </p>
                         </div>
@@ -39,7 +39,7 @@
                   <div class="col-lg-2 col-sm-12">
                     <div class="score-time">
                       <div class="score-status">
-                        <label><%= @match.match_start? ? 'Live' : '' %></label>
+                        <label><%= @match.match_start? ? "Live" : "" %></label>
                       </div>
                       <div class="match-time">
                         <p id="live-time-box">
@@ -49,7 +49,7 @@
                             </script>
                             FT
                           <% else %>
-                            <%#= @match.match_time.present? ? @match.match_time : 'N/A' %>
+                            <% #= @match.match_time.present? ? @match.match_time : 'N/A' %>
                             <% if @match.started_time_in_min.present? %>
                               <%= @match.started_time_in_min %>
                               <% content_for :custom_javascript do %>
@@ -90,24 +90,24 @@
                     <div class="team-title">
                       <h3><%= @match.home_team&.title %></h3>
                     </div>
-                    <% if @match.match_result.home_team? && @match.match_result.home_team >= @match.match_result.away_team%>
+                    <% if @match.match_result.home_team? && @match.match_result.home_team >= @match.match_result.away_team %>
                       <div class="team-score-winner">
                     <% else %>
                       <div class="team-score-looser">
                     <% end %>
-                      <p><%= @match.match_result.home_team ? @match.match_result.home_team : '-' %></p>
+                      <p><%= @match.match_result.home_team ? @match.match_result.home_team : "-" %></p>
                     </div>
                   </div>
                 </div>
                 <!--  -->
                 <div class="col-lg-3 col-sm-12">
                   <div class="team-info info-team-mobile-view">
-                    <% if @match.match_result.home_team? &&  @match.match_result.home_team < @match.match_result.away_team%>
+                    <% if @match.match_result.home_team? && @match.match_result.home_team < @match.match_result.away_team %>
                       <div class="team-score-winner">
                     <% else %>
                       <div class="team-score-looser">
                     <% end %>
-                      <p><%= @match.match_result.away_team? ? @match.match_result.away_team : '-' %></p>
+                      <p><%= @match.match_result.away_team? ? @match.match_result.away_team : "-" %></p>
                     </div>
                     <div class="team-title">
                       <h3><%= @match.away_team&.title %></h3>
@@ -128,7 +128,7 @@
                   <div class="match-detail">
                     <ul>
                       <li><%= @match.start_date %></li>
-                      <li><%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
+                      <li><%= local_time(@match.start_time, "%H:%M") || "N/A" %></li>
                       <li><%= @match.vanue %></li>
                       <li class="ml-auto"><%= @match.game&.sport&.name %></li>
                     </ul>
@@ -140,7 +140,7 @@
             <% if @match.match_end? %>
               <div style="margin-top: 20px;" class="score-leaderboard">
                 <div class="row" style="padding: 15px">
-                  <%= image_tag asset_path('win.png'), style: 'width: 100px; height: 100px' %>
+                  <%= image_tag asset_path("win.png"), style: "width: 100px; height: 100px" %>
                   <div class="col-lg-10 col-sm-12">
                   <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
                      <% winners_count = @match.game.prize.split_detail.keys.count %>
@@ -161,9 +161,9 @@
                           <%= @match.game.other_contribution %>
                         <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
                           <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
-                          <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index+1).to_s])} " %>
+                          <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index + 1).to_s])} " %>
                            <% else %>
-                           <%= "R #{calculate_player_prize_amount(@match, @predictions)/winners.count}" %>
+                           <%= "R #{calculate_player_prize_amount(@match, @predictions) / winners.count}" %>
                           <% end %>
                         <% end %>
                       </div>
@@ -174,12 +174,12 @@
             <% end %>
 
             <div class="leaderboard-heading">
-              <div class="row">
+              <div class="row leaderboard-row">
                 <div class="col-lg-4 col-4">
                   <h3>Leaderboard</h3>
                 </div>
                 <div class="col-lg-4 col-4">
-                  <div class="info-icon">
+                  <div class="leaderboard-info-icon info-icon">
                       <a href="#infoViewModal" data-toggle="modal">
                         <i class="fas fa-info-circle"></i>
                       </a>
@@ -190,7 +190,7 @@
                   <div class="prize-pool">
                     <label>Total Prize Pool:</label>
                     <div class="prize-amount">
-                      <h3><%= "ZAR: #{@match.total_prize_pool || " - " }" %></h3>
+                      <h3><%= "ZAR: #{@match.total_prize_pool || " - "}" %></h3>
                     </div>
                   </div>
                 </div>
@@ -243,7 +243,7 @@
               <div class="row">
                 <div class="col-md-6">
                   <div class="table-view-details-btn">
-                    <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match.link_code), class: 'btn', target: '_blank' %>
+                    <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match.link_code), class: "btn", target: "_blank" %>
                   </div>
                 </div>
               </div>
@@ -268,7 +268,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-danger" data-dismiss="modal">No</button>
-        <%= link_to 'Yes', update_prediction_match_predictions_path(@match, home_score: params[:home_score], away_score: params[:away_score], prediction: params[:prediction_id]), class: 'btn btn-success' %>
+        <%= link_to "Yes", update_prediction_match_predictions_path(@match, home_score: params[:home_score], away_score: params[:away_score], prediction: params[:prediction_id]), class: "btn btn-success" %>
       </div>
     </div>
 
