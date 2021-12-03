@@ -2,23 +2,39 @@ class Dashboard::PlayersController < Dashboard::BaseController
   before_action :find_player, only: %i[ edit update destroy ]
 
   def index
-    @matches = current_user.organizer_games.joins(:matches)
+    # @matches = current_user.organizer_games.joins(:matches)
+    @matches = policy_scope(Game)
   end
 
-  def edit; end
+  def edit
+    unless policy(@player).edit?
+      flash[:error] = "You are not authorized."
+      redirect_back fallback_location: root_path
+    end
+  end
 
   def update
-    if @player.update(player_params)
-      flash[:success] = 'Player updated successfully'
-      redirect_to dashboard_players_path
+    if policy(@player).update?
+      if @player.update(player_params)
+        flash[:success] = 'Player updated successfully'
+        redirect_to dashboard_players_path
+      end
+    else
+      flash[:error] = "You are not authorized."
+      redirect_back fallback_location: root_path
     end
   end
 
   def destroy
-    if @player.present?
-      @player.destroy
-      flash[:success] = 'Plalyer deleted successfully'
-      redirect_to dashboard_players_path
+    if policy(@player).destroy?
+      if @player.present?
+        @player.destroy
+        flash[:success] = 'Player deleted successfully'
+        redirect_to dashboard_players_path
+      end
+    else
+      flash[:error] = "You are not authorized."
+      redirect_back fallback_location: root_path
     end
   end
 
