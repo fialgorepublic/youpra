@@ -20,9 +20,11 @@
                      <div class="prediction-card-inner">
                         <% if @match.game.sport.sport_type == 3 %>
                         <div class="prediction-team-score">
-                           <%= image_tag @match.home_team.logo.url.present? ? @match.home_team.logo.url : "" %>
                            <div class="prediction-team-title">
                               <h4>Player One</h4>
+                           </div>
+                           <div class="player-team-img" >
+                           <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-one' %>
                            </div>
                            <div class="prediction-team-score">
                               <%= f.select :player_one_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player One" }, id: "player-one-select-option", class: "form-control" %>
@@ -32,9 +34,11 @@
                            <span>vs</span>
                         </div>
                         <div class="prediction-team-score">
-                           <%= image_tag @match.away_team&.logo&.url&.present? ? @match.away_team.logo.url : "" %>
                            <div class="prediction-team-title">
                               <h4>Player Two</h4>
+                           </div>
+                           <div class="player-team-img">
+                           <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-two' %>
                            </div>
                            <div class="prediction-team-score">
                               <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
@@ -135,7 +139,8 @@
                      <!--  -->
                      <div class="details">
                         <label>Your entrance fee is ….</label>
-                        <p>R<%= @match.game.amount %></p>
+                        <!--<p>R<%#= @match.game.amount %></p>-->
+                        <p><%= format_amount(@match) %></p>
                      </div>
                      <!--  -->
                      <div class="details">
@@ -198,13 +203,91 @@
                   </div>
                   <div class="submit-btn-section">
                      <label>Final Step <i class="far fa-chevron-right"></i></label>
-                     <!-- <button type="button" class="btn">Pay & Submit your prediction</button> -->
-                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" %>
-                     <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
-                     <% else %>
-                     <% bank = @match.game.organizer.bank_detail %>
-                     <%= f.submit "Pay & Submit your prediction", class: 'btn final-step-submit-btn' %>
-                     <% end %>
+                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" || @match.game.player_contribution == "other" %>
+                      <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
+                    <% else %>
+                      <% if @match&.game&.currency&.name != "ZAR" %>
+                        <div id="paypal-button-container" class="ml-2"></div>
+                        <% content_for :custom_javascript do %>
+                          <script src="https://www.paypal.com/sdk/js?client-id=AfJS0sXYWPU5KDXIZa5UBuYL3Stulns-Uy9Xytub7UEuWYwOY7BJY8yyVdQi9hDXmuaabYennFrHLIw1"></script>
+                          <script>
+                              var actionStatus;
+                              paypal.Buttons({
+                                  style: {
+                                      layout: "horizontal",
+                                      color: 'blue',
+                                      shape: 'rect',
+                                  },
+                                  createOrder: function () {
+                                      const prediction_form = $("#prediction-form");
+                                      const prediction_form_data = new FormData(prediction_form[0]);
+                                      prediction_form_data.append("paypal_request", "true");
+                                      return fetch('<%= match_predictions_path(match_id: @match.link_code) %>', {
+                                          method: 'post',
+                                          body: prediction_form_data
+                                      }).then(function (res) {
+                                          return res.json();
+                                      }).then(function (response) {
+                                          let id = null;
+                                          if (response?.data?.paypal_response?.table?.status_code === 201) {
+                                              id = response?.data?.paypal_response?.table?.result?.table?.id
+                                          } else {
+                                              if (response) {
+                                                  if (response.success === false) {
+                                                      if (response.message) {
+                                                          toastr.error(response.message);
+                                                      }
+                                                  }
+                                              } else {
+                                                  toastr.error("Oops, something went wrong.");
+                                              }
+                                          }
+                                          return id;
+                                      });
+                                  },
+                                  onApprove: function (data, actions) {
+                                      return actions.order.capture().then(function (details) {
+                                          console.log("capture", data)
+                                          var form_data = new FormData();
+                                          form_data.append('authenticity_token', Rails.csrfToken())
+                                          form_data.append('order_id', data.orderID)
+                                          $.ajax({
+                                              type: "POST",
+                                              url: "<%= complete_paypal_checkout_predictions_path %>",
+                                              data: form_data,
+                                              processData: false,
+                                              contentType: false,
+                                              success: function (response) {
+                                                  toastr.success("Prediction saved successfully");
+                                                  window.location.replace("<%= root_url %>");
+                                              },
+                                              error: function (error) {
+                                                  console.log("Oops, something went wrong.");
+                                              }
+                                          });
+                                          toastr.success('Transaction completed by ' + details.payer.name.given_name);
+                                      });
+                                  },
+                                  onCancel: function (data) {
+                                      toastr.error('Payment process canceled.')
+                                  },
+                                  onError: function (data) {
+                                      console.log(data);
+                                      if (data && data.toString().toLowerCase().includes("expected currency from order api")) {
+                                          toastr.error("Your currency is not valid according to your location");
+                                      }
+                                  },
+                                  onInit: function (data, actions) {
+                                  },
+                                  onClick: function () {
+                                  }
+                              }).render('#paypal-button-container');
+                          </script>
+                        <% end %>
+                      <% else %>
+                        <%= f.submit "Pay & Submit your prediction", class: 'btn final-step-submit-btn' %>
+                      <% end %>
+                    <% end %>
                   </div>
                </div>
                <% end %>
@@ -3821,19 +3904,46 @@
       }
       
       $("#player-one-select-option").on("change", function () {
+         player_one_id = this.value
           const player_one = player_one_select_option().val();
           const player_two = player_two_select_option().val();
           if (player_one === player_two) {
+            $('#player-two').hide()
               player_two_select_option().val("");
           }
+          $.ajax({
+            type: "GET",
+            url: `predictions/player_image?player_one=${player_one_id}`,
+            success: function (response) {
+              console.log(response);
+            },
+            error: function (error) {
+              console.log(error);
+            }
+           });
       });
       
       $("#player-two-select-option").on("change", function () {
+         player_two_id = this.value
           const player_one = player_one_select_option().val();
           const player_two = player_two_select_option().val();
           if (player_one === player_two) {
-              player_one_select_option().val("");
+            $('#player-one').hide()
+            player_one_select_option().val("");
+              
           }
+
+          $.ajax({
+            type: "GET",
+            url: `predictions/player_image?player_two=${player_two_id}`,
+            success: function (response) {
+              console.log(response);
+            },
+            error: function (error) {
+              console.log(error);
+            }
+           });
+
       });
       
       $("form .final-step-submit-btn").on('click', function (event) {

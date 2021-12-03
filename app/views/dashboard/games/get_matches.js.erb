@@ -1,11 +1,15 @@
-<% if @players %>
-	$('#player-predictions').html('<%= j render :partial => "dashboard/players/player", :locals => { predictions: @match } %>');
-<% elsif @score %>
-	$('#match-score').html('<%= j render :partial => "dashboard/scores/matches", :locals => { matches: @matches } %>');
-<% elsif @advertise %>
-	$('#match-banner').html('<%= j render :partial => "dashboard/manage_advertise/matches", :locals => { matches: @matches } %>');
-<% elsif @match_detail %>
-	$('#match-detail').html('<%= j render :partial => "dashboard/games/match_detail", :locals => { match: @matches } %>');
-<% elsif @match_share %>
-	$('#match-share').html('<%= j render :partial => "dashboard/share_games/match_detail", :locals => { match: @matches } %>');
+<% if flash[:error].blank? %>
+  <% if @players %>
+    $('#player-predictions').html('<%= j render :partial => "dashboard/players/player", :locals => { predictions: @match } %>');
+  <% elsif @score %>
+    $('#match-score').html('<%= j render :partial => "dashboard/scores/matches", :locals => { matches: @matches } %>');
+  <% elsif @advertise %>
+    $('#match-banner').html('<%= j render :partial => "dashboard/manage_advertise/matches", :locals => { matches: @matches } %>');
+  <% elsif @match_detail %>
+    $('#match-detail').html('<%= j render :partial => "dashboard/games/match_detail", :locals => { match: @matches } %>');
+  <% elsif @match_share %>
+    $('#match-share').html('<%= j render :partial => "dashboard/share_games/match_detail", :locals => { match: @matches } %>');
+  <% end %>
+<% else %>
+  toastr.error("<%= flash[:error] %>")
 <% end %>

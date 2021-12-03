@@ -21,6 +21,7 @@ gem 'toastr-rails'
 gem 'bootsnap', '>= 1.1.0', require: false
 gem 'local_time'
 gem 'will_paginate', '~> 3.3'
+gem 'activerecord-session_store'
 
 group :development, :test do
   gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
@@ -44,3 +45,6 @@ end
 
 gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
 gem 'dotenv-rails', '~> 2.7', '>= 2.7.6'
+gem 'paypal-checkout-sdk', '~> 1.0', '>= 1.0.4'
+gem 'geocoder', '~> 1.7'
+gem 'pundit', '~> 2.1', '>= 2.1.1'

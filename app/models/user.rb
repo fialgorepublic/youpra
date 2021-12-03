@@ -10,6 +10,12 @@ class User < ApplicationRecord
   # has_many :games, dependent: :destroy
   has_many :predictions, dependent: :destroy
 
+  # do not rename any key...
+  enum role: {
+    unknown: 0,
+    super_admin: 1
+  }, _prefix: true
+
   def organizer_bank_detail(game)
     self.create_bank_detail(name: game['bank_name'], branch: game['bank_branch'], account_no: game['bank_account_number'], references:  game['bank_reference'], others: game['bank_others'] )
   end

@@ -7,19 +7,19 @@ class Ranking
       match.match_result.type_three_details.each do |type_three_detail|
         score["player_id_#{type_three_detail.player.id}"] = {
           home_team: type_three_detail.player.name,
-          actual_points_awarded: type_three_detail.player.actual_points_awarded
+          actual_points_awarded: type_three_detail.actual_points_awarded
         }
       end
       match.predictions.each do |prediction|
         predictions[:"prediction_id_#{prediction.id}"] = {
           player: prediction.user.name,
           option_1: {
-            player_id: player_one.id,
-            name: player_one.name
+            player_id: prediction.player_one.id,
+            name: prediction.player_one.name
           },
           option_2: {
-            player_id: player_two.id,
-            name: player_two.name
+            player_id: prediction.player_two.id,
+            name: prediction.player_two.name
           }
         }
       end
@@ -198,8 +198,8 @@ class Ranking
         mod_ranks[:display] = []
         mod_ranks[:predictions][key] = {} if mod_ranks[:predictions][key].nil?
         mod_ranks[:predictions][key][:player] = value[:player]
-        mod_ranks[:predictions][key][:option_point_1] = data[:result][:score][:"player_id_#{value[:option_1][:player_id]}"][:actual_points_awarded]
-        mod_ranks[:predictions][key][:option_point_2] = data[:result][:score][:"player_id_#{value[:option_2][:player_id]}"][:actual_points_awarded]
+        mod_ranks[:predictions][key][:option_point_1] = data[:result][:score]["player_id_#{value[:option_1][:player_id]}"][:actual_points_awarded]
+        mod_ranks[:predictions][key][:option_point_2] = data[:result][:score]["player_id_#{value[:option_2][:player_id]}"][:actual_points_awarded]
         mod_ranks[:predictions][key][:combined_option_points] = mod_ranks[:predictions][key][:option_point_1] + mod_ranks[:predictions][key][:option_point_2]
         mod_ranks[:total_combined_option_points] += mod_ranks[:predictions][key][:combined_option_points]
         if min_option_point_1 != nil
@@ -229,6 +229,8 @@ class Ranking
         display_item[:player] = []
         mod_ranks[:predictions].each do |key, value|
           display_item[:player] << value[:player] if value[:rank] == rank
+          prediction = Prediction.find(key.to_s.split("_")[2].to_i)
+          prediction.update(ranking: value[:rank], points: value[:total_points])
         end
         display_item[:player].sort!
         mod_ranks[:display] << display_item
