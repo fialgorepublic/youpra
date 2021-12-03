@@ -65,4 +65,11 @@ class ApplicationMailer < ActionMailer::Base
       match.update(winner_informed: true)
       mail(from: 'results@youpra.com', to: email, subject: 'You were the closest – ['+ match.home_team.title + " vs "+ match.away_team.title + "] – [" + match.start_date.strftime("%B %-d, %Y")+ ']' )
   end
+
+  def contact_us_mail(name, email, message)
+    @name = name
+    @email = email
+    @message = message
+    mail(from: @email, to: 'contact@youpra.com', subject: 'Contact Us' )
+  end
 end

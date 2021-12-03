@@ -5,7 +5,13 @@ Rails.application.routes.draw do
   }
 
   root to: 'home#index'
-  get '/privacy_policy', to: 'home#privacy_policy'
+  resources :home, only: :index do
+    collection do
+      get :privacy_policy
+      get :contact_us
+      post :send_mail
+    end
+  end
   resources :games do
     collection do
       get :share_link
