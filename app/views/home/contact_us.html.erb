@@ -39,7 +39,49 @@ input[type=submit]:hover {
 </style>
 
 
-<div class='container'>
+<div class="container">
+
+  <div class="contact-us-section">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="heading">
+          <h3>Let us know what you think, or what you need</h3>
+           <p>(we will respond within the next few hours)</p>
+        </div>
+        <br>
+          <div class="form-body">
+            <div class="row">
+              <div class="col-md-10">
+                <form>
+                  <div class="form-group">
+                    <label>Your Name</label>
+                      <%= text_field_tag 'name', '', placeholder: ' ' , class:"form-control" %>
+                  </div>
+                  <div class="form-group">
+                    <label>Your Email (Legit)</label>
+                      <%= email_field_tag 'email', '', placeholder: ' ' , class:"form-control" %>
+                  </div>
+                  <div class="form-group">
+                    <label>Your Message</label>
+                      <%= text_area_tag 'message', '', placeholder: ' ', class:"form-control" %>
+                  </div>
+                  <button type="submit" class="btn contact-btn btn-primary">Send</button>
+                </form>
+              </div>
+            </div>
+         </div>
+         <div class="contact-form-address">
+           <p>Bushwillow Park Estate Greenstone Hill Edenvale,1609 Gauteng, South Africa</p>
+         </div>
+      </div>
+   </div>
+</div>
+
+
+
+
+
+
 <section id="hero" class="custom-main-hero-slider">
    <div class="hero-container">
    <h3>Contact Form</h3>
