@@ -5,6 +5,13 @@
 #
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
+#
+
+user = User.find_or_initialize_by(email: "admin@youpra.com")
+user.password = "admin@123"
+user.role = 1
+user.save if user.new_record?
+
 Plan.find_or_create_by(name: 'Up to 250 players can play', price: '2.0', no_of_users: 250)
 Plan.find_or_create_by(name: 'Up to 1,000 players can play', price: '1.80', no_of_users: 1000)
 Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_of_users: 5000)
