@@ -55,18 +55,17 @@ input[type=submit]:hover {
               <%= form_tag(send_mail_home_index_path) do %>
                   <div class="form-group">
                     <label>Your Name</label>
-                      <%= text_field_tag 'name', '', placeholder: ' ' , class:"form-control" %>
+                      <%= text_field_tag 'name', '', placeholder: ' ' , class:"form-control", required: true %>
                   </div>
                   <div class="form-group">
                     <label>Your Email (Legit)</label>
-                      <%= email_field_tag 'email', '', placeholder: ' ' , class:"form-control" %>
+                      <%= email_field_tag 'email', '', placeholder: ' ' , class:"form-control", required: true %>
                   </div>
                   <div class="form-group">
                     <label>Your Message</label>
-                      <%= text_area_tag 'message', '', placeholder: ' ', class:"form-control", row: 3 %>
+                      <%= text_area_tag 'message', '', placeholder: ' ', class:"form-control", rows: 5, required: true %>
                   </div>
-                  <%= submit_tag("Send"), class: 'btn contact-btn btn-primary'  %>
-                  <%# <button type="submit" class="btn contact-btn btn-primary">Send</button> %>
+                  <%= submit_tag("Send", class: 'btn contact-btn btn-primary')  %>
 
                 <% end %>
               </div>
