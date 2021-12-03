@@ -52,7 +52,7 @@ input[type=submit]:hover {
           <div class="form-body">
             <div class="row">
               <div class="col-md-10">
-                <form>
+              <%= form_tag(send_mail_home_index_path) do %>
                   <div class="form-group">
                     <label>Your Name</label>
                       <%= text_field_tag 'name', '', placeholder: ' ' , class:"form-control" %>
@@ -63,10 +63,12 @@ input[type=submit]:hover {
                   </div>
                   <div class="form-group">
                     <label>Your Message</label>
-                      <%= text_area_tag 'message', '', placeholder: ' ', class:"form-control" %>
+                      <%= text_area_tag 'message', '', placeholder: ' ', class:"form-control", row: 3 %>
                   </div>
-                  <button type="submit" class="btn contact-btn btn-primary">Send</button>
-                </form>
+                  <%= submit_tag("Send"), class: 'btn contact-btn btn-primary'  %>
+                  <%# <button type="submit" class="btn contact-btn btn-primary">Send</button> %>
+
+                <% end %>
               </div>
             </div>
          </div>
@@ -81,24 +83,23 @@ input[type=submit]:hover {
 
 
 
-
-<section id="hero" class="custom-main-hero-slider">
+<!--<section id="hero" class="custom-main-hero-slider">
    <div class="hero-container">
    <h3>Contact Form</h3>
-  <%= form_tag(send_mail_home_index_path) do %>
+  <%#= form_tag(send_mail_home_index_path) do %>
 
     <label for="fname">Your Name</label>
-    <%= text_field_tag 'name', '', placeholder: 'Your name' %>
+    <%#= text_field_tag 'name', '', placeholder: 'Your name' %>
 
     <label for="email">Your Email</label>
     <br>
-    <%= email_field_tag 'email', '', placeholder: 'Your last name' %>
+    <%#= email_field_tag 'email', '', placeholder: 'Your last name' %>
     <br>
     <label for="country">Message</label>
-    <%= text_area_tag 'message', '', placeholder: 'Your name' %>
-    <%= submit_tag("Send") %>
+    <%#= text_area_tag 'message', '', placeholder: 'Your name' %>
+    <%#= submit_tag("Send") %>
 
-  <% end %>
+  <%# end %>
 </div>
 </section>
-</div>
+</div> -->
