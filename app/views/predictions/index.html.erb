@@ -131,8 +131,7 @@
                 </div>
               </div>
             </div>
-
-            <% if @match.match_end? %>
+            <% if @match.match_end? || @match.Final? %>
               <% if @match.game.sport.sport_type == 3 %>
                 <div style="margin-top: 20px;" class='score-leaderboard'>
                   <% players = @match.match_result.type_three_details.order(:actual_points_awarded).limit(5) %>
