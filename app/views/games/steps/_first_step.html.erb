@@ -705,23 +705,29 @@ let today = new Date().toISOString().substr(0, 10);
 document.querySelector("#date").value = today;
 
       $(document).ready(function () {
+          var isBusyToLoad = false;
           if ($('.pagination').length) {
               $('#preloaded-games-list').scroll(function () {
-                  var url;
-                  url = $('.pagination .next_page').attr('href');
-                  if (url && $('#preloaded-games-list').scrollTop() + $('#preloaded-games-list').innerHeight() >= $('#preloaded-games-list')[0].scrollHeight) {
-                      url = new URL(`<%= request.base_url %>${url}`)
-
-                      let search = $("#preloaded-games-search-input");
-                      let sports = $("#sport-drop-down-options");
-                      let leagues = $("#leagues-dropdown-options");
-                      url.searchParams.set("search", search.val());
-                      url.searchParams.set("sports", sports.val());
-                      url.searchParams.set("league", leagues.val());
-                      console.log(url.toString())
-                      return $.getScript(url.toString());
+                  if (!isBusyToLoad) {
+                      var url;
+                      url = $('.pagination .next_page').attr('href');
+                      if (url && $('#preloaded-games-list').scrollTop() + $('#preloaded-games-list').innerHeight() >= $('#preloaded-games-list')[0].scrollHeight) {
+                          url = new URL(`<%= request.base_url %>${url}`)
+                          isBusyToLoad = true;
+                          console.log("I'm not busy let me load new data.");
+                          let search = $("#preloaded-games-search-input");
+                          let sports = $("#sport-drop-down-options");
+                          let leagues = $("#leagues-dropdown-options");
+                          url.searchParams.set("search", search.val());
+                          url.searchParams.set("sports", sports.val());
+                          url.searchParams.set("league", leagues.val());
+                          $.getScript(url.toString(), function (data, textStatus, jqxhr) {
+                              isBusyToLoad = false;
+                          });
+                      }
+                  } else {
+                      console.log("Wait busy to load.");
                   }
-
               });
           }
       });
