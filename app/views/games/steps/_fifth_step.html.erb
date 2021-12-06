@@ -11,24 +11,7 @@
         </div>
       </div>
     </div>
-    <div class="promote-brand-category-option">
-      <div class="container-fluid">
-        <div class="row justify-content-center">
-          <div class="col-md-10 checkbox-radio-btn">
-            <div class="brands-category-checkboxs advertisment-label-checkbox">
-              <div class="form-check form-check-inline">
-                <%= form.radio_button :advertise_brand, "No", class: "form-check-input custom-no-thanks-input", id: "no-thanks-checkbox" %>
-                <label class="form-check-label label-clr-display">No Thanks</label>
-              </div>
-              <div class="form-check form-check-inline advertisment-label-checkbox">
-                <%= form.radio_button :advertise_brand, "Yes", class: "form-check-input custom-advertisement-input", id: "advertiser-details-checkbox" %>
-                <label class="form-check-label label-clr-display">Advertiser Details</label>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    
     <!----------------no-thanks details section data------------------>
     <div id="div_no-thanks-checkbox" class="advertising-brand-no-thanks hideshowdiv">
       <div class="container-fluid">
@@ -46,12 +29,30 @@
                   <li><label>4 TIMES <sup>(al least)</sup></label></li>
                 </ul>
               </div>
-              <p class="note-text">IF <span> NOT, </span> simply click ‘Save & Next’ & move on to the
+              <p class="note-text">IF  NOT, simply click ‘Save & Next’ & move on to the
                 <span>last step</span> ...<br>
                 or see options by clicking on ‘Advertiser Details’</p>
             </div>
           </div>
         </div>
+        <div class="promote-brand-category-option">
+        <div class="container-fluid">
+          <div class="row justify-content-center">
+            <div class="col-md-10 checkbox-radio-btn">
+              <div class="brands-category-checkboxs advertisment-label-checkbox">
+                <div class="form-check form-check-inline">
+                  <%= form.radio_button :advertise_brand, "No", class: "form-check-input custom-no-thanks-input", id: "no-thanks-checkbox" %>
+                  <label class="form-check-label label-clr-display">No Thanks</label>
+                </div>
+                <div class="form-check form-check-inline advertisment-label-checkbox">
+                  <%= form.radio_button :advertise_brand, "Yes", class: "form-check-input custom-advertisement-input", id: "advertiser-details-checkbox" %>
+                  <label class="form-check-label label-clr-display">Show Advertising Options</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
         <div class="row justify-content-center">
           <div class="col-lg-10">
             <div class="advertising-brand-no-thanks-text-container">

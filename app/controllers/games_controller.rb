@@ -328,6 +328,7 @@ class GamesController < ApplicationController
       params[:game][:matches_attributes][:"0"][:vanue] = preload_game.venue
       params[:game][:sport_id] = preload_game.sport.id if preload_game.sport&.id.present?
     else
+      ActiveRecord::SessionStore::Session.serializer = :json if params['game'] && params['game']['matches_attributes'] && params['game']['matches_attributes']["0"] && params[:game][:matches_attributes]["0"]["players_attributes"]
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = nil if params['game'] && params['game']['matches_attributes'] && params['game']['matches_attributes']["0"] && params['game']['matches_attributes']["0"]['home_team_attributes'] && params['game']['matches_attributes']["0"]['home_team_attributes']['logo'].blank?
       params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] = nil if params['game'] && params['game']['matches_attributes'] && params['game']['matches_attributes']["0"] && params['game']['matches_attributes']["0"]['away_team_attributes'] && params['game']['matches_attributes']["0"]['away_team_attributes']['logo'].blank?
     end
