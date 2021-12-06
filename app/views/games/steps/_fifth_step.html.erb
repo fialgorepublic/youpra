@@ -133,7 +133,7 @@
           </div>
         </div>
         <!----------Choose Plan------------>
-        <div class="promote-choose-plan-section">
+        <!--<div class="promote-choose-plan-section">
           <div class="jumborton">
             <div class="row justify-content-center">
               <div class="col-lg-11">
@@ -149,19 +149,19 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <% Plan.all.each do |type| %>
+                    <%# Plan.all.each do |type| %>
                       <tr class="checkbox-radio-btn">
                         <td colspan="3">
                           <div class="custom-checkbox">
-                            <%= ff.radio_button :plan_id, type.id, required: false, data: { charge: Payment::Yoco.rands_to_cents(type.total_charge) }, id: "plan-input" %>
-                            <span><%= ff.label type.name %></span>
+                            <%#= ff.radio_button :plan_id, type.id, required: false, data: { charge: Payment::Yoco.rands_to_cents(type.total_charge) }, id: "plan-input" %>
+                            <span><%#= ff.label type.name %></span>
                           </div>
                         </td>
-                        <td> <%= type.no_of_users %></td>
-                        <td><%= type.price %></td>
-                        <td>R <%= type.price.to_f * type.no_of_users %></td>
+                        <td> <%#= type.no_of_users %></td>
+                        <td><%#= type.price %></td>
+                        <td>R <%#= type.price.to_f * type.no_of_users %></td>
                       </tr>
-                    <% end %>
+                    <%# end %>
                     </tbody>
                   </table>
                 </div>
@@ -172,16 +172,36 @@
               </div>
             </div>
           </div>
+        </div>-->
+        <div class="container">
+          <div class="row checkbox-radio-btn">
+            <p>Amounts are displayed in South African Rands (ZAR)</p>
+            <p class="ml-4">To view the amounts in terms of US Dollars, click here > </p>
+            <div class="ml-2 custom-checkbox">
+              <input type="checkbox" id="us-dollar-radio-input">
+            </div>
+          </div>
+        </div>
+        <div id="advertise-plan-container">
+          <%= render partial: 'advertise_plan', locals: { plans: @plans } %>
         </div>
         <div class="choose-plan-option-category-btn">
           <div class="container">
             <div class="row justify-content-center text-center">
-              <div class="col-md-10">
-                <div class="custom-btn-holder">
-                  <%#= form.submit "Save & Next", name: "", class: "advertiesment-next-btn" %>
-                  <%= form.submit "Pay Now", class: "btn btn-demo pay-now-btn", id: "pay-now-btn" %>
-                  <!--<a href="#" class="btn btn-demo" id="pay-eft-btn" style="color: #295898;background-color: #ececec;" disabled>
-                    EFT</a>-->
+              <div class="col-md-5">
+                <div class="row">
+                  <p>Pay in south African Rands (ZAR) > </p>
+                  <div class="ml-2 custom-btn-holder">
+                    <%= form.submit "PAY ZAR", class: "btn btn-demo pay-now-btn", id: "pay-now-btn" %>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-5">
+                <div class="row">
+                  <p>Pay in any other currency > </p>
+                  <div class="ml-2 custom-btn-holder">
+                    <%= form.submit "PAYPAL", class: "btn btn-demo", id: "pay-now-paypal-btn", disabled: true %>
+                  </div>
                 </div>
               </div>
             </div>
@@ -233,7 +253,7 @@
 <% content_for :custom_javascript do %>
   <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
   <script type="text/javascript">
-
+      var isBusyTOLoadPlan = false;
       function show_payment_container() {
           $("#promote-brand-container").hide();
           $("#payment-container").show();
@@ -277,6 +297,13 @@
       $(".custom-advertisement-input:radio").on('click', function () {
           $('.hideshowdiv').hide();
           $('#div_advertiser-details :input').attr("disabled", false);
+          if ($("#us-dollar-radio-input").is(":checked")) {
+              $("#pay-now-btn").attr("disabled", true);
+              $("#pay-now-paypal-btn").attr("disabled", false);
+          } else {
+              $("#pay-now-btn").attr("disabled", false);
+              $("#pay-now-paypal-btn").attr("disabled", true);
+          }
           var $box = $(this);
           var id = $($box).attr('id');
           if ($box.is(":checked")) {
@@ -287,6 +314,47 @@
               $('#div_no-thanks-checkbox').show();
               $('#div_advertiser-details').hide();
               $('#no-thanks-checkbox').prop('checked', true);
+          }
+      });
+
+      $("#us-dollar-radio-input").on('click', function () {
+          var $box = $(this);
+          if (!isBusyTOLoadPlan) {
+              isBusyTOLoadPlan = true
+              $("#pay-now-btn").attr("disabled", true);
+              $("#pay-now-paypal-btn").attr("disabled", true);
+
+              var form_data = new FormData();
+              form_data.append("authenticity_token", Rails.csrfToken())
+              if ($box.is(":checked")) {
+                  form_data.append("plan", "USD")
+              } else {
+                  form_data.append("plan", "ZAR")
+              }
+              $.ajax({
+                  type: "POST",
+                  url: "<%= advertise_plans_games_path(format: :js) %>",
+                  data: form_data,
+                  processData: false,
+                  contentType: false,
+                  complete: function () {
+                      isBusyTOLoadPlan = false
+                      if ($box.is(":checked")) {
+                          $("#pay-now-btn").attr("disabled", true);
+                          $("#pay-now-paypal-btn").attr("disabled", false);
+                      } else {
+                          $("#pay-now-btn").attr("disabled", false);
+                          $("#pay-now-paypal-btn").attr("disabled", true);
+                      }
+                  },
+              });
+          } else {
+              if ($box.is(":checked")) {
+                  $box.prop('checked', false);
+              } else {
+                  $box.prop('checked', true);
+              }
+              toastr.error("Please wait...");
           }
       });
     
@@ -423,6 +491,58 @@
           console.log("game_id not passed.")
           <% end %>
       })
+
+      $("#pay-now-paypal-btn").on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+
+
+          var business_name_input = $("#business-name-input").val();
+          var vat_no_input = $("#vat-no-input").val();
+          var competition_name_input = $("#competition-name-input").val();
+          var website_input = $("#website-input").val();
+          var further_detail_input = $("#further-detail-input").val();
+          var banner_input = $("#banner-input")[0].files.length;
+          var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
+
+          if (!business_name_input) {
+              toastr.error("Business Name is required.");
+              return false;
+          }
+
+          if (!competition_name_input) {
+              toastr.error("Competition Name is required.");
+              return false;
+          }
+
+          if (!website_input) {
+              toastr.error("Website Name is required.");
+              return false;
+          }
+
+          if (banner_input === 0) {
+              toastr.error("Banner Image is required.");
+              return false;
+          }
+
+          if (!plan_input) {
+              toastr.error("Plan is required.");
+              return false;
+          }
+
+          $("#pay-button").attr("disabled", false);
+          <% if @game.present? %>
+          const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
+          if (total_charge) {
+              toastr.success("Coming soon...");
+          } else {
+              toastr.error("Oop, invalid charge.");
+          }
+          <% else %>
+            toastr.error("Oop, something went wrong.");
+          <% end %>
+      });
 
       $("#pay-eft-btn").on("click", function (e) {
           e.preventDefault();

@@ -1,0 +1,40 @@
+<div class="promote-choose-plan-section">
+  <div class="jumborton">
+    <div class="row justify-content-center">
+      <div class="col-lg-11">
+        <div class="custom-choos-plan-table choose-plan-section">
+          <table id="Choose-plan-table" class="table table-fixed">
+            <thead>
+            <tr>
+              <th colspan="3">
+              </th>
+              <th>Total Players</th>
+              <th>Each Player Cost</th>
+              <th>Total Amount</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% plans.each do |plan| %>
+              <tr class="checkbox-radio-btn">
+                <td colspan="3">
+                  <div class="custom-checkbox">
+                    <input type="radio" name="game[advertise_attributes][plan_id]" value="<%= plan.id %>" data-charge="<%= Payment::Yoco.rands_to_cents(plan.total_charge) %>" id="plan-input">
+                    <span><label for="plan-input"><%= plan.name %></label></span>
+                  </div>
+                </td>
+                <td> <%= plan.no_of_users %></td>
+                <td><%= plan.price %></td>
+                <td><%= plan.total_charge(true) %></td>
+              </tr>
+            <% end %>
+            </tbody>
+          </table>
+        </div>
+        <div class="custom-notice-section">
+          <p>Notice: If the final number of players are below a previous threshold, we will refund you the
+            difference. You can also buy for more players later (Before the Game)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

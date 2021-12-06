@@ -19,6 +19,7 @@ Rails.application.routes.draw do
       post :pay_now
       get :check_email
       post :reset_session
+      post :advertise_plans
     end
     member do
       get :check_advertise

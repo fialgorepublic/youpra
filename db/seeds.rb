@@ -12,20 +12,27 @@ user.password = "admin@123"
 user.role = 1
 user.save if user.new_record?
 
-Plan.find_or_create_by(name: 'Up to 250 players can play', price: '2.0', no_of_users: 250)
-Plan.find_or_create_by(name: 'Up to 1,000 players can play', price: '1.80', no_of_users: 1000)
-Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_of_users: 5000)
-Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_of_users: 10000)
-Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000)
-Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000)
-
-Currency.find_or_create_by(name: 'ZAR')
-Currency.find_or_create_by(name: 'USD')
+zar = Currency.find_or_create_by(name: 'ZAR')
+usd = Currency.find_or_create_by(name: 'USD')
 Currency.find_or_create_by(name: 'AUD')
 Currency.find_or_create_by(name: 'NZD')
 Currency.find_or_create_by(name: 'EUR')
 Currency.find_or_create_by(name: 'GBP')
-# Currency.find_or_create_by(name: 'GBR')
+
+Plan.find_or_create_by(name: 'Up to 250 players can play', price: '2.0', no_of_users: 250, currency: zar)
+Plan.find_or_create_by(name: 'Up to 1,000 players can play', price: '1.80', no_of_users: 1000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_of_users: 5000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_of_users: 10000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000, currency: zar)
+
+Plan.find_or_create_by(name: 'Up to 250 players can play', price: '2.0', no_of_users: 250, currency: usd)
+Plan.find_or_create_by(name: 'Up to 1,000 players can play', price: '1.80', no_of_users: 1000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_of_users: 5000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_of_users: 10000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000, currency: usd)
+
 
 
 

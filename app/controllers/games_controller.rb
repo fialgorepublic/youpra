@@ -15,6 +15,7 @@ class GamesController < ApplicationController
       @game = get_game
       @game.build_advertise
       @game.current_step = "fifth"
+      @plans = Currency.find_by(name: "ZAR")&.plans
     else
       session[:game_params] ||= {}
       @game = Game.new(session[:game_params])
@@ -265,6 +266,14 @@ class GamesController < ApplicationController
       session[:game] = nil
       sign_out current_user if current_user.present?
       redirect_to new_game_path
+    end
+  end
+
+  def advertise_plans
+    if params[:plan] == "USD"
+      @plans = Currency.find_by(name: "USD")&.plans
+    else
+      @plans = Currency.find_by(name: "ZAR")&.plans
     end
   end
 
