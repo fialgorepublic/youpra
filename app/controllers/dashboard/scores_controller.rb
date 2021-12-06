@@ -48,7 +48,7 @@ class Dashboard::ScoresController < Dashboard::BaseController
           end
         else
           data_arr.each do |player|
-            players_ranking = @score.type_three_details.create(player_id: player['player_id'], actual_points_awarded: player['actual_points_awarded'])
+            players_ranking = @score.type_three_details.create(player_id: player['player_id'], actual_points_awarded: player['actual_points_awarded'])            
           end
         end
         @score.update(score_params)
@@ -98,11 +98,10 @@ class Dashboard::ScoresController < Dashboard::BaseController
   end
 
   def calculate_ranking
-
     match = @score.match
     if match.predictions.any?
       @predictions = match.predictions.where(payment_status: true).order(:ranking)
-      if match.match_status == 'match_start' || match.match_status == 'match_end'
+      if match.match_status.present?
         @data = Ranking.get_predictions_hash(@predictions, match)
         if @predictions.any?
           if match.game.sport.sport_type == 3
