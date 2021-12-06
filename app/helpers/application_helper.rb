@@ -129,7 +129,8 @@ module ApplicationHelper
   end
 
   def find_player_num(match_result, player)
-    actual_points = match_result.type_three_details.where(player_id: player).first
+    get_player = Player.find player
+    actual_points = match_result.type_three_details.where(player_id: get_player.id).first
     if actual_points.present?
       actual_points.actual_points_awarded
     end

@@ -1,7 +1,7 @@
 <main id="main" class="main-section custom-category-siidebar-screen">
   <%= render partial: "shared/games_header" %>
   <!-- End Header -->
-  <% unless DateTime.current > @match.start_time || @match.match_start? || @match.match_end? %>
+  <% unless DateTime.current > @match.start_time || !@match.match_status.nil? %>
     <div class="predictions-section">
       <%= render "form", prediction: @prediction %>
     </div>
@@ -46,6 +46,8 @@
                                 $('.match-time').css("background-color", "grey");
                             </script>
                             FT
+                           <% elsif @match.game.sport.sport_type == 3 %>
+                              <%= @match.match_status %>
                           <% else %>
                             <% if @match.started_time_in_min.present? %>
                               <%= @match.started_time_in_min %>
