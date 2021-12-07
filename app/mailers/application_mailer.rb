@@ -70,6 +70,6 @@ class ApplicationMailer < ActionMailer::Base
     @name = name
     @email = email
     @message = message
-    mail(from: 'noreply@youpra.com', to: 'contact@youpra.com', subject: 'Contact Us' )
+    mail(from: 'contact@youpra.com', to: 'contact@youpra.com', subject: 'Contact Us' )
   end
 end
