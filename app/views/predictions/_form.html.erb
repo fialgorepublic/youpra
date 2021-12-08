@@ -209,7 +209,7 @@
                       <% if @match&.game&.currency&.name != "ZAR" %>
                         <div id="paypal-button-container" class="ml-2"></div>
                         <% content_for :custom_javascript do %>
-                          <script src="https://www.paypal.com/sdk/js?client-id=AfJS0sXYWPU5KDXIZa5UBuYL3Stulns-Uy9Xytub7UEuWYwOY7BJY8yyVdQi9hDXmuaabYennFrHLIw1"></script>
+                          <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %>"></script>
                           <script>
                               var actionStatus;
                               paypal.Buttons({

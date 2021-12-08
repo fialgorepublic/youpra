@@ -20,6 +20,8 @@ Rails.application.routes.draw do
       get :check_email
       post :reset_session
       post :advertise_plans
+      post :advertise_paypal_create_order
+      post :advertise_paypal_capture_order
     end
     member do
       get :check_advertise

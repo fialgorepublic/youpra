@@ -19,22 +19,27 @@ Currency.find_or_create_by(name: 'NZD')
 Currency.find_or_create_by(name: 'EUR')
 Currency.find_or_create_by(name: 'GBP')
 
-Plan.find_or_create_by(name: 'Up to 250 players can play', price: '2.0', no_of_users: 250, currency: zar)
-Plan.find_or_create_by(name: 'Up to 1,000 players can play', price: '1.80', no_of_users: 1000, currency: zar)
-Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_of_users: 5000, currency: zar)
-Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_of_users: 10000, currency: zar)
-Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000, currency: zar)
-Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 250 players can play ...', price: 2.00, no_of_users: 250, currency: zar)
+Plan.find_or_create_by(name: 'Up to 1,000 players can play ...', price: 1.80, no_of_users: 1000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 5,000 players can play ...', price: 1.60, no_of_users: 5000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 10,000 players can play ...', price: 1.40, no_of_users: 10000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 25,000 players can play ...', price: 1.20, no_of_users: 25000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 50,000 players can play ...', price: 1.00, no_of_users: 50000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 1000,000 players can play ...', price: 0.80, no_of_users: 1000000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 250,000 players can play ...', price: 0.60, no_of_users: 250000, currency: zar)
+Plan.find_or_create_by(name: 'More than 250,000 players can play ...', price: 0.40, no_of_users: 250000, currency: zar)
+Plan.find_or_create_by(name: 'More than 1,000,000 players can play ...', price: 0.20, no_of_users: 1000000, currency: zar)
 
-Plan.find_or_create_by(name: 'Up to 250 players can play', price: '2.0', no_of_users: 250, currency: usd)
-Plan.find_or_create_by(name: 'Up to 1,000 players can play', price: '1.80', no_of_users: 1000, currency: usd)
-Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_of_users: 5000, currency: usd)
-Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_of_users: 10000, currency: usd)
-Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000, currency: usd)
-Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000, currency: usd)
-
-
-
+Plan.find_or_create_by(name: 'Up to 250 players can play ...', price: 0.15, no_of_users: 250, currency: usd)
+Plan.find_or_create_by(name: 'Up to 1,000 players can play ...', price: 0.14, no_of_users: 1000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 5,000 players can play ...', price: 0.12, no_of_users: 5000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 10,000 players can play ...', price: 0.11, no_of_users: 10000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 25,000 players can play ...', price: 0.09, no_of_users: 25000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 50,000 players can play ...', price: 0.08, no_of_users: 50000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 1000,000 players can play ...', price: 0.06, no_of_users: 1000000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 250,000 players can play ...', price: 0.05, no_of_users: 250000, currency: usd)
+Plan.find_or_create_by(name: 'More than 250,000 players can play ...', price: 0.03, no_of_users: 250000, currency: usd)
+Plan.find_or_create_by(name: 'More than 1,000,000 players can play ...', price: 0.02, no_of_users: 1000000, currency: usd)
 
 sport = Sport.find_or_create_by(
   name: "American Football",
