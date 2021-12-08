@@ -1,7 +1,7 @@
 <div class="content-wrapper dashboard-wrapper">
   <% if current_user.role_super_admin? %>
   <table id="dttb" class="table table-hover">
-  <table id="games-datatable" data-source="<%= dashboard_games_path(format: :json) %>">
+  <table id="games-datatable" class="display" data-source="<%= dashboard_games_path(format: :json) %>">
 
   <thead>
     <tr>
