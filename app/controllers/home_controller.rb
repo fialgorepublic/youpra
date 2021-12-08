@@ -15,7 +15,7 @@ class HomeController < ApplicationController
       email = params[:email]
       message = params[:message]
       ApplicationMailer.contact_us_mail(name, email, message).deliver_later
-      flash[:success] = 'Message Send Successfully'
+      flash[:success] = 'Message sent successfully'
       redirect_to root_path
     end
   end
