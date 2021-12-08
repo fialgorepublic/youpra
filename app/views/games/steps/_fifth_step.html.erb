@@ -135,46 +135,6 @@
           </div>
         </div>
         <!----------Choose Plan------------>
-        <!--<div class="promote-choose-plan-section">
-          <div class="jumborton">
-            <div class="row justify-content-center">
-              <div class="col-lg-11">
-                <div class="custom-choos-plan-table choose-plan-section">
-                  <table id="Choose-plan-table" class="table table-fixed">
-                    <thead>
-                    <tr>
-                      <th colspan="3">
-                      </th>
-                      <th>Total Players</th>
-                      <th>Each Player Cost</th>
-                      <th>Total Amount</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <%# Plan.all.each do |type| %>
-                      <tr class="checkbox-radio-btn">
-                        <td colspan="3">
-                          <div class="custom-checkbox">
-                            <%#= ff.radio_button :plan_id, type.id, required: false, data: { charge: Payment::Yoco.rands_to_cents(type.total_charge) }, id: "plan-input" %>
-                            <span><%#= ff.label type.name %></span>
-                          </div>
-                        </td>
-                        <td> <%#= type.no_of_users %></td>
-                        <td><%#= type.price %></td>
-                        <td>R <%#= type.price.to_f * type.no_of_users %></td>
-                      </tr>
-                    <%# end %>
-                    </tbody>
-                  </table>
-                </div>
-                <div class="custom-notice-section">
-                  <p>Notice: If the final number of players are below a previous threshold, we will refund you the
-                    difference. You can also buy for more players later (Before the Game)</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>-->
         <div class="jumborton">
           <div class="row checkbox-radio-btn advertise-choose-plan">
             <p>Amounts are displayed in South African Rands (ZAR)</p>
@@ -243,7 +203,7 @@
           <div class="col-lg-12">
             <div class="custom-adverties-heading">
               <div class="btn-heading">
-                <button id="back-to-promote-brand-btn" class="payment-back-btn">Back</button>
+                <button class="payment-back-btn back-to-promote-brand-btn">Back</button>
                 <h2>ADVERTISE YOUR BRAND?</h2>
               </div>
             </div>
@@ -274,17 +234,57 @@
   </div>
 </div>
 
+<div class="col-lg-10" id="payment-paypal-container" style="display: none">
+  <div class="category-item-content-holder h-100">
+    <div class="promote-brands-section">
+      <div class="custom-adverties-header-container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="custom-adverties-heading">
+              <div class="btn-heading">
+                <button class="payment-back-btn back-to-promote-brand-btn">Back</button>
+                <h2>ADVERTISE YOUR BRAND?</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!----------Choose Plan------------>
+      <div class="online-payment-method-section">
+        <div class="container-fluid">
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="payment-form-holder">
+                <div id="paypal-button-container"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <% content_for :custom_javascript do %>
   <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
+  <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %>"></script>
   <script type="text/javascript">
       var isBusyTOLoadPlan = false;
       function show_payment_container() {
           $("#promote-brand-container").hide();
+          $("#payment-paypal-container").hide();
           $("#payment-container").show();
+      }
+
+      function show_payment_paypal_container() {
+          $("#promote-brand-container").hide();
+          $("#payment-container").hide();
+          $("#payment-paypal-container").show();
       }
 
       function show_promote_brand_container() {
           $("#payment-container").hide();
+          $("#payment-paypal-container").hide();
           $("#promote-brand-container").show();
       }
 
@@ -520,8 +520,6 @@
           e.preventDefault();
           e.stopPropagation();
 
-
-
           var business_name_input = $("#business-name-input").val();
           var vat_no_input = $("#vat-no-input").val();
           var competition_name_input = $("#competition-name-input").val();
@@ -559,23 +557,74 @@
           <% if @game.present? %>
           const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
           if (total_charge) {
-              toastr.success("Coming soon...");
+              $("#paypal-button-container").empty();
+              paypal.Buttons({
+                  createOrder: function () {
+                      const game_form = $("#game-form");
+                      const form_data = new FormData(game_form[0]);
+                      form_data.delete("_method");
+                      form_data.delete("game[advertise_attributes][banner]");
+                      form_data.append("game_id", "<%= @game.id%>");
+                      return fetch('<%= advertise_paypal_create_order_games_path %>', {
+                          method: 'POST',
+                          body: form_data,
+                      }).then(function (res) {
+                          return res.json();
+                      }).then(function (response) {
+                          if (response?.success === true) {
+                              return response?.data?.order_id
+                          } else if ((response?.success === false)) {
+                              toastr.error(response?.message)
+                          } else {
+                              toastr.error("Oops, something went wrong.")
+                          }
+                          return null;
+                      });
+                  },
+                  onApprove: function (data) {
+                      const form_data = new FormData();
+                      form_data.append("authenticity_token", Rails.csrfToken());
+                      form_data.append("order_id", data.orderID);
+                      var banner_input = $("#banner-input")[0].files;
+                      if (banner_input.length > 0) {
+                          form_data.append("banner", banner_input[0]);
+                      }
+                      return fetch('<%= advertise_paypal_capture_order_games_path %>', {
+                          method: 'POST',
+                          body: form_data,
+                      }).then(function (res) {
+                          return res.json();
+                      }).then(function (response) {
+                          if (response?.success === true) {
+                              toastr.success(response?.message);
+                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                          } else if ((response?.success === false)) {
+                              toastr.error(response?.message)
+                          } else {
+                              toastr.error("Oops, something went wrong.")
+                          }
+                      });
+                  }
+              }).render('#paypal-button-container');
+              show_payment_paypal_container();
           } else {
               toastr.error("Oop, invalid charge.");
           }
           <% else %>
-            toastr.error("Oop, something went wrong.");
+          toastr.error("Oop, something went wrong.");
           <% end %>
       });
 
       $("#pay-eft-btn").on("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
+          return false
       })
-      $("#back-to-promote-brand-btn").on("click", function (e) {
+      $(".back-to-promote-brand-btn").on("click", function (e) {
           e.preventDefault();
           e.stopPropagation();
           show_promote_brand_container();
+          return false;
       })
 
       $(document).ready(function () {

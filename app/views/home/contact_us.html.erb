@@ -1,82 +1,82 @@
-
 <style>
-body {font-family: Arial, Helvetica, sans-serif;}
-* {box-sizing: border-box;}
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+    }
 
-input[type=text], select, textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box;
-  margin-top: 6px;
-  margin-bottom: 16px;
-  resize: vertical;
-}
+    * {
+        box-sizing: border-box;
+    }
 
-input[type=submit] {
-  background-color: #04AA6D;
-  color: white;
-  padding: 12px 20px;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
+    input[type=text], select, textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+        margin-top: 6px;
+        margin-bottom: 16px;
+        resize: vertical;
+    }
 
-input[type=submit]:hover {
-  background-color: #45a049;
-}
+    input[type=submit] {
+        background-color: #04AA6D;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
 
-.contact-container {
-  top: 30px;
-  border-radius: 5px;
-  padding: 20px;
-}
+    input[type=submit]:hover {
+        background-color: #45a049;
+    }
 
-.contact-height {
-    top: 300px;
-}
+    .contact-container {
+        top: 30px;
+        border-radius: 5px;
+        padding: 20px;
+    }
+
+    .contact-height {
+        top: 300px;
+    }
 </style>
 
 
 <div class="container">
-    <div class="contact-us-section">
-      <div class="row justify-content-center">
-        <div class="col-md-6">
-          <div class="heading">
-            <h3>Let us know what you think, or what you need</h3>
-            <p>(we will respond within the next few hours)</p>
-          </div>
-          <br>
-            <div class="form-body">
-              <div class="row">
-                <div class="col-md-11">
-                <%= form_tag(send_mail_home_index_path) do %>
-                    <div class="form-group">
-                      <label>Your Name</label>
-                        <%= text_field_tag 'name', '', placeholder: ' ' , class:"form-control", required: true %>
-                    </div>
-                    <div class="form-group">
-                      <label>Your Email Address (Legit)</label>
-                        <%= email_field_tag 'email', '', placeholder: ' ' , class:"form-control", required: true %>
-                    </div>
-                    <div class="form-group">
-                      <label>Your Message</label>
-                        <%= text_area_tag 'message', '', placeholder: ' ', class:"form-control", rows: 5, required: true %>
-                    </div>
-                    <%= submit_tag("Send", class: 'btn contact-btn btn-primary')  %>
-
-                  <% end %>
+  <div class="contact-us-section">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="heading">
+          <h3>Let us know what you think, or what you need</h3>
+          <p>(we will respond within the next few hours)</p>
+        </div>
+        <br>
+        <div class="form-body">
+          <div class="row">
+            <div class="col-md-10">
+              <%= form_tag(send_mail_home_index_path) do %>
+                <div class="form-group">
+                  <label>Your Name</label>
+                  <%= text_field_tag 'name', '', placeholder: ' ', class: "form-control", required: true %>
                 </div>
-              </div>
-          </div>
-          <div class="contact-form-address">
-            <p>Bushwillow Park Estate Greenstone Hill Edenvale,1609 Gauteng, South Africa</p>
+                <div class="form-group">
+                  <label>Your Email (Legit)</label>
+                  <%= email_field_tag 'email', '', placeholder: ' ', class: "form-control", required: true %>
+                </div>
+                <div class="form-group">
+                  <label>Your Message</label>
+                  <%= text_area_tag 'message', '', placeholder: ' ', class: "form-control", rows: 5, required: true %>
+                </div>
+                <%= submit_tag("Send", class: 'btn contact-btn btn-primary') %>
+              <% end %>
+            </div>
           </div>
         </div>
+        <div class="contact-form-address">
+          <p>Bushwillow Park Estate Greenstone Hill Edenvale,1609 Gauteng, South Africa</p>
+        </div>
+      </div>
     </div>
   </div>
 </div>
-
-
-

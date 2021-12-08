@@ -246,6 +246,100 @@ class GamesController < ApplicationController
     end
   end
 
+  def advertise_paypal_create_order
+    if params[:game][:advertise_brand].downcase == "yes"
+      game = Game.find(params[:game_id])
+      if game.present?
+        game.assign_attributes(pay_now_params)
+        if game.valid?
+          total_charge = game.advertise&.plan&.total_charge
+          currency = game.advertise&.plan&.currency&.name
+          if total_charge.present? && currency.present?
+            co_response = Payment::PaypalCheckout.new.create_order(total_charge, currency, true)
+            if co_response.present?
+              puts "info: success co_response => #{co_response.inspect}"
+              if co_response.status_code == 201
+                data = {}
+                data[:game_id] = game.id
+                data[:order_id] = co_response.result&.id
+                data[:advertise_details] = pay_now_params.as_json
+                data[:order_details] = co_response.as_json
+                data[:is_used] = false
+                checkout_request = AdvertisePaypalOrder.new(data)
+                if checkout_request.save
+                  puts "info: success => checkout_request created #{checkout_request}."
+                  return json_response(true, "Successful", { order_id: checkout_request.order_id })
+                else
+                  puts "info: error => checkout_request validation #{checkout_request.errors}."
+                  return json_response(false, "Oops, something went wrong.")
+                end
+              end
+              puts "info: error => co_response.status_code != 201."
+              return json_response(false, "Oops, something went wrong on paypal.")
+            else
+              puts "info: error => Something went wrong in Paypal create_order request."
+              return json_response(false, "Oops, something went wrong on paypal.")
+            end
+          else
+            return json_response(false, "Invalid charge amount.")
+          end
+        else
+          return json_response(false, "Failed to updated object.")
+        end
+      else
+        return json_response(false, "Oops, object not found.")
+      end
+    else
+      json_response(false, "Please select advertise tab.")
+    end
+  end
+
+  def advertise_paypal_capture_order
+    begin
+      ActiveRecord::Base.transaction do
+        if paypal_order_id.present?
+          paypal_order = AdvertisePaypalOrder.find_by(order_id: paypal_order_id)
+          if paypal_order.game&.advertise.blank?
+            if paypal_order.is_used == false
+              paypal_order.is_used == true
+              paypal_order.save
+              game = paypal_order.game
+              game.update(advertise_brand: paypal_order.advertise_details["advertise_brand"])
+              advertise = game.build_advertise(paypal_order.advertise_details["advertise_attributes"])
+              advertise.banner = params[:banner] if params[:banner].present?
+              payment = advertise.build_payment(advertise_paypal_order_id: paypal_order.id)
+              if payment.save
+                capture_response = Payment::PaypalCapture.new.capture_order(paypal_order_id)
+                if capture_response.present?
+                  flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
+                  begin
+                    ApplicationMailer.approve_banner(game, request.base_url, game.advertise&.plan&.total_charge).deliver_later
+                    ApplicationMailer.banner_invoice(game).deliver_later
+                  rescue
+                    puts "info: error => failed to send emails."
+                  end
+                  return json_response(true, "Payment process successfully.", { redirect_url: invite_user_game_path(game) })
+                else
+                  raise "Oops, something went wrong on paypal."
+                end
+              else
+                raise "Oops, failed to save payment."
+              end
+            else
+              raise "Invalid order ID."
+            end
+          else
+            raise "Advertise already present."
+          end
+        else
+          raise "Invalid order ID."
+        end
+      end
+    rescue => e
+      return json_response(false, e&.message || "Oops, something went wrong.")
+    end
+  end
+
   def approve_banner
     if params[:approved] == 'true'
       if @game.advertise.update(approved: true)
@@ -307,6 +401,12 @@ class GamesController < ApplicationController
 
   def filter_params
     params.permit(:search, :sports, :league, :clear)
+  end
+
+  def paypal_order_id
+    return nil if params[:order_id].blank?
+
+    params[:order_id]
   end
 
   def set_preloaded_games_param
