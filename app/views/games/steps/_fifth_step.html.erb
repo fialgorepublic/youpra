@@ -597,7 +597,7 @@
                       }).then(function (response) {
                           if (response?.success === true) {
                               toastr.success(response?.message);
-                              window.location.replace(response?.message?.redirect_url || "<%= root_url %>");
+                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
                           } else if ((response?.success === false)) {
                               toastr.error(response?.message)
                           } else {
