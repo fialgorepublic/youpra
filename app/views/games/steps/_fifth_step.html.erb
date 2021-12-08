@@ -1,11 +1,12 @@
 <div class="col-lg-10" id="promote-brand-container">
   <div class="category-item-content-holder h-100">
     <div class="promote-brands-section">
-      <div class="custom-adverties-header-container">
+      <div class="custom-adverties-header-container advertise-heading-top">
         <div class="row">
           <div class="col-lg-12">
             <div class="custom-adverties-heading">
-              <h2>ADVERTISE YOUR BRAND?</h2>
+<!---              <h2>ADVERTISE YOUR BRAND?</h2>-->
+                <h2>ADD A  <span> BANNER ADVERT </span>  2 PROMOTE YOUR BRAND ?</h2>
             </div>
           </div>
         </div>
@@ -18,7 +19,7 @@
         <div class="row d-flex justify-content-center">
           <div class="col-lg-6">
             <div class="advertising-brand-no-thanks-image">
-              <p class="badge-title">ADD A <span> BANNER ADVERT </span> 2 PROMOTE YOUR BRAND ?</p>
+           <!---   <p class="badge-title">ADD A <span> BANNER ADVERT </span> 2 PROMOTE YOUR BRAND ?</p> -->
               <h4>Players <span> WILL </span> see your logo/brand <span>every time </span> they...</h4>
               <div class="advertising-text-points">
                 <ul>
@@ -31,7 +32,7 @@
               </div>
               <p class="note-text">IF  NOT, simply click ‘Save & Next’ & move on to the
                 <span>last step</span> ...<br>
-                or see options by clicking on ‘Advertiser Details’</p>
+                or see options by clicking on ‘Show Advertiser Details’</p>
             </div>
           </div>
         </div>
@@ -174,21 +175,33 @@
             </div>
           </div>
         </div>-->
-        <div class="container">
-          <div class="row checkbox-radio-btn">
+        <div class="jumborton">
+          <div class="row checkbox-radio-btn advertise-choose-plan">
             <p>Amounts are displayed in South African Rands (ZAR)</p>
-            <p class="ml-4">To view the amounts in terms of US Dollars, click here > </p>
-            <div class="ml-2 custom-checkbox">
+            <p>To view the amounts in terms of US Dollars, click here > </p>
+            <div class="custom-checkbox">
               <input type="checkbox" id="us-dollar-radio-input">
             </div>
           </div>
         </div>
+        
         <div id="advertise-plan-container">
           <%= render partial: 'advertise_plan', locals: { plans: @plans } %>
         </div>
-        <div class="choose-plan-option-category-btn">
-          <div class="container">
-            <div class="row justify-content-center text-center">
+         <div class="promote-brands-section">
+          <div class="custom-adverties-header-container">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="custom-adverties-heading">
+                  <h2>Payment Option</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="choose-plan-option-category-btn mt-4">
+          <div class="jumborton">
+            <div class="row btn-row">
               <div class="col-md-5">
                 <div class="row">
                   <p>Pay in south African Rands (ZAR) > </p>
@@ -204,6 +217,16 @@
                     <%= form.submit "PAYPAL", class: "btn btn-demo", id: "pay-now-paypal-btn", disabled: true %>
                   </div>
                 </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="jumborton">
+          <div class="row justify-content-center">
+            <div class="col-md-11">
+               <div class="custom-notice-section">
+                <p>Notice: If the final number of players are below a previous threshold, we will refund you the
+                  difference. You can also buy for more players later (Before the Game)</p>
               </div>
             </div>
           </div>
