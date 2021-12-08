@@ -48,7 +48,7 @@ Rails.application.routes.draw do
 
   namespace :dashboard do
     resources :home, only: :index
-    resources :games, only: :index do
+    resources :games, only: %i[index show] do
       get :get_matches
     end
     resources :players
