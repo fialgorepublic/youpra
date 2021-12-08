@@ -159,9 +159,9 @@
                             <span><%#= ff.label type.name %></span>
                           </div>
                         </td>
-                        <td> <%#= type.no_of_users %></td>
-                        <td><%#= type.price %></td>
-                        <td>R <%#= type.price.to_f * type.no_of_users %></td>
+                        <td> <%= type.no_of_users %></td>
+                        <td>R <%= "%.2f" % type.price %></td>
+                        <td>R <%= "%.2f" % (type.price.to_f * type.no_of_users) %></td>
                       </tr>
                     <%# end %>
                     </tbody>
