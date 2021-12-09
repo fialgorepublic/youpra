@@ -12,11 +12,11 @@
 //= require datatables/extensions/FixedColumns/dataTables.fixedColumns
 //= require datatables/extensions/FixedHeader/dataTables.fixedHeader
 //= require datatables/extensions/KeyTable/dataTables.keyTable
-//= require datatables/extensions/Responsive/dataTables.responsive
-//= require datatables/extensions/RowGroup/dataTables.rowGroup
-//= require datatables/extensions/RowReorder/dataTables.rowReorder
-//= require datatables/extensions/Scroller/dataTables.scroller
-//= require datatables/extensions/Select/dataTables.select
+// require datatables/extensions/Responsive/dataTables.responsive
+// require datatables/extensions/RowGroup/dataTables.rowGroup
+// require datatables/extensions/RowReorder/dataTables.rowReorder
+// require datatables/extensions/Scroller/dataTables.scroller
+// require datatables/extensions/Select/dataTables.select
 
 //Global setting and initializer
 
