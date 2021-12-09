@@ -1,28 +1,56 @@
 <div class="content-wrapper dashboard-wrapper">
-  <div class="card">
-    <div class="card-body">
-<!--      <h4 class="card-title">Sports</h4> -->
-      <div class="row">
-          <div class="create-ogp">
-            <%= link_to '+ Create a NEW OGP Competition', new_game_path, class: 'btn btn-primary', target: '_blank' %>
+  <% if current_user.role_super_admin? %>
+  <table id="dttb" class="table table-hover">
+  <table id="games-datatable" class="display" data-source="<%= dashboard_games_path(format: :json) %>">
+
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Game_id</th>
+      <th>Sport</th>
+      <th>Game</th>
+      <th>Organizer Name</th>
+      <th>Organizer Surname</th>
+      <th>Organizer Email</th>
+      <th>Organizer Business Name</th>
+      <th>Playing For</th>
+      <th>Currency</th>
+      <th>Entry Fee</th>
+      <th>How Paid</th>
+      <th>Prize Split</th>
+      <th>If Tie</th>
+      <th>View Game Detail</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+  </tbody>
+</table>
+  <% else %>
+    <div class="card">
+      <div class="card-body">
+        <div class="row">
+            <div class="create-ogp">
+              <%= link_to '+ Create a NEW OGP Competition', new_game_path, class: 'btn btn-primary', target: '_blank' %>
+          </div>
         </div>
-      </div>
         <div class="row">
             <p class="subheading">OR view the details of your previously created One Game Prediction Competitions</p>
         </div>
-      <div class="row">
+        <div class="row">
           <div class="form-row">
             <div class="form-group col-10">
               <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [ match.sport.sport_type == 3 ? "#{match.created_at.strftime('%d.%m.%Y')}" + " - " + match.sport.name + " - " + match.league.name : "#{match.created_at.strftime('%d.%m.%Y')}" + " - " + match.sport.name + " - " + match.matches.first.home_team.title + ' vs ' + match.matches.first.away_team.title  , match.id, data: { sport_type: match.sport.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "get_match" %>
             </div>
           </div>
-      	<div class="col-12">
-  <div class="table-responsive" id="match-detail">
-  </div>
-</div>
+          <div class="col-12">
+            <div class="table-responsive" id="match-detail">
+          </div>
+        </div>
+        </div>
       </div>
     </div>
-  </div>
+  <% end %>
 </div>
 
 <script type="text/javascript">
@@ -41,6 +69,33 @@
 
   $(document).ready(function(){
     $('#share-game').removeClass('active')
+    $('#games-datatable').dataTable({
+      "processing": true,
+      "serverSide": true,
+      "scrollX": true,
+      "ajax": {
+        "url": $('#users-datatable').data('source')
+      },
+      "pagingType": "full_numbers",
+      "columns": [
+        {"data": "date"},
+        {"data": 'id'},
+        {"data": 'sport'},
+        {"data": 'game'},
+        {"data": 'organizer_name'},
+        {"data": 'organizer_surname'},
+        {"data": 'organizer_email'},
+        {"data": 'organizer_business_name'},
+        {"data": 'playing_for'},
+        {"data": 'currency'},
+        {"data": 'entry_fee'},
+        {"data": 'how_paid'},
+        {"data": 'prize_split'},
+        {"data": 'if_tie'},
+        {"data": 'show'}
+      ]
+      
+    });
   })
 </script>
 
@@ -48,5 +103,6 @@
 	.view-details-section .detail-section table tr td.blue-bg {
     background-color: #0180f5;
     color: #fff !important;
+  }
 
 </style>
