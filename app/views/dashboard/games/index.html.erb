@@ -1,7 +1,8 @@
-<div class="content-wrapper dashboard-wrapper">
+<div class="content-wrapper dashboard-wrapper dashboard-table">
   <% if current_user.role_super_admin? %>
   <table id="dttb" class="table table-hover">
-  <table id="games-datatable" class="display" data-source="<%= dashboard_games_path(format: :json) %>">
+  <div class="table-responsive">
+  <table id="games-datatable" class="display dt-responsive display nowrap" cellspacing="0" data-source="<%= dashboard_games_path(format: :json) %>">
 
   <thead>
     <tr>
@@ -23,9 +24,10 @@
     </tr>
   </thead>
   <tbody>
-    <a href='/dashboard/export_csv.csv' class='btn btn-primary'>Export CSV</a>
+    <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
   </tbody>
 </table>
+</div>
   <% else %>
     <div class="card">
       <div class="card-body">
