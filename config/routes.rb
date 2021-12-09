@@ -53,6 +53,7 @@ Rails.application.routes.draw do
     resources :games, only: %i[index show] do
       get :get_matches
     end
+    get 'export_csv', to: 'games#export_csv'
     resources :players
     resources :scores
     resources :manage_advertise
