@@ -20,6 +20,8 @@ Rails.application.routes.draw do
       get :check_email
       post :reset_session
       post :advertise_plans
+      post :advertise_paypal_create_order
+      post :advertise_paypal_capture_order
     end
     member do
       get :check_advertise
@@ -48,7 +50,7 @@ Rails.application.routes.draw do
 
   namespace :dashboard do
     resources :home, only: :index
-    resources :games, only: :index do
+    resources :games, only: %i[index show] do
       get :get_matches
     end
     resources :players

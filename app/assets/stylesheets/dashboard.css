@@ -19,5 +19,6 @@
 *= require themes/dashboard/node_modules/jquery-bar-rating/dist/themes/fontawesome-stars.css
 *= require themes/dashboard/css/style.css
 *= require themes/dashboard/css/toastr.css
+*= require themes/dashboard/scss/datatables
 */
 

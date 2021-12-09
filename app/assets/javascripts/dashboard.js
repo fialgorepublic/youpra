@@ -29,4 +29,5 @@
 //= require themes/dashboard/js/settings.js
 //= require themes/dashboard/js/todolist.js
 //= require themes/dashboard/js/dashboard.js
+//= require themes/dashboard/js/datatables
 //= require local-time

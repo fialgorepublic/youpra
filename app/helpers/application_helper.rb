@@ -280,4 +280,8 @@ module ApplicationHelper
 
     "#{match.game&.currency&.name} #{ amount || match.game&.amount}"
   end
+
+  def decimal_with_precise(number, precise = 2)
+    "%.#{precise}f" % number
+  end
 end
