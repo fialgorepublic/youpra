@@ -12,6 +12,14 @@ class Dashboard::GamesController < Dashboard::BaseController
   def show
   end
 
+  def export_csv
+    @games = Game.includes(:organizer, :currency, :prize, :sport, matches: [:home_team, :away_team]).references(:matches)
+    respond_to do |format|
+      format.html
+      format.csv { send_data @games.generate_csv }
+    end
+  end
+
   def get_matches
     @game = Game.find(params[:game_id])
     if policy(@game).get_matches?

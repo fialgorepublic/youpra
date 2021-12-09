@@ -1,4 +1,5 @@
 class Game < ApplicationRecord
+  include GenerateCSV
   attr_writer :current_step
   attr_accessor :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others, :bank_account_name
   belongs_to :sport, optional: true

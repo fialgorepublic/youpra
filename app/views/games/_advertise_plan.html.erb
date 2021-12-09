@@ -23,8 +23,8 @@
                   </div>
                 </td>
                 <td> <%= plan.no_of_users %></td>
-                <td><%= decimal_with_precise(plan.price) %></td>
-                <td><%= plan.total_charge(true) %></td>
+                <td><%= plan.amount_with_currency_sym(plan.price) %></td>
+                <td><%= plan.amount_with_currency_sym(plan.total_charge) %></td>
               </tr>
             <% end %>
             </tbody>
