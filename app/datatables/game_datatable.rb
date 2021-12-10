@@ -27,6 +27,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
       how_paid: {source: 'Game.pay_option'},
       prize_split: {source: 'Prize.split_type'},
       if_tie: {source: 'Prize.tie_type'},
+      no_of_players: {source: 'Match.predictor'},
       show: {source: 'Game.id'}
     }
     
@@ -51,6 +52,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
         prize_split: record&.prize&.split_type,
         if_tie: record&.prize&.tie_type,
         show: link_to('Game Detail', dashboard_game_path(record)),
+        no_of_players: record.matches.first.predictors.count,
         DT_RowId:   record.id
       }
     end
