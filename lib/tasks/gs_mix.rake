@@ -20,28 +20,32 @@ namespace :gs_mix do
             leagues_body.find_all_values_for(:league).flatten.each do |gs_league|
               if white_listed_leagues.include? gs_league[:id].to_i
                 if gs_league[:fixture].present?
-                  gs_league[:fixture].strip!
-                  league = League.find_or_initialize_by(gs_id: gs_league[:id])
-                  league.sport = sports
-                  league.gs_gid = gs_league[:fixture]
-                  league.name = gs_league[:name]
-                  league.save
+                  gs_league[:fixture].strip
+                  league_name = gs_league[:name]&.strip
+                  if league_name.present?
+                    league = League.find_or_initialize_by(name: league_name)
+                    league.sport = sports
+                    league.gs_gid = gs_league[:fixture]
+                    league.gs_id = gs_league[:id]
+                    # league.name = gs_league[:name]
+                    league.save
 
-                  fixtures_url = "#{base_url}#{gs_league[:fixture]}"
-                  puts "debug: info #{sports.name} => fixtures_url: #{fixtures_url}"
-                  fixtures_response = HTTParty.get(fixtures_url)
-                  if fixtures_response.code == 200
-                    fixtures_body = Hash.from_xml(fixtures_response.body).with_indifferent_access
-                    fixtures_body.find_all_values_for(:match).flatten.each do |gs_match|
-                      gs_mix_save_match(gs_match, sports, league)
+                    fixtures_url = "#{base_url}#{gs_league[:fixture]}"
+                    puts "debug: info #{sports.name} => fixtures_url: #{fixtures_url}"
+                    fixtures_response = HTTParty.get(fixtures_url)
+                    if fixtures_response.code == 200
+                      fixtures_body = Hash.from_xml(fixtures_response.body).with_indifferent_access
+                      fixtures_body.find_all_values_for(:match).flatten.each do |gs_match|
+                        gs_mix_save_match(gs_match, sports, league)
+                      end
+                    else
+                      puts "debug: error #{sports.name} => fixture response is not 200 #{league_url}"
                     end
-                  else
-                    puts "debug: error #{sports.name} => fixture response is not 200 #{league_url}"
                   end
                 else
                   puts "debug: error #{sports.name} => gs_league #{gs_league[:id]} fixture missing"
                 end
-              end  
+              end
             end
           else
             puts "debug: error #{sports.name} => league response is not 200 #{league_url}"
