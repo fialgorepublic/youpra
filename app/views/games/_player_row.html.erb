@@ -1,6 +1,6 @@
 <tr>
   <td>
-    <%= player_form.text_field :name, class: "form-control type-two-required required", placeholder: "User name" %>
+    <%= player_form.text_field :name, class: "form-control type-two-required required", placeholder: "Player / Team / Competitor" %>
   </td>
   <td>
     <%= player_form.text_field :country, class: "form-control type-two-required", placeholder: "Country" %>
@@ -8,8 +8,11 @@
   <td>
     <div class="file upload-btn btn btn-info">
       <i class="fa fa-upload" aria-hidden="true"></i> Upload
-      <%= player_form.file_field :country_flag %>
-    </div>
+      <%= player_form.file_field :country_flag, onchange: "loadPlayerLogo(event)", id: "logo-#{player_form.index}" %>
+      </div>
+  </td>
+  <td>
+  <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="<%= player_form.index %>-player" width="100%" class="upload-image-holder-section"></a>
   </td>
   <td class="mt-10">
     <%= player_form.hidden_field :_destroy, class: "remove_player_row player-remove-btn", required: false %>
@@ -25,4 +28,15 @@
     $(this).closest('tr').hide();
     return event.preventDefault();
   });
+
+  function loadPlayerLogo(){
+    logoId = event.target.id.split("-")[1]
+    files = event.target.value;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var output = document.getElementById(`${logoId}-player`);
+      output.src = reader.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+  }
 </script>

@@ -134,7 +134,7 @@
         </div>
         <%= form.fields_for :matches do |ff| %>
           <div class="create-own-game-header">
-            <div id="game-team-container">
+            <div id="game-team-container" style="<%= @game&.sport&.sport_type != 3  ? 'display: block !important' : 'display: none !important' %>">
               <div class="row border-between" id="type-one">
                 <div class="col-lg-6 col-md-12 padding-right">
                   <div class="headding-div">
@@ -271,7 +271,7 @@
                 <%# end %>
               </div>
             </div>
-            <div id="game-player-container" style="display: none">
+            <div id="game-player-container" style="<%= @game&.sport&.sport_type == 3  ? 'display: block !important' : 'display: none !important' %>">
               <div id="game-players-table">
                 <div class="multiplayer-table">
                   <div class="jumbotron">
@@ -322,10 +322,10 @@
                       <i class="fal fa-clock" aria-hidden="true"></i>
                     </div>
                   </div>
-                  <div class="col-md-3">
+                  <div class="col-md-3" id='game_duration' style="<%= @game&.sport&.sport_type == 3 ? 'display:none' : 'display: block' %>">
                     <label class="container-label">Duration</label>
                     <div class="duration-container input-container">
-                      <%= ff.text_field :duration, class: "form-control required", placeholder: "90 Minute", required: true %>
+                      <%= ff.text_field :duration, class: "form-control required", id:'duration-field', placeholder: "90 Minute", required: true %>
                       <i class="far fa-stopwatch"></i>
                     </div>
                   </div>
@@ -589,10 +589,14 @@
             $('.type-one-required').removeClass('required')
               $('#player-table :input').attr('disabled', false)
               show_player_container();
+              $('#game_duration').hide();
+              $('#duration-field').removeClass('required')
           } else {
             $('.type-one-required').addClass('required')
               $('#player-table :input').attr('disabled', true)
               show_team_container();
+              $('#game_duration').show();
+              $('#duration-field').addClass('required')
           }
       });
 
@@ -670,7 +674,18 @@
           $('.hideshowdiv').hide();
           // $('.xyz').hide();
           // $('#game-preload-box').show();
-          $('#player-table :input').attr('disabled', true)
+          type_three = '<%= @game&.sport&.sport_type == 1 || @game&.sport&.sport_type == 2  %>'
+          preload_game = '<%= @game.preload_games? %>'
+          if (type_three) {
+            $('#player-table :input').attr('disabled', true)
+            $('.type-two-required').removeClass('required')
+            }else {
+            $('#player-table :input').attr('disabled', false)
+          }
+          if (preload_game){
+            $('#preload-game-val').val(false);
+            $('#preload-game-id-val').val('');
+          }
           $('#create-own-game-box :input').removeAttr('required')
           // $('#btn-select-preaload').addClass('active-which-games-tabs');
           // $('#btn-create-game').removeClass('active-which-games-tabs');
