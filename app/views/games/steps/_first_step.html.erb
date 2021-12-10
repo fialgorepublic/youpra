@@ -676,11 +676,17 @@
           // $('#game-preload-box').show();
           type_three = '<%= @game&.sport&.sport_type == 1 || @game&.sport&.sport_type == 2  %>'
           preload_game = '<%= @game.preload_games? %>'
-          if (type_three == 'true') {
-            $('#player-table :input').attr('disabled', true)
-            $('.type-two-required').removeClass('required')
+          if (type_three == 'false') {
+            $('.type-one-required').removeClass('required')
+            $('#duration-field').removeClass('required')
+          $('#player-table :input').attr('disabled', false)
+            if($('#player-table :input').length == 15) {
+              $('.save-and-next-btn').addClass('save-and-next-active')
+              $('.save-and-next-btn').prop('disabled', false)
+            }
             }else {
-            $('#player-table :input').attr('disabled', false)
+              $('#player-table :input').attr('disabled', true)
+              $('.type-two-required').removeClass('required')
           }
           if (preload_game == 'false'){
             $('#preload-game-val').val(false);
