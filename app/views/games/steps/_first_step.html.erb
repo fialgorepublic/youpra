@@ -676,13 +676,13 @@
           // $('#game-preload-box').show();
           type_three = '<%= @game&.sport&.sport_type == 1 || @game&.sport&.sport_type == 2  %>'
           preload_game = '<%= @game.preload_games? %>'
-          if (type_three) {
+          if (type_three == 'true') {
             $('#player-table :input').attr('disabled', true)
             $('.type-two-required').removeClass('required')
             }else {
             $('#player-table :input').attr('disabled', false)
           }
-          if (preload_game){
+          if (preload_game == 'false'){
             $('#preload-game-val').val(false);
             $('#preload-game-id-val').val('');
           }
