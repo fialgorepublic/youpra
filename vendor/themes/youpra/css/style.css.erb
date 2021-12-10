@@ -373,7 +373,30 @@
 		margin:20px 20px !important;
 		font-size:12px;
 	}
+	.multiplayer-table table tbody tr td:first-child{
+		padding-left:20px !important;
+	}
+	.multiplayer-table table thead tr th{
+		font-size:12px !important;
+	}
 }
+
+@media screen and (max-width: 768px) and (min-width: 320px) {
+
+	.multiplayer-table table tbody tr td input{
+		width:150px;
+
+	}
+	.multiplayer-table table tbody tr td .upload-btn, 	.multiplayer-table table tbody tr td .row-delete{
+		display: flex;
+        align-items: center;
+	}
+	.multiplayer-table table tbody tr td .fa-upload, 	.multiplayer-table table tbody tr td .fa-trash{
+		margin:0px 5px;
+	}
+}
+
+
 
 @media screen and (max-width: 1020px) and (min-width: 320px) {
 	.info-team-mobile-view  .team-score-winner{
@@ -1025,6 +1048,16 @@
 	}
 	.category-item-content-holder .custom-notice-section p{
 		margin:0px 20px;
+	}
+	.multiplayer-table table tbody tr td:first-child{
+		padding-left:20px !important;
+	}
+	.multiplayer-table table thead tr th{
+		font-size:11px !important;
+	}
+	.custom-create-game-dropdown .justify-content-around{
+		align-items: center;
+		justify-content: start !important;
 	}
 }
 
@@ -5580,4 +5613,8 @@ display: flex;
 
 .advertise-heading-top .custom-adverties-heading{
 		margin:auto;
+	}
+
+.multiplayer-table{
+
 	}
