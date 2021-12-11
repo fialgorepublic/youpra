@@ -24,7 +24,7 @@
                               <h4>Player One</h4>
                            </div>
                            <div class="player-team-img" >
-                           <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-one' %>
+                           # <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-one' %>
                            </div>
                            <div class="prediction-team-score">
                               <%= f.select :player_one_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player One" }, id: "player-one-select-option", class: "form-control" %>
@@ -38,7 +38,7 @@
                               <h4>Player Two</h4>
                            </div>
                            <div class="player-team-img">
-                           <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-two' %>
+                           # <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-two' %>
                            </div>
                            <div class="prediction-team-score">
                               <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
