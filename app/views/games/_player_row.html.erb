@@ -3,7 +3,7 @@
     <%= player_form.text_field :name, class: "form-control type-two-required required", placeholder: "Player / Team / Competitor" %>
   </td>
   <td>
-    <%= player_form.text_field :country, class: "form-control type-two-required", placeholder: "Country" %>
+    <%= player_form.text_field :country, class: "form-control type-two-required", placeholder: "Country / Team / Other" %>
   </td>
   <td>
     <div class="file upload-btn btn btn-info">
@@ -12,7 +12,7 @@
       </div>
   </td>
   <td>
-  <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="<%= player_form.index %>-player" width="100%" class="upload-image-holder-section"></a>
+  <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/sports-avatar.png") %>" id="<%= player_form.index %>-player" width="100%" class="upload-image-holder-section"></a>
   </td>
   <td class="mt-10">
     <%= player_form.hidden_field :_destroy, class: "remove_player_row player-remove-btn", required: false %>
