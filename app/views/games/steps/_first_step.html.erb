@@ -336,6 +336,7 @@
                       <i class="fa fa-map-marker-alt" aria-hidden="true"></i>
                     </div>
                   </div>
+                  <%= ff.hidden_field :local_time_zone_dmc, id: "local-time-zone-dmc-input" %>
                 </div>
               </div>
             </div>
@@ -751,6 +752,8 @@ document.querySelector("#date").value = today;
                   }
               });
           }
+
+          $("#local-time-zone-dmc-input").val(Intl.DateTimeFormat().resolvedOptions().timeZone);
       });
 
 /*$('#sport-drop-down-options').change(function () {

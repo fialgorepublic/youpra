@@ -1,7 +1,8 @@
 <main id="main" class="main-section custom-category-siidebar-screen">
   <%= render partial: "shared/games_header" %>
   <!-- End Header -->
-  <% unless DateTime.current < @match.start_time || !@match.match_status.nil? %>
+  <%# if DateTime.current < @match.start_time || @match.match_status.nil? %>
+  <% if DateTime.current < @match.start_time %>
     <div class="predictions-section">
       <%= render "form", prediction: @prediction %>
     </div>
