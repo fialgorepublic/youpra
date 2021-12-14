@@ -78,6 +78,7 @@ class GamesController < ApplicationController
       @game = Game.new(session[:game_params])
     end
     @game.current_step = session[:game]
+    set_player_country_logos(@game) if @game.first_step?
     home_logo = get_home_logo(@game, @home_logo, session[:game_params]) if @home_logo
     away_logo = get_away_logo(@game, @away_logo, session[:game_params]) if @away_logo
     advertise_banner = get_advertise_banner(@game, @advertise_banner, session[:game_params]) if @advertise_banner
@@ -465,6 +466,14 @@ class GamesController < ApplicationController
     if params[:game] && params[:game][:advertise_attributes] && params[:game][:advertise_attributes][:banner] && !params[:game][:advertise_attributes][:banner].is_a?(String)
       @advertise_banner = params[:game][:advertise_attributes][:banner]
       params[:game][:advertise_attributes].delete(:banner)
+    end
+  end
+
+  def set_player_country_logos(game)
+    session['game_params']['matches_attributes']['0']['players_attributes'].each do |key, value|
+      player = game.matches.first.players.build
+      player.country_flag = params[:game][:matches_attributes]['0'][:players_attributes]["#{key}"][:country_flag]
+      session['game_params']['matches_attributes']['0']['players_attributes']["#{key}"]['country_flag'] = player.country_flag_cache
     end
   end
 

@@ -27,7 +27,7 @@
                             <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-one' %>
                            </div>
                            <div class="prediction-team-score">
-                              <%= f.select :player_one_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player One" }, id: "player-one-select-option", class: "form-control" %>
+                              <%= f.select :player_one_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: {country_flag: player.country_flag&.url}] }), { prompt: "Please select Player One" }, id: "player-one-select-option", class: "form-control" %>
                            </div>
                         </div>
                         <div class="prediction-team-score middle-column">
@@ -41,7 +41,7 @@
                             <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-two' %>
                            </div>
                            <div class="prediction-team-score">
-                              <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
+                              <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: {country_flag: player.country_flag&.url}] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
                            </div>
                         </div>
                         <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
@@ -86,12 +86,12 @@
                      </div>
                      <div class="match-detail">
                         <ul>
-                           <li><%= @match.start_date %> </li>
-                           <% if @match.game.preload_game.present?%>
+                           <li> <%= local_time(@match.start_time, '%Y-%m-%d') || "N/A" %> </li>
+                           <%# if @match.game.preload_game.present?%>
                            <li><%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
-                           <% else %>
-                           <li><%= @match.start_time.strftime('%H:%M') || "N/A" %></li>
-                           <% end %>
+                           <%# else %>
+                           <!--<li><%#= @match.start_time.strftime('%H:%M') || "N/A" %></li>-->
+                           <%# end %>
                            <li><%= @match.vanue %></li>
                            <li class="ml-auto"><%= @match.game.sport.name %></li>
                         </ul>
@@ -3902,48 +3902,39 @@
       function player_two_select_option() {
           return $('#player-two-select-option');
       }
-      
+
       $("#player-one-select-option").on("change", function () {
-         player_one_id = this.value
           const player_one = player_one_select_option().val();
           const player_two = player_two_select_option().val();
+          const country_flag = $(this).find(':selected').attr('data-country-flag');
+          console.log("country_flag", country_flag);
+          const dummy_country_flag = "<%= asset_path('themes/youpra/img/prediction-avatar.png') %>";
+          if (country_flag) {
+              $('#player-one').attr('src', `${country_flag}`);
+          } else {
+              $('#player-one').attr('src', dummy_country_flag);
+          }
           if (player_one === player_two) {
-            $('#player-two').hide()
               player_two_select_option().val("");
+              $('#player-two').attr('src', dummy_country_flag);
           }
-          $.ajax({
-            type: "GET",
-            url: `themes/youpra/img/prediction-avatar.png`,
-            success: function (response) {
-              console.log(response);
-            },
-            error: function (error) {
-              console.log(error);
-            }
-           });
       });
-      
+
       $("#player-two-select-option").on("change", function () {
-         player_two_id = this.value
           const player_one = player_one_select_option().val();
           const player_two = player_two_select_option().val();
-          if (player_one === player_two) {
-            $('#player-one').hide()
-            player_one_select_option().val("");
-              
+          const country_flag = $(this).find(':selected').attr('data-country-flag');
+          console.log("country_flag", country_flag);
+          const dummy_country_flag = "<%= asset_path('themes/youpra/img/prediction-avatar.png') %>";
+          if (country_flag) {
+              $('#player-two').attr('src', `${country_flag}`);
+          } else {
+              $('#player-two').attr('src', dummy_country_flag);
           }
-
-          $.ajax({
-            type: "GET",
-            url: `themes/youpra/img/prediction-avatar.png`,
-            success: function (response) {
-              console.log(response);
-            },
-            error: function (error) {
-              console.log(error);
-            }
-           });
-
+          if (player_one === player_two) {
+              player_one_select_option().val("");
+              $('#player-one').attr('src', dummy_country_flag);
+          }
       });
       
       $("form .final-step-submit-btn").on('click', function (event) {
