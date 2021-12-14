@@ -25,6 +25,7 @@ class GamesController < ApplicationController
       unless @game.matches.first.players.present?
         @game.matches.first.players.build
         @game.matches.first.players.build
+        @game.matches.first.players.build
       end
       @game.build_prize unless @game.prize.present?
       @game.build_advertise

@@ -6,7 +6,7 @@ namespace :gs_football do
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
     schedule_urls = ["#{base_url}/football/nfl-shedule"] #removed fbs for now as we only need nfl , "#{base_url}/football/fbs-shedule"
-    white_listed_leagues = [1]
+    white_listed_leagues = [1, 2, 3]
     sports = Sport.find_by(short_name: 'football')
     begin
       schedule_urls.each do |schedule_url|

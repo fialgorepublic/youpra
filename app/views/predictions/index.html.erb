@@ -2,7 +2,7 @@
   <%= render partial: "shared/games_header" %>
   <!-- End Header -->
   <%# if DateTime.current < @match.start_time || @match.match_status.nil? %>
-  <% if DateTime.current < @match.start_time %>
+  <% if @match.game&.preload_games ? DateTime.current < @match.start_time : (@match.match_status.nil? ? DateTime.current < @match.start_time : false) %>
     <div class="predictions-section">
       <%= render "form", prediction: @prediction %>
     </div>
@@ -48,7 +48,7 @@
                             </script>
                             FT
                            <% elsif @match.game.sport.sport_type == 3 %>
-                              <%= @match.match_status %>
+                              <%= @match.match_time %>
                           <% else %>
                             <% if @match.started_time_in_min.present? %>
                               <%= @match.started_time_in_min %>
