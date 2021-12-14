@@ -19,24 +19,3 @@
     <button class="row-delete player-remove-btn" ><i class="fa fa-trash"></i> Delete</button>
   </td>
 </tr>
-
-
-<script type="text/javascript">
-  $('.row-delete').on('click', function(event) {
-    $(this).removeAttr('required');
-    $(this).prev('input[type=hidden]').val(true);
-    $(this).closest('tr').hide();
-    return event.preventDefault();
-  });
-
-  function loadPlayerLogo(){
-    logoId = event.target.id.split("-")[1]
-    files = event.target.value;
-    var reader = new FileReader();
-    reader.onload = function () {
-      var output = document.getElementById(`${logoId}-player`);
-      output.src = reader.result;
-    };
-    reader.readAsDataURL(event.target.files[0]);
-  }
-</script>

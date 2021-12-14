@@ -610,11 +610,20 @@
           return event.preventDefault();
       });
 
-      $('.row-delete').on('click', function(event) {
-          $(this).removeAttr('required');
-          $(this).prev('input[type=hidden]').val(true);
-          $(this).closest('tr').hide();
-          return event.preventDefault();
+      $(document).on('click', '.row-delete', function (event) {
+          event.stopPropagation();
+          event.preventDefault();
+          const row_count = $('.player_fields tr').filter(function () {
+              return $(this).css("display") !== "none"
+          }).length
+          if (row_count > 2) {
+              $(this).removeAttr('required');
+              $(this).prev('input[type=hidden]').val(true);
+              $(this).closest('tr').hide();
+          } else {
+              toastr.error('At-least two players required.')
+          }
+          return false;
       });
 
       // $('.preload-game-dropdown-item').on('click', function () {
