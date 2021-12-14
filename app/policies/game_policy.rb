@@ -9,9 +9,9 @@ class GamePolicy < ApplicationPolicy
   class Scope < Scope
     def resolve
       if user.role_super_admin?
-        scope.joins(matches: :predictors)
+        scope.joins(:matches)
       else
-        scope.joins(matches: :predictors).where(organizer_id: user.id)
+        scope.joins(:matches).where(organizer_id: user.id)
       end
     end
   end

@@ -469,7 +469,8 @@ class GamesController < ApplicationController
   end
 
   def set_player_country_logos(game)
-    session['game_params']['matches_attributes']['0']['players_attributes'].each do |key, value|
+    players_attributes = session.as_json.dig('game_params','matches_attributes', '0', 'players_attributes')
+    (players_attributes || []).each do |key, value|
       player = game.matches.first.players.build
       player.country_flag = params[:game][:matches_attributes]['0'][:players_attributes]["#{key}"][:country_flag]
       session['game_params']['matches_attributes']['0']['players_attributes']["#{key}"]['country_flag'] = player.country_flag_cache

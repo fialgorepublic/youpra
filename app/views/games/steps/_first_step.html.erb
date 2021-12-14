@@ -528,7 +528,7 @@
           $('#game_matches_attributes_0_start_time').val('')
           $('#preload-game-id-val').val('0')
           $('#game_matches_attributes_0_vanue').val('')
-          remove_required_from_deleted_player();
+          // remove_required_from_deleted_player();
       });
 
       $('.home-call-picker').click(function (event) {
@@ -637,13 +637,14 @@
               return $(this).css("display") !== "none"
           }).length
           if (row_count > 2) {
-              $(this).removeAttr('required');
-              $(this).prev('input[type=hidden]').val(true);
-              $(this).closest('tr').hide();
+              // $(this).removeAttr('required');
+              // $(this).prev('input[type=hidden]').val(true);
+              // $(this).closest('tr').hide();
+              $(this).closest('tr').remove();
           } else {
               toastr.error('At-least two players required.')
           }
-          remove_required_from_deleted_player();
+          // remove_required_from_deleted_player();
           return false;
       });
 
