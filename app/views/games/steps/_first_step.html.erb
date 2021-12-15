@@ -119,16 +119,12 @@
                   </div>
                 </div>
               </div>
-              <!--               <div class="col-md-2">
-                              <input type="file" class="file upload-btn btn btn-info">
-
-                              <div class="file upload-btn btn btn-info">
-                                <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                                <input type="file">
-                              </div>
-
-
-                            </div> -->
+              <div class="col-md-2 upload-player-input-container" style="display: none">
+                <div class="file upload-btn btn btn-info" >
+                  <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                  <input id="upload-player-input" type="file" accept=".csv, .xls, .xlsx, text/csv, application/csv, text/comma-separated-values, application/csv, application/excel, application/vnd.msexcel, text/anytext, application/vnd. ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -461,6 +457,14 @@
           })
       }
 
+      function toggle_upload_players_visibility(visible) {
+          if (visible){
+              $(".upload-player-input-container").show();
+          }else {
+              $(".upload-player-input-container").hide();
+          }
+      }
+
       $("#preloaded-games-search-input").on('change keyup paste', function () {
           filter_record();
           return false;
@@ -479,6 +483,35 @@
       $('#clear-search-filter').on('click', function () {
           filter_record("true");
           return false
+      });
+
+      $("#upload-player-input").change(function (e) {
+          var files = $(this).prop("files");
+          if (files.length > 0) {
+              var form_data = new FormData();
+              form_data.append('authenticity_token', Rails.csrfToken());
+              form_data.append('file', files[0]);
+              $.ajax({
+                  url: "<%= upload_players_games_path(format: :js) %>",
+                  type: "POST",
+                  processData: false,
+                  contentType: false,
+                  data: form_data,
+                  success: function (response) {
+                      if (response?.success === false) {
+                          toastr.error(response?.message)
+                      } else {
+                          $(".player_fields").html(response);
+                          toastr.success("Operation successful.")
+                      }
+                  },
+                  error: function (data) {
+                      toastr.error("Oop, something went wrong.")
+                  }
+              });
+          } else {
+              toastr.error("Please select a file.")
+          }
       });
 
       $('body').click(function () {
@@ -613,12 +646,14 @@
               show_player_container();
               $('#game_duration').hide();
               $('#duration-field').removeClass('required')
+              toggle_upload_players_visibility(true);
           } else {
             $('.type-one-required').addClass('required')
               $('#player-table :input').attr('disabled', true)
               show_team_container();
               $('#game_duration').show();
               $('#duration-field').addClass('required')
+              toggle_upload_players_visibility(false);
           }
       });
 

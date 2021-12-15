@@ -50,3 +50,4 @@ gem 'geocoder', '~> 1.7'
 gem 'pundit', '~> 2.1', '>= 2.1.1'
 gem 'ajax-datatables-rails'
 gem 'jquery-datatables'
+gem "roo", "~> 2.8.0"

@@ -22,6 +22,7 @@ Rails.application.routes.draw do
       post :advertise_plans
       post :advertise_paypal_create_order
       post :advertise_paypal_capture_order
+      post :upload_players
     end
     member do
       get :check_advertise
