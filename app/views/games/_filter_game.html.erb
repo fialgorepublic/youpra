@@ -161,6 +161,7 @@
             $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
             $(this).addClass('match-fixes-schdule-active');
             $('#sport_type').val($(this).attr('data-sport-id'))
+            $('#preload-game-val').val(true);
             $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
             $('.save-and-next-btn').addClass('save-and-next-active')
             $('#save-and-next-step-one').prop("disabled", false);

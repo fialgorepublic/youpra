@@ -153,7 +153,7 @@ class GamesController < ApplicationController
     @game.matches.build
     xlsx = Roo::Spreadsheet.open(params[:file])
 
-    return json_response(false, "Oops, invalid file size.") unless (3..21).include?(xlsx.count)
+    return json_response(false, "Oops, Maximum Player allowed is 20") unless (3..21).include?(xlsx.count)
 
     xlsx.each_with_index do |value, index|
       if index != 0
