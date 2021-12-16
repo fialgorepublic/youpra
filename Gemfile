@@ -51,3 +51,4 @@ gem 'pundit', '~> 2.1', '>= 2.1.1'
 gem 'ajax-datatables-rails'
 gem 'jquery-datatables'
 gem "roo", "~> 2.8.0"
+gem 'google-analytics-rails', '~> 1.1', '>= 1.1.1'
