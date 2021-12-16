@@ -13,47 +13,45 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
     # Declare strings in this format: ModelName.column_name
     # or in aliased_join_table.column_name format
     @view_columns ||= {
-      date:        { source: 'Match.start_date' },
-      id:          {source: 'Game.id'}, 
-      sport:       {source: 'Sport.name'},
-      game:        {source: 'Team.title', cond: :like, searchable: true, orderable: true},
-      organizer_name: {source: 'User.name'},
-      organizer_surname: {source: 'User.surname'},
-      organizer_email: {source: 'User.email'},
-      organizer_business_name: {source: 'User.business_name'},
-      playing_for: {source: 'Game.playing_purpose'},
-      currency: {source: 'Currency.name'},
-      entry_fee: {source: 'Game.amount'},
-      how_paid: {source: 'Game.pay_option'},
-      prize_split: {source: 'Prize.split_type'},
-      if_tie: {source: 'Prize.tie_type'},
-      no_of_players: {source: 'Match.predictor'},
-      show: {source: 'Game.id'}
+      date: { source: 'Match.start_date', searchable: true },
+      id: { source: 'Game.id', searchable: true },
+      sport: { source: 'Sport.name', searchable: true },
+      game: { source: 'Team.title', searchable: true },
+      organizer_name: { source: 'User.name', searchable: true },
+      organizer_surname: { source: 'User.surname', searchable: true },
+      organizer_email: { source: 'User.email', searchable: true },
+      organizer_business_name: { source: 'User.business_name', searchable: true },
+      playing_for: { source: 'Game.playing_purpose', searchable: true },
+      currency: { source: 'Currency.name', searchable: true },
+      entry_fee: { source: 'Game.amount', searchable: true },
+      how_paid: { source: 'Game.pay_option', searchable: true },
+      prize_split: { source: 'Prize.split_type', searchable: true },
+      if_tie: { source: 'Prize.tie_type', searchable: true },
+      no_of_players: { source: 'Match.predictor', searchable: false },
+      show: { source: 'Game.id', searchable: false }
     }
-    
   end
 
   def data
-    
     records.map do |record|
       {
-        date:  record.matches.first.start_date,
+        date: record.matches&.first&.start_date,
         id: record.id,
-        sport: record.sport.name,
-        game: record.sport.sport_type == 3 ? record.league.name : "#{record.matches.first.home_team.title} vs #{record.matches.first.away_team.title}",
-        organizer_name: record.organizer.name,
-        organizer_surname: record.organizer.surname,
-        organizer_email: record.organizer.email,
-        organizer_business_name: record.organizer.business_name,
+        sport: record.sport&.name,
+        game: record.sport&.sport_type == 3 ? record.league&.name : "#{record.matches&.first&.home_team&.title} vs #{record.matches&.first&.away_team&.title}",
+        organizer_name: record.organizer&.name,
+        organizer_surname: record.organizer&.surname,
+        organizer_email: record.organizer&.email,
+        organizer_business_name: record.organizer&.business_name,
         playing_for: record.playing_purpose,
-        currency: record&.currency&.name,
+        currency: record.currency&.name,
         entry_fee: record.amount,
         how_paid: record.pay_option,
-        prize_split: record&.prize&.split_type,
-        if_tie: record&.prize&.tie_type,
+        prize_split: record.prize&.split_type,
+        if_tie: record.prize&.tie_type,
         show: link_to('Game Detail', dashboard_game_path(record)),
-        no_of_players: record.matches.first.predictors.count,
-        DT_RowId:   record.id
+        no_of_players: record.matches&.first&.predictors&.count,
+        DT_RowId: record.id
       }
     end
   end
