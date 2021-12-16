@@ -1,11 +1,14 @@
 include PayPalCheckoutSdk::Orders
 
 class Payment::PaypalCapture
-  def capture_order (order_id, debug = false)
+  def capture_order(order_id, debug = false)
     request = OrdersCaptureRequest::new(order_id)
     request.prefer("return=representation")
     begin
       response = Payment::PayPalClient::client.execute(request)
+      if response.status_code != 201
+        return nil
+      end
     rescue => e
       return nil
     end

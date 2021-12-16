@@ -201,24 +201,21 @@
                         </div>
                      </div>
                   </div>
-                  <div class="submit-btn-section">
-                     <label>Final Step <i class="far fa-chevron-right"></i></label>
-                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize" || @match.game.pay_option == "We're watching together and will settle in person" || @match.game.pay_option == "Winner will be responsible to collect from players" || @match.game.player_contribution == "other" %>
-                      <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
-                    <% else %>
-                      <% if @match&.game&.currency&.name != "ZAR" %>
-                        <%= f.submit "Pay & Submit your prediction", data: {payment_type: "paypal"}, class: 'btn final-step-submit-btn' %>
-                        <% content_for :custom_javascript do %>
-                          <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %>"></script>
-                          <script>
-
-                          </script>
-                        <% end %>
-                      <% else %>
-                        <%= f.submit "Pay & Submit your prediction", data: {payment_type: "yoco"}, class: 'btn final-step-submit-btn' %>
-                      <% end %>
-                    <% end %>
-                  </div>
+                 <div class="submit-btn-section">
+                   <label>Final Step <i class="far fa-chevron-right"></i></label>
+                   <% if !@match.payment_required_for_prediction? %>
+                     <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
+                   <% else %>
+                     <% if !@match.payment_currency_is_zar? %>
+                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "paypal" }, class: 'btn final-step-submit-btn' %>
+                       <% content_for :custom_javascript do %>
+                         <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %>"></script>
+                       <% end %>
+                     <% else %>
+                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "yoco" }, class: 'btn final-step-submit-btn' %>
+                     <% end %>
+                   <% end %>
+                 </div>
                </div>
                <% end %>
             </div>
@@ -3817,7 +3814,6 @@
             </div>
             <div class="modal-footer">
                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-   <!---            <button type="button" class="btn btn-primary">Save changes</button> -->
             </div>
          </div>
       </div>
@@ -3933,10 +3929,9 @@
           }
 
           var payment_type = $(this).data("payment-type");
-          if(payment_type === "yoco"){
+          if (payment_type === "yoco") {
               $("#yoco-paynow-btn").attr("disabled", false);
               $(".final-step-submit-btn").attr("disabled", false);
-              <%# if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction" %>
               event.preventDefault();
               event.stopPropagation();
               $("#payment-modal").modal('show');
@@ -3954,7 +3949,6 @@
                       inline.createToken().then(function (result) {
                           if (result.error) {
                               const errorMessage = result.error.message;
-                              errorMessage && console.log("error occurred: " + errorMessage);
                               $("#yoco-paynow-btn").attr("disabled", false);
                               $(".final-step-submit-btn").attr("disabled", false);
                               toastr.error(errorMessage);
@@ -3971,22 +3965,17 @@
                                       processData: false,
                                       contentType: false,
                                       success: function (response) {
-                                          if (response.success === true) {
-                                              toastr.success(response.message);
+                                          if (response?.success === true) {
+                                              toastr.success(response?.message);
                                           } else {
                                               if (response.success === false) {
-                                                  var errorMessage = JSON.parse(response.data).errorMessage
-                                                  if (errorMessage) {
-                                                      toastr.error(errorMessage);
-                                                  } else {
-                                                      toastr.error(response.message);
-                                                  }
+                                                  toastr.error(response.message);
                                               }
                                           }
                                           $("#yoco-paynow-btn").attr("disabled", false);
                                           $(".final-step-submit-btn").attr("disabled", false);
                                       },
-                                      error: function (error) {
+                                      error: function () {
                                           $("#yoco-paynow-btn").attr("disabled", false);
                                           $(".final-step-submit-btn").attr("disabled", false);
                                           toastr.error("Oops, something went wrong.");
@@ -3998,11 +3987,10 @@
                                   toastr.error("Oops, something went wrong.");
                               }
                           }
-                      }).catch(function (error) {
+                      }).catch(function () {
                           $("#yoco-paynow-btn").attr("disabled", false);
                           $(".final-step-submit-btn").attr("disabled", false);
                           toastr.error("Oops, something went wrong.");
-                          console.log("error occurred in catch: " + error);
                       });
                   });
               } else {
@@ -4015,7 +4003,6 @@
               $(".final-step-submit-btn").attr("disabled", false);
               toastr.error("Oops, invalid amount in db.");
               <% end %>
-              <%# end %>
           }else if (payment_type === "paypal"){
               event.preventDefault();
               event.stopPropagation();
@@ -4049,30 +4036,26 @@
                           return id;
                       });
                   },
-                  onApprove: function (data, actions) {
-                      return actions.order.capture().then(function (details) {
-                          console.log("capture", data)
-                          var form_data = new FormData();
-                          form_data.append('authenticity_token', Rails.csrfToken())
-                          form_data.append('order_id', data.orderID)
-                          $.ajax({
-                              type: "POST",
-                              url: "<%= complete_paypal_checkout_predictions_path %>",
-                              data: form_data,
-                              processData: false,
-                              contentType: false,
-                              success: function (response) {
-                                  toastr.success("Prediction saved successfully");
-                                  window.location.replace("<%= root_url %>");
-                              },
-                              error: function (error) {
-                                  console.log("Oops, something went wrong.");
-                              }
-                          });
-                          toastr.success('Transaction completed by ' + details.payer.name.given_name);
+                  onApprove: function (data) {
+                      const form_data = new FormData();
+                      form_data.append("authenticity_token", Rails.csrfToken());
+                      form_data.append("order_id", data.orderID);
+                      return fetch('<%= complete_paypal_checkout_predictions_path %>', {
+                          method: 'POST',
+                          body: form_data,
+                      }).then(function (res) {
+                          return res.json();
+                      }).then(function (response) {
+                          if (response?.success === true) {
+                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                          } else if ((response?.success === false)) {
+                              toastr.error(response?.message)
+                          } else {
+                              toastr.error("Oops, something went wrong.")
+                          }
                       });
                   },
-                  onCancel: function (data) {
+                  onCancel: function () {
                       toastr.error('Payment process canceled.')
                   },
                   onError: function (data) {

@@ -59,4 +59,12 @@ class Match < ApplicationRecord
       puts "info error: update_start_time #{e}"
     end
   end
+
+  def payment_required_for_prediction?
+    !(self.game.playing_purpose == "Fun (No physical prize)" || self.game.playing_purpose == "Sponsor Prize" || self.game.pay_option == "We're watching together and will settle in person" || self.game.pay_option == "Winner will be responsible to collect from players" || self.game.player_contribution == "other")
+  end
+
+  def payment_currency_is_zar?
+    self.game&.currency&.name == "ZAR"
+  end
 end
