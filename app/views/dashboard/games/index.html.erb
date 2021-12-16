@@ -4,6 +4,7 @@
       <table id="games-datatable" class="display dt-responsive display nowrap" cellspacing="0" data-source="<%= dashboard_games_path(format: :json) %>">
         <thead>
         <tr>
+          <th>View Game Detail</th>
           <th>Date</th>
           <th>Game ID</th>
           <th>Sport</th>
@@ -19,7 +20,6 @@
           <th>How Paid</th>
           <th>Prize Split</th>
           <th>If Tie</th>
-          <th>View Game Detail</th>
         </tr>
         </thead>
         <tbody>
@@ -78,6 +78,7 @@
             },
             "pagingType": "full_numbers",
             "columns": [
+                {"data": 'show'},
                 {"data": "date"},
                 {"data": 'id'},
                 {"data": 'sport'},
@@ -92,8 +93,7 @@
                 {"data": 'no_of_players'},
                 {"data": 'how_paid'},
                 {"data": 'prize_split'},
-                {"data": 'if_tie'},
-                {"data": 'show'}
+                {"data": 'if_tie'}
             ]
 
         });
