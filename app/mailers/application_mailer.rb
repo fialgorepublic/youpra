@@ -62,8 +62,13 @@ class ApplicationMailer < ActionMailer::Base
       @winners.update(claim_code: code)
       @code = code
     end
-      match.update(winner_informed: true)
-      mail(from: 'results@youpra.com', to: email, subject: 'You were the closest – ['+ match.home_team.title + " vs "+ match.away_team.title + "] – [" + match.start_date.strftime("%B %-d, %Y")+ ']' )
+    match.update(winner_informed: true)
+    if match.game_type == 3
+      subject = "You were the closest – #{match.game&.league&.name} – [#{match.start_date.strftime("%B %-d, %Y")}]"
+    else
+      subject = 'You were the closest – [' + match.home_team.title + " vs " + match.away_team.title + "] – [" + match.start_date.strftime("%B %-d, %Y") + ']'
+    end
+    mail(from: 'results@youpra.com', to: email, subject: subject)
   end
 
   def contact_us_mail(name, email, message)

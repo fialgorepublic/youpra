@@ -640,6 +640,7 @@
 
       $("#create-own-game-sport-select-input").on("change", function () {
           const selected_sport = $("option:selected", this).data("sport-type");
+          $('#sport_type').val(selected_sport);
           if (selected_sport && selected_sport === 3) {
             $('.type-one-required').removeClass('required')
               $('#player-table :input').attr('disabled', false)
