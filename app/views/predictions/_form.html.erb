@@ -209,7 +209,7 @@
                      <% if !@match.payment_currency_is_zar? %>
                        <%= f.submit "Pay & Submit your prediction", data: { payment_type: "paypal" }, class: 'btn final-step-submit-btn' %>
                        <% content_for :custom_javascript do %>
-                         <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %>"></script>
+                         <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %><%= @match.payment_currency.present? ? "&currency=#{@match.payment_currency}" : "" %>"></script>
                        <% end %>
                      <% else %>
                        <%= f.submit "Pay & Submit your prediction", data: { payment_type: "yoco" }, class: 'btn final-step-submit-btn' %>

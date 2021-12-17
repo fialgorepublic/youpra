@@ -67,4 +67,8 @@ class Match < ApplicationRecord
   def payment_currency_is_zar?
     self.game&.currency&.name == "ZAR"
   end
+
+  def payment_currency
+    self.game&.currency&.name
+  end
 end
