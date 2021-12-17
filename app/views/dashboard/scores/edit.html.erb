@@ -2,61 +2,59 @@
   <div class="card">
     <div class="card-body">
       <div class="row">
-      	<div class="col-12 grid-margin">
+        <div class="col-12 grid-margin">
           <div class="card">
             <div class="card-body">
               <h4 class="card-title"><%= "#{@match.home_team.title} VS #{@match.away_team.title}" %></h4>
-                <%= form_for @score, url: @score.new_record? ?  dashboard_scores_path : dashboard_score_path(@score) do |form| %>
-                
-                 <%= form.fields_for :match do |ff|%>
-
-              <div class="row">
-                  <div class="col-sm-4">
-                    <div class="form-radio">
-                      <label class="form-check-label">
-                        <%= ff.radio_button :match_status, Match.match_statuses.keys[0], class: 'form-check-input' %>
-                        Match Start
-                      </label>
-                    </div>
-                  </div>
+              <%= form_for @score, url: @score.new_record? ? dashboard_scores_path : dashboard_score_path(@score) do |form| %>
+                <%= form.fields_for :match do |ff| %>
+                  <div class="row">
                     <div class="col-sm-4">
-                    <div class="form-radio">
-                      <label class="form-check-label">
-                        <%= ff.radio_button :match_status, Match.match_statuses.keys[1], class: 'form-check-input' %>
-                        Match End
-                      </label>
+                      <div class="form-radio">
+                        <label class="form-check-label">
+                          <%= ff.radio_button :match_status, Match.match_statuses.keys[0], class: 'form-check-input' %>
+                          Match Start
+                        </label>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="form-radio">
+                        <label class="form-check-label">
+                          <%= ff.radio_button :match_status, Match.match_statuses.keys[1], class: 'form-check-input' %>
+                          Match End
+                        </label>
+                      </div>
                     </div>
                   </div>
-                </div>
-              <div class="form-group">
-                  <label for="exampleInputEmail1">Match Time</label>
-                  <%= ff.number_field :match_time , class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
-                </div>
+                  <div class="form-group">
+                    <label for="exampleInputEmail1">Match Time</label>
+                    <%= ff.number_field :match_time, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                  </div>
                 <% end %>
                 <% if @match.game.sport.sport_type == 3 %>
-                  <%@match.players.each_with_index do |player| %>
-                  <div class="form-group">
-                  <%#= actual_points = find_actual_points(@score, player.id)%>
-                    <label for="exampleInputEmail1"><%= player.name %></label>
-                    <%= number_field_tag "player[#{player.id}]" , '', class: 'form-control', value: find_player_num(@score, player.id), min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57", required: true %>
-                  </div>
+                  <% @match.players.each_with_index do |player| %>
+                    <div class="form-group">
+                      <%#= actual_points = find_actual_points(@score, player.id)%>
+                      <label for="exampleInputEmail1"><%= player.name %></label>
+                      <%= number_field_tag "player[#{player.id}]", '', class: 'form-control', value: (find_player_num(@score, player.id) || 0), min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57", required: true %>
+                    </div>
                   <% end %>
                 <% else %>
                   <div class="form-group">
                     <label for="exampleInputEmail1">Home Score</label>
-                    <%= form.number_field :home_team , class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                    <%= form.number_field :home_team, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                   </div>
-                <div class="form-group">
+                  <div class="form-group">
                     <label for="exampleInputEmail1">Away Score</label>
-                    <%= form.number_field :away_team , class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                    <%= form.number_field :away_team, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                   </div>
                 <% end %>
                 <%= form.hidden_field :match_id, value: @match.id %>
-                <% if @match.game.sport.sport_type == 2%>
+                <% if @match.game.sport.sport_type == 2 %>
                   <div class="form-group">
-                  <label for="exampleInputEmail1">Bat First</label>
-                  <%= form.select :bat_first, options_for_select([[@match.home_team.title,MatchResult.bat_firsts.keys[0]], [@match.away_team.title, MatchResult.bat_firsts.keys[1]]]), {prompt: 'select team'},:class => 'form-control' %>
-                </div>
+                    <label for="exampleInputEmail1">Bat First</label>
+                    <%= form.select :bat_first, options_for_select([[@match.home_team.title, MatchResult.bat_firsts.keys[0]], [@match.away_team.title, MatchResult.bat_firsts.keys[1]]]), { prompt: 'select team' }, :class => 'form-control' %>
+                  </div>
                 <% end %>
                 <%= form.submit 'Save', class: 'btn btn-success mr-2' %>
               <% end %>

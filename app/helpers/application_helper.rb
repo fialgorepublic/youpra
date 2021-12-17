@@ -284,4 +284,12 @@ module ApplicationHelper
   def decimal_with_precise(number, precise = 2)
     "%.#{precise}f" % number
   end
+
+  def nan_handler(num)
+    num&.nan? ? "" : num
+  end
+
+  def round_number(num)
+    (num.is_a? Numeric) ? num.round(4) : num
+  end
 end

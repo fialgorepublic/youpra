@@ -265,7 +265,7 @@
                         <% end %>
                       </td>
                       <td>
-                        <%= prediction.points&.round(4) %>
+                        <%= round_number(nan_handler(prediction.points)) %>
                       </td>
                       <td>
                         <%= prediction.ranking %>
