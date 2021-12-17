@@ -12,6 +12,7 @@
     <%= stylesheet_link_tag 'dashboard', media: 'all', 'data-turbolinks-track': 'reload' %>
     <%= javascript_include_tag 'dashboard', 'data-turbolinks-track': 'reload' %>
     <link rel="shortcut icon" href=" <%= asset_path("themes/dashboard/images/favicon.png") %> " />
+    <%= analytics_init if GoogleAnalytics.valid_tracker? %>
   </head>
   <body>
     <%= toastr_flash %>
