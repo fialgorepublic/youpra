@@ -789,10 +789,10 @@
       $('.save-and-next-btn').prop("disabled", true);
       $('.save-and-next-btn').removeClass('save-and-next-active')
       });
-    
 
-let today = new Date().toISOString().substr(0, 10);
-document.querySelector("#date").value = today;
+
+      // let today = new Date().toISOString().substr(0, 10);
+      // document.querySelector("#date").value = today;
 
       $(document).ready(function () {
           var isBusyToLoad = false;
@@ -822,27 +822,37 @@ document.querySelector("#date").value = today;
           }
 
           $("#local-time-zone-dmc-input").val(Intl.DateTimeFormat().resolvedOptions().timeZone);
+
+          // Start Date input ....
+          var todayDate = Intl.DateTimeFormat().formatToParts();
+          var todayYear = todayDate[4].value
+          var todayMonth = todayDate[0].value
+          var todayDay = todayDate[2].value
+          var min = `${todayYear}-${todayMonth}-${todayDay}`;
+          // var preSelected = `${todayMonth}/${todayDay}/${todayYear}`;
+          // $("#date").val(preSelected);
+          $('#date').prop('min', min);
       });
 
-/*$('#sport-drop-down-options').change(function () {
-  value = this.value
-    Rails.ajax({
-      url: `/games/filter_game?q=${value}&t=sport`,
-      type: "get",
-      success: function (data) {
-          console.log("Search success")
-      },
-      error: function (data) {
-          console.log("Search error")
-      }
-  })
-})*/
+      /*$('#sport-drop-down-options').change(function () {
+        value = this.value
+          Rails.ajax({
+            url: `/games/filter_game?q=${value}&t=sport`,
+            type: "get",
+            success: function (data) {
+                console.log("Search success")
+            },
+            error: function (data) {
+                console.log("Search error")
+            }
+        })
+      })*/
 
-var dt= new Date();
-var yyyy = dt.getFullYear().toString();
-var mm = (dt.getMonth()+1).toString(); // getMonth() is zero-based
-var dd  = dt.getDate().toString();
-var min = yyyy +'-'+ (mm[1]?mm:"0"+mm[0]) +'-'+ (dd[1]?dd:"0"+dd[0]); // padding
-$('#date').prop('min',min);
+      // var dt = new Date();
+      // var yyyy = dt.getFullYear().toString();
+      // var mm = (dt.getMonth() + 1).toString(); // getMonth() is zero-based
+      // var dd = dt.getDate().toString();
+      // var min = yyyy + '-' + (mm[1] ? mm : "0" + mm[0]) + '-' + (dd[1] ? dd : "0" + dd[0]); // padding
+      // $('#date').prop('min', min);
   </script>
 <% end %>
