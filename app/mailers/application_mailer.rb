@@ -13,7 +13,8 @@ class ApplicationMailer < ActionMailer::Base
     @password = code
     @game = game
     @organizer = game.organizer
-    mail(to: @organizer.email, from: 'organiser@youpra.com', subject: 'Your OGP Competition – ' + game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " - " + game.matches.first.start_date.strftime("%B %-d, %Y"))
+    subject = "Your OGP Competition – #{a_vs_b_subject_formatter(game.matches.first)} – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
+    mail(to: @organizer.email, from: 'organiser@youpra.com', subject: subject)
   end
 
   def leaderboard_link(match, user_email, base_url)
@@ -22,12 +23,14 @@ class ApplicationMailer < ActionMailer::Base
     @url = "#{base_url}/matches/#{match_id}/predictions"
     
     email = user_email
-    mail(from: 'prediction@youpra.com', to: email, subject: 'OGP Competition Leaderboard – ' + game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " - " + game.matches.first.start_date.strftime("%B %-d, %Y"))
+    subject = "OGP Competition Leaderboard – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
+    mail(from: 'prediction@youpra.com', to: email, subject: subject)
   end
 
   def banner_invoice(game)
     @game = game
-    mail(from: 'invoices@youpra.com', to: @game.organizer.email , subject: 'Invoice – OGP Competition – Advert Banner –'+ game.matches.first.home_team.title + " vs " + game.matches.first.away_team.title+ " – " + game.matches.first.start_date.strftime("%B %-d, %Y"))
+    subject = "Invoice – OGP Competition – Advert Banner – #{a_vs_b_subject_formatter(game.matches.first)} – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
+    mail(from: 'invoices@youpra.com', to: @game.organizer.email , subject: subject)
   end
 
   def invite_link(match, user_email, base_url)
@@ -39,20 +42,22 @@ class ApplicationMailer < ActionMailer::Base
     attachments.inline["home_logo.png"] = File.read("#{Rails.root}/public/#{match.home_team.logo.url}") if match.home_team.logo.present?
     attachments.inline["away_logo.png"] = File.read("#{Rails.root}/public/#{match.away_team.logo.url}") if match.away_team.logo.present?
     attachments.inline["banner.png"] = File.read("#{Rails.root}/public/#{match.game.advertise.banner.url}") if match.game.advertise.present? && match.game.advertise.approved?
-    mail(to: email, from: 'organiser@youpra.com', subject: 'Invitation for OGP Competition Prediction - '+ match.home_team.title + " vs " + match.away_team.title+ " - " + match.start_date.strftime("%B %-d, %Y"))
+    subject =  "Invitation for OGP Competition Prediction – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
+    mail(to: email, from: 'organiser@youpra.com', subject: subject)
   end
 
   def user_prediction(match, prediction, base_url)
     match_id = match.id
     @prediction = prediction
     predictor_email = prediction.user.email
-    mail(from: 'prediction@youpra.com', to: predictor_email, subject: 'Your Prediction for OGP Competition - '+ match.home_team.title + " vs " + match.away_team.title+ " - " + match.start_date.strftime("%B %-d, %Y"))
+    subject = "Your Prediction for OGP Competition – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
+    mail(from: 'prediction@youpra.com', to: predictor_email, subject: subject)
   end
 
   def winner_email(match, email, percent)
     @split_percent = percent
     @match = match
-    if (@match.game.prize.present? && @match.game.prize.split_type == 'winner take all')
+    if @match.game.prize.present? && @match.game.prize.split_type == 'winner take all'
       @winners = match.predictions.where(ranking: 1)
     end
 
@@ -63,11 +68,7 @@ class ApplicationMailer < ActionMailer::Base
       @code = code
     end
     match.update(winner_informed: true)
-    if match.game&.sport&.sport_type == 3
-      subject = "You were the closest – #{match.game&.league&.name} – [#{match.start_date.strftime("%B %-d, %Y")}]"
-    else
-      subject = 'You were the closest – [' + match.home_team.title + " vs " + match.away_team.title + "] – [" + match.start_date.strftime("%B %-d, %Y") + ']'
-    end
+    subject = "You were the closest – [#{a_vs_b_subject_formatter(match)}] – [#{match.start_date.strftime("%B %-d, %Y")}]"
     mail(from: 'results@youpra.com', to: email, subject: subject)
   end
 
@@ -76,5 +77,16 @@ class ApplicationMailer < ActionMailer::Base
     @email = email
     @message = message
     mail(from: 'info@youpra.com', to: 'info@youpra.com', bcc: 'asad@thoughtinc.co.za', subject: 'Contact Us' )
+  end
+
+  def a_vs_b_subject_formatter(match)
+    return "" if match.blank?
+
+    if match.game&.sport&.sport_type == 3
+      subject = "#{match.game&.league&.name}"
+    else
+      subject = "#{match.home_team&.title} vs #{match.away_team&.title}"
+    end
+    subject
   end
 end
