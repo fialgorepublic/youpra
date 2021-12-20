@@ -25,8 +25,9 @@
                 <div class="form-group forgot-link">
                   <a href="#">Forgot Password? </a>
                 </div>
+                <%= recaptcha_tags %>
                 <div class="mt-5">
-                  <%= f.submit "Log in", class: 'btn btn-block btn-warning btn-lg login-btn font-weight-medium' %>
+                  <%= f.submit "Log in", class: 'btn btn-block btn-warning btn-lg login-btn font-weight-medium', id: 'login-btn',  disabled: true %>
                 </div>
                  <div class="mt-4">
                  <%= link_to 'Back', root_path, class: 'btn btn-block btn-warning btn-lg back-btn font-weight-medium'%>
@@ -41,3 +42,13 @@
     </div>
   </div>
 </div>
+
+<script>
+  $(document).ready(function(){
+    $('.g-recaptcha').attr('data-callback', 'enableLoginBtn')
+  })
+
+  function enableLoginBtn(){
+    $('#login-btn').prop('disabled', false);
+  }
+</script>
