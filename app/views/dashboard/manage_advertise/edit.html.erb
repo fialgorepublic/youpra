@@ -105,7 +105,7 @@
                     </tr>
                     </thead>
                     <tbody>
-                    <% Plan.all.each do |type| %>
+                    <% Plan.where.not(price: nil).each do |type| %>
                       <tr>
                         <td colspan="3">
                           <div class="custom-checkbox">
@@ -114,8 +114,8 @@
                           </div>
                         </td>
                         <td> <%= type.no_of_users %></td>
-                        <td><%= decimal_with_precise(type.price) %></td>
-                        <td><%= type.price.to_f * type.no_of_users %></td>
+                        <td><%= decimal_with_scale(type.price) %></td>
+                        <td><%= decimal_with_scale(type.price.to_f * type.no_of_users) %></td>
                       </tr>
                     <% end %>
                     </tbody>
