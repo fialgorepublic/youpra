@@ -282,7 +282,7 @@ module ApplicationHelper
   end
 
   def decimal_with_scale(number, precise = 2)
-    "%.#{precise || 0}f" % number
+    "%.#{precise}f" % (number || 0)
   end
 
   def nan_handler(num)
