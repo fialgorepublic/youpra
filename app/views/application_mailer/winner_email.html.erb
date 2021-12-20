@@ -21,13 +21,18 @@
             <% if @match.game.playing_purpose_before_type_cast == "fun" %>
                 <td colspan="2" style="color: #0180F4; font-weight:600;">Bragging Rights (you were playing for fun)</td>
             <%elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize"%>
-             
-            <% if @winners && @winners.any? %>
-               <% calculate_winners = calculate_equally_split(@match, @split_percent).split(" ")[1].to_f%>
-                  <td colspan="2" style="color: #0180F4; font-weight:600;">R <%= calculate_winners/@winners.count %> </td>
-               <% elsif @match.game.prize.present? %>
-               <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
+               <% if @winners && @winners.any? %>
+                  <% if @match.game.prize.present? && (@match.game.prize.split_type == 'equally split' || @match.game.prize.split_type == 'custom split')%>
+                  <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
+                  <% else %>
+                     <% calculate_winners = calculate_equally_split(@match, '').split(" ")[1].to_f%>
+                     <!--<td colspan="2" style="color: #0180F4; font-weight:600;">R <%#= calculate_winners/@winners.count %> </td>-->
+                     <td colspan="2" style="color: #0180F4; font-weight:600;"><%= format_amount(@match, calculate_winners/@winners.count) %></td>
                   <% end %>
+                  <% elsif @match.game.prize.present? %>
+                  <!--<td colspan="2" style="color: #0180F4; font-weight:600;"><%#= calculate_equally_split(@match, @split_percent) %> </td>-->
+                  <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
+               <% end %>
             <% end %>
          </tr>
          <tr></tr>

@@ -1,4 +1,5 @@
 class Match < ApplicationRecord
+  attr_accessor :local_time_zone_dmc # local time zone during match create.
   belongs_to :home_team, foreign_key: 'home_team_id', class_name: 'Team', dependent: :destroy, optional: true
   belongs_to :away_team, foreign_key: 'away_team_id', class_name: 'Team', dependent: :destroy, optional: true
   after_create :set_match_result
@@ -11,10 +12,14 @@ class Match < ApplicationRecord
   accepts_nested_attributes_for :away_team
   accepts_nested_attributes_for :players
   after_create :generate_link_code
+  before_save :update_start_time
 
   enum match_status: {
     match_start: '1',
-    match_end: '2'
+    match_end: '2',
+    'Round 1 - Play Complete': '3',
+    'Round 2 - In Progress': '4',
+    'Final': '5'
   }
 
   def set_match_result
@@ -43,5 +48,27 @@ class Match < ApplicationRecord
     return nil if self.start_time.blank?
 
     ((DateTime.current - self.start_time.to_datetime) * 24 * 60).to_i if DateTime.current > self.start_time
+  end
+
+  def update_start_time
+    begin
+      if self.game&.preload_games == false && local_time_zone_dmc.present? && start_time.present? && start_date_before_type_cast.present? && start_time_before_type_cast.present?
+        self.start_time = ActiveSupport::TimeZone[local_time_zone_dmc].parse("#{start_date_before_type_cast} #{start_time_before_type_cast}").utc
+      end
+    rescue => e
+      puts "info error: update_start_time #{e}"
+    end
+  end
+
+  def payment_required_for_prediction?
+    !(self.game.playing_purpose == "Fun (No physical prize)" || self.game.playing_purpose == "Sponsor Prize" || self.game.pay_option == "We're watching together and will settle in person" || self.game.pay_option == "Winner will be responsible to collect from players" || self.game.player_contribution == "other")
+  end
+
+  def payment_currency_is_zar?
+    self.game&.currency&.name == "ZAR"
+  end
+
+  def payment_currency
+    self.game&.currency&.name
   end
 end

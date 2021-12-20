@@ -52,6 +52,8 @@ module ApplicationHelper
   end
 
   def home_team_text(game)
+    return nil if game.home_team.blank?
+
     split_text = game.home_team.split(' ')
     if split_text.count == 2
       split_text.first.first.upcase + split_text.second.first.upcase
@@ -61,6 +63,8 @@ module ApplicationHelper
   end
 
   def away_team_text(game)
+    return nil if game.away_team.blank?
+
     split_text = game.away_team.split(' ')
     if split_text.count == 2
       split_text.first.first.upcase + split_text.second.first.upcase
@@ -114,6 +118,24 @@ module ApplicationHelper
     link_code = match.link_code
   end
 
+  def find_sport_type(match)
+    match = Match.find(match.to_i)
+    sport = match.game.sport
+  end
+
+  def league_name(match)
+    match = Match.find(match.to_i)
+    match.game.league.name
+  end
+
+  def find_player_num(match_result, player)
+    get_player = Player.find player
+    actual_points = match_result.type_three_details.where(player_id: get_player.id).first
+    if actual_points.present?
+      actual_points.actual_points_awarded
+    end
+  end
+
   def player_put_in_amount(amount)
     if (amount <= 20)
       total_amount = 10.0/100.0
@@ -159,7 +181,8 @@ module ApplicationHelper
         total_amount = split_amount
       end
     end
-    "R #{"%.2f" % total_amount}"
+    # "R #{total_amount.round(2)}"
+    format_amount(match, ("%.2f" % total_amount)) || "R #{"%.2f" % total_amount}"
   end
 
   def home_team(match)
@@ -247,5 +270,26 @@ module ApplicationHelper
 
   def reset_session_button(current_step)
     link_to("RESET GAME", reset_session_games_path(format: :js), id: "reset-session-btn", method: :post) if Game.game_reset_able?(current_step)
+  end
+
+  # use parameter amount if present
+  def format_amount(match, amount = nil)
+    return nil if match.blank?
+    return nil if match.game&.amount.blank?
+    return nil if match.game&.currency&.name.blank?
+
+    "#{match.game&.currency&.name} #{ amount || match.game&.amount}"
+  end
+
+  def decimal_with_precise(number, precise = 2)
+    "%.#{precise}f" % number
+  end
+
+  def nan_handler(num)
+    num&.nan? ? "" : num
+  end
+
+  def round_number(num)
+    (num.is_a? Numeric) ? num.round(4) : num
   end
 end

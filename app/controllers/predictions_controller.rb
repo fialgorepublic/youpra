@@ -20,69 +20,166 @@ class PredictionsController < ApplicationController
   end
 
   def create
+    return json_response(false, "Sorry, you have already predicted on this match.") if @match.predictors.where(email: prediction_params[:user_attributes][:email]).present?
+
     base_url = request.base_url
     @prediction = @match.predictions.new(prediction_params)
     @prediction.predicted(params[:prediction][:home_score].to_i, params[:prediction][:away_score].to_i)
     if yoco_request_token.present?
-      # begin
-      ActiveRecord::Base.transaction do
-        if @prediction.save
-          if @match.game.playing_purpose == "Each Player Put in" && @match.game.pay_option == "Players must pay online before they make prediction"
+      begin
+        ActiveRecord::Base.transaction do
+          if @prediction.save
             if @match.game&.amount.present?
               total_charge = @match.game.amount
               if total_charge
                 response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
-                if response
-                  response_code = response.code
-                  if response_code == "201"
+                if response.present?
+                  if response.code == "201"
                     response_body = JSON.parse(response.body, symbolize_names: true)
                     payment = @prediction.build_payment
                     payment.yoco_request_id = yoco_request_token
                     payment.yoco_response_id = response_body[:id]
                     payment.yoco_detail = response_body
-                    if payment.save
-                      puts "+++++++++++++++++++Done+++++++++++++++++++"
-                      flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
+                    payment.save
+                    puts "+++++++++++++++++++Done+++++++++++++++++++"
+                    flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
+                    begin
                       ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
-                      return redirect_to root_path
-                    else
-                      return json_response(false, "Oops failed to save payment.", payment.errors)
+                    rescue
+                      puts "info error: failed to send email."
                     end
+                    return redirect_to root_path
                   else
-                    return json_response(false, "Oops something went wrong on YOCO.", response.body)
+                    raise "Oops something went wrong on YOCO."
                   end
                 else
-                  return json_response(false, "Oops something went wrong on YOCO.")
+                  raise "Oops something went wrong on YOCO."
                 end
               else
-                return json_response(false, "Invalid charge amount.")
+                raise "Invalid charge amount."
               end
             else
-              return json_response(false, "Oops, invalid charge.")
+              raise "Oops, invalid charge."
             end
+          else
+            raise "Oops, something went wrong."
+          end
+        end
+      rescue => e
+        return json_response(false, (e&.message || "Oops, something went wrong."))
+      end
+    elsif paypal_request?
+      if @prediction.valid?
+        if @match.game&.amount.present?
+          total_charge = @match.game.amount
+          if total_charge
+            if !@match.payment_currency_is_zar?
+              co_response = Payment::PaypalCheckout.new.create_order(total_charge, @match&.game&.currency&.name, true)
+              if co_response.present?
+                puts "info: success prediction"
+                if co_response.status_code == 201
+                  data = {}
+                  data[:match_id] = @match.id
+                  data[:order_id] = co_response.result&.id
+                  data[:predictor_email] = @prediction&.user&.email
+                  data[:prediction_detail] = prediction_params.as_json
+                  data[:checkout_request_detail] = co_response.as_json
+                  data[:is_used] = false
+                  checkout_request = PaypalCheckoutRequest.new(data)
+                  if checkout_request.save
+                    puts "info: success => checkout_request created #{checkout_request}."
+                    return json_response(true, "Successful", { paypal_response: co_response })
+                  else
+                    puts "info: error => checkout_request validation #{checkout_request.errors}."
+                    return json_response(false, "Oops, something went wrong.")
+                  end
+                end
+                puts "info: error => co_response.status_code != 201."
+                return json_response(false, "Oops, something went wrong on paypal.")
+              else
+                puts "info: error => Something went wrong in Paypal create_order request."
+                return json_response(false, "Oops, something went wrong on paypal.")
+              end
+            else
+              puts "info: error => match currency is ZAR."
+              return json_response(false, "ZAR is not allowed in Paypal.")
+            end
+          else
+            puts "info: error => Invalid charge amount."
+            return json_response(false, "Oops, invalid charge amount.")
           end
         else
-          raise ActiveRecord::Rollback
-          # return json_response(false, "Oops, something went wrong.")
+          puts "info: error => Oops, invalid charge."
+          return json_response(false, "Oops, invalid charge.")
         end
+      else
+        puts "info: error => prediction object is not valid #{prediction_params}."
+        return json_response(false, "Oops, invalid fields.")
       end
-      # rescue => e
-      #   json_response(false, "Oops, control in rescue block.", e)
-      # end
     else
-      if @prediction.save
-        @prediction.user.update(predictor_id: @match.id)
-        if @match.game.pay_option == "Provide your banking details below"
-          @prediction.update(payment_status: false)
-          flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
-          redirect_to bank_details_match_predictions_path(@match.link_code)
-          ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later
+      if !@match.payment_required_for_prediction?
+        if @prediction.save
+          @prediction.user.update(predictor_id: @match.id)
+          if @match.game.pay_option == "Provide your banking details below"
+            @prediction.update(payment_status: false)
+            flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
+            redirect_to bank_details_match_predictions_path(@match.link_code)
+            ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later
+          else
+            flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
+            ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
+            redirect_to root_path
+          end
+        end
+      else
+        flash[:alert] = 'Please first pay to create prediction.'
+        return redirect_back fallback_location: root_path
+      end
+    end
+  end
+
+  def complete_paypal_checkout
+    begin
+      ActiveRecord::Base.transaction do
+        if paypal_order_id.present?
+          checkout_request = PaypalCheckoutRequest.find_by(order_id: paypal_order_id)
+          if checkout_request.is_used == false
+            match = Match.find(checkout_request.match_id)
+            if match.present?
+              prediction = match.predictions.new(checkout_request.prediction_detail)
+              if prediction.save!
+                checkout_request.is_used = true
+                checkout_request.save!
+                prediction.create_payment!(paypal_checkout_request_id: checkout_request.id)
+                puts "info: success => prediction create successfully."
+              else
+                puts "info: error => failed to store prediction."
+                raise "Invalid prediction params."
+              end
+              capture_response = Payment::PaypalCapture.new.capture_order(paypal_order_id)
+              if capture_response.present?
+                begin
+                  ApplicationMailer.user_prediction(match, prediction, request.base_url).deliver_later
+                rescue
+                  puts "Oops, failed to send email."
+                end
+                flash[:success] = "Prediction saved successfully."
+                return json_response(true, "Prediction saved successfully.", { redirect_url: root_url })
+              else
+                raise "Oops, failed to capture order."
+              end
+            else
+              raise "invalid match_id."
+            end
+          else
+            raise "Oops, invalid Order ID."
+          end
         else
-          flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
-          ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
-          redirect_to root_path
+          raise "Oops, invalid Order ID."
         end
       end
+    rescue => e
+      return json_response(false, e&.message || "Oops, something went wrong.")
     end
   end
 
@@ -98,6 +195,33 @@ class PredictionsController < ApplicationController
     end
   end
 
+  def player_image
+    if params[:player_one]
+      @player = Player.find(params[:player_one])
+      @player_one = true
+    else
+      @player = Player.find(params[:player_two])
+      @player_two = true
+    end
+    player_id = @player.player_id
+    base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
+    tournament_players = "#{base_url}/golf/profile?id=#{player_id}"
+    players_response = HTTParty.get(tournament_players)
+    begin
+      if players_response.code == 200
+        players_response_body = Hash.from_xml(players_response.body)
+        if players_response_body.present?
+          response_body =  players_response_body.with_indifferent_access
+          player_image = response_body['profile']['player']['image']
+          if player_image.present?
+            @response =  player_image
+          end
+        end
+      end
+    rescue => e
+    end
+  end
+
   private
 
   def find_match
@@ -110,6 +234,16 @@ class PredictionsController < ApplicationController
 
   def yoco_request_token
     params.permit(:yoco_request_id)[:yoco_request_id]
+  end
+
+  def paypal_request?
+    params[:paypal_request] == "true"
+  end
+
+  def paypal_order_id
+    return nil if params[:order_id].blank?
+
+    params[:order_id]
   end
 
   def check_advertise_plan

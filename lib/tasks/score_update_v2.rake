@@ -5,7 +5,7 @@ namespace :score_update_v2 do
 
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football]
+    white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football golf]
     sports_list = Sport.where(short_name: white_listed_sports)
     sports_list.each do |sports|
       begin
@@ -15,8 +15,14 @@ namespace :score_update_v2 do
           response = HTTParty.get(live_score_url)
           if response.code == 200
             body = Hash.from_xml(response.body).with_indifferent_access
-            body.find_all_values_for(:match).flatten.each do |gs_match|
-              su_v2_match_handler(gs_match, sports)
+            if sports.sport_type == 3
+              body.find_all_values_for(:tournament).flatten.each do |gs_match|
+                su_v2_match_handler(gs_match, sports)
+              end
+            else
+              body.find_all_values_for(:match).flatten.each do |gs_match|
+                su_v2_match_handler(gs_match, sports)
+              end
             end
           end
         end
@@ -29,10 +35,12 @@ namespace :score_update_v2 do
 
   def su_v2_sport_path_wrapper(sport)
     case sport
-    when "cricket"
-      %W[#{sport}/livescore]
-    when "football"
-      %W[#{sport}/nfl-scores #{sport}/fbs-scores]
+    # when "cricket"
+    #   %W[#{sport}/livescore]
+    # when "football"
+    #   %W[#{sport}/nfl-scores #{sport}/fbs-scores]
+    when "golf"
+      %W[#{sport}/live]
     else
       %W[#{sport}/home]
     end
@@ -131,6 +139,19 @@ namespace :score_update_v2 do
           result_data[:home_team] = gs_match.dig(:player)[0]&.dig(:totalscore)&.to_i
           result_data[:away_team] = gs_match.dig(:player)[1]&.dig(:totalscore)&.to_i
 
+        when "golf"
+          match_data[:match_status] = gs_match[:status]
+          if match_data[:match_status] == 'Final'
+            su_v2_winner_email(match_result)
+          end
+          gs_match['player'].each do |player|
+            get_player = match_result.match.players.find_by(player_id: player['id'])
+            if match_result.type_three_details.any? && match_result.type_three_details.count == gs_match['player'].count
+              match_result.type_three_details.where(player_id: get_player.id).update(actual_points_awarded: player['pos'])
+            else
+              match_result.type_three_details.create!(player_id: get_player.id, actual_points_awarded: player['pos'])
+            end
+          end
           # -------------------------- cricket --------------------------
         when "cricket"
           if gs_match[:status] == "Not Started"
@@ -178,13 +199,16 @@ namespace :score_update_v2 do
           puts "debug: error #{sports.name} => su_v2_match_handler don't know how to handle #{sports.short_name}"
           next
         end
-        
         match_result.update(result_data)
         match_result.match.update(match_data)
         if match_result.match.predictions.any?
           @predictions = match_result.match.predictions.where(payment_status: true).order(:ranking)
           @data = Ranking.get_predictions_hash(@predictions, match_result.match)
-          @calculate = Ranking.calculate_prediction(match_result.match.game.sport.sport_type, @data) if (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0 || match_data[:match_status] = "1")
+          if match_result.match.game.sport.sport_type == 3
+            @calculate = Ranking.calculate_prediction(match_result.match.game.sport.sport_type, @data)
+          elsif (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0)
+            @calculate = Ranking.calculate_prediction(match_result.match.game.sport.sport_type, @data)
+          end
         end
         puts "debug: info #{sports.name} => match: #{match_result.match.id} == #{gs_match[:id]} updated"
       rescue => e

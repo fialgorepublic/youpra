@@ -5,12 +5,41 @@
 #
 #   movies = Movie.create([{ name: 'Star Wars' }, { name: 'Lord of the Rings' }])
 #   Character.create(name: 'Luke', movie: movies.first)
-Plan.find_or_create_by(name: 'Up to 250 players can play', price: '2.0', no_of_users: 250)
-Plan.find_or_create_by(name: 'Up to 1,000 players can play', price: '1.80', no_of_users: 1000)
-Plan.find_or_create_by(name: 'Up to 5,000 players can play', price: '1.60', no_of_users: 5000)
-Plan.find_or_create_by(name: 'Up to 10,000 players can play', price: '1.40', no_of_users: 10000)
-Plan.find_or_create_by(name: 'Up to 25,000 players can play', price: '1.20', no_of_users: 25000)
-Plan.find_or_create_by(name: 'Up to 50,000 players can play', price: '1.00', no_of_users: 50000)
+#
+
+user = User.find_or_initialize_by(email: "admin@youpra.com")
+user.password = "admin@123"
+user.role = 1
+user.save if user.new_record?
+
+zar = Currency.find_or_create_by(name: 'ZAR')
+usd = Currency.find_or_create_by(name: 'USD')
+Currency.find_or_create_by(name: 'AUD')
+Currency.find_or_create_by(name: 'NZD')
+Currency.find_or_create_by(name: 'EUR')
+Currency.find_or_create_by(name: 'GBP')
+
+Plan.find_or_create_by(name: 'Up to 250 players can play ...', price: 2.00, no_of_users: 250, currency: zar)
+Plan.find_or_create_by(name: 'Up to 1,000 players can play ...', price: 1.80, no_of_users: 1000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 5,000 players can play ...', price: 1.60, no_of_users: 5000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 10,000 players can play ...', price: 1.40, no_of_users: 10000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 25,000 players can play ...', price: 1.20, no_of_users: 25000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 50,000 players can play ...', price: 1.00, no_of_users: 50000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 1000,000 players can play ...', price: 0.80, no_of_users: 1000000, currency: zar)
+Plan.find_or_create_by(name: 'Up to 250,000 players can play ...', price: 0.60, no_of_users: 250000, currency: zar)
+Plan.find_or_create_by(name: 'More than 250,000 players can play ...', price: 0.40, no_of_users: 250000, currency: zar)
+Plan.find_or_create_by(name: 'More than 1,000,000 players can play ...', price: 0.20, no_of_users: 1000000, currency: zar)
+
+Plan.find_or_create_by(name: 'Up to 250 players can play ...', price: 0.15, no_of_users: 250, currency: usd)
+Plan.find_or_create_by(name: 'Up to 1,000 players can play ...', price: 0.14, no_of_users: 1000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 5,000 players can play ...', price: 0.12, no_of_users: 5000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 10,000 players can play ...', price: 0.11, no_of_users: 10000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 25,000 players can play ...', price: 0.09, no_of_users: 25000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 50,000 players can play ...', price: 0.08, no_of_users: 50000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 1000,000 players can play ...', price: 0.06, no_of_users: 1000000, currency: usd)
+Plan.find_or_create_by(name: 'Up to 250,000 players can play ...', price: 0.05, no_of_users: 250000, currency: usd)
+Plan.find_or_create_by(name: 'More than 250,000 players can play ...', price: 0.03, no_of_users: 250000, currency: usd)
+Plan.find_or_create_by(name: 'More than 1,000,000 players can play ...', price: 0.02, no_of_users: 1000000, currency: usd)
 
 sport = Sport.find_or_create_by(
   name: "American Football",
@@ -60,13 +89,21 @@ sport.save!
 # sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 17.svg")}")
 # sport.save!
 #
-# sport = Sport.find_or_create_by(
-#   name: "Golf",
-#   short_name: "golf",
-#   sport_type: 3
-# )
-# sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 11.svg")}")
-# sport.save!
+sport = Sport.find_or_create_by(
+  name: "Golf",
+  short_name: "golf",
+  sport_type: 3
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 11.svg")}")
+sport.save!
+
+sport = Sport.find_or_create_by(
+  name: "Formula One",
+  short_name: "formula 1",
+  sport_type: 3
+)
+sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/formula-1-blue.svg")}")
+sport.save!
 #
 sport = Sport.find_or_create_by(
   name: "Ice Hockey",
@@ -147,3 +184,4 @@ sport.save!
 #   short_name: nil,
 #   sport_type: 1
 # )
+#

@@ -19,6 +19,10 @@ Rails.application.routes.draw do
       post :pay_now
       get :check_email
       post :reset_session
+      post :advertise_plans
+      post :advertise_paypal_create_order
+      post :advertise_paypal_capture_order
+      post :upload_players
     end
     member do
       get :check_advertise
@@ -29,20 +33,28 @@ Rails.application.routes.draw do
   resources :payments, only: :create
 
   resources :matches, only: [] do
-    resources :predictions do 
+    resources :predictions do
       collection do
         get :bank_details
         get :full_game_detail
         get :update_prediction
+        get :player_image
       end
+    end
+  end
+
+  resources :predictions, only: [] do
+    collection do
+      post :complete_paypal_checkout
     end
   end
 
   namespace :dashboard do
     resources :home, only: :index
-    resources :games, only: :index do
+    resources :games, only: %i[index show] do
       get :get_matches
     end
+    get 'export_csv', to: 'games#export_csv'
     resources :players
     resources :scores
     resources :manage_advertise

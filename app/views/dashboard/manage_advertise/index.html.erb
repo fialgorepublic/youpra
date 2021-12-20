@@ -5,7 +5,7 @@
       <div class="row">
           <div class="form-row">
             <div class="form-group col-12">
-            <%= select_tag :sport_id, options_for_select(@matches.collect { |match| ["#{match.created_at.strftime('%d.%m.%Y')}" + " - " + match.sport.name + " - " + match.matches.first.home_team.title + ' vs ' + match.matches.first.away_team.title  , match.id, data: { sport_type: match.sport.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "manage-advertise" %>
+            <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [ match.sport.sport_type == 3 ? "#{match.created_at.strftime('%d.%m.%Y')}" + " - " + match.sport.name + " - " + match.league.name : "#{match.created_at.strftime('%d.%m.%Y')}" + " - " + match.sport.name + " - " + match.matches.first.home_team.title + ' vs ' + match.matches.first.away_team.title  , match.id, data: { sport_type: match.sport.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "manage-advertise" %>
             </div>
           </div>
       	<div class="col-12">

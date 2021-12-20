@@ -1,10 +1,12 @@
 class Game < ApplicationRecord
+  include GenerateCSV
   attr_writer :current_step
   attr_accessor :bank_name, :bank_branch, :bank_account_number, :bank_reference, :bank_others, :bank_account_name
   belongs_to :sport, optional: true
   belongs_to :league
   belongs_to :preload_game, optional: true
   belongs_to :organizer, class_name: "User", optional: true
+  belongs_to :currency, optional: true
   has_one :sponsor, foreign_key: :sponsor_id, class_name: "User"
   has_one :prize, dependent: :destroy
   has_many :matches, dependent: :destroy

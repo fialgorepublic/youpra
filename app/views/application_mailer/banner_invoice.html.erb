@@ -86,7 +86,7 @@
                </tr>
                <tr>
                   <td colspan="6"></td>
-                  <td style="text-align:right;">Total ZAR</td>
+                 <td style="text-align:right;">Total <%= @game.advertise&.plan&.currency&.name ? @game.advertise&.plan&.currency&.name : "" %></td>
                   <td colspan="2" style="text-align:right;"><%= @game.advertise.plan.price.to_f * @game.advertise.plan.no_of_users %></td>
                </tr>
             </tbody>

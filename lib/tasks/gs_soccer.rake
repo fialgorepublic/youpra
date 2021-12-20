@@ -15,7 +15,8 @@ namespace :gs_soccer do
       mappings = Hash.from_xml(mapping_response.body).with_indifferent_access
       mappings[:fixtures][:mapping].each do |map|
         if selectedLeagues.include? map[:id].to_i
-            league = gs_soccer_save_league(map, sports)
+          league = gs_soccer_save_league(map, sports)
+          if league.present?
             league_path = map[:path].split('.').first
             league_url = "#{base_url}#{league_path}"
             puts "debug: info #{sports.name} => league_url: #{league_url}"
@@ -28,8 +29,9 @@ namespace :gs_soccer do
             else
               puts "debug: error #{sports.name} => league response code error"
             end
+          end
         end
-    end
+      end
     else
       puts "debug: error #{sports.name} => mapping response code error"
     end
@@ -55,9 +57,16 @@ def gs_soccer_save_league(league, sports)
   data = {}
   data[:sport] = sports
   data[:gs_id] = league.dig(:id)
-  data[:name] = league.dig(:name)
+  data[:name] = league.dig(:name)&.strip
   data[:gs_gid] = league.dig(:path)
-  League.find_or_create_by(data)
+  if data[:name].present?
+    league = League.find_or_create_by(name: data[:name])
+    league.assign_attributes(data)
+    league.save
+    league
+  else
+    nil
+  end
 end
 
 def gs_soccer_save_match(match, sports, league)
