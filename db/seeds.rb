@@ -174,14 +174,17 @@ sport.save!
 #   sport_type: 3
 # )
 #
-# sport = Sport.find_or_create_by(
-#   name: "Other [one-on-many]",
-#   short_name: nil,
-#   sport_type: 3
-# )
-# sport = Sport.find_or_create_by(
-#   name: "Other [one-on-one]",
-#   short_name: nil,
-#   sport_type: 1
-# )
-#
+
+sport = Sport.find_or_create_by(
+  name: "Other (2 Teams/Players)",
+  short_name: nil,
+  sport_type: 1
+)
+sport.save!
+
+sport = Sport.find_or_create_by(
+  name: "Other (Multi/Indiv/Races)",
+  short_name: nil,
+  sport_type: 3
+)
+sport.save!
