@@ -281,8 +281,8 @@ module ApplicationHelper
     "#{match.game&.currency&.name} #{ amount || match.game&.amount}"
   end
 
-  def decimal_with_precise(number, precise = 2)
-    "%.#{precise}f" % number
+  def decimal_with_scale(number, precise = 2)
+    "%.#{precise || 0}f" % number
   end
 
   def nan_handler(num)
