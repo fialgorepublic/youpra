@@ -1,7 +1,8 @@
 <main id="main" class="main-section custom-category-siidebar-screen">
   <%= render partial: "shared/games_header" %>
   <!-- End Header -->
-  <% unless DateTime.current > @match.start_time || @match.match_start? || @match.match_end? %>
+  <%# if DateTime.current < @match.start_time || @match.match_status.nil? %>
+  <% if @match.game&.preload_games ? DateTime.current < @match.start_time : (@match.match_status.nil? ? DateTime.current < @match.start_time : false) %>
     <div class="predictions-section">
       <%= render "form", prediction: @prediction %>
     </div>
@@ -10,6 +11,7 @@
       <div class="container-fluid">
         <div class="row">
           <div class="col-md-12">
+
             <div class="advertise-banner prediction-banner">
               <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? %>
                 <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: "_blank", alt: "Advertise Banner" %>
@@ -17,11 +19,12 @@
                 <%= image_tag asset_path("themes/youpra/img/Gif-Banner/YOUPRA_Competition.gif"), alt: "Advertise Banner" %>
               <% end %>
             </div>
+
             <div class="score-leaderboard">
               <div class="row">
-                <% if @match&.game&.preload_game_id&.present? && %w[soccernew rugby].include?(@match&.game&.sport&.short_name) %>
-                  <div class="col-lg-2 col-sm-12">
-                    <div class="score-time">
+                <div class="col-lg-2 col-sm-12">
+                  <div class="score-time">
+                    <% if @match&.game&.preload_game_id&.present? && %w[soccernew rugby].include?(@match&.game&.sport&.short_name) %>
                       <div class="score-status">
                         <label><%= @match.match_time_status %></label>
                       </div>
@@ -33,11 +36,7 @@
                           </p>
                         </div>
                       <% end %>
-                    </div>
-                  </div>
-                <% else %>
-                  <div class="col-lg-2 col-sm-12">
-                    <div class="score-time">
+                    <% else %>
                       <div class="score-status">
                         <label><%= @match.match_start? ? "Live" : "" %></label>
                       </div>
@@ -48,8 +47,9 @@
                                 $('.match-time').css("background-color", "grey");
                             </script>
                             FT
+                           <% elsif @match.game.sport.sport_type == 3 %>
+                              <%= @match.match_time %>
                           <% else %>
-                            <% #= @match.match_time.present? ? @match.match_time : 'N/A' %>
                             <% if @match.started_time_in_min.present? %>
                               <%= @match.started_time_in_min %>
                               <% content_for :custom_javascript do %>
@@ -68,62 +68,58 @@
                             <% else %>
                               N/A
                             <% end %>
+                            <sup></sup>
                           <% end %>
-                          <sup></sup>
                         </p>
                       </div>
-                    </div>
+                    <% end %>
                   </div>
-                <% end %>
+                </div>
 
                 <div class="col-lg-3 col-sm-12">
                   <div class="team-info">
-                    <% if @match.home_team.logo.present? %>
-                      <div class="team-logo">
-                        <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
+                    <% if @match.game.sport.sport_type == 1 || @match.game.sport.sport_type == 2 %>
+                      <% if @match.home_team.logo.present? %>
+                        <div class="team-logo">
+                          <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
+                        </div>
+                      <% else %>
+                        <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.home_team.team_color %>">
+                          <h5 id="home-team-text"><%= @match.home_team.team_letters %> </h5>
+                        </div>
+                      <% end %>
+                      <div class="team-title">
+                        <h3><%= @match.home_team&.title %></h3>
                       </div>
-                    <% else %>
-                      <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.home_team.team_color %>">
-                        <h5 id="home-team-text"><%= @match.home_team.team_letters %> </h5>
+                      <div class="<%= (@match.match_result.home_team? && @match.match_result.home_team >= @match.match_result.away_team) ? "team-score-winner" : "team-score-looser" %>">
+                        <p><%= @match.match_result.home_team ? @match.match_result.home_team : "-" %></p>
                       </div>
                     <% end %>
-                    <div class="team-title">
-                      <h3><%= @match.home_team&.title %></h3>
-                    </div>
-                    <% if @match.match_result.home_team? && @match.match_result.home_team >= @match.match_result.away_team %>
-                      <div class="team-score-winner">
-                    <% else %>
-                      <div class="team-score-looser">
-                    <% end %>
-                      <p><%= @match.match_result.home_team ? @match.match_result.home_team : "-" %></p>
-                    </div>
                   </div>
                 </div>
-                <!--  -->
+
                 <div class="col-lg-3 col-sm-12">
                   <div class="team-info info-team-mobile-view">
-                    <% if @match.match_result.home_team? && @match.match_result.home_team < @match.match_result.away_team %>
-                      <div class="team-score-winner">
-                    <% else %>
-                      <div class="team-score-looser">
-                    <% end %>
-                      <p><%= @match.match_result.away_team? ? @match.match_result.away_team : "-" %></p>
-                    </div>
-                    <div class="team-title">
-                      <h3><%= @match.away_team&.title %></h3>
-                    </div>
-                    <% if @match.away_team.logo.present? %>
-                      <div class="team-logo">
-                        <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
+                    <% if @match.game.sport.sport_type == 1 || @match.game.sport.sport_type == 2 %>
+                      <div class=" <%= (@match.match_result.home_team? && @match.match_result.home_team < @match.match_result.away_team) ? "team-score-winner" : "team-score-looser" %> ">
+                        <p><%= @match.match_result.away_team? ? @match.match_result.away_team : "-" %></p>
                       </div>
-                    <% else %>
-                      <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.away_team.team_color %>">
-                        <h5 id="away-team-text"><%= @match.away_team.team_letters %> </h5>
+                      <div class="team-title">
+                        <h3><%= @match.away_team&.title %></h3>
                       </div>
+                      <% if @match.away_team.logo.present? %>
+                        <div class="team-logo">
+                          <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
+                        </div>
+                      <% else %>
+                        <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.away_team.team_color %>">
+                          <h5 id="away-team-text"><%= @match.away_team.team_letters %> </h5>
+                        </div>
+                      <% end %>
                     <% end %>
                   </div>
                 </div>
-                <!--  -->
+
                 <div class="col-lg-4 col-sm-12">
                   <div class="match-detail">
                     <ul>
@@ -136,67 +132,106 @@
                 </div>
               </div>
             </div>
-
-            <% if @match.match_end? %>
-              <div style="margin-top: 20px;" class="score-leaderboard">
-                <div class="row" style="padding: 15px">
-                  <%= image_tag asset_path("win.png"), style: "width: 100px; height: 100px" %>
-                  <div class="col-lg-10 col-sm-12">
-                  <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
-                     <% winners_count = @match.game.prize.split_detail.keys.count %>
-                     <% winners = @match.predictions.where(ranking: [1..winners_count]).order(:ranking) %>
-                  <% else %>
-                  <% winners = @predictions.where(ranking: 1) %>
+            <% if @match.match_end? || @match.Final? %>
+              <% if @match.game.sport.sport_type == 3 %>
+                <div style="margin-top: 20px;" class='score-leaderboard'>
+                  <% players = @match.match_result.type_three_details.order(:actual_points_awarded).limit(5) %>
+                  <% players.each do |player| %>
                   <% end %>
-                    <% if winners.count == 1 %>
-                      <h5 style="color: #5687ED">Congratulations to our winner …</h5>
-                    <% else %>
-                      <h5 style="color: #5687ED">Congratulations to our winners …</h5>
+                  <table class="table">
+                    <thead>
+                    <tr>
+                      <th>
+                        Player
+                      </th>
+                      <th>
+                        Score
+                      </th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <% players.each do |player| %>
+                      <tr>
+                        <td>
+                          <%= player.player.name %>
+                        </td>
+                        <td>
+                          <%= player.actual_points_awarded %>
+                        </td>
+                      </tr>
                     <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              <% end %>
+                <div style="margin-top: 20px;" class="score-leaderboard">
+                  <div class="row" style="padding: 15px">
+                    <%= image_tag asset_path("win.png"), style: "width: 100px; height: 100px" %>
+                    <div class="col-lg-10 col-sm-12">
+                      <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
+                        <% winners_count = @match.game.prize.split_detail.keys.count %>
+                        <% winners = @match.predictions.where(ranking: [1..winners_count]).order(:ranking) %>
+                      <% else %>
+                        <% winners = @predictions.where(ranking: 1) %>
+                      <% end %>
+                      <% if winners.count == 1 %>
+                        <h5 style="color: #5687ED">Congratulations to our winner …</h5>
+                      <% else %>
+                        <h5 style="color: #5687ED">Congratulations to our winners …</h5>
+                      <% end %>
 
-                    <% winners.each_with_index do |prediction, index| %>
-                      <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
-                        <div><%= prediction.user&.name&.titleize %></div>
-                        <% if @match.game.player_contribution == "other" %>
-                          <%= @match.game.other_contribution %>
-                        <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
-                          <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
-                          <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index + 1).to_s])} " %>
-                           <% else %>
-                           <%= "R #{calculate_player_prize_amount(@match, @predictions) / winners.count}" %>
+                      <% winners.each_with_index do |prediction, index| %>
+                        <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
+                          <div><%= prediction.user&.name&.titleize %></div>
+                          <% if @match.game.player_contribution == "other" %>
+                            <%= @match.game.other_contribution %>
+                          <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
+                            <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
+                              <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index + 1).to_s])} " %>
+                            <% else %>
+                              <%= "#{calculate_player_prize_amount(@match, @predictions) / winners.count}" %>
+                            <% end %>
                           <% end %>
-                        <% end %>
-                      </div>
-                    <% end %>
+                        </div>
+                      <% end %>
+                    </div>
                   </div>
                 </div>
-              </div>
-            <% end %>
+              <% end %>
 
             <div class="leaderboard-heading">
               <div class="row leaderboard-row">
                 <div class="col-lg-4 col-4">
                   <h3>Leaderboard</h3>
                 </div>
+                <!--<div class="col-lg-4 col-4">
+                  <div class="info-icon">
+                    <a href="#infoViewModal" data-toggle="modal">
+                      <i class="fas fa-info-circle"></i>
+                    </a>
+                    <label>How scoring works?</label>
+                  </div>
+                </div>-->
                 <div class="col-lg-4 col-4">
                   <div class="leaderboard-info-icon info-icon">
-                      <a href="#infoViewModal" data-toggle="modal">
-                        <i class="fas fa-info-circle"></i>
-                      </a>
-                      <label>How scoring works?</label>
+                    <a href="#infoViewModal" data-toggle="modal">
+                      <i class="fas fa-info-circle"></i>
+                    </a>
+                    <label>How scoring works?</label>
                   </div>
                 </div>
                 <div class="col-lg-4 col-4">
                   <div class="prize-pool">
                     <label>Total Prize Pool:</label>
                     <div class="prize-amount">
-                      <h3><%= "ZAR: #{@match.total_prize_pool || " - "}" %></h3>
+                      <!--<h3><%#= "ZAR: #{@match.total_prize_pool || " - "}" %></h3>-->
+                      <h3><%= "#{ format_amount(@match, @match.total_prize_pool) || " - "}" %></h3>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-            <!--  -->
+
             <div class="leaderboard">
               <div class="match-leaderboard">
                 <table class="table">
@@ -230,7 +265,7 @@
                         <% end %>
                       </td>
                       <td>
-                        <%= prediction.points&.round(4) %>
+                        <%= round_number(nan_handler(prediction.points)) %>
                       </td>
                       <td>
                         <%= prediction.ranking %>
@@ -248,6 +283,7 @@
                 </div>
               </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -292,7 +328,7 @@
                      <div class="container">
                         <div class="scoring-tab-view-heading">
                            <h5>Prediction & scoring made easy</h5>
-                           <p>So many things can influence the outcome of a game, 
+                           <p>So many things can influence the outcome of a game,
                               even so - <br> making predictions & calculating who got the closest - should be<span style="color:#0180f4;"> simple and easy </span>!<br> <br>
                               To make predictions & scoring as seamless, practical and simple as possible, we’ve categorised most of the sports into 3 types:
                            </p>
@@ -3838,7 +3874,5 @@
         // <% if params[:already_predicted].present? %>
         // $('#prediction-modal').modal('show');
         // <% end %>
-
-      //   ()
     });
 </script>

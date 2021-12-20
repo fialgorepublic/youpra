@@ -1,0 +1,7 @@
+<%= form_for(@game) do |form| %>
+  <%= form.fields_for :matches do |ff| %>
+    <%= ff.fields_for :players, ff.object.players do |fff| %>
+      <%= render partial: 'games/player_row', locals: { player_form: fff } %>
+    <% end %>
+  <% end %>
+<% end %>

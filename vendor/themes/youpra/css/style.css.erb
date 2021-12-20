@@ -29,7 +29,13 @@
 		font-size: 14px !important;
 	}
 	.advertising-brand-no-thanks-image h4 {
-		font-size: 16px !important;
+		font-size: 14px !important;
+	}
+	.advertising-brand-no-thanks-image p.note-text{
+		font-size:12px;
+	}
+	.advertising-section .custom-form-div{
+		margin-top:10px;
 	}
 }
 
@@ -63,7 +69,7 @@
 		padding-right: 15px !important;
 	}
 	.advertising-brand-no-thanks-image h4 {
-		font-size: 16px !important;
+		font-size: 14px !important;
 	}
     #header.inner-header-fix .container-fluid{
     padding-right: 15px !important;
@@ -77,6 +83,12 @@
   .predictions-section .advertise-banner{
 	  height:229px !important;
   }
+  	.advertising-brand-no-thanks-image p.note-text{
+		font-size:12px;
+	}
+	.advertising-section .custom-form-div{
+		margin-top:10px;
+	}
 }
 
 @media screen and (max-width: 1440px) and (min-width: 1024px) {
@@ -351,7 +363,40 @@
 		font-size: 12px;
 	    font-weight: 500;
 	}
+	.advertising-section .custom-form-div{
+		margin-top:20px;
+	}
+	.advertise-choose-plan{
+		margin:0px 25px; 
+	}
+	.advertise-choose-plan p{
+		margin:20px 20px !important;
+		font-size:12px;
+	}
+	.multiplayer-table table tbody tr td:first-child{
+		padding-left:20px !important;
+	}
+	.multiplayer-table table thead tr th{
+		font-size:12px !important;
+	}
 }
+
+@media screen and (max-width: 768px) and (min-width: 320px) {
+
+	.multiplayer-table table tbody tr td input{
+		width:150px;
+
+	}
+	.multiplayer-table table tbody tr td .upload-btn, 	.multiplayer-table table tbody tr td .row-delete{
+		display: flex;
+        align-items: center;
+	}
+	.multiplayer-table table tbody tr td .fa-upload, 	.multiplayer-table table tbody tr td .fa-trash{
+		margin:0px 5px;
+	}
+}
+
+
 
 @media screen and (max-width: 1020px) and (min-width: 320px) {
 	.info-team-mobile-view  .team-score-winner{
@@ -991,6 +1036,28 @@
 	}
 	.searchbar-section-preload .search-form-section ul .custom-search-dropdown .dropdown-headding{
 		padding:5px;
+	}
+	.advertise-choose-plan p{
+		font-size:11px !important;
+		margin-left:30px !important;
+	}
+	.choose-plan-option-category-btn .btn-row{
+		background-color: #fff;
+ 	    margin: 0px 10px !important;
+        padding: 0px 10px !important;
+	}
+	.category-item-content-holder .custom-notice-section p{
+		margin:0px 20px;
+	}
+	.multiplayer-table table tbody tr td:first-child{
+		padding-left:20px !important;
+	}
+	.multiplayer-table table thead tr th{
+		font-size:11px !important;
+	}
+	.custom-create-game-dropdown .justify-content-around{
+		align-items: center;
+		justify-content: start !important;
 	}
 }
 
@@ -2684,6 +2751,7 @@ section {
 
 .upload-image-holder-section {
 	width: 45px;
+	filter: drop-shadow(2px 2px 1px #8f8f8f);
 }
 
 .upload-image-holder-section img {
@@ -2702,9 +2770,6 @@ section {
 	object-fit: cover;
 }
 
-.uploat-image-link {
-	margin-left: 14px;
-}
 
 .custom-save-notes-column {
 	position: absolute;
@@ -3459,6 +3524,28 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 	padding: 8px 0px;
 }
 
+.promote-brands-section .advertise-heading-top {
+	text-align: center;
+    background-color: #0180f5;
+    font-weight: 500;
+    color: #fff;
+	padding:0px !important;
+}
+
+.promote-brands-section .advertise-heading-top .custom-adverties-heading h2{
+	text-align: center !important;
+    background-color: #0180f5;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 500;
+    color: #fff !important;
+}
+
+.promote-brands-section .advertise-heading-top .custom-adverties-heading h2 span{
+	color: #ffec00;
+}
+
+
 .promote-brands-section .custom-adverties-header-container .custom-adverties-heading h2 {
 	font-size: 16px;
 	margin: 0px;
@@ -3511,7 +3598,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .promote-choose-plan-section {
-	padding: 30px 0px 20px 0px;
+	padding: 0px 0px 20px 0px;
 }
 
 .promote-choose-plan-section #Choose-plan-table th {
@@ -3552,7 +3639,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 	padding-left: 10px;
 }
 
-.promote-choose-plan-section .custom-notice-section p {
+.category-item-content-holder .custom-notice-section p {
 	font-size: 12px;
 	color: #E96363;
 	font-weight: 400;
@@ -4177,6 +4264,12 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 	margin: 10px auto;
 }
 
+.predictions-section .prediction-card .prediction-team-score select.form-control{
+	font-size:12px !important;
+	font-weight:500 !important;
+    padding-left:5px !important;
+	margin-top:10px !important;
+}
 
 /* *************************************/
 
@@ -4574,7 +4667,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 	color: #0180f5 !important;
 	/*content: "\00A0\2713\00A0" !important;*/
 	content: "\f14a" !important;
-	<% # border: 1px solid transparent; %>font-weight: bolder;
+	font-weight: bolder;
 	font-size: 21px;
 	font-family: "Font Awesome 5 Pro";
 	line-height: 0.95;
@@ -5436,7 +5529,7 @@ display: flex;
 
 .contact-us-section .heading h3{
 	margin:0px;
-	font-size:22px;
+	font-size:21.7px;
 	font-family: 'Poppins', sans-serif;
 }
 
@@ -5479,3 +5572,47 @@ display: flex;
     font-weight: 500;
     font-family: 'Poppins', sans-serif;
 }
+
+/*******************************************/
+
+.advertise-choose-plan p{
+	margin-top: 20px;
+    margin-bottom: 0px;
+    margin-left: 70px;
+}
+
+.advertise-choose-plan .custom-checkbox{
+	line-height:4;
+}
+
+
+.choose-plan-option-category-btn .btn-row{
+	justify-content: space-between;
+	padding:0px 10px;
+}
+
+.choose-plan-option-category-btn .btn-row{
+	background-color:#fff;
+	margin: 0px 60px;
+}
+
+.choose-plan-option-category-btn .btn-row p{
+	margin-bottom:0px !important;
+	line-height:2.3;
+}
+
+.choose-plan-option-category-btn .btn-row .btn-demo{
+	border-radius: 3px !important;
+}
+
+.advertising-section .custom-form-div{
+		margin-top:20px;
+	}
+
+.advertise-heading-top .custom-adverties-heading{
+		margin:auto;
+	}
+
+.multiplayer-table{
+
+	}

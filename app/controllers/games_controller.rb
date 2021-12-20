@@ -15,6 +15,7 @@ class GamesController < ApplicationController
       @game = get_game
       @game.build_advertise
       @game.current_step = "fifth"
+      @plans = Currency.find_by(name: "ZAR")&.plans
     else
       session[:game_params] ||= {}
       @game = Game.new(session[:game_params])
@@ -42,6 +43,21 @@ class GamesController < ApplicationController
       @sports = Sport.where.not(short_name: nil)
       @all_sports = Sport.all
       @leagues = League.where.not(name: '')
+      @currencies = Currency.all
+      if @game.current_step == "second"
+        if request&.location&.country == "ZA"
+          currency = @currencies.where(name: "ZAR").first
+        elsif request&.location&.country == "AU"
+          currency = @currencies.where(name: "AUD").first
+        elsif request&.location&.country == "NZ"
+          currency = @currencies.where(name: "NZD").first
+        elsif request&.location&.state == "England"
+          currency = @currencies.where(name: "GBP").first
+        else
+          currency = @currencies.where(name: "USD").first
+        end
+        @selected_currency = currency.id if currency.present?
+      end
     end
   end
 
@@ -62,6 +78,7 @@ class GamesController < ApplicationController
       @game = Game.new(session[:game_params])
     end
     @game.current_step = session[:game]
+    set_player_country_logos(@game) if @game.first_step?
     home_logo = get_home_logo(@game, @home_logo, session[:game_params]) if @home_logo
     away_logo = get_away_logo(@game, @away_logo, session[:game_params]) if @away_logo
     advertise_banner = get_advertise_banner(@game, @advertise_banner, session[:game_params]) if @advertise_banner
@@ -127,6 +144,22 @@ class GamesController < ApplicationController
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @game.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  def upload_players
+    @game = Game.new
+    @game.matches.build
+    xlsx = Roo::Spreadsheet.open(params[:file])
+
+    return json_response(false, "Oops, Maximum Player allowed is 20") unless (3..21).include?(xlsx.count)
+
+    xlsx.each_with_index do |value, index|
+      if index != 0
+        player = @game.matches.first.players.build
+        player.name = value[0]
+        player.country = value[1]
       end
     end
   end
@@ -230,6 +263,100 @@ class GamesController < ApplicationController
     end
   end
 
+  def advertise_paypal_create_order
+    if params[:game][:advertise_brand].downcase == "yes"
+      game = Game.find(params[:game_id])
+      if game.present?
+        game.assign_attributes(pay_now_params)
+        if game.valid?
+          total_charge = game.advertise&.plan&.total_charge
+          currency = game.advertise&.plan&.currency&.name
+          if total_charge.present? && currency.present?
+            co_response = Payment::PaypalCheckout.new.create_order(total_charge, currency, true)
+            if co_response.present?
+              puts "info: success co_response => #{co_response.inspect}"
+              if co_response.status_code == 201
+                data = {}
+                data[:game_id] = game.id
+                data[:order_id] = co_response.result&.id
+                data[:advertise_details] = pay_now_params.as_json
+                data[:order_details] = co_response.as_json
+                data[:is_used] = false
+                checkout_request = AdvertisePaypalOrder.new(data)
+                if checkout_request.save
+                  puts "info: success => checkout_request created #{checkout_request}."
+                  return json_response(true, "Successful", { order_id: checkout_request.order_id })
+                else
+                  puts "info: error => checkout_request validation #{checkout_request.errors}."
+                  return json_response(false, "Oops, something went wrong.")
+                end
+              end
+              puts "info: error => co_response.status_code != 201."
+              return json_response(false, "Oops, something went wrong on paypal.")
+            else
+              puts "info: error => Something went wrong in Paypal create_order request."
+              return json_response(false, "Oops, something went wrong on paypal.")
+            end
+          else
+            return json_response(false, "Invalid charge amount.")
+          end
+        else
+          return json_response(false, "Failed to updated object.")
+        end
+      else
+        return json_response(false, "Oops, object not found.")
+      end
+    else
+      json_response(false, "Please select advertise tab.")
+    end
+  end
+
+  def advertise_paypal_capture_order
+    begin
+      ActiveRecord::Base.transaction do
+        if paypal_order_id.present?
+          paypal_order = AdvertisePaypalOrder.find_by(order_id: paypal_order_id)
+          if paypal_order.game&.advertise.blank?
+            if paypal_order.is_used == false
+              paypal_order.is_used == true
+              paypal_order.save
+              game = paypal_order.game
+              game.update(advertise_brand: paypal_order.advertise_details["advertise_brand"])
+              advertise = game.build_advertise(paypal_order.advertise_details["advertise_attributes"])
+              advertise.banner = params[:banner] if params[:banner].present?
+              payment = advertise.build_payment(advertise_paypal_order_id: paypal_order.id)
+              if payment.save
+                capture_response = Payment::PaypalCapture.new.capture_order(paypal_order_id)
+                if capture_response.present?
+                  flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
+                  begin
+                    ApplicationMailer.approve_banner(game, request.base_url, game.advertise&.plan&.total_charge).deliver_later
+                    ApplicationMailer.banner_invoice(game).deliver_later
+                  rescue
+                    puts "info: error => failed to send emails."
+                  end
+                  return json_response(true, "Payment process successfully.", { redirect_url: invite_user_game_path(game) })
+                else
+                  raise "Oops, something went wrong on paypal."
+                end
+              else
+                raise "Oops, failed to save payment."
+              end
+            else
+              raise "Invalid order ID."
+            end
+          else
+            raise "Advertise already present."
+          end
+        else
+          raise "Invalid order ID."
+        end
+      end
+    rescue => e
+      return json_response(false, e&.message || "Oops, something went wrong.")
+    end
+  end
+
   def approve_banner
     if params[:approved] == 'true'
       if @game.advertise.update(approved: true)
@@ -253,6 +380,14 @@ class GamesController < ApplicationController
     end
   end
 
+  def advertise_plans
+    if params[:plan] == "USD"
+      @plans = Currency.find_by(name: "USD")&.plans
+    else
+      @plans = Currency.find_by(name: "ZAR")&.plans
+    end
+  end
+
   private
 
   def set_game
@@ -262,8 +397,8 @@ class GamesController < ApplicationController
   def game_params
     params.
       require(:game).
-      permit(:title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand, :sport_id,
-             matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters], players: [:name, :country, :country_flag, :_delete]],
+      permit(:title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand, :sport_id, :currency_id,
+             matches_attributes: [:id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, :local_time_zone_dmc, home_team_attributes: [:id, :title, :team_color, :logo, :team_letters], away_team_attributes: [:id, :title, :team_color, :logo, :team_letters], players: [:name, :country, :country_flag, :_delete]],
              sponsor_attributes: [:id, :name, :surname, :email, :contact_no],
              organizer_attributes: [:id, :name, :surname, :email, :contact_no],
              league_attributes: [:name],
@@ -285,21 +420,41 @@ class GamesController < ApplicationController
     params.permit(:search, :sports, :league, :clear)
   end
 
+  def paypal_order_id
+    return nil if params[:order_id].blank?
+
+    params[:order_id]
+  end
+
   def set_preloaded_games_param
     if params[:game] && params[:game][:preload_games] == "true" && !params[:back_button]
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
-      params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
-      params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
-      params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
-      params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] = preload_game.away_team_logo
-      params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
-      params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
+      
+      if params[:sport_type].present? && params[:sport_type] == '3'
+        players_data = {}
+        data = []
+        players = preload_game.players
+        players.each_with_index do |player, index|
+          players_data['players_data'] =  {'name' => player.name, player_id: player.player_id}
+          data << players_data['players_data']
+        end
+        params[:game][:league_attributes][:name] = preload_game.league.name
+        params[:game][:matches_attributes][:"0"].merge!(players_attributes: data)
+      else
+        params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
+        params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
+        params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
+        params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] = preload_game.away_team_logo
+        params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
+        params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
+      end
       params[:game][:matches_attributes][:"0"][:start_time] = preload_game.match_time
       params[:game][:matches_attributes][:"0"][:start_date] = preload_game.match_date
       params[:game][:matches_attributes][:"0"][:duration] = nil
       params[:game][:matches_attributes][:"0"][:vanue] = preload_game.venue
       params[:game][:sport_id] = preload_game.sport.id if preload_game.sport&.id.present?
     else
+      ActiveRecord::SessionStore::Session.serializer = :json if params['game'] && params['game']['matches_attributes'] && params['game']['matches_attributes']["0"] && params[:game][:matches_attributes]["0"]["players_attributes"]
       params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = nil if params['game'] && params['game']['matches_attributes'] && params['game']['matches_attributes']["0"] && params['game']['matches_attributes']["0"]['home_team_attributes'] && params['game']['matches_attributes']["0"]['home_team_attributes']['logo'].blank?
       params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] = nil if params['game'] && params['game']['matches_attributes'] && params['game']['matches_attributes']["0"] && params['game']['matches_attributes']["0"]['away_team_attributes'] && params['game']['matches_attributes']["0"]['away_team_attributes']['logo'].blank?
     end
@@ -327,6 +482,15 @@ class GamesController < ApplicationController
     if params[:game] && params[:game][:advertise_attributes] && params[:game][:advertise_attributes][:banner] && !params[:game][:advertise_attributes][:banner].is_a?(String)
       @advertise_banner = params[:game][:advertise_attributes][:banner]
       params[:game][:advertise_attributes].delete(:banner)
+    end
+  end
+
+  def set_player_country_logos(game)
+    players_attributes = session.as_json.dig('game_params','matches_attributes', '0', 'players_attributes')
+    (players_attributes || []).each do |key, value|
+      player = game.matches.first.players.build
+      player.country_flag = params[:game][:matches_attributes]['0'][:players_attributes]["#{key}"][:country_flag]
+      session['game_params']['matches_attributes']['0']['players_attributes']["#{key}"]['country_flag'] = player.country_flag_cache
     end
   end
 

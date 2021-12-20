@@ -16,13 +16,17 @@ namespace :gs_cricket do
         schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
         schedule_body.find_all_values_for(:category).flatten.each do |gs_category|
           if white_listed_leagues.include?(gs_category[:id].to_i)
-            league = League.find_or_initialize_by(gs_id: gs_category[:id])
-            league.sport = sports
-            league.name = gs_category[:name]
-            league.save
+            league_name = gs_category[:name]&.strip
+            if league_name.present?
+              league = League.find_or_initialize_by(name: league_name)
+              league.sport = sports
+              league.gs_id = gs_category[:id]
+              # league.name = gs_category[:name]
+              league.save
 
-            gs_category.find_all_values_for(:match).each do |gs_match|
-              gs_cricket_save_match(gs_match, sports, league)
+              gs_category.find_all_values_for(:match).each do |gs_match|
+                gs_cricket_save_match(gs_match, sports, league)
+              end
             end
           end
         end

@@ -114,7 +114,7 @@
                           </div>
                         </td>
                         <td> <%= type.no_of_users %></td>
-                        <td><%= type.price %></td>
+                        <td><%= decimal_with_precise(type.price) %></td>
                         <td><%= type.price.to_f * type.no_of_users %></td>
                       </tr>
                     <% end %>
