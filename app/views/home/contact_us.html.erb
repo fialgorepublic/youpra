@@ -68,7 +68,9 @@
                   <label>Your Message</label>
                   <%= text_area_tag 'message', '', placeholder: ' ', class: "form-control", rows: 5, required: true %>
                 </div>
-                <%= submit_tag("Send", class: 'btn contact-btn btn-primary') %>
+                <%= recaptcha_tags %>
+                <br>
+                <%= submit_tag("Send", class: 'btn contact-btn btn-primary', id: 'contact-submin', disabled:true) %>
               <% end %>
             </div>
           </div>
@@ -80,3 +82,13 @@
     </div>
   </div>
 </div>
+
+<script>
+  $(document).ready(function(){
+    $('.g-recaptcha').attr('data-callback', 'enableBtn')
+  })
+
+  function enableBtn(){
+    $('#contact-submin').prop('disabled', false);
+  }
+</script>
