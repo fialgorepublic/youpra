@@ -10,6 +10,7 @@ class Game < ApplicationRecord
   has_one :sponsor, foreign_key: :sponsor_id, class_name: "User"
   has_one :prize, dependent: :destroy
   has_many :matches, dependent: :destroy
+  has_many :payment_requests, dependent: :restrict_with_error, as: :pay_req_able
   has_one :advertise, dependent: :destroy
   accepts_nested_attributes_for :matches
   accepts_nested_attributes_for :organizer

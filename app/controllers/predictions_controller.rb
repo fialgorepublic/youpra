@@ -28,18 +28,29 @@ class PredictionsController < ApplicationController
     if yoco_request_token.present?
       begin
         ActiveRecord::Base.transaction do
-          if @prediction.save
-            if @match.game&.amount.present?
-              total_charge = @match.game.amount
-              if total_charge
-                response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
-                if response.present?
-                  if response.code == "201"
+          # if @prediction.save
+          if @match.game&.amount.present?
+            total_charge = @match.game.amount
+            if total_charge
+              response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
+              if response.present?
+                if response.code == "201"
+                  begin
+                    payment_r_params = {}
+                    payment_r_params[:details] = {}
                     response_body = JSON.parse(response.body, symbolize_names: true)
-                    payment = @prediction.build_payment
-                    payment.yoco_request_id = yoco_request_token
-                    payment.yoco_response_id = response_body[:id]
-                    payment.yoco_detail = response_body
+
+                    payment_r_params[:request_for] = 0 # advertise
+                    payment_r_params[:is_used] = true
+                    payment_r_params[:order_id] = response_body[:id]
+                    payment_r_params[:details][:yoco_request_id] = yoco_request_token
+                    payment_r_params[:details][:yoco_response_id] = response_body[:id]
+                    payment_r_params[:details][:yoco_detail] = response_body.as_json
+
+                    payment_request = @match.payment_requests.build(payment_r_params)
+                    payment_request.save
+
+                    payment = @prediction.build_payment(payment_request_id: payment_request.id)
                     payment.save
                     puts "+++++++++++++++++++Done+++++++++++++++++++"
                     flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
@@ -49,21 +60,25 @@ class PredictionsController < ApplicationController
                       puts "info error: failed to send email."
                     end
                     return redirect_to root_path
-                  else
-                    raise "Oops something went wrong on YOCO."
+                  rescue
+                    puts "info error: Oops, payment successful on yoco but failed to save in system."
+                    return redirect_to root_path
                   end
                 else
                   raise "Oops something went wrong on YOCO."
                 end
               else
-                raise "Invalid charge amount."
+                raise "Oops something went wrong on YOCO."
               end
             else
-              raise "Oops, invalid charge."
+              raise "Invalid charge amount."
             end
           else
-            raise "Oops, something went wrong."
+            raise "Oops, invalid charge."
           end
+          # else
+          #   raise "Oops, something went wrong."
+          # end
         end
       rescue => e
         return json_response(false, (e&.message || "Oops, something went wrong."))

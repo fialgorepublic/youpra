@@ -6,6 +6,7 @@ class Match < ApplicationRecord
   has_many :predictors, foreign_key: :predictor_id, class_name: 'User'
   has_many :predictions, dependent: :destroy
   has_many :players, dependent: :destroy
+  has_many :payment_requests, dependent: :restrict_with_error, as: :pay_req_able
   has_one :match_result, dependent: :destroy
   belongs_to :game
   accepts_nested_attributes_for :home_team

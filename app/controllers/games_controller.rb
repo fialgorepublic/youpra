@@ -210,51 +210,67 @@ class GamesController < ApplicationController
     if params[:game][:advertise_brand].downcase == "yes"
       game = Game.find(params[:game_id])
       if game.present?
-        # begin
-        ActiveRecord::Base.transaction do
-          if game.update(pay_now_params)
+        begin
+          ActiveRecord::Base.transaction do
+            if game.update(pay_now_params)
+              total_charge = game.advertise.plan.total_charge
+              if total_charge
+                response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
+                if response
+                  response_code = response.code
+                  if response_code == "201"
+                    begin
+                      payment_r_params = {}
+                      payment_r_params[:details] = {}
+                      response_body = JSON.parse(response.body, symbolize_names: true)
 
-            total_charge = game.advertise.plan.total_charge
-            if total_charge
-              response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
-              if response
-                response_code = response.code
-                if response_code == "201"
-                  response_body = JSON.parse(response.body, symbolize_names: true)
-                  payment = game.advertise.build_payment
-                  payment.yoco_request_id = yoco_request_token
-                  payment.yoco_response_id = response_body[:id]
-                  payment.yoco_detail = response_body
-                  if payment.save
-                    if game.advertise.banner.present?
-                      flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
-                      ApplicationMailer.approve_banner(game, request.base_url, total_charge).deliver_later
-                      ApplicationMailer.banner_invoice(game).deliver_later
+                      payment_r_params[:request_for] = 1 # advertise
+                      payment_r_params[:is_used] = true
+                      payment_r_params[:order_id] = response_body[:id]
+                      payment_r_params[:details][:yoco_request_id] = yoco_request_token
+                      payment_r_params[:details][:yoco_response_id] = response_body[:id]
+                      payment_r_params[:details][:yoco_detail] = response_body.as_json
+
+                      payment_request = game.payment_requests.build(payment_r_params)
+                      payment_request.save
+
+                      payment = game.advertise.build_payment(payment_request_id: payment_request.id)
+
+                      if payment.save
+                        begin
+                          if game.advertise.banner.present?
+                            flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
+                            ApplicationMailer.approve_banner(game, request.base_url, total_charge).deliver_later
+                            ApplicationMailer.banner_invoice(game).deliver_later
+                          end
+                          puts "info: success => Payment process successful."
+                        rescue
+                          puts "info: error => failed to send emails."
+                        end
+                      else
+                        puts "info: error => Oops failed to process payment."
+                      end
+                    rescue
+                      puts "info: error => Oops, payment successful on yoco but failed to save in system."
+                      return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                     end
                     return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                   else
-                    return json_response(false, "Oops failed to save payment.", payment.errors)
+                    raise "Oops something went wrong on YOCO."
                   end
                 else
-                  raise ActiveRecord::Rollback, "Oops something went wrong on YOCO."
-                  # return json_response(false, "Oops something went wrong on YOCO.", response.body)
+                  raise "Oops something went wrong on YOCO."
                 end
               else
-                raise ActiveRecord::Rollback, "Oops something went wrong on YOCO."
-                # return json_response(false, "Oops something went wrong on YOCO.")
+                raise "Invalid charge amount."
               end
             else
-              raise ActiveRecord::Rollback, "Invalid charge amount."
-              # return json_response(false, "Invalid charge amount.")
+              raise "Failed to updated object."
             end
-          else
-            return json_response(false, "Failed to updated object.", game.errors)
           end
+        rescue => e
+          return json_response(false, (e&.message || "Oops, something went wrong."))
         end
-        # rescue Rollback => e
-        #   puts "_____________________"
-        #   return json_response(false, "Oops something went wrong on YOCO.")
-        # end
       else
         return json_response(false, "Oops, object not found.")
       end
@@ -277,12 +293,13 @@ class GamesController < ApplicationController
               puts "info: success co_response => #{co_response.inspect}"
               if co_response.status_code == 201
                 data = {}
-                data[:game_id] = game.id
-                data[:order_id] = co_response.result&.id
-                data[:advertise_details] = pay_now_params.as_json
-                data[:order_details] = co_response.as_json
+                data[:details] = {}
                 data[:is_used] = false
-                checkout_request = AdvertisePaypalOrder.new(data)
+                data[:order_id] = co_response.result&.id
+                data[:request_for] = 1 # advertise
+                data[:details][:advertise_details] = pay_now_params.as_json
+                data[:details][:order_details] = co_response.as_json
+                checkout_request = game.payment_requests.build(data)
                 if checkout_request.save
                   puts "info: success => checkout_request created #{checkout_request}."
                   return json_response(true, "Successful", { order_id: checkout_request.order_id })
