@@ -40,7 +40,8 @@ class PredictionsController < ApplicationController
                     payment_r_params[:details] = {}
                     response_body = JSON.parse(response.body, symbolize_names: true)
 
-                    payment_r_params[:request_for] = 0 # advertise
+                    payment_r_params[:request_for] = 0 # prediction
+                    payment_r_params[:request_source] = 0 # yoco
                     payment_r_params[:is_used] = true
                     payment_r_params[:order_id] = response_body[:id]
                     payment_r_params[:details][:yoco_request_id] = yoco_request_token
@@ -98,7 +99,8 @@ class PredictionsController < ApplicationController
                   data[:details] = {}
                   data[:is_used] = false
                   data[:order_id] = co_response.result&.id
-                  data[:request_for] = 0 # advertise
+                  data[:request_for] = 0 # prediction
+                  data[:request_source] = 1 # paypal
                   data[:details][:predictor_email] = @prediction&.user&.email
                   data[:details][:prediction_detail] = prediction_params.as_json
                   data[:details][:checkout_request_detail] = co_response.as_json

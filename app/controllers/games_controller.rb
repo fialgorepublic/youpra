@@ -225,6 +225,7 @@ class GamesController < ApplicationController
                       response_body = JSON.parse(response.body, symbolize_names: true)
 
                       payment_r_params[:request_for] = 1 # advertise
+                      payment_r_params[:request_source] = 0 # yoco
                       payment_r_params[:is_used] = true
                       payment_r_params[:order_id] = response_body[:id]
                       payment_r_params[:details][:yoco_request_id] = yoco_request_token
@@ -297,6 +298,7 @@ class GamesController < ApplicationController
                 data[:is_used] = false
                 data[:order_id] = co_response.result&.id
                 data[:request_for] = 1 # advertise
+                data[:request_source] = 1 # paypal
                 data[:details][:advertise_details] = pay_now_params.as_json
                 data[:details][:order_details] = co_response.as_json
                 checkout_request = game.payment_requests.build(data)

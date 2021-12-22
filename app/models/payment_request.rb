@@ -9,4 +9,10 @@ class PaymentRequest < ApplicationRecord
     prediction: 0,
     advertise: 1
   }, _suffix: true
+
+  enum request_source: {
+    yoco: 0,
+    paypal: 1,
+    eft: 2
+  }, _suffix: true
 end
