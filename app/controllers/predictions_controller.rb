@@ -1,7 +1,7 @@
 class PredictionsController < ApplicationController
   before_action :find_match, only: %i[ index create bank_details full_game_detail ]
   before_action :check_advertise_plan, only: %i[ create ]
-  before_action :check_predictors, only: %i[ create ]
+  # before_action :check_predictors, only: %i[ create ]
 
 
   def index
@@ -52,6 +52,7 @@ class PredictionsController < ApplicationController
 
                     payment = @prediction.build_payment(payment_request_id: payment_request.id)
                     payment.save
+                    @prediction.user.update(predictor_id: @match.id)
                     puts "+++++++++++++++++++Done+++++++++++++++++++"
                     flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
                     begin
@@ -168,6 +169,7 @@ class PredictionsController < ApplicationController
                 payment_request.is_used = true
                 payment_request.save!
                 prediction.create_payment!(payment_request_id: payment_request.id)
+                prediction.user.update(predictor_id: match.id)
                 puts "info: success => prediction create successfully."
               else
                 puts "info: error => failed to store prediction."
