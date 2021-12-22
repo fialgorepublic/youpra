@@ -51,7 +51,7 @@ class PredictionsController < ApplicationController
                     payment_request = @match.payment_requests.build(payment_r_params)
                     payment_request.save
 
-                    payment = @prediction.build_payment(payment_request_id: payment_request.id)
+                    payment = @prediction.build_payment(payment_status: 1, payment_request_id: payment_request.id)
                     payment.save
                     @prediction.user.update(predictor_id: @match.id)
                     puts "+++++++++++++++++++Done+++++++++++++++++++"
@@ -170,7 +170,7 @@ class PredictionsController < ApplicationController
               if prediction.save!
                 payment_request.is_used = true
                 payment_request.save!
-                prediction.create_payment!(payment_request_id: payment_request.id)
+                prediction.create_payment!(payment_status: 1, payment_request_id: payment_request.id)
                 prediction.user.update(predictor_id: match.id)
                 puts "info: success => prediction create successfully."
               else

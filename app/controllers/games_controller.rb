@@ -235,7 +235,7 @@ class GamesController < ApplicationController
                       payment_request = game.payment_requests.build(payment_r_params)
                       payment_request.save
 
-                      payment = game.advertise.build_payment(payment_request_id: payment_request.id)
+                      payment = game.advertise.build_payment(payment_status: 1, payment_request_id: payment_request.id)
 
                       if payment.save
                         begin
@@ -345,7 +345,7 @@ class GamesController < ApplicationController
               game.update(advertise_brand: request_details[:advertise_details][:advertise_brand])
               advertise = game.build_advertise(request_details[:advertise_details][:advertise_attributes])
               advertise.banner = params[:banner] if params[:banner].present?
-              payment = advertise.build_payment(payment_request_id: payment_request.id)
+              payment = advertise.build_payment(payment_status: 1, payment_request_id: payment_request.id)
               if payment.save
                 capture_response = Payment::PaypalCapture.new.capture_order(paypal_order_id)
                 if capture_response.present?

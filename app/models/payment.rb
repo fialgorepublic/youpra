@@ -4,4 +4,10 @@ class Payment < ApplicationRecord
   belongs_to :payment_request, optional: false
   # belongs_to :paypal_checkout_request, optional: true
   # belongs_to :advertise_paypal_order, optional: true
+  validates :payment_status, presence: true
+
+  enum payment_status: {
+    unpaid: 0,
+    paid: 1
+  }, _prefix: true
 end
