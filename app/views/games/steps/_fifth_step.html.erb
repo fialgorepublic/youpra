@@ -494,12 +494,12 @@
                                               }
                                           } else {
                                               if (response.success === false) {
-                                                  var errorMessage = JSON.parse(response.data).errorMessage
-                                                  if (errorMessage) {
-                                                      toastr.error(errorMessage);
-                                                  } else {
+                                                  // var errorMessage = JSON.parse(response.data).errorMessage
+                                                  // if (errorMessage) {
+                                                  //     toastr.error(errorMessage);
+                                                  // } else {
                                                       toastr.error(response.message);
-                                                  }
+                                                  // }
                                               }
                                           }
                                       }
