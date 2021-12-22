@@ -94,18 +94,19 @@ class PredictionsController < ApplicationController
                 puts "info: success prediction"
                 if co_response.status_code == 201
                   data = {}
-                  data[:match_id] = @match.id
-                  data[:order_id] = co_response.result&.id
-                  data[:predictor_email] = @prediction&.user&.email
-                  data[:prediction_detail] = prediction_params.as_json
-                  data[:checkout_request_detail] = co_response.as_json
+                  data[:details] = {}
                   data[:is_used] = false
-                  checkout_request = PaypalCheckoutRequest.new(data)
-                  if checkout_request.save
-                    puts "info: success => checkout_request created #{checkout_request}."
+                  data[:order_id] = co_response.result&.id
+                  data[:request_for] = 0 # advertise
+                  data[:details][:predictor_email] = @prediction&.user&.email
+                  data[:details][:prediction_detail] = prediction_params.as_json
+                  data[:details][:checkout_request_detail] = co_response.as_json
+                  payment_request = @match.payment_requests.build(data)
+                  if payment_request.save
+                    puts "info: success => payment_request created #{payment_request}."
                     return json_response(true, "Successful", { paypal_response: co_response })
                   else
-                    puts "info: error => checkout_request validation #{checkout_request.errors}."
+                    puts "info: error => payment_request validation #{payment_request.errors}."
                     return json_response(false, "Oops, something went wrong.")
                   end
                 end
@@ -157,15 +158,16 @@ class PredictionsController < ApplicationController
     begin
       ActiveRecord::Base.transaction do
         if paypal_order_id.present?
-          checkout_request = PaypalCheckoutRequest.find_by(order_id: paypal_order_id)
-          if checkout_request.is_used == false
-            match = Match.find(checkout_request.match_id)
+          payment_request = PaymentRequest.find_by(order_id: paypal_order_id)
+          if payment_request.is_used == false
+            match = payment_request.pay_req_able # here pay_req_able is Match model.
             if match.present?
-              prediction = match.predictions.new(checkout_request.prediction_detail)
+              request_details = payment_request.details.with_indifferent_access
+              prediction = match.predictions.new(request_details[:prediction_detail])
               if prediction.save!
-                checkout_request.is_used = true
-                checkout_request.save!
-                prediction.create_payment!(paypal_checkout_request_id: checkout_request.id)
+                payment_request.is_used = true
+                payment_request.save!
+                prediction.create_payment!(payment_request_id: payment_request.id)
                 puts "info: success => prediction create successfully."
               else
                 puts "info: error => failed to store prediction."

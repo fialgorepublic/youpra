@@ -332,16 +332,18 @@ class GamesController < ApplicationController
     begin
       ActiveRecord::Base.transaction do
         if paypal_order_id.present?
-          paypal_order = AdvertisePaypalOrder.find_by(order_id: paypal_order_id)
-          if paypal_order.game&.advertise.blank?
-            if paypal_order.is_used == false
-              paypal_order.is_used == true
-              paypal_order.save
-              game = paypal_order.game
-              game.update(advertise_brand: paypal_order.advertise_details["advertise_brand"])
-              advertise = game.build_advertise(paypal_order.advertise_details["advertise_attributes"])
+          payment_request = PaymentRequest.find_by(order_id: paypal_order_id)
+          # pay_req_able is Game model here.
+          if payment_request.pay_req_able&.advertise.blank?
+            if payment_request.is_used == false
+              payment_request.is_used = true
+              payment_request.save
+              game = payment_request.pay_req_able
+              request_details = payment_request.details.with_indifferent_access
+              game.update(advertise_brand: request_details[:advertise_details][:advertise_brand])
+              advertise = game.build_advertise(request_details[:advertise_details][:advertise_attributes])
               advertise.banner = params[:banner] if params[:banner].present?
-              payment = advertise.build_payment(advertise_paypal_order_id: paypal_order.id)
+              payment = advertise.build_payment(payment_request_id: payment_request.id)
               if payment.save
                 capture_response = Payment::PaypalCapture.new.capture_order(paypal_order_id)
                 if capture_response.present?
