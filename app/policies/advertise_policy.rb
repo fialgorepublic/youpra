@@ -7,7 +7,7 @@ class AdvertisePolicy < ApplicationPolicy
   end
 
   def update?
-    return true if user&.role_super_admin?
+    return true if user&.role_super_admin? || user&.role_advertiser?
     return false if advertise&.game.blank?
 
     advertise&.game&.organizer_id == user&.id

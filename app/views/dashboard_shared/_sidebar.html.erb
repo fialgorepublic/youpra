@@ -15,6 +15,7 @@
               </div>
             </div>
           </li>
+          <% if current_user.role_unknown? || current_user.role_super_admin?  %>
           <li class="nav-item <%= (controller_name == 'games'  && action_name == 'index') ? 'active' : '' %>">
             <a class="nav-link" href="/dashboard/games" data-turbolinks='false' >
             <i class="icon-check menu-icon"></i>
@@ -45,6 +46,14 @@
               <span class="menu-title">Invite User</span>
             </a>
           </li>
+          <% else %>
+            <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "index") ? "active" : "" %>">
+              <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
+                <i class="icon-check menu-icon"></i>
+                <span class="menu-title">Manage Advertising</span>
+              </a>
+            </li>
+          <% end %>
         </ul>
       </nav>
 

@@ -13,7 +13,8 @@ class User < ApplicationRecord
   # do not rename any key...
   enum role: {
     unknown: 0,
-    super_admin: 1
+    super_admin: 1,
+    advertiser: 2
   }, _prefix: true
 
   def organizer_bank_detail(game)
