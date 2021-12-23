@@ -280,6 +280,56 @@ class GamesController < ApplicationController
     end
   end
 
+  def pay_now_eft
+    if pay_now_params[:advertise_brand].downcase == "yes"
+      game = Game.find(params[:game_id])
+      if game.present?
+        begin
+          ActiveRecord::Base.transaction do
+            if game.update(pay_now_params)
+              payment_r_params = {}
+              payment_r_params[:details] = {}
+              payment_r_params[:request_for] = 1 # advertise
+              payment_r_params[:request_source] = 2 # eft
+              payment_r_params[:is_used] = true
+              payment_r_params[:order_id] = DateTime.current.to_f.to_s
+
+              payment_request = game.payment_requests.build(payment_r_params)
+              payment_request.save!
+
+              payment = game.advertise.build_payment(payment_status: 0, payment_request_id: payment_request.id)
+
+              if payment.save
+                begin
+                  if game.advertise.banner.present?
+                    total_charge = game.advertise.plan.total_charge
+                    flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
+                    ApplicationMailer.approve_banner(game, request.base_url, total_charge).deliver_later
+                    ApplicationMailer.banner_invoice(game).deliver_later
+                    ApplicationMailer.eft_payment_detail(game).deliver_later
+                  end
+                rescue
+                  puts "info: error => failed to send emails."
+                end
+                return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
+              else
+                raise "Oops failed to save record."
+              end
+            else
+              raise "Failed to updated object."
+            end
+          end
+        rescue => e
+          return json_response(false, (e&.message || "Oops, something went wrong."))
+        end
+      else
+        return json_response(false, "Oops, object not found.")
+      end
+    else
+      json_response(false, "Please select advertise tab.")
+    end
+  end
+
   def advertise_paypal_create_order
     if params[:game][:advertise_brand].downcase == "yes"
       game = Game.find(params[:game_id])

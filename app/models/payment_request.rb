@@ -8,11 +8,11 @@ class PaymentRequest < ApplicationRecord
   enum request_for: {
     prediction: 0,
     advertise: 1
-  }, _suffix: true
+  }, _prefix: :request_source
 
   enum request_source: {
     yoco: 0,
     paypal: 1,
     eft: 2
-  }, _suffix: true
+  }, _prefix: :request_source
 end

@@ -17,6 +17,7 @@ Rails.application.routes.draw do
       get :share_link
       get :filter_game
       post :pay_now
+      post :pay_now_eft
       get :check_email
       post :reset_session
       post :advertise_plans
@@ -57,7 +58,11 @@ Rails.application.routes.draw do
     get 'export_csv', to: 'games#export_csv'
     resources :players
     resources :scores
-    resources :manage_advertise
+    resources :manage_advertise do
+      collection do
+        post :change_payment_status
+      end
+    end
     resources :share_games, only: :index
   end
 

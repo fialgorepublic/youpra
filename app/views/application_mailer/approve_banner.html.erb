@@ -17,19 +17,19 @@
 			</tr>
 			<tr>
 				<td>Business Name:</td>
-				<td style="color: #0180F4;"><%= @game.organizer.business_name %></td>
+				<td style="color: #0180F4;"><%= @business_name %></td>
 			</tr>
 			<tr>
 				<td>Payment Method:</td>
-				<td style="color: #0180F4;">EFT</td>
+				<td style="color: #0180F4;"><%= @payment_method %></td>
 			</tr>
 			<tr>
 				<td>Paid status:</td>
-				<td style="color: #0180F4;">Paid</td>
+				<td style="color: #0180F4;"><%= @paid_status %></td>
 			</tr>
 			<tr>
 				<td>Game:</td>
-				<td style="color: #0180F4;"><%= @game.matches.first.home_team.title %> vs <%= @game.matches.first.away_team.title %></td>
+				<td style="color: #0180F4;"><%= @game_detail %></td>
 			</tr>
 			<tr>
 				<td>Date:</td>

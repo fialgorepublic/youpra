@@ -9,5 +9,5 @@ class Payment < ApplicationRecord
   enum payment_status: {
     unpaid: 0,
     paid: 1
-  }, _prefix: true
+  }, _prefix: :payment_status
 end

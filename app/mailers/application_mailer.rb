@@ -6,7 +6,12 @@ class ApplicationMailer < ActionMailer::Base
     @amount = amount
     @game = game
     @base_url = base_url
-    mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', bcc: 'asad@thoughtinc.co.za, hasan.cancer@gmail.com', subject: 'A new banner advert has been uploaded and is awaiting your approval')
+    @business_name = @game.organizer&.business_name
+    @game_detail = a_vs_b_subject_formatter(@game.matches.first)
+    @payment_method = (@game.advertise&.payment&.payment_request&.request_source&.upcase || "--")
+    @paid_status = (@game.advertise&.payment&.payment_status&.upcase || "--")
+    mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', bcc: 'asad@thoughtinc.co.za, hasan.cancer@gmail.com, ali.raza@algorepublic.com', subject: 'A new banner advert has been uploaded and is awaiting your approval')
+    # mail(to: 'ali.raza@algorepublic.com', from: 'adprove@youpra.com', subject: 'A new banner advert has been uploaded and is awaiting your approval')
   end
 
   def game_detail(game, code)
@@ -77,6 +82,23 @@ class ApplicationMailer < ActionMailer::Base
     @email = email
     @message = message
     mail(from: 'info@youpra.com', to: 'info@youpra.com', bcc: 'asad@thoughtinc.co.za', subject: 'Contact Us' )
+  end
+
+  def eft_payment_detail(game)
+    @date = game.matches.first.start_date.strftime("%B %-d, %Y")
+    @plan = game.advertise.plan
+    @sports = game.sport
+    @match_detail = a_vs_b_subject_formatter(game.matches.first)
+    @request_source = (game.advertise&.payment&.payment_request&.request_source&.upcase || "--")
+    mail(from: 'adprove@youpra.com', to: 'ali.raza@algorepublic.com', subject: 'EFT Payment Detail')
+  end
+
+  def advert_approved(game)
+    @date = game.matches.first.start_date.strftime("%B %-d, %Y")
+    @sports = game.sport
+    @match_detail = a_vs_b_subject_formatter(game.matches.first)
+    @request_source = (game.advertise&.payment&.payment_request&.request_source&.upcase || "--")
+    mail(from: 'adprove@youpra.com', to: 'ali.raza@algorepublic.com', subject: 'Advert Approved')
   end
 
   def a_vs_b_subject_formatter(match)
