@@ -7,10 +7,11 @@ class AdvertisePolicy < ApplicationPolicy
   end
 
   def update?
-    return true if user&.role_super_admin? || user&.role_advertiser?
-    return false if advertise&.game.blank?
-
-    advertise&.game&.organizer_id == user&.id
+    if user&.role_super_admin? || user&.role_advertiser?
+      true
+    else
+      false
+    end
   end
 
   def edit?
@@ -20,4 +21,9 @@ class AdvertisePolicy < ApplicationPolicy
   def destroy?
     update?
   end
+
+  def change_payment_status?
+    update?
+  end
+
 end

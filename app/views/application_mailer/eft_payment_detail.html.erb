@@ -1,0 +1,84 @@
+<div bgcolor="#FFFFFF" style="margin: 0; padding: 0; font-family: Helvetica,serif;">
+  <div style="width: 100%; margin: 0 0;">
+    <div style="">
+      <div style="">
+        <div style="padding: 20px 10px;">
+          <table style=";width: 100%;    padding: 0 30px;">
+            <tr>
+              <td>
+                <p style="font-size: 13px;color:#0071cf;margin-bottom: 24px;font-weight:600">Your advert for the
+                  following game is almost live… </p>
+                <p style="color:#0071cf;font-size: 14px;font-weight: bold;margin-bottom: 4px;"><%= @match_detail %></p>
+                <span style="font-size: 13px;margin-bottom: 0;color: #3c3b3b;"><%= @date %></span><br>
+                <span style="font-size: 13px;margin-bottom: 0;color: #3c3b3b;"><% @sports.name %></span><br>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p style="font-size: 13px; line-height: 1.5;color: #3c3b3b;margin:30px 0 15px 0 ;">You have selected
+                  the following package:
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p style="font-size: 13px;color: #3c3b3b;margin:0"><%= @plan.name %>
+                  <span style="padding-left: 70px"><%= @plan.amount_with_currency_sym(@plan.total_charge) %></span>
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p style="font-size: 13px; line-height: 1.5;color: #3c3b3b;    margin: 40px 0 0 0">
+                  You have selected to pay for the advert via
+                  <span style="font-weight: bold"><%= @request_source %></span>.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p style="font-size: 13px; line-height: 1.5;color: #3c3b3b;    margin: 10px 0 0 0">Please pay the
+                  required amount into the following bank account:
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="display: flex;">
+                <ul style="font-size: 13px;list-style: none;padding: 0;color: #3c3b3b;">
+                  <li style="line-height: 1.2rem;">Account Name:</li>
+                  <li style="line-height: 1.2rem;">Bank Name:</li>
+                  <li style="line-height: 1.2rem;">Account Number:</li>
+                  <li style="line-height: 1.2rem;">Branch Code:</li>
+                  <li style="line-height: 1.2rem;">SWIFT Code:</li>
+                </ul>
+                <ul style="font-size: 13px;list-style: none;padding: 0 0 0 40px;color: #3c3b3b; ">
+                  <li style="line-height: 1.2rem;">PREDISPORT (PTY) LTD</li>
+                  <li style="line-height: 1.2rem;">First National Bank</li>
+                  <li style="line-height: 1.2rem;">62910602475</li>
+                  <li style="line-height: 1.2rem;">255355</li>
+                  <li style="line-height: 1.2rem;">FIRNZAJJ</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <p style="font-size: 13px; line-height: 1.5;color: #3c3b3b;margin: 5px 0 0 0">As soon as your
+                  payment reflects in our bank account, and assuming we’ve approved the content of your advert, we will
+                  approve the advert which will then be actively displayed on the prediction and leaderboard screens of
+                  your One Game Prediction Competition.
+                </p>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:50px 0 0 0">
+                <div style="width: 200px">
+                  <img src="https://youpra.com/youpra.png" width="100%" height="100%">
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
