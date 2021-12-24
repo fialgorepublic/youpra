@@ -48,7 +48,7 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
       if @game.advertise.payment.payment_request.request_source_eft? && @game.advertise.payment.payment_status_unpaid?
         @game.advertise.payment.payment_status_paid!
         begin
-          ApplicationMailer.advert_approved(@game).deliver_later
+          ApplicationMailer.with(game_id: @game.id).advert_approved.deliver_later
         rescue
           puts "info :error => failed to send email"
         end

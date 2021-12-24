@@ -306,7 +306,7 @@ class GamesController < ApplicationController
                     flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
                     ApplicationMailer.approve_banner(game, request.base_url, total_charge).deliver_later
                     ApplicationMailer.banner_invoice(game).deliver_later
-                    ApplicationMailer.eft_payment_detail(game).deliver_later
+                    ApplicationMailer.with(game_id: game.id).eft_payment_detail.deliver_later
                   end
                 rescue
                   puts "info: error => failed to send emails."

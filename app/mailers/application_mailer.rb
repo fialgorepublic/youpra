@@ -84,7 +84,8 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'info@youpra.com', to: 'info@youpra.com', bcc: 'asad@thoughtinc.co.za', subject: 'Contact Us' )
   end
 
-  def eft_payment_detail(game)
+  def eft_payment_detail
+    game = Game.find(params[:game_id])
     @date = game.matches.first.start_date.strftime("%B %-d, %Y")
     @plan = game.advertise.plan
     @sports = game.sport
@@ -93,7 +94,8 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'adprove@youpra.com', to: 'ali.raza@algorepublic.com', subject: 'EFT Payment Detail')
   end
 
-  def advert_approved(game)
+  def advert_approved
+    game = Game.find(params[:game_id])
     @date = game.matches.first.start_date.strftime("%B %-d, %Y")
     @sports = game.sport
     @match_detail = a_vs_b_subject_formatter(game.matches.first)

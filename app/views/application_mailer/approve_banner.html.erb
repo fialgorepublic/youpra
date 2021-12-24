@@ -1,47 +1,51 @@
-<div  class="wrapper" style="30px auto; font-family: sans-serif;">
-	<table border="0" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="10">
-		<tbody>
-			<tr>
-				<td colspan="2" style="background-color: #eaeaea; text-align: center;">A new banner advert has been uploaded and is awaiting your approval …</td>
-			</tr>
-			<tr>
-				<td colspan="2" style="background-color: #eaeaea; text-align: center;font-weight: 600;">OGP DETAILS</td>
-			</tr>
-			<tr>
-				<td>Game ID: </td>
-				<td style="color: #0180F4;"><%= "##{@game.id}" %></td>
-			</tr>
-			<tr>
-				<td>Organiser:</td>
-				<td style="color: #0180F4;"><%= organizer_name(@game)%></td>
-			</tr>
-			<tr>
-				<td>Business Name:</td>
-				<td style="color: #0180F4;"><%= @business_name %></td>
-			</tr>
-			<tr>
-				<td>Payment Method:</td>
-				<td style="color: #0180F4;"><%= @payment_method %></td>
-			</tr>
-			<tr>
-				<td>Paid status:</td>
-				<td style="color: #0180F4;"><%= @paid_status %></td>
-			</tr>
-			<tr>
-				<td>Game:</td>
-				<td style="color: #0180F4;"><%= @game_detail %></td>
-			</tr>
-			<tr>
-				<td>Date:</td>
-				<td style="color: #0180F4;"><%= @game.matches.first.start_date %></td>
-			</tr>
-			<tr>
-				<td>Sport:</td>
-				<td style="color: #0180F4;"><%= @game.sport.name %></td>
-			</tr>
-			<tr>
-				<td colspan="2" style="background-color: #eaeaea; text-align: center; font-size: 14px;">Click on this link to view and approve/decline the advert: <%= link_to 'Advertise', check_advertise_game_url(@game), target: '_blank', style: 'color: #0180F4' %></td>
-			</tr>
-		</tbody>
-	</table>
+<div class="wrapper" style="width: 30px; margin: auto; font-family: sans-serif;">
+  <table border="0" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="10">
+    <tbody>
+    <tr>
+      <td colspan="2" style="background-color: #eaeaea; text-align: center;">A new banner advert has been uploaded and
+        is awaiting your approval …
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" style="background-color: #eaeaea; text-align: center;font-weight: 600;">OGP DETAILS</td>
+    </tr>
+    <tr>
+      <td>Game ID:</td>
+      <td style="color: #0180F4;"><%= "##{@game.id}" %></td>
+    </tr>
+    <tr>
+      <td>Organiser:</td>
+      <td style="color: #0180F4;"><%= organizer_name(@game) %></td>
+    </tr>
+    <tr>
+      <td>Business Name:</td>
+      <td style="color: #0180F4;"><%= @business_name %></td>
+    </tr>
+    <tr>
+      <td>Payment Method:</td>
+      <td style="color: #0180F4;"><%= @payment_method %></td>
+    </tr>
+    <tr>
+      <td>Paid status:</td>
+      <td style="color: #0180F4;"><%= @paid_status %></td>
+    </tr>
+    <tr>
+      <td>Game:</td>
+      <td style="color: #0180F4;"><%= @game_detail %></td>
+    </tr>
+    <tr>
+      <td>Date:</td>
+      <td style="color: #0180F4;"><%= @game.matches.first.start_date %></td>
+    </tr>
+    <tr>
+      <td>Sport:</td>
+      <td style="color: #0180F4;"><%= @game.sport.name %></td>
+    </tr>
+    <tr>
+      <td colspan="2" style="background-color: #eaeaea; text-align: center; font-size: 14px;">Click on this link to view
+        and approve/decline the
+        advert: <%= link_to 'Advertise', check_advertise_game_url(@game), target: '_blank', style: 'color: #0180F4' %></td>
+    </tr>
+    </tbody>
+  </table>
 </div>
