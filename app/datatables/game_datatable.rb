@@ -57,7 +57,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
   end
 
   def get_raw_records
-    Game.includes(:organizer, :currency, :prize, :sport, matches: [:home_team, :away_team]).references(:matches)
+    Game.all_games
   end
 
 end

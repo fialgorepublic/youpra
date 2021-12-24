@@ -17,7 +17,7 @@
   </head>
   <body>
     <%= toastr_flash %>
-  <% if controller_name == 'sessions' %>
+  <% if controller_name == 'sessions' || controller_name == 'registrations' %>
     <%= yield %>
   <% else%>
     <div class="container-scroller">
