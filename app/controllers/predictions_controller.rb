@@ -8,6 +8,7 @@ class PredictionsController < ApplicationController
     @prediction = @match.predictions.new
     @prediction.build_user
     @predictions = @match.predictions.where(payment_status: true).order(:ranking)
+    @advertise_banner = AdvertiseBanner.dynamic_banner
   end
 
   def new

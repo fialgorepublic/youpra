@@ -16,7 +16,7 @@
               <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? %>
                 <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: "_blank", alt: "Advertise Banner" %>
               <% else %>
-                <%= image_tag asset_path("themes/youpra/img/Gif-Banner/YOUPRA_Competition.gif"), alt: "Advertise Banner" %>
+                <%= image_tag @advertise_banner.banner.url, alt: "Advertise Banner" %>
               <% end %>
             </div>
 
