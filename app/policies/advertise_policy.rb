@@ -7,7 +7,7 @@ class AdvertisePolicy < ApplicationPolicy
   end
 
   def update?
-    if user&.role_super_admin?
+    if user&.role_super_admin? || user&.role_advertiser?
       true
     else
       false

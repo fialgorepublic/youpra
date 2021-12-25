@@ -5,12 +5,18 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
   def index
     # @matches = current_user.organizer_games.joins(:matches)
     @matches = policy_scope(Game)
+    respond_to do |format|
+      format.html
+      format.json { render json: AdvertiseDatatable.new(params, view_context: view_context) }
+    end
   end
 
   def edit
     if @game.advertise.present?
       @game.advertise
+      @plans = Currency.find_by(name: "ZAR")&.plans
     else
+      @plans = Currency.find_by(name: "ZAR")&.plans
       @game.build_advertise
     end
     unless policy(@game.advertise).edit?
@@ -20,7 +26,7 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
   end
 
   def update
-    if policy(@game.advertise).update?
+    if @game.advertise.present? ?  policy(@game.advertise).update? :  policy(@game.build_advertise).update?
       if @game.update(advertise_params)
         flash[:success] = 'Match advertise details successfully updated.'
         redirect_to dashboard_manage_advertise_index_path

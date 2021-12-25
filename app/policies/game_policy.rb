@@ -10,6 +10,8 @@ class GamePolicy < ApplicationPolicy
     def resolve
       if user.role_super_admin?
         scope.joins(:matches).order(created_at: :desc)
+      elsif user.role_advertiser?
+        scope.left_outer_joins(:advertise).where("advertises.game_id IS NULL")
       else
         scope.joins(:matches).where(organizer_id: user.id).order(created_at: :desc)
       end
@@ -21,7 +23,7 @@ class GamePolicy < ApplicationPolicy
   end
 
   def get_matches?
-    return true if user&.role_super_admin?
+    return true if user&.role_super_admin? || user&.role_advertiser?
     return false if game&.organizer_id.blank?
 
     game&.organizer_id == user&.id
