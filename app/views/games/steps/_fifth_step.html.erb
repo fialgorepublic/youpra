@@ -298,9 +298,37 @@
           <div class="row justify-content-center">
             <div class="col-md-8">
               <div class="payment-form-holder">
-                <button id="save-and-next-eft-btn" class="pay-now-btn">
-                  Save & Next
-                </button>
+                <div class="content">
+                  <h5
+                    style="padding-left: 25px;font-size: 16px;text-transform: uppercase;padding-bottom: 15px;color: #007bff;font-weight: 500;">
+                    What Happen Next...</h5>
+                  <ol>
+                    <li>
+                      <p style="font-size:14px;color:#444444;margin:0 0 5px 0; padding:0 13px">
+                        We will send you an email with our banking details.
+                      </p>
+                    </li>
+                    <li>
+                      <p
+                        style="font-size:14px;color:#444444;margin:0 0 5px 0;padding:0 13px; width: 100%;">
+                        You need to make the payment for the package you selected.
+                      </p>
+                    </li>
+                    <li>
+                      <p style="font-size:14px;color:#444444;margin:0 0 5px 0; padding:0 13px;">
+                        As soon as you payments reflects in our bank account, and assuming. We've approved the content for your advert which will then be actively displayed on the prediction leaderboard screens of you one game prediction competition.
+                      </p>
+                    </li>
+                  </ol>
+                  <p style="font-size:14px;color:#444444;margin:0 0 5px;padding:0 20px">
+                    You can continue to the <span style="color:#007bff ;">invitation </span> selection, where you can send your invitation now you can login and send from your dashboard screen later (once your advert has been approved).
+                  </p>
+                  <div class="row justify-content-center">
+                    <button id="save-and-next-eft-btn" class="pay-now-btn">
+                      Save & Next
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -339,6 +367,7 @@
       function show_promote_brand_container() {
           $("#payment-container").hide();
           $("#payment-paypal-container").hide();
+          $("#payment-eft-container").hide();
           $("#promote-brand-container").show();
       }
 

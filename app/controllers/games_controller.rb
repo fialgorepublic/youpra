@@ -2,7 +2,7 @@ class GamesController < ApplicationController
   before_action :set_game, only: %i[ show edit update destroy predict invite_user approve_banner check_advertise]
   before_action :set_preloaded_games_param, only: %i[ create ]
   before_action :session_remove_prize_attr, only: %i[ create ]
-
+  after_action :send_advertise_email, only: %i[ pay_now pay_now_eft advertise_paypal_capture_order ]
   def index
     @games = Game.all
   end
@@ -238,16 +238,9 @@ class GamesController < ApplicationController
                       payment = game.advertise.build_payment(payment_status: 1, payment_request_id: payment_request.id)
 
                       if payment.save
-                        begin
-                          if game.advertise.banner.present?
-                            flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
-                            ApplicationMailer.approve_banner(game, request.base_url, total_charge).deliver_later
-                            ApplicationMailer.banner_invoice(game).deliver_later
-                          end
-                          puts "info: success => Payment process successful."
-                        rescue
-                          puts "info: error => failed to send emails."
-                        end
+                        @send_advertise_email_game_id = game.id
+                        @send_advertise_email_type = "yoco"
+                        flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
                       else
                         puts "info: error => Oops failed to process payment."
                       end
@@ -300,17 +293,9 @@ class GamesController < ApplicationController
               payment = game.advertise.build_payment(payment_status: 0, payment_request_id: payment_request.id)
 
               if payment.save
-                begin
-                  if game.advertise.banner.present?
-                    total_charge = game.advertise.plan.total_charge
-                    flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
-                    ApplicationMailer.approve_banner(game, request.base_url, total_charge).deliver_later
-                    ApplicationMailer.banner_invoice(game).deliver_later
-                    ApplicationMailer.with(game_id: game.id).eft_payment_detail.deliver_later
-                  end
-                rescue
-                  puts "info: error => failed to send emails."
-                end
+                @send_advertise_email_game_id = game.id
+                @send_advertise_email_type = "eft"
+                flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
                 return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
               else
                 raise "Oops failed to save record."
@@ -400,12 +385,8 @@ class GamesController < ApplicationController
                 capture_response = Payment::PaypalCapture.new.capture_order(paypal_order_id)
                 if capture_response.present?
                   flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
-                  begin
-                    ApplicationMailer.approve_banner(game, request.base_url, game.advertise&.plan&.total_charge).deliver_later
-                    ApplicationMailer.banner_invoice(game).deliver_later
-                  rescue
-                    puts "info: error => failed to send emails."
-                  end
+                  @send_advertise_email_game_id = game.id
+                  @send_advertise_email_type = "paypal"
                   return json_response(true, "Payment process successfully.", { redirect_url: invite_user_game_path(game) })
                 else
                   raise "Oops, something went wrong on paypal."
@@ -456,6 +437,20 @@ class GamesController < ApplicationController
       @plans = Currency.find_by(name: "USD")&.plans
     else
       @plans = Currency.find_by(name: "ZAR")&.plans
+    end
+  end
+
+  def send_advertise_email
+    if @send_advertise_email_game_id.present? && @send_advertise_email_type.present?
+      begin
+        ApplicationMailer.with(game_id: @send_advertise_email_game_id, base_url: request.base_url).approve_banner.deliver_later
+        ApplicationMailer.with(game_id: @send_advertise_email_game_id).banner_invoice.deliver_later
+        if @send_advertise_email_type == "eft"
+          ApplicationMailer.with(game_id: @send_advertise_email_game_id).eft_payment_detail.deliver_later
+        end
+      rescue
+        puts "info: error => failed to send emails eft_payment_detail."
+      end
     end
   end
 

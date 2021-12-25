@@ -2,16 +2,15 @@ class ApplicationMailer < ActionMailer::Base
   layout 'mailer'
   helper ApplicationHelper
 
-  def approve_banner(game, base_url, amount)
-    @amount = amount
-    @game = game
-    @base_url = base_url
+  def approve_banner
+    @base_url = params[:base_url]
+    @game = Game.find(params[:game_id])
+    @amount = @game.advertise&.plan&.total_charge
     @business_name = @game.organizer&.business_name
     @game_detail = a_vs_b_subject_formatter(@game.matches.first)
-    @payment_method = (@game.advertise&.payment&.payment_request&.request_source&.upcase || "--")
-    @paid_status = (@game.advertise&.payment&.payment_status&.upcase || "--")
+    @payment_method = @game.advertise&.payment&.payment_request&.request_source&.upcase
+    @paid_status = @game.advertise&.payment&.payment_status&.upcase
     mail(to: 'alwyn@youpra.com', from: 'adprove@youpra.com', bcc: 'asad@thoughtinc.co.za, hasan.cancer@gmail.com, ali.raza@algorepublic.com', subject: 'A new banner advert has been uploaded and is awaiting your approval')
-    # mail(to: 'ali.raza@algorepublic.com', from: 'adprove@youpra.com', subject: 'A new banner advert has been uploaded and is awaiting your approval')
   end
 
   def game_detail(game, code)
@@ -32,9 +31,9 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'prediction@youpra.com', to: email, subject: subject)
   end
 
-  def banner_invoice(game)
-    @game = game
-    subject = "Invoice – OGP Competition – Advert Banner – #{a_vs_b_subject_formatter(game.matches.first)} – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
+  def banner_invoice
+    @game = Game.find(params[:game_id])
+    subject = "Invoice – OGP Competition – Advert Banner – #{a_vs_b_subject_formatter(@game.matches.first)} – #{@game.matches.first.start_date.strftime("%B %-d, %Y")}"
     mail(from: 'invoices@youpra.com', to: @game.organizer.email , subject: subject)
   end
 
@@ -91,7 +90,7 @@ class ApplicationMailer < ActionMailer::Base
     @sports = game.sport
     @match_detail = a_vs_b_subject_formatter(game.matches.first)
     @request_source = (game.advertise&.payment&.payment_request&.request_source&.upcase || "--")
-    mail(from: 'adprove@youpra.com', to: 'ali.raza@algorepublic.com', subject: 'EFT Payment Detail')
+    mail(from: 'adprove@youpra.com', to: game.organizer.email, bcc: 'ali.raza@algorepublic.com, asad@thoughtinc.co.za', subject: 'Payment details for your advert ....')
   end
 
   def advert_approved
@@ -100,7 +99,7 @@ class ApplicationMailer < ActionMailer::Base
     @sports = game.sport
     @match_detail = a_vs_b_subject_formatter(game.matches.first)
     @request_source = (game.advertise&.payment&.payment_request&.request_source&.upcase || "--")
-    mail(from: 'adprove@youpra.com', to: 'ali.raza@algorepublic.com', subject: 'Advert Approved')
+    mail(from: 'adprove@youpra.com', to: game.organizer.email, bcc: 'ali.raza@algorepublic.com, asad@thoughtinc.co.za', subject: 'Your advert has been approved ....')
   end
 
   def a_vs_b_subject_formatter(match)
