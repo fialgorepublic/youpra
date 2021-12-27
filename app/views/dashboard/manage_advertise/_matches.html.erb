@@ -23,7 +23,7 @@
           <td><%= match.start_date %></td>
           <td><%= local_time(match.start_time, '%H:%M') || "N/A" %></td>
           <td><%= match.game.advertise_brand == "Yes" ? 'Yes' : 'No' %></td>
-          <% if policy(match.game&.advertise).change_payment_status? %>
+          <% if match.game&.advertise.present? && policy(match.game&.advertise).change_payment_status? %>
             <% begin %>
               <% if match.game.advertise.payment.payment_request.request_source_eft? && match.game.advertise.payment.payment_status_unpaid? %>
                 <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false } %></td>
@@ -37,10 +37,10 @@
             <td> <%= (match.game&.advertise&.payment&.payment_status&.upcase || '--') %> </td>
           <% end %>
           <td>
-            <% if policy(match.game&.advertise).change_payment_status? %>
+            <% if  policy(match.game&.advertise.present? ?  match.game&.advertise  :  match.game.build_advertise).change_payment_status? %>
               <%= link_to 'Edit', edit_dashboard_manage_advertise_path(match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
             <% end %>
-            <% if policy(match.game&.advertise).change_payment_status? %>
+            <% if  policy(match.game&.advertise.present? ?  match.game&.advertise : match.game.build_advertise).change_payment_status? %>
               <%= link_to 'delete', dashboard_manage_advertise_path(match), method: :delete, class: 'btn btn-outline-danger' %>
             <% end %>
           </td>
