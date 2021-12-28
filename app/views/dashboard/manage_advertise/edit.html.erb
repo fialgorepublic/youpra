@@ -68,14 +68,17 @@
                             <i class="fa fa-upload" aria-hidden="true"></i> Upload
                             <!-- <input type="file" name="file"> -->
                             <%= ff.file_field :banner, required: @game.advertise.banner.present? ? false : true, class: 'advertise-brand' %>
+                            <% if @game.advertise.banner.present? %>
+                              <%= image_tag @game.advertise.banner.url, width: '80px', height: '80px'%>
+                            <% end %>
                           </div>
                         </div>
                       </div>
+                     </div>
                     </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
         </div>
         <div class="promote-brands-section">
           <div class="custom-adverties-header-container">

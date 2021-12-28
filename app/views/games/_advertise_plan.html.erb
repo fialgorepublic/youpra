@@ -18,7 +18,7 @@
               <tr class="checkbox-radio-btn">
                 <td colspan="3">
                   <div class="custom-checkbox">
-                    <input type="radio" name="game[advertise_attributes][plan_id]" value="<%= plan.id %>" data-charge="<%= Payment::Yoco.rands_to_cents(plan.total_charge) %>" id="plan-input">
+                    <input type="radio" name="game[advertise_attributes][plan_id]" value="<%= plan.id %>" data-charge="<%= Payment::Yoco.rands_to_cents(plan.total_charge) %>" id="plan-input" <%= @game&.advertise&.plan&.id == plan.id ? 'checked' : '' %>>
                     <span><label for="plan-input"><%= plan.name %></label></span>
                   </div>
                 </td>

@@ -2,6 +2,7 @@
   <% if matches.any?%>
   <thead>
     <tr>
+    <% matches.each_with_index do |match, index| %>
       <th>#</th>
       <th>Home Team</th>
       <th>Away Team</th>
@@ -9,7 +10,12 @@
       <th>Start Time</th>
       <th>Advertise</th>
       <th>Payment</th>
+      <% unless match.game.advertise&.payment&.payment_request&.request_source_eft? && match.game.advertise&.payment&.payment_status_unpaid?%>
+      <th>Approve Ad</th>
+      <th>Decline Ad</th>
+      <% end %>
       <th>Actions</th>
+      <% end %>
     </tr>
   </thead>
   <% end %>
@@ -29,7 +35,9 @@
                 <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false } %></td>
               <% else %>
                 <td>Paid</td>
-              <% end %>
+               <td> <%= link_to "Approve", approve_banner_game_url(match.game, approved: true), class: "btn btn-success" %></td>
+              <td> <%= link_to "Decline", approve_banner_game_url(match.game, approved: false), class: "btn btn-danger " %></td>
+               <% end %>
             <% rescue %>
               <td>--</td>
             <% end %>

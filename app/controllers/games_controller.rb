@@ -3,6 +3,8 @@ class GamesController < ApplicationController
   before_action :set_preloaded_games_param, only: %i[ create ]
   before_action :session_remove_prize_attr, only: %i[ create ]
   after_action :send_advertise_email, only: %i[ pay_now pay_now_eft advertise_paypal_capture_order ]
+  before_action :authenticate_user!, only: %i[check_advertise]
+
   def index
     @games = Game.all
   end
@@ -421,7 +423,12 @@ class GamesController < ApplicationController
     end
   end
 
-  def check_advertise; end
+  def check_advertise
+    unless policy(@game).check_advertise?
+      flash[:error] = "You are not authorized."
+      redirect_to root_path
+    end
+  end
 
   def reset_session
     if Game.game_reset_able?(session["game"].blank? ? 'first' : session["game"]).present?

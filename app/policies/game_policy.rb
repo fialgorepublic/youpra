@@ -28,4 +28,8 @@ class GamePolicy < ApplicationPolicy
 
     game&.organizer_id == user&.id
   end
+
+  def check_advertise?
+    user&.role_super_admin? ? true : false
+  end
 end
