@@ -2,6 +2,7 @@
 
 class Users::RegistrationsController < Devise::RegistrationsController
   layout "dashboard"
+  before_action :check_email, only: %i[create]
   # before_action :configure_sign_in_params, only: [:create]
 
   # GET /resource/sign_in
@@ -33,6 +34,14 @@ end
 
   private
     def sign_up_params
-      params.require(:user).permit(:name, :surname, :email, :password)
+      params.require(:user).permit(:name, :surname, :business_name, :contact_no, :email, :password)
+    end
+
+    def check_email
+      user = User.where(email: params[:user][:email])
+      if user.any?
+        flash[:error] = 'Email already taken.'
+        redirect_to new_user_registration_path
+      end
     end
 end

@@ -20,7 +20,7 @@ class Game < ApplicationRecord
   accepts_nested_attributes_for :league
 
   scope :all_games, -> {includes(:organizer, :currency, :prize, :sport, matches: [:home_team, :away_team]).references(:matches)}
-  scope :game_without_advertise, -> { all_games.left_outer_joins(:advertise).where("advertises.game_id IS NULL AND matches.start_time < ?", 24.hours.from_now)  }
+  scope :game_without_advertise, -> { all_games.left_outer_joins(:advertise).where("advertises.game_id IS NULL AND matches.start_time BETWEEN ? AND ?", Time.now, (24.hours.from_now))  }
 
   enum playing_purpose: {
     'Fun (No physical prize)': 'fun',
