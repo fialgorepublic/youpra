@@ -247,6 +247,10 @@ module ApplicationHelper
     [organizer.name, organizer.surname].select(&:present?).join(' ').titleize
   end
 
+  def full_name(user)
+     [user.name, user.surname].select(&:present?).join(' ').titleize
+  end
+
   def show_svg(path, size = nil)
     return "" if path.blank?
 

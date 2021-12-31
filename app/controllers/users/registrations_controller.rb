@@ -22,8 +22,8 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   def update
     if resource.update(sign_up_params)
-      flash[:success] = 'User Updated Successfully'
-      redirect_to root_path
+      flash[:success] = 'Advertiser Updated Successfully'
+      redirect_to dashboard_manage_advertise_index_path
     end
   end
 

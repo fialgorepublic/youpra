@@ -9,22 +9,9 @@
     </button>
     <%= link_to image_tag(asset_path("themes/youpra/img/logo-white.png")), dashboard_games_path, class: 'navbar-brand topNav-Logo brand-logo', data: { turbolinks: false } %>
     <ul class="navbar-nav navbar-nav-right">
-      <li class="nav-item dropdown d-none d-lg-flex">
-        <a class="nav-link dropdown-toggle" id="languageDropdown" href="#" data-toggle="dropdown">
-          Setting
-        </a>
-        <div class="dropdown-menu navbar-dropdown" aria-labelledby="languageDropdown">
-          <%= link_to edit_user_registration_path, class: "dropdown-item font-weight-medium" do %>
-            <i class="fa fa-cog"></i>
-              Edit Profile
-          <% end %>
-          <div class="dropdown-divider"></div>
-          <%= link_to destroy_user_session_path, method: :delete, class: 'dropdown-item font-weight-medium' do %>
-            <i class="fa fa-sign-out"></i>
-              Logout & Return  to Main Site
-            <% end %>
-        </div>
-      </li>
+       <li class="nav-item dropdown d-none d-lg-flex logout-btn">
+        <%= link_to "Logout & Return  to Main Site", destroy_user_session_path, method: :delete, class: "nav-link" %>
+        </li>
     </ul>
     <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
       <span class="icon-menu"></span>

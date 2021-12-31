@@ -8,7 +8,7 @@
               </div>
               <div class="profile-name">
                 <p class="name">
-                  <%= current_user.present? ? current_user.name : '' %>
+                  <%= current_user.present? ? full_name(current_user) : '' %>
                 </p>
                 <p class="designation">
                 </p>
@@ -56,7 +56,13 @@
             <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "my_advertises") ? "active" : "" %>" id='my-advertises'>
               <a class="nav-link" href="/dashboard/manage_advertise/my_advertises" data-turbolinks='false'>
                 <i class="icon-check menu-icon"></i>
-                <span class="menu-title">My Advertises</span>
+                <span class="menu-title">My Adverts</span>
+              </a>
+            </li>
+             <li class="nav-item <%= (controller_name == "registration" && action_name == "edit") ? "active" : "" %>" id='my-advertises'>
+              <a class="nav-link" href="/user/edit" data-turbolinks='false'>
+                <i class="icon-check menu-icon"></i>
+                <span class="menu-title">Edit Profile</span>
               </a>
             </li>
           <% end %>
