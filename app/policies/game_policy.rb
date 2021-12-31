@@ -22,6 +22,10 @@ class GamePolicy < ApplicationPolicy
     user.present?
   end
 
+  def show?
+    user&.role_super_admin? ? true : false
+  end
+
   def get_matches?
     return true if user&.role_super_admin? || user&.role_advertiser?
     return false if game&.organizer_id.blank?

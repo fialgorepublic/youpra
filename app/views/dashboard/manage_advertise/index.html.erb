@@ -58,15 +58,16 @@
       }
   	});
 	})
-
-  $('#advertise-datatable').dataTable({
-    "processing": true,
-    "serverSide": true,
-    "ajax": {
+  $(document).ready(function(){
+    $('#my-advertises').removeClass('active')
+    $('#advertise-datatable').dataTable({
+      "processing": true,
+      "serverSide": true,
+      "ajax": {
         "url": $('#users-datatable').data('source')
-    },
-    "pagingType": "full_numbers",
-    "columns": [
+      },
+      "pagingType": "full_numbers",
+      "columns": [
         {"data": 'show'},
         {"data": "date"},
         {"data": 'id'},
@@ -83,6 +84,7 @@
         {"data": 'how_paid'},
         {"data": 'prize_split'},
         {"data": 'if_tie'}
-    ]
-  });
+      ]
+      });
+    })
 </script>

@@ -99,7 +99,8 @@
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Website</label>
                         <%= ff.text_field :website, class: "form-control custom-form-input-style", placeholder: "https://", required: false, id: "website-input" %>
-                      </div>
+                        <span class="error" id="advertise-website" style="display: none; color: red">*Invalid URL</span>
+                        </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Further Details</label>
                         <%= ff.text_field :further_detail, class: "form-control custom-form-input-style", placeholder: "Further details", required: false, id: "further-detail-input" %>
@@ -841,5 +842,23 @@
         };
         reader.readAsDataURL(event.target.files[0]);
     };
+
+    $('#website-input').on('focusout',function(){
+       var $th = $(this);
+      if (isValidUrl($th.val())==1){
+        $('#advertise-website').hide()
+      }else{
+        $('#advertise-website').show()
+      }
+        function isValidUrl(url){
+
+      var myVariable = url;
+      if(/^(http|https|ftp):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/i.test(myVariable)) {
+        return 1;
+      } else {
+        return -1;
+      }
+    }
+    });
   </script>
 <% end %>

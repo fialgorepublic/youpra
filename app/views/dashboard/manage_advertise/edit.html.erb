@@ -38,31 +38,32 @@
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Business Name</label>
                         <% if Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>
-                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Suspendisse felis", value: @game.sponsor.business_name, required: true %>
+                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Business name", value: @game.sponsor.business_name, required: true %>
                         <% else %>
-                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Suspendisse felis", required: true %>
+                          <%= ff.text_field :business_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Business name", required: true %>
                         <% end %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">VAT No</label>
-                        <%= ff.text_field :vat_no, class: "form-control custom-form-input-style advertise-brand", placeholder: "3423634", required: true %>
+                        <%= ff.text_field :vat_no, class: "form-control custom-form-input-style", placeholder: "12345678" %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Competition Name</label>
-                        <%= ff.text_field :competation_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Donec at ante magna", required: true %>
+                        <%= ff.text_field :competation_name, class: "form-control custom-form-input-style advertise-brand", placeholder: "Competition name", required: true %>
                       </div>
                     </div>
                     <div class="form-row">
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Website</label>
-                        <%= ff.text_field :website, class: "form-control custom-form-input-style advertise-brand", placeholder: "https://", required: true %>
-                      </div>
+                        <%= ff.text_field :website, class: "form-control custom-form-input-style advertise-brand", id: 'website-input', placeholder: "https://", required: true %>
+                        <span class="error" id="advertise-website" style="display: none; color: red">*Invalid URL</span>
+                        </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
                         <label class="input-label">Further Details</label>
-                        <%= ff.text_field :further_detail, class: "form-control custom-form-input-style", placeholder: "Donec at ante magna" %>
+                        <%= ff.text_field :further_detail, class: "form-control custom-form-input-style", placeholder: "Further details" %>
                       </div>
                       <div class="form-group custom-form-group-style-advertiesment col-md-4">
-                        <label class="input-label">Upload Banner</label>
+                         <label class="input-label">Upload Banner <span style="font-size:12px;">Recommended (1920x300)</span></label>
                         <div class="form-group custom-form-group-style-advertiesment col-md-12 pl-0">
                           <div class="file upload-btn btn btn-info">
                             <i class="fa fa-upload" aria-hidden="true"></i> Upload
@@ -115,6 +116,23 @@
     }else{
       $('#advertise-details').hide();   
       $('.advertise-brand').attr('required', false) 
+    }
+  }
+
+  $('#website-input').on('focusout',function(){
+    var $th = $(this);
+    if (isValidUrl($th.val())==1){
+      $('#advertise-website').hide()
+    }else{
+      $('#advertise-website').show()
+    }
+  });
+  function isValidUrl(url){
+    var myVariable = url;
+    if(/^(http|https|ftp):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/i.test(myVariable)) {
+      return 1;
+    } else {
+      return -1;
     }
   }
 </script>

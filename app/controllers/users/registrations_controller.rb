@@ -11,14 +11,21 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # end
 
   def create
-  resource = User.new(sign_up_params)
-  resource.role = 'advertiser'
-  if resource.save
-    sign_in(resource)
-    redirect_to dashboard_manage_advertise_index_path
+    resource = User.new(sign_up_params)
+    resource.role = 'advertiser'
+    if resource.save
+      sign_in(resource)
+      redirect_to dashboard_manage_advertise_index_path
+    end
+    # super
   end
-  # super
-end
+
+  def update
+    if resource.update(sign_up_params)
+      flash[:success] = 'User Updated Successfully'
+      redirect_to root_path
+    end
+  end
 
   # DELETE /resource/sign_out
   # def destroy
@@ -34,7 +41,7 @@ end
 
   private
     def sign_up_params
-      params.require(:user).permit(:name, :surname, :business_name, :contact_no, :email, :password)
+      params.require(:user).permit(:name, :surname, :business_name, :contact_no, :email, :password, :profile_pic)
     end
 
     def check_email

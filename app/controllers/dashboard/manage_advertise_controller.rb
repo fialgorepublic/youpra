@@ -28,6 +28,8 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
   def update
     if @game.advertise.present? ?  policy(@game.advertise).update? :  policy(@game.build_advertise).update?
       if @game.update(advertise_params)
+        ApplicationMailer.with(game_id: @game.id, base_url: request.base_url).approve_banner.deliver_later
+        @game.advertise.update(advertiser_id: current_user.id) if current_user.role_advertiser?
         flash[:success] = 'Match advertise details successfully updated.'
         redirect_to dashboard_manage_advertise_index_path
       end
@@ -46,6 +48,14 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
     else
       flash[:error] = "You are not authorized."
       redirect_back fallback_location: root_path
+    end
+  end
+
+  def my_advertises
+    @matches = policy_scope(Game)
+    respond_to do |format|
+      format.html
+      format.json { render json: AdvertiseDatatable.new(params, view_context: view_context) }
     end
   end
 

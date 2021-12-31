@@ -10,6 +10,12 @@ class Dashboard::GamesController < Dashboard::BaseController
   end
 
   def show
+    if policy(@match.game).show?
+     return  @match
+    else
+      flash[:error] = "You are not authorized."
+      redirect_back fallback_location: root_path
+    end
   end
 
   def export_csv

@@ -1,6 +1,12 @@
 Rails.application.routes.draw do
 
-  devise_for :users, controllers: {
+  devise_for :users,path: '',
+  path_names: {
+    sign_in: "login",
+    sign_up: "/advertiser/sign_up",
+    edit:'user/edit',
+  },
+  controllers: {
     sessions: 'users/sessions',
     registrations: 'users/registrations'
   }
@@ -48,6 +54,7 @@ Rails.application.routes.draw do
   resources :predictions, only: [] do
     collection do
       post :complete_paypal_checkout
+      get :click_count
     end
   end
 
@@ -62,6 +69,7 @@ Rails.application.routes.draw do
     resources :manage_advertise do
       collection do
         post :change_payment_status
+        get :my_advertises
       end
     end
     resources :share_games, only: :index

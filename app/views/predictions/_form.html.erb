@@ -3,7 +3,11 @@
       <div class="row">
          <div class="col-md-12">
              <div class="advertise-banner prediction-banner"> 
-            <%= image_tag @match.game.advertise&.banner.present? && @match.game.advertise&.approved? ? @match.game.advertise.banner.url : @advertise_banner.banner.url, alt: 'Advertise Banner' %>
+             <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? %>
+             <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner', onclick: "clickCount(#{@match.game.advertise.id})" %>
+             <% else %>
+             <%= image_tag @advertise_banner.banner.url, alt: 'Advertise Banner' %>
+            <% end %>
             </div> 
             <div class="prediction-heading">
                <h3>You've been invited to a score prediction competition, organized by

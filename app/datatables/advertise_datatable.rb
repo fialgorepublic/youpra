@@ -57,6 +57,10 @@ class AdvertiseDatatable < AjaxDatatablesRails::ActiveRecord
   end
 
   def get_raw_records
-    Game.game_without_advertise
+    if params[:current_user].present?
+      Game.organizer_advertises(params[:current_user])
+    else
+      Game.game_without_advertise
+    end
   end
 end

@@ -1,0 +1,86 @@
+<div class="content-wrapper dashboard-wrapper dashboard-table">
+  <% if current_user.role_advertiser? %>
+    <div class="table-responsive">
+      <table id="advertise-datatable" class="display dt-responsive display nowrap" cellspacing="0" data-source="<%= dashboard_manage_advertise_index_path(current_user: current_user,format: :json) %>">
+        <thead>
+        <tr>
+          <th>Date</th>
+          <th>Game ID</th>
+          <th>Sport</th>
+          <th>Game</th>
+          <th>Organizer Name</th>
+          <th>Organizer Surname</th>
+          <th>Organizer Email</th>
+          <th>Organizer Business Name</th>
+          <th>Playing For</th>
+          <th>Currency</th>
+          <th>Entry Fee</th>
+          <th>No Of Players</th>
+          <th>How Paid</th>
+          <th>Prize Split</th>
+          <th>If Tie</th>
+        </tr>
+        </thead>
+        <tbody>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+     <div class="card">
+      <div class="card-body">
+        <div class="row">
+          <div class="form-row">
+            <div class="form-group col-10">
+              <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [match.sport.sport_type == 3 ? "#{match.created_at.strftime("%d.%m.%Y")}" + " - " + match.sport.name + " - " + match.league.name : "#{match.created_at.strftime("%d.%m.%Y")}" + " - " + match.sport.name + " - " + match.matches.first.home_team.title + " vs " + match.matches.first.away_team.title, match.id, data: { sport_type: match.sport.sport_type }] }), prompt: "Please Select Match", class: "form-control", id: "manage-advertise" %>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="table-responsive" id="match-banner">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <% end %>
+</div>
+
+<script type="text/javascript">
+	$('#manage-advertise').on('change', function(){
+		$.ajax({
+      type: "GET",
+      url: `/dashboard/games/${this.value}/get_matches?advertise=true`,
+      success: function (response) {
+        console.log(response);
+      },
+      error: function (error) {
+        console.log(error);
+      }
+  	});
+	})
+
+  $('#advertise-datatable').dataTable({
+    "processing": true,
+    "serverSide": true,
+    "ajax": {
+        "url": $('#users-datatable').data('source')
+    },
+    "pagingType": "full_numbers",
+    "columns": [
+        {"data": "date"},
+        {"data": 'id'},
+        {"data": 'sport'},
+        {"data": 'game'},
+        {"data": 'organizer_name'},
+        {"data": 'organizer_surname'},
+        {"data": 'organizer_email'},
+        {"data": 'organizer_business_name'},
+        {"data": 'playing_for'},
+        {"data": 'currency'},
+        {"data": 'entry_fee'},
+        {"data": 'no_of_players'},
+        {"data": 'how_paid'},
+        {"data": 'prize_split'},
+        {"data": 'if_tie'}
+    ]
+  });
+</script>

@@ -2,8 +2,8 @@
   <%= render partial: "shared/games_header" %>
   <!-- End Header -->
   <%# if DateTime.current < @match.start_time || @match.match_status.nil? %>
-  <% if @match.game&.preload_games ? DateTime.current < @match.start_time : (@match.match_status.nil? ? DateTime.current < @match.start_time : false) %>
-    <div class="predictions-section">
+  <% if @match.game&.preload_games ? DateTime.current < @match.start_time : (@match.match_status.nil? ? DateTime.current < @match.start_time : false) %>  
+  <div class="predictions-section">
       <%= render "form", prediction: @prediction %>
     </div>
   <% else %>
@@ -14,7 +14,7 @@
 
             <div class="advertise-banner prediction-banner">
               <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? %>
-                <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: "_blank", alt: "Advertise Banner" %>
+                <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: "_blank", alt: "Advertise Banner", onclick: "clickCount(#{@match.game.advertise.id})" %>
               <% else %>
                 <%= image_tag @advertise_banner.banner.url, alt: "Advertise Banner" %>
               <% end %>
@@ -3877,4 +3877,17 @@
         // $('#prediction-modal').modal('show');
         // <% end %>
     });
+
+     function clickCount(advert_id) {
+        $.ajax({
+            type: "GET",
+            url: `/predictions/click_count?id=${advert_id}`,
+            success: function (response) {
+                console.log(response);
+            },
+            error: function (error) {
+                console.log(error);
+            }
+        });
+      }
 </script>

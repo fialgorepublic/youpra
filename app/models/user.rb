@@ -9,7 +9,8 @@ class User < ApplicationRecord
   has_one :bank_detail, dependent: :destroy
   # has_many :games, dependent: :destroy
   has_many :predictions, dependent: :destroy
-
+  has_many :advertises, class_name: 'Advertise', foreign_key: :advertiser_id
+  mount_uploader :profile_pic, LogoUploader
   # do not rename any key...
   enum role: {
     unknown: 0,

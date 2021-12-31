@@ -1,6 +1,7 @@
 class PredictionsController < ApplicationController
   before_action :find_match, only: %i[ index create bank_details full_game_detail ]
   before_action :check_advertise_plan, only: %i[ create ]
+  before_action :find_advertise, only: %i[click_count]
   # before_action :check_predictors, only: %i[ create ]
 
 
@@ -244,10 +245,18 @@ class PredictionsController < ApplicationController
     end
   end
 
+  def click_count
+    @advertise.increment!(:click_count)
+  end
+
   private
 
   def find_match
     @match = Match.find_by(link_code: params[:match_id])
+  end
+
+  def find_advertise
+   @advertise =  Advertise.find(params[:id])
   end
 
   def prediction_params
