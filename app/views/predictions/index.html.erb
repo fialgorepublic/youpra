@@ -13,7 +13,7 @@
           <div class="col-md-12">
 
             <div class="advertise-banner prediction-banner">
-              <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? %>
+              <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? && @match.game.advertise&.payment&.payment_status_paid? %>
                 <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: "_blank", alt: "Advertise Banner", onclick: "clickCount(#{@match.game.advertise.id})" %>
               <% else %>
                 <%= image_tag @advertise_banner.banner.url, alt: "Advertise Banner" %>
