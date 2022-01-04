@@ -5,6 +5,7 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
   def index
     # @matches = current_user.organizer_games.joins(:matches)
     @matches = policy_scope(Game)
+    @pre_selected = params[:pre_selected]
     respond_to do |format|
       format.html
       format.json { render json: AdvertiseDatatable.new(params, view_context: view_context) }
@@ -69,10 +70,10 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
           puts "info :error => failed to send email"
         end
         flash[:success] = 'Payment updated successfully'
-        return redirect_to dashboard_manage_advertise_index_path
+        return redirect_to dashboard_manage_advertise_index_path(pre_selected: @game.id)
       else
         flash[:error] = "Payment source is not EFT."
-        return redirect_back fallback_location: root_path
+        return redirect_to dashboard_manage_advertise_index_path(pre_selected: @game.id)
       end
     else
       flash[:error] = "You are not authorized."

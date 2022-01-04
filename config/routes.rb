@@ -34,7 +34,7 @@ Rails.application.routes.draw do
       post :upload_players
     end
     member do
-      get :check_advertise
+      # get :check_advertise
       get :approve_banner
       get :invite_user
     end

@@ -1,61 +1,73 @@
 <table id="order-listing" class="table">
-  <% if matches.any?%>
-  <thead>
+  <% if matches.any? %>
+    <thead>
     <tr>
-    <% matches.each_with_index do |match, index| %>
-      <th>#</th>
-      <th>Home Team</th>
-      <th>Away Team</th>
-      <th>Match Date</th>
-      <th>Start Time</th>
-      <th>Advertise</th>
-      <th>Payment</th>
-      <% unless match.game.advertise&.payment&.payment_request&.request_source_eft? && match.game.advertise&.payment&.payment_status_unpaid?%>
-      <th>Approve Ad</th>
-      <th>Decline Ad</th>
-      <% end %>
-      <th>Actions</th>
+      <% matches.each_with_index do |match, index| %>
+        <th>#</th>
+        <th>Home Team</th>
+        <th>Away Team</th>
+        <th>Match Date</th>
+        <th>Start Time</th>
+        <th>Advertise</th>
+        <th>Payment</th>
+        <th>Approve Ad</th>
+        <th>Decline Ad</th>
+        <th>Banner</th>
+        <th>Actions</th>
       <% end %>
     </tr>
-  </thead>
+    </thead>
   <% end %>
   <tbody>
-    <% if matches.any?%>
-      <% matches.each_with_index do |match, index| %>
-        <tr>
-          <td><%= index + 1%></td>
-          <td><%= match.home_team.title %></td>
-          <td><%= match.away_team.title %></td>
-          <td><%= match.start_date %></td>
-          <td><%= local_time(match.start_time, '%H:%M') || "N/A" %></td>
-          <td><%= match.game.advertise_brand == "Yes" ? 'Yes' : 'No' %></td>
-          <% if match.game&.advertise.present? && policy(match.game&.advertise).change_payment_status? %>
-            <% begin %>
-              <% if match.game.advertise.payment.payment_request.request_source_eft? && match.game.advertise.payment.payment_status_unpaid? %>
-                <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false } %></td>
-              <% else %>
-                <td>Paid</td>
-               <td> <%= link_to "Approve", approve_banner_game_url(match.game, approved: true), class: "btn btn-success" %></td>
-              <td> <%= link_to "Decline", approve_banner_game_url(match.game, approved: false), class: "btn btn-danger " %></td>
-               <% end %>
-            <% rescue %>
-              <td>--</td>
+  <% if matches.any? %>
+    <% matches.each_with_index do |match, index| %>
+      <tr>
+        <td><%= index + 1 %></td>
+        <td><%= match.home_team.title %></td>
+        <td><%= match.away_team.title %></td>
+        <td><%= match.start_date %></td>
+        <td><%= local_time(match.start_time, '%H:%M') || "N/A" %></td>
+        <td><%= match.game.advertise_brand == "Yes" ? 'Yes' : 'No' %></td>
+        <% if match.game&.advertise.present? && policy(match.game&.advertise).change_payment_status? %>
+          <% begin %>
+            <% if match.game.advertise.payment.payment_request.request_source_eft? && match.game.advertise.payment.payment_status_unpaid? %>
+              <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false } %></td>
+            <% else %>
+              <td>Paid</td>
             <% end %>
-          <% else %>
-            <td> <%= (match.game&.advertise&.payment&.payment_status&.upcase || '--') %> </td>
+          <% rescue %>
+            <td>--</td>
           <% end %>
-          <td>
-            <% if  policy(match.game&.advertise.present? ?  match.game&.advertise  :  match.game.build_advertise).change_payment_status? %>
-              <%= link_to 'Edit', edit_dashboard_manage_advertise_path(match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
-            <% end %>
-            <% if  policy(match.game&.advertise.present? ?  match.game&.advertise : match.game.build_advertise).change_payment_status? %>
-              <%= link_to 'delete', dashboard_manage_advertise_path(match), method: :delete, class: 'btn btn-outline-danger' %>
-            <% end %>
-          </td>
-        </tr>
-      <% end %>
-    <% else%>
-    <h3 class="text-center">There is no any any match</h3>
+        <% else %>
+          <td> <%= (match.game&.advertise&.payment&.payment_status&.upcase || '--') %> </td>
+        <% end %>
+        <% if match.game&.advertise.present? && policy(match.game&.advertise).change_approve_status? %>
+          <% begin %>
+            <td> <%= match.game&.advertise&.approved&.present? ? "Approved" : (link_to "Approve", approve_banner_game_url(match.game, approved: true), class: "btn btn-outline-success") %> </td>
+            <td> <%= match.game&.advertise&.approved&.blank? ? "Declined" : (link_to "Decline", approve_banner_game_url(match.game, approved: false), class: "btn btn-outline-danger") %> </td>
+          <% rescue %>
+            <td>--</td>
+            <td>--</td>
+          <% end %>
+        <% else %>
+          <td> <%= match.game&.advertise&.approved&.present? ? "Approved" : "--" %> </td>
+          <td> <%= match.game&.advertise&.approved&.blank? ? "Declined" : "--" %> </td>
+        <% end %>
+        <td>
+          <%= link_to 'Banner', match.game&.advertise&.banner&.url, target: '_blank', class: 'btn btn-outline-primary' %>
+        </td>
+        <td>
+          <% if policy(match.game&.advertise.present? ? match.game&.advertise : match.game.build_advertise).change_payment_status? %>
+            <%= link_to 'Edit', edit_dashboard_manage_advertise_path(match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
+          <% end %>
+          <% if policy(match.game&.advertise.present? ? match.game&.advertise : match.game.build_advertise).change_payment_status? %>
+            <%= link_to 'delete', dashboard_manage_advertise_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+          <% end %>
+        </td>
+      </tr>
     <% end %>
+  <% else %>
+    <h3 class="text-center">There is no any any match</h3>
+  <% end %>
   </tbody>
 </table>

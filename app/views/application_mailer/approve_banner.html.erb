@@ -44,7 +44,7 @@
     <tr>
       <td colspan="2" style="background-color: #eaeaea; text-align: center; font-size: 14px;">Click on this link to view
         and approve/decline the
-        advert: <%= link_to 'Advertise', check_advertise_game_url(@game), target: '_blank', style: 'color: #0180F4' %></td>
+        advert: <%= link_to 'Advertise', dashboard_manage_advertise_index_url(pre_selected: @game.id), target: '_blank', style: 'color: #0180F4' %></td>
     </tr>
     </tbody>
   </table>

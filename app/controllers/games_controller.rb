@@ -415,20 +415,27 @@ class GamesController < ApplicationController
     if params[:approved] == 'true'
       if @game.advertise.update(approved: true)
         flash[:success] = 'Banner is approved'
-        redirect_to root_path
+      else
+        flash[:error] = 'Oops, something sent wrong'
+      end
+    elsif params[:approved] == 'false'
+      if @game.advertise.update(approved: false)
+        flash[:success] = 'Banner is declined'
+      else
+        flash[:error] = 'Oops, something sent wrong'
       end
     else
-      flash[:error] = 'Banner is not approved'
-      redirect_to root_path
+      flash[:error] = 'Oops, something sent wrong'
     end
+    redirect_to dashboard_manage_advertise_index_url(pre_selected: @game.id)
   end
 
-  def check_advertise
-    unless policy(@game).check_advertise?
-      flash[:error] = "You are not authorized."
-      redirect_to root_path
-    end
-  end
+  # def check_advertise
+  #   unless policy(@game).check_advertise?
+  #     flash[:error] = "You are not authorized."
+  #     redirect_to root_path
+  #   end
+  # end
 
   def reset_session
     if Game.game_reset_able?(session["game"].blank? ? 'first' : session["game"]).present?

@@ -100,4 +100,16 @@ class Game < ApplicationRecord
     %w[first second third fourth].include?(step)
   end
 
+  def advertise_payment_source(before_type_cast: false)
+    begin
+      if before_type_cast.present?
+        self.advertise.payment.payment_request.request_source_before_type_cast
+      else
+        self.advertise.payment.payment_request.request_source
+      end
+    rescue
+      nil
+    end
+  end
+
 end

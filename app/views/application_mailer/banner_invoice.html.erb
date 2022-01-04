@@ -75,7 +75,7 @@
                <tr style="background-color:#0180f5; color: #fff;">
                   <td colspan="5" style="padding: 10px;">Description</td>
                   <td style="text-align:center; padding: 10px;">Qty</td>
-                  <td style="text-align:center; padding: 10px;">Unit Price</td>
+                  <td style="text-align:center; padding: 10px;"><%= @game.advertise_payment_source(before_type_cast: true) == 2 ? "Fee per Player" : "Unit Price" %></td>
                   <td colspan="2" style="text-align:center; padding: 10px;">Amount</td>
                </tr>
                <tr>

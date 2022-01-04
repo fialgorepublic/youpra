@@ -86,5 +86,9 @@
         {"data": 'if_tie'}
       ]
       });
+      <% if @pre_selected.present? && !current_user.role_advertiser? %>
+        $(`#manage-advertise option[value=<%= @pre_selected %>]`).prop('selected', true);
+        $('#manage-advertise').trigger("change");
+      <% end %>
     })
 </script>

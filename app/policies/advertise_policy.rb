@@ -26,4 +26,8 @@ class AdvertisePolicy < ApplicationPolicy
     update?
   end
 
+  def change_approve_status?
+    update?
+  end
+
 end
