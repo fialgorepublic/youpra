@@ -79,7 +79,8 @@
                   <td colspan="2" style="text-align:center; padding: 10px;">Amount</td>
                </tr>
                <tr>
-                  <td colspan="5">Advertising, Tier <%= @game.advertise.plan.id %>, <%= @game.advertise.plan.name%></td>
+                 <td colspan="5">Advertising, <%= @game.advertise.plan.name %></td>
+                  <!--<td colspan="5">Advertising, Tier <%#= @game.advertise.plan.id %>, <%#= @game.advertise.plan.name%></td>-->
                   <td style="text-align:center;" >1</td>
                   <td style="text-align:right;"><%= @game.advertise.plan.price %></td>
                   <td colspan="2" style="text-align:right;"><%= @game.advertise.plan.price.to_f * @game.advertise.plan.no_of_users %></td>

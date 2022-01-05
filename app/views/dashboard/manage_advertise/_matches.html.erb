@@ -31,7 +31,7 @@
         <% if match.game&.advertise.present? && policy(match.game&.advertise).change_payment_status? %>
           <% begin %>
             <% if match.game.advertise.payment.payment_request.request_source_eft? && match.game.advertise.payment.payment_status_unpaid? %>
-              <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false } %></td>
+              <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false, confirm: 'Are you sure?' } %></td>
             <% else %>
               <td>Paid</td>
             <% end %>
@@ -43,8 +43,8 @@
         <% end %>
         <% if match.game&.advertise.present? && policy(match.game&.advertise).change_approve_status? %>
           <% begin %>
-            <td> <%= match.game&.advertise&.approved&.present? ? "Approved" : (link_to "Approve", approve_banner_game_url(match.game, approved: true), class: "btn btn-outline-success") %> </td>
-            <td> <%= match.game&.advertise&.approved&.blank? ? "Declined" : (link_to "Decline", approve_banner_game_url(match.game, approved: false), class: "btn btn-outline-danger") %> </td>
+            <td> <%= match.game&.advertise&.approved&.present? ? "Approved" : (link_to "Approve", approve_banner_game_url(match.game, approved: true), class: "btn btn-outline-success", data: { turbolinks: false, confirm: 'Are you sure?' }) %> </td>
+            <td> <%= match.game&.advertise&.approved&.blank? ? "Declined" : (link_to "Decline", approve_banner_game_url(match.game, approved: false), class: "btn btn-outline-danger", data: { turbolinks: false, confirm: 'Are you sure?' }) %> </td>
           <% rescue %>
             <td>--</td>
             <td>--</td>
