@@ -472,7 +472,7 @@ class GamesController < ApplicationController
     @game = @match.game
     respond_to do |format|
       format.pdf do
-        render pdf: "QR Code pdf",
+        render pdf: "Prediction Invite",
         page_size: "A4",
         template: "games/qr_code_pdf_download.html.erb",
         layout: "pdf.html",
