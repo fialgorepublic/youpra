@@ -35,6 +35,10 @@ module ApplicationHelper
     [game.organizer.name, game.organizer.surname].select(&:present?).join(' ').titleize
   end
 
+  def sponsor_name(game)
+    [game.sponsor.name, game.sponsor.surname].select(&:present?).join(" ").titleize
+  end
+
   def game_steps(step)
     if step == 'first'
       1
@@ -295,5 +299,30 @@ module ApplicationHelper
 
   def round_number(num)
     (num.is_a? Numeric) ? num.round(4) : num
+  end
+
+  def a_vs_b_teams_formatter(match)
+    return "" if match.blank?
+
+    if match.game&.sport&.sport_type == 3
+      teams_name = "#{match.game&.league&.name}"
+    else
+      teams_name = "#{match.home_team&.title} vs #{match.away_team&.title}"
+    end
+    teams_name
+  end
+
+  def game_playing_for(game)
+    if game.playing_purpose_before_type_cast == 'each_player_contribute' && game.player_contribution_before_type_cast == "1"
+      "#{game.currency.name} #{game.amount}"
+    elsif game.playing_purpose_before_type_cast == "each_player_contribute" && game.player_contribution_before_type_cast == "2"
+      game.other_contribution
+    elsif game.playing_purpose_before_type_cast == 'sponsor_prize' && game.player_contribution_before_type_cast == '1'
+      "R #{game.amount}"
+    elsif game.playing_purpose_before_type_cast == 'sponsor_prize' && game.player_contribution_before_type_cast == '2'
+      game.other_contribution
+    else
+      "Fun"
+    end
   end
 end

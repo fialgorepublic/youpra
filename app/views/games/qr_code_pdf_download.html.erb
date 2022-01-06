@@ -1,0 +1,112 @@
+
+<div class="main-content-section">
+  <div class="top-content">
+    <p>This is a template that you can use to design your <span> LEAFLET, POSTER </span> or <span>TABLE TALKER.</span> </p>
+    <p>
+      It includes details of your score prediction competition, including the <span>  QR CODE </span> – that your clients can scan - to <b> make their predictions </b> (takes them to the predictions / live leaderboard pages).
+    </p>
+    <p>
+      You can delete this text and then add your own <b> branding </b> (& wording) together with the details below, OR you can copy, paste and re-design the below details onto your own <span>  promotional material. </span>
+    </p>
+  </div>
+  <div class="middle-content">
+    <p style="margin-bottom: 0px; margin-top: 30px;">***</p>
+    <h4>Claim your bragging rights …</h4>
+    <p>You are invited to a</p>
+    <h2>score prediction competition</h2>
+    <p class="organised-heading">organised by <%= organizer_name(@game) %></p>
+    <p class="organised-sub-heading">for the following game …</p>
+    <h2><%= a_vs_b_teams_formatter(@match)%> </h2>
+    <p><%= sport_name(@match.id) %> - <%= match_date(@match.id) %></p>
+    <p style="margin: 0px;">***</p>
+    <p>Scan the <b> QR Code </b> below to make your prediction …</p>
+    <% game = find_game @game.id %>
+    <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code)) %>
+    <div class="qr-code-img">
+      <%= get_qr_code.html_safe %>
+    </div>
+    <br>
+    <p style="margin-bottom: 0px;">or go to the following link:</p>
+    <p style="margin-top: 0px;"><%= link_to "#{request.base_url + match_predictions_path(game.matches.first.link_code)}", request.base_url + match_predictions_path(game.matches.first.link_code)%></p>
+    <p style="margin: 0px;">***</p>
+    <p>You’ll be playing for …</p>
+    <h2><%= game_playing_for(@game)%></h2>
+    <% if @game.playing_purpose_before_type_cast == 'sponsor_prize' %>
+      <p style="margin: 0px;">Sponsored by <%= sponsor_name(@game) %></p>
+      <p >***</p>
+    <% end %>
+    <p style="margin-bottom: 0px;">brought to you by YOUPRA.com</p>
+    <div class="footer-logo">
+        <img src="https://youpra.com/assets/themes/youpra/img/logo-03f96285ef7ff54fa0bcfa3df6999a2fc35e8ae3f59d062c304dd5c4ac38c2a5.svg">
+    </div>
+  </div>
+</div>
+
+<style type="text/css">
+  .main-content-section{
+  margin: 100px auto;
+  width: 850px;
+  height: 1000px;
+  font-family: sans-serif;
+  text-align: center;
+  }
+  .main-content-section .top-content p{
+  font-size: 14px;
+  color: #7f7f7f;
+  font-weight: normal;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  }
+  .main-content-section .top-content p span{
+  color: #0070c0;
+  font-weight: normal;
+  font-size: 16px;
+  }
+  /********************************************/
+  .main-content-section .middle-content p{
+  font-size: 16px;
+  color: #7f7f7f;
+  font-weight: normal;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+  }
+  .main-content-section .middle-content p span{
+  color: #0070c0;
+  font-weight: normal;
+  font-size: 16px;
+  }
+  .main-content-section .middle-content h4{
+  margin: 0px;
+  }
+  .main-content-section .middle-content h2{
+  margin: 0px;
+  color: #0070c0;
+  font-weight: normal;
+  }
+  .main-content-section .middle-content p.organised-heading{
+  margin: 10px 0px;
+  }
+  .main-content-section .middle-content p.organised-sub-heading{
+  margin-top: 10px;
+  }
+  .main-content-section .middle-content .qr-code-img{
+  height: 150px;
+  width: 150px;
+  margin: 0 auto;
+  }
+  .main-content-section .middle-content .qr-code-img img{
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  }
+  .main-content-section .middle-content .footer-logo{
+  height: 80px;
+  width: 300px;
+  margin: 0 auto;
+  }
+  .main-content-section .middle-content .footer-logo img{
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  }
+</style>

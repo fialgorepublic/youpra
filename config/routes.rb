@@ -32,6 +32,7 @@ Rails.application.routes.draw do
       post :advertise_paypal_create_order
       post :advertise_paypal_capture_order
       post :upload_players
+      get :qr_code_pdf_download
     end
     member do
       # get :check_advertise

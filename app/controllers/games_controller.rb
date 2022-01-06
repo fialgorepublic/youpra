@@ -4,7 +4,7 @@ class GamesController < ApplicationController
   before_action :session_remove_prize_attr, only: %i[ create ]
   after_action :send_advertise_email, only: %i[ pay_now pay_now_eft advertise_paypal_capture_order ]
   before_action :authenticate_user!, only: %i[check_advertise]
-
+  before_action :find_match, only: %i[qr_code_pdf_download]
   def index
     @games = Game.all
   end
@@ -468,6 +468,22 @@ class GamesController < ApplicationController
     end
   end
 
+  def qr_code_pdf_download
+    @game = @match.game
+    respond_to do |format|
+      format.pdf do
+        render pdf: "QR Code pdf",
+        page_size: "A4",
+        template: "games/qr_code_pdf_download.html.erb",
+        layout: "pdf.html",
+        orientation: "Portrait",
+        lowquality: true,
+        zoom: 1,
+        dpi: 75
+      end
+    end
+  end
+
   private
 
   def set_game
@@ -504,6 +520,10 @@ class GamesController < ApplicationController
     return nil if params[:order_id].blank?
 
     params[:order_id]
+  end
+
+  def find_match
+    @match = Match.find params[:match_id]
   end
 
   def set_preloaded_games_param
