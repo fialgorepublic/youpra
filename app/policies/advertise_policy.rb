@@ -6,6 +6,10 @@ class AdvertisePolicy < ApplicationPolicy
     @advertise = advertise
   end
 
+  def new?
+    true
+  end
+
   def update?
     if user&.role_super_admin? || user&.role_advertiser?
       true

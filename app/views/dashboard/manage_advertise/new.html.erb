@@ -1,0 +1,777 @@
+<% content_for :custom_style do %>
+  <%= stylesheet_link_tag 'themes/youpra/css/style', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <style>
+      .checkbox-radio-btn input[type="radio"] {
+          appearance: auto !important;
+      }
+
+      .checkbox-radio-btn input[type="radio"]:checked {
+          appearance: auto !important;
+      }
+
+      .back-to-promote-brand-btn:enabled {
+          cursor: pointer;
+      }
+
+      .pay-now-btn:enabled {
+          cursor: pointer;
+      }
+  </style>
+<% end %>
+<div class="content-wrapper">
+  <div class="card">
+    <div class="card-body">
+      <%= form_for(@game, local: true, html: { id: "game-form" }) do |form| %>
+        <%= form.hidden_field :advertise_brand, value: "Yes" %>
+        <div class="container-fluid">
+          <div id="promote-brand-container" style="margin: auto;">
+            <div class="category-item-content-holder h-100">
+              <div class="promote-brands-section">
+                <div class="custom-adverties-header-container advertise-heading-top">
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <div class="d-flex">
+                        <div class="custom-adverties-heading">
+                          <h2>ADD A <span> BANNER ADVERT </span> 2 PROMOTE YOUR BRAND ?</h2>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <%= form.fields_for :advertise do |ff| %>
+                <div id="div_advertiser-details" class="hideshowdiv">
+                  <div class="promote-brand-advertiesment-form-sectio advertising-section">
+                    <div class="container-fluid">
+                      <div class="row justify-content-center">
+                        <div class="col-lg-11">
+                          <div class="custom-form-div">
+                            <form>
+                              <div class="form-row">
+                                <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                                  <label class="input-label">Business Name</label>
+                                  <% if Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>
+                                    <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Business name", value: @game.sponsor.business_name, id: "business-name-input" %>
+                                  <% else %>
+                                    <%= ff.text_field :business_name, class: "form-control custom-form-input-style", placeholder: "Business name", required: false, id: "business-name-input" %>
+                                  <% end %>
+                                </div>
+                                <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                                  <label class="input-label">VAT No.</label>
+                                  <%= ff.text_field :vat_no, class: "form-control custom-form-input-style", placeholder: "12345678", required: false, id: "vat-no-input" %>
+                                </div>
+                                <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                                  <label class="input-label">Competition Name</label>
+                                  <%= ff.text_field :competation_name, class: "form-control custom-form-input-style", placeholder: "Competition name", required: false, id: "competition-name-input" %>
+                                </div>
+                              </div>
+                              <div class="form-row">
+                                <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                                  <label class="input-label">Website</label>
+                                  <%= ff.text_field :website, class: "form-control custom-form-input-style", placeholder: "https://", required: false, id: "website-input" %>
+                                  <span class="error" id="advertise-website" style="display: none; color: red">*Invalid URL</span>
+                                </div>
+                                <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                                  <label class="input-label">Further Details</label>
+                                  <%= ff.text_field :further_detail, class: "form-control custom-form-input-style", placeholder: "Further details", required: false, id: "further-detail-input" %>
+                                </div>
+                                <div class="form-group custom-form-group-style-advertiesment col-md-4">
+                                  <label class="input-label">Upload Banner
+                                    <span style="font-size:12px;">Recommended (1920x300)</span></label>
+                                  <div class="form-group custom-form-group-style-advertiesment col-md-12 pl-0">
+                                    <div class="d-flex">
+                                      <div class="file upload-btn btn btn-info">
+                                        <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                                        <%= ff.file_field :banner, required: false, id: "banner-input", accept: "image/*", onchange: 'loadBanner(event)' %>
+                                      </div>
+                                      <div class="banner-thumbnail">
+                                        <img src="<%= asset_path('themes/youpra/img/logo-icon') %>" id='banner-placeholder'>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </form>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="promote-brands-section">
+                    <div class="custom-adverties-header-container">
+                      <div class="row">
+                        <div class="col-lg-12">
+                          <div class="custom-adverties-heading">
+                            <h2>Choose Plan</h2>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="jumborton">
+                    <div class="row checkbox-radio-btn advertise-choose-plan">
+                      <p>Amounts are displayed in South African Rands (ZAR)</p>
+                      <p>To view the amounts in terms of US Dollars, click here > </p>
+                      <div class="custom-checkbox">
+                        <input type="checkbox" id="us-dollar-radio-input">
+                      </div>
+                    </div>
+                  </div>
+                  <div id="advertise-plan-container">
+                    <%= render partial: 'games/advertise_plan', locals: { plans: @plans } %>
+                  </div>
+                  <div class="promote-brands-section">
+                    <div class="custom-adverties-header-container">
+                      <div class="row">
+                        <div class="col-lg-12">
+                          <div class="custom-adverties-heading">
+                            <h2>Payment Option</h2>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="choose-plan-option-category-btn mt-4">
+                    <div class="jumborton">
+                      <div class="row btn-row">
+                        <div class="col-md-4">
+                          <div class="row custom-payment-plan-option">
+                            <p>Pay in south African Rands (ZAR) > </p>
+                            <div class="ml-2 custom-btn-holder">
+                              <%= form.submit "PAY ZAR", class: "btn btn-demo pay-now-btn", id: "pay-now-btn" %>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-4">
+                          <div class="row custom-payment-plan-option">
+                            <p>Pay in any other currency > </p>
+                            <div class="ml-2 custom-btn-holder">
+                              <%= form.submit "PAYPAL", class: "btn btn-demo", id: "pay-now-paypal-btn", disabled: true %>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-4">
+                          <div class="row custom-payment-plan-option">
+                            <p>Pay via EFT > </p>
+                            <div class="ml-2 custom-btn-holder">
+                              <%= form.submit "EFT", class: "btn btn-demo", id: "pay-now-eft-btn", disabled: false %>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="jumborton">
+                    <div class="row justify-content-center">
+                      <div class="col-md-11">
+                        <div class="custom-notice-section">
+                          <p>Notice: If the final number of players are below a previous threshold, we will
+                            refund you the
+                            difference. You can also buy for more players later (Before the Game)</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+          </div>
+          <div id="payment-container" style="display: none; margin: auto;">
+            <div class="category-item-content-holder h-100">
+              <div class="promote-brands-section">
+                <div class="custom-adverties-header-container">
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <div class="custom-adverties-heading">
+                        <div class="btn-heading">
+                          <button class="payment-back-btn back-to-promote-brand-btn">Back</button>
+                          <h2>ADVERTISE YOUR BRAND?</h2>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="online-payment-method-section">
+                  <div class="container-fluid">
+                    <div class="row justify-content-center">
+                      <div class="col-md-8">
+                        <div class="payment-form-holder">
+                          <form id="payment-form" method="POST">
+                            <div class="one-liner">
+                              <div id="yoco-checkout-container"></div>
+                              <div id="card-frame"></div>
+                              <button id="pay-button" class="pay-now-btn">
+                                PAY NOW
+                              </button>
+                            </div>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="payment-paypal-container" style="display: none; margin: auto;">
+            <div class="category-item-content-holder h-100">
+              <div class="promote-brands-section">
+                <div class="custom-adverties-header-container">
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <div class="custom-adverties-heading">
+                        <div class="btn-heading">
+                          <button class="payment-back-btn back-to-promote-brand-btn">Back</button>
+                          <h2>ADVERTISE YOUR BRAND?</h2>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="online-payment-method-section">
+                  <div class="container-fluid">
+                    <div class="row justify-content-center">
+                      <div class="col-md-8">
+                        <div class="payment-form-holder">
+                          <div id="paypal-button-container"></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="payment-eft-container" style="display: none; margin: auto;">
+            <div class="category-item-content-holder h-100">
+              <div class="promote-brands-section">
+                <div class="custom-adverties-header-container">
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <div class="custom-adverties-heading">
+                        <div class="btn-heading">
+                          <button class="payment-back-btn back-to-promote-brand-btn">Back</button>
+                          <h2>ADVERTISE YOUR BRAND?</h2>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="online-payment-method-section">
+                  <div class="container-fluid">
+                    <div class="row justify-content-center">
+                      <div class="col-md-8">
+                        <div class="payment-form-holder">
+                          <div class="content">
+                            <h5
+                              style="padding-left: 25px;font-size: 16px;text-transform: uppercase;padding-bottom: 15px;color: #007bff;font-weight: 500;">
+                              What Happen Next...</h5>
+                            <ol>
+                              <li>
+                                <p style="font-size:14px;color:#444444;margin:0 0 5px 0; padding:0 13px">
+                                  We will send you an email with our banking details.
+                                </p>
+                              </li>
+                              <li>
+                                <p
+                                  style="font-size:14px;color:#444444;margin:0 0 5px 0;padding:0 13px; width: 100%;">
+                                  You need to make the payment for the package you selected.
+                                </p>
+                              </li>
+                              <li>
+                                <p style="font-size:14px;color:#444444;margin:0 0 5px 0; padding:0 13px;">
+                                  As soon as your payment reflects in our bank account, and assuming we've
+                                  approved the content for your advert, you advert will actively be displayed on
+                                  the prediction and leaderboard screens of your one game prediction
+                                  competition.
+                                </p>
+                              </li>
+                            </ol>
+                            <p style="font-size:14px;color:#444444;margin:0 0 5px;padding:0 20px">
+                              You can continue to the <span style="color:#007bff ;">invitation </span> section,
+                              where you can send your invitation now or you can login and send from your
+                              dashboard screen later (once your advert has been approved).
+                            </p>
+                            <div class="row justify-content-center">
+                              <button id="save-and-next-eft-btn" class="pay-now-btn">
+                                Save & Next
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+<% content_for :custom_javascript do %>
+  <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
+  <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %>"></script>
+  <script type="text/javascript">
+      var isBusyTOLoadPlan = false;
+
+      function show_payment_container() {
+          $("#promote-brand-container").hide();
+          $("#payment-paypal-container").hide();
+          $("#payment-eft-container").hide();
+          $("#payment-container").show();
+      }
+
+      function show_payment_paypal_container() {
+          $("#promote-brand-container").hide();
+          $("#payment-container").hide();
+          $("#payment-eft-container").hide();
+          $("#payment-paypal-container").show();
+      }
+
+      function show_payment_eft_container() {
+          $("#promote-brand-container").hide();
+          $("#payment-container").hide();
+          $("#payment-paypal-container").hide();
+          $("#payment-eft-container").show();
+      }
+
+      function show_promote_brand_container() {
+          $("#payment-container").hide();
+          $("#payment-paypal-container").hide();
+          $("#payment-eft-container").hide();
+          $("#promote-brand-container").show();
+      }
+
+      function show_back_button() {
+          $("#back-to-no-thanks-btn").show();
+      }
+
+      function hide_back_button() {
+          $("#back-to-no-thanks-btn").hide();
+      }
+
+      $("#back-to-no-thanks-btn").on('click', function (e) {
+          e.stopPropagation();
+          e.preventDefault();
+          $("#no-thanks-checkbox").click();
+          return false;
+      });
+
+      function yoco_instance(charge) {
+          $("#payment-form").unbind('submit');
+          const sdk = new window.YocoSDK({
+              publicKey: '<%= ENV["YOCO_PUBLIC_KEY"] %>'
+          });
+          const inline = sdk.inline({
+              layout: 'Basic',
+              amountInCents: charge,
+              currency: 'ZAR'
+          });
+          inline.mount('#card-frame');
+          return inline;
+      }
+
+      $("#us-dollar-radio-input").on('click', function () {
+          var $box = $(this);
+          if (!isBusyTOLoadPlan) {
+              isBusyTOLoadPlan = true
+              $("#pay-now-btn").attr("disabled", true);
+              $("#pay-now-paypal-btn").attr("disabled", true);
+
+              var form_data = new FormData();
+              form_data.append("authenticity_token", Rails.csrfToken())
+              if ($box.is(":checked")) {
+                  form_data.append("plan", "USD")
+              } else {
+                  form_data.append("plan", "ZAR")
+              }
+              $.ajax({
+                  type: "POST",
+                  url: "<%= advertise_plans_games_path(format: :js) %>",
+                  data: form_data,
+                  processData: false,
+                  contentType: false,
+                  complete: function () {
+                      isBusyTOLoadPlan = false
+                      if ($box.is(":checked")) {
+                          $("#pay-now-btn").attr("disabled", true);
+                          $("#pay-now-paypal-btn").attr("disabled", false);
+                      } else {
+                          $("#pay-now-btn").attr("disabled", false);
+                          $("#pay-now-paypal-btn").attr("disabled", true);
+                      }
+                  },
+              });
+          } else {
+              if ($box.is(":checked")) {
+                  $box.prop('checked', false);
+              } else {
+                  $box.prop('checked', true);
+              }
+              toastr.error("Please wait...");
+          }
+      });
+
+      $('#no-thanks-checkbox').click(function () {
+          $('#no-thanks-section').attr('disabled', false);
+          $('#no-thanks-section').addClass('advertiesment-next-btn')
+      })
+
+      $("#pay-now-btn").on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          var business_name_input = $("#business-name-input").val();
+          var vat_no_input = $("#vat-no-input").val();
+          var competition_name_input = $("#competition-name-input").val();
+          var website_input = $("#website-input").val();
+          var further_detail_input = $("#further-detail-input").val();
+          var banner_input = $("#banner-input")[0].files.length;
+          var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
+
+          if (!business_name_input) {
+              toastr.error("Business Name is required.");
+              return false;
+          }
+
+          if (!competition_name_input) {
+              toastr.error("Competition Name is required.");
+              return false;
+          }
+
+          if (!website_input) {
+              toastr.error("Website Name is required.");
+              return false;
+          }
+
+          if (banner_input === 0) {
+              toastr.error("Banner Image is required.");
+              return false;
+          }
+
+          if (!plan_input) {
+              toastr.error("Plan is required.");
+              return false;
+          }
+
+          $("#pay-button").attr("disabled", false);
+          <% if @game.present? %>
+          const game_id = "<%= @game.id %>";
+          const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
+          if (total_charge) {
+              const inline = yoco_instance(parseFloat(total_charge));
+              const payment_form = $("#payment-form");
+              const pay_now_text = `PAY R ${parseInt(parseInt(total_charge) / 100)}`
+              const please_wait_text = `PLEASE WAIT...`
+              $("#pay-button").text(pay_now_text);
+              payment_form.on('submit', function (event) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  $("#pay-button").attr("disabled", true);
+                  $("#pay-button").text(please_wait_text);
+                  inline.createToken().then(function (result) {
+                      if (result.error) {
+                          const errorMessage = result.error.message;
+                          errorMessage && console.log("error occurred: " + errorMessage);
+                          toastr.error(errorMessage);
+                          $("#pay-button").attr("disabled", false);
+                          $("#pay-button").text(pay_now_text);
+                      } else {
+                          const token = result;
+                          if (token) {
+                              const game_form = $("#game-form");
+                              const game_form_data = new FormData(game_form[0]);
+                              game_form_data.delete("_method");
+                              game_form_data.append("game_id", game_id);
+                              game_form_data.append("yoco_request_id", token.id);
+                              game_form_data.append("request_from", "organizer");
+                              $.ajax({
+                                  type: "POST",
+                                  url: "<%= pay_now_games_path %>",
+                                  data: game_form_data,
+                                  processData: false,
+                                  contentType: false,
+                                  success: function (response) {
+                                      if (!response) {
+                                          toastr.error("Oops, something went wrong.");
+                                      } else {
+                                          if (response.success === true) {
+                                              if (response.data.redirect_url) {
+                                                  toastr.success("Payment success.");
+                                                  window.location.replace(response.data.redirect_url);
+                                              }
+                                          } else {
+                                              if (response.success === false) {
+                                                  toastr.error(response.message);
+                                              }
+                                          }
+                                      }
+                                      $("#pay-button").attr("disabled", false);
+                                      $("#pay-button").text(pay_now_text);
+                                  },
+                                  error: function (error) {
+                                      toastr.error("Oops, something went wrong.");
+                                      $("#pay-button").attr("disabled", false);
+                                      $("#pay-button").text(pay_now_text);
+                                  }
+                              });
+                          } else {
+                              toastr.error("Oops, something went wrong.");
+                              $("#pay-button").attr("disabled", false);
+                              $("#pay-button").text(pay_now_text);
+                          }
+                      }
+                  }).catch(function (error) {
+                      toastr.error("Oops, something went wrong.");
+                      $("#pay-button").attr("disabled", false);
+                      $("#pay-button").text(pay_now_text);
+                      console.log("error occurred in catch: " + error);
+                  });
+              });
+              show_payment_container();
+          } else {
+              $("#pay-button").attr("disabled", false);
+              toastr.error("Oop, invalid charge.");
+          }
+          <% else %>
+          $("#pay-button").attr("disabled", false);
+          console.log("game_id not passed.")
+          <% end %>
+      })
+
+      $("#pay-now-paypal-btn").on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          var business_name_input = $("#business-name-input").val();
+          var vat_no_input = $("#vat-no-input").val();
+          var competition_name_input = $("#competition-name-input").val();
+          var website_input = $("#website-input").val();
+          var further_detail_input = $("#further-detail-input").val();
+          var banner_input = $("#banner-input")[0].files.length;
+          var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
+
+          if (!business_name_input) {
+              toastr.error("Business Name is required.");
+              return false;
+          }
+
+          if (!competition_name_input) {
+              toastr.error("Competition Name is required.");
+              return false;
+          }
+
+          if (!website_input) {
+              toastr.error("Website Name is required.");
+              return false;
+          }
+
+          if (banner_input === 0) {
+              toastr.error("Banner Image is required.");
+              return false;
+          }
+
+          if (!plan_input) {
+              toastr.error("Plan is required.");
+              return false;
+          }
+
+          $("#pay-button").attr("disabled", false);
+          <% if @game.present? %>
+          const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
+          if (total_charge) {
+              $("#paypal-button-container").empty();
+              paypal.Buttons({
+                  createOrder: function () {
+                      const game_form = $("#game-form");
+                      const form_data = new FormData(game_form[0]);
+                      form_data.delete("_method");
+                      form_data.delete("game[advertise_attributes][banner]");
+                      form_data.append("game_id", "<%= @game.id%>");
+                      return fetch('<%= advertise_paypal_create_order_games_path %>', {
+                          method: 'POST',
+                          body: form_data,
+                      }).then(function (res) {
+                          return res.json();
+                      }).then(function (response) {
+                          if (response?.success === true) {
+                              return response?.data?.order_id
+                          } else if ((response?.success === false)) {
+                              toastr.error(response?.message)
+                          } else {
+                              toastr.error("Oops, something went wrong.")
+                          }
+                          return null;
+                      });
+                  },
+                  onApprove: function (data) {
+                      const form_data = new FormData();
+                      form_data.append("authenticity_token", Rails.csrfToken());
+                      form_data.append("order_id", data.orderID);
+                      form_data.append("request_from", "organizer");
+                      var banner_input = $("#banner-input")[0].files;
+                      if (banner_input.length > 0) {
+                          form_data.append("banner", banner_input[0]);
+                      }
+                      return fetch('<%= advertise_paypal_capture_order_games_path %>', {
+                          method: 'POST',
+                          body: form_data,
+                      }).then(function (res) {
+                          return res.json();
+                      }).then(function (response) {
+                          if (response?.success === true) {
+                              toastr.success(response?.message);
+                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                          } else if ((response?.success === false)) {
+                              toastr.error(response?.message)
+                          } else {
+                              toastr.error("Oops, something went wrong.")
+                          }
+                      });
+                  }
+              }).render('#paypal-button-container');
+              show_payment_paypal_container();
+          } else {
+              toastr.error("Oop, invalid charge.");
+          }
+          <% else %>
+          toastr.error("Oop, something went wrong.");
+          <% end %>
+      });
+
+      $("#pay-now-eft-btn").on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+
+          var business_name_input = $("#business-name-input").val();
+          var vat_no_input = $("#vat-no-input").val();
+          var competition_name_input = $("#competition-name-input").val();
+          var website_input = $("#website-input").val();
+          var further_detail_input = $("#further-detail-input").val();
+          var banner_input = $("#banner-input")[0].files.length;
+          var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
+
+          if (!business_name_input) {
+              toastr.error("Business Name is required.");
+              return false;
+          }
+
+          if (!competition_name_input) {
+              toastr.error("Competition Name is required.");
+              return false;
+          }
+
+          if (!website_input) {
+              toastr.error("Website Name is required.");
+              return false;
+          }
+
+          if (banner_input === 0) {
+              toastr.error("Banner Image is required.");
+              return false;
+          }
+
+          if (!plan_input) {
+              toastr.error("Plan is required.");
+              return false;
+          }
+
+          $("#save-and-next-eft-btn").attr("disabled", false);
+          <% if @game.present? %>
+          const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
+          console.log("total_charge", total_charge);
+          if (total_charge) {
+              $("#save-and-next-eft-btn").unbind("click");
+              $("#save-and-next-eft-btn").on("click", function (e) {
+                  const please_wait_text = "PLEASE WAIT...";
+                  const save_and_next_text = "Save & Next";
+                  $("#save-and-next-eft-btn").text(please_wait_text);
+
+                  const game_form = $("#game-form");
+                  const game_form_data = new FormData(game_form[0]);
+                  game_form_data.delete("_method");
+                  game_form_data.append("game_id", "<%= @game.id %>");
+                  game_form_data.append("request_from", "organizer");
+                  $.ajax({
+                      type: "POST",
+                      url: "<%= pay_now_eft_games_path %>",
+                      data: game_form_data,
+                      processData: false,
+                      contentType: false,
+                      success: function (response) {
+                          if (!response) {
+                              toastr.error("Oops, something went wrong.");
+                          } else {
+                              if (response.success === true) {
+                                  if (response.data.redirect_url) {
+                                      toastr.success("Payment success.");
+                                      window.location.replace(response.data.redirect_url);
+                                  }
+                              } else {
+                                  if (response.success === false) {
+                                      toastr.error(response.message);
+                                  }
+                              }
+                          }
+                          $("#save-and-next-eft-btn").attr("disabled", false);
+                          $("#save-and-next-eft-btn").text(save_and_next_text);
+                      },
+                      error: function () {
+                          toastr.error("Oops, something went wrong.");
+                          $("#save-and-next-eft-btn").attr("disabled", false);
+                          $("#save-and-next-eft-btn").text(save_and_next_text);
+                      }
+                  });
+                  return e.preventDefault();
+              });
+              show_payment_eft_container();
+          } else {
+              toastr.error("Oop, invalid charge.");
+          }
+          <% else %>
+          toastr.error("Oop, something went wrong.");
+          <% end %>
+      });
+
+      $(".back-to-promote-brand-btn").on("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          show_promote_brand_container();
+          return false;
+      })
+
+      $(document).on('submit', '#game-form', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+      });
+
+      var loadBanner = function (event) {
+          var reader = new FileReader();
+          reader.onload = function () {
+              var output = document.getElementById('banner-placeholder');
+              output.src = reader.result;
+          };
+          reader.readAsDataURL(event.target.files[0]);
+      };
+
+      $('#website-input').on('focusout', function () {
+          var $th = $(this);
+          if (isValidUrl($th.val()) === 1) {
+              $('#advertise-website').hide()
+          } else {
+              $('#advertise-website').show()
+          }
+
+          function isValidUrl(url) {
+              if (/^(http|https|ftp):\/\/[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/i.test(url)) {
+                  return 1;
+              } else {
+                  return -1;
+              }
+          }
+      });
+  </script>
+<% end %>

@@ -54,14 +54,21 @@
           <td> <%= match.game&.advertise&.approved&.blank? ? "Declined" : "--" %> </td>
         <% end %>
         <td>
-          <%= link_to 'Banner', match.game&.advertise&.banner&.url, target: '_blank', class: 'btn btn-outline-primary' %>
+          <% if match.game&.advertise&.banner&.url.present? %>
+            <%= link_to 'Banner', match.game&.advertise&.banner&.url, target: '_blank', class: 'btn btn-outline-primary' %>
+          <% else %>
+            --
+          <% end %>
         </td>
         <td>
-          <% if policy(match.game&.advertise.present? ? match.game&.advertise : match.game.build_advertise).change_payment_status? %>
-            <%= link_to 'Edit', edit_dashboard_manage_advertise_path(match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
-          <% end %>
-          <% if policy(match.game&.advertise.present? ? match.game&.advertise : match.game.build_advertise).change_payment_status? %>
-            <%= link_to 'delete', dashboard_manage_advertise_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+          <%# if policy(match.game&.advertise.present? ? match.game&.advertise : match.game.build_advertise).change_payment_status? %>
+            <%#= link_to 'Edit', edit_dashboard_manage_advertise_path(match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
+          <%# end %>
+          <%# if policy(match.game&.advertise.present? ? match.game&.advertise : match.game.build_advertise).change_payment_status? %>
+            <%#= link_to 'delete', dashboard_manage_advertise_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+          <%# end %>
+          <% if !match.game&.advertise.present? && policy(match.game.build_advertise).new? %>
+            <%= link_to 'Advertise', new_dashboard_manage_advertise_path(id: match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
           <% end %>
         </td>
       </tr>
