@@ -248,9 +248,17 @@ class GamesController < ApplicationController
                       end
                     rescue
                       puts "info: error => Oops, payment successful on yoco but failed to save in system."
+                      if params[:request_from] == 'organizer'
+                        return json_response(true, "Payment successfully created.", { redirect_url: dashboard_manage_advertise_index_path(pre_selected: game.id) })
+                      else
+                        return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
+                      end
+                    end
+                    if params[:request_from] == 'organizer'
+                      return json_response(true, "Payment successfully created.", { redirect_url: dashboard_manage_advertise_index_path(pre_selected: game.id) })
+                    else
                       return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                     end
-                    return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
                   else
                     raise "Oops something went wrong on YOCO."
                   end
@@ -298,7 +306,11 @@ class GamesController < ApplicationController
                 @send_advertise_email_game_id = game.id
                 @send_advertise_email_type = "eft"
                 flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
-                return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
+                if params[:request_from] == 'organizer'
+                  return json_response(true, "Payment successfully created.", { redirect_url: dashboard_manage_advertise_index_path(pre_selected: game.id) })
+                else
+                  return json_response(true, "Payment successfully created.", { redirect_url: invite_user_game_path(game) })
+                end
               else
                 raise "Oops failed to save record."
               end
@@ -389,7 +401,11 @@ class GamesController < ApplicationController
                   flash[:success] = 'Your banner advert / image has been submitted for approval. It will be loaded to your competition once approved. Check your email.'
                   @send_advertise_email_game_id = game.id
                   @send_advertise_email_type = "paypal"
-                  return json_response(true, "Payment process successfully.", { redirect_url: invite_user_game_path(game) })
+                  if params[:request_from] == 'organizer'
+                    return json_response(true, "Payment process successfully.", { redirect_url: dashboard_manage_advertise_index_path(pre_selected: game.id) })
+                  else
+                    return json_response(true, "Payment process successfully.", { redirect_url: invite_user_game_path(game) })
+                  end
                 else
                   raise "Oops, something went wrong on paypal."
                 end

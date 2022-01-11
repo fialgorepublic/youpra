@@ -1,5 +1,5 @@
 class Dashboard::ManageAdvertiseController < Dashboard::BaseController
-  before_action :find_game, only: %i[edit update change_payment_status]
+  before_action :find_game, only: %i[new edit update change_payment_status]
   before_action :find_match, only: %i[destroy]
 
   def index
@@ -9,6 +9,16 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
     respond_to do |format|
       format.html
       format.json { render json: AdvertiseDatatable.new(params, view_context: view_context) }
+    end
+  end
+
+  def new
+    if @game&.advertise.blank?
+      @plans = Currency.find_by(name: "ZAR")&.plans
+      @game.build_advertise
+    else
+      flash[:error] = "Oops, this game is already advertised."
+      return redirect_to dashboard_manage_advertise_index_path(pre_selected: @game.id)
     end
   end
 

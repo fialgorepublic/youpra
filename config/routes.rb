@@ -68,7 +68,7 @@ Rails.application.routes.draw do
     get 'export_csv', to: 'games#export_csv'
     resources :players
     resources :scores
-    resources :manage_advertise do
+    resources :manage_advertise, only: [:index, :new, :create] do
       collection do
         post :change_payment_status
         get :my_advertises
