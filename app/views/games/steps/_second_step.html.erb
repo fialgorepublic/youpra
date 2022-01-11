@@ -284,7 +284,13 @@
                     <!-------- cash tab content---------------->
                         <%= form.hidden_field :sponsored_game, value: true%>
                     <div class="puts-in-form-section tab-pane <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'cash' || @game.player_contribution.nil?) ? 'active' : '' %>" id="sponsored-cash">
-                        <div class="form-group row">
+                      <div class="form-group row">
+                        <label for="inputPassword" class="col-sm-3 col-form-label">Currency?</label>
+                        <div class="col-sm-5">
+                          <%= form.select :currency_id, options_for_select(@currencies.map { |currency| [currency.name, currency.id] }, (@selected_currency.present? ? @selected_currency : nil)), { include_blank: false }, { class: 'form-control', id: 'currency-dropdown' } %>
+                        </div>
+                      </div>
+                      <div class="form-group row">
                           <label for="inputPassword" class="col-sm-3 col-form-label">How much?</label>
                           <div class="col-sm-5">
                             <%= form.number_field :amount, class: 'form-control amount-indigit', placeholder: "Enter the value here", id: 'sponsor-how-much', required: true, min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>

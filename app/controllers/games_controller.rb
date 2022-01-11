@@ -16,7 +16,11 @@ class GamesController < ApplicationController
     if get_game
       @game = get_game
       @game.build_advertise
-      @game.current_step = "fifth"
+      if @game.sponsor_need_to_pay? && @game.sponsor_payment_status_unpaid?
+        @game.current_step = "fourth_sponsor_pay"
+      else
+        @game.current_step = "fifth"
+      end
       @plans = Currency.find_by(name: "ZAR")&.plans
     else
       session[:game_params] ||= {}
@@ -417,6 +421,128 @@ class GamesController < ApplicationController
             end
           else
             raise "Advertise already present."
+          end
+        else
+          raise "Invalid order ID."
+        end
+      end
+    rescue => e
+      return json_response(false, e&.message || "Oops, something went wrong.")
+    end
+  end
+
+  def sponsor_yoco
+    game = Game.find(params[:id])
+    begin
+      ActiveRecord::Base.transaction do
+        total_charge = game.amount
+        if total_charge
+          response = Payment::Yoco.charge_request(yoco_request_token, total_charge)
+          if response
+            response_code = response.code
+            if response_code == "201"
+              begin
+                pr_params = {}
+                pr_params[:details] = {}
+                response_body = JSON.parse(response.body, symbolize_names: true)
+
+                pr_params[:request_for] = 2 # sponsor
+                pr_params[:request_source] = 0 # yoco
+                pr_params[:is_used] = true
+                pr_params[:order_id] = response_body[:id]
+                pr_params[:details][:yoco_request_id] = yoco_request_token
+                pr_params[:details][:yoco_response_id] = response_body[:id]
+                pr_params[:details][:yoco_detail] = response_body.as_json
+
+                payment_request = game.sponsor.payment_requests.build(pr_params)
+                payment_request.save
+
+                payment = game.sponsor.build_payment(payment_status: 1, payment_request_id: payment_request.id)
+
+                if payment.save
+                  flash[:success] = 'Payment successful.'
+                else
+                  puts "info: error => Oops failed to process payment."
+                end
+              rescue
+                return json_response(true, "Payment process successfully.", { redirect_url: new_game_path(game_id: game.id) })
+              end
+              return json_response(true, "Payment process successfully.", { redirect_url: new_game_path(game_id: game.id) })
+            else
+              raise "Oops something went wrong on YOCO."
+            end
+          else
+            raise "Oops something went wrong on YOCO."
+          end
+        else
+          raise "Invalid charge amount."
+        end
+      end
+    rescue => e
+      return json_response(false, (e&.message || "Oops, something went wrong."))
+    end
+  end
+
+  def sponsor_paypal_create_order
+    game = Game.find(params[:id])
+    total_charge = game.amount
+    currency = game&.currency&.name
+    if total_charge.present? && currency.present?
+      response = Payment::PaypalCheckout.new.create_order(total_charge, currency)
+      if response.present?
+        if response.status_code == 201
+          data = {}
+          data[:details] = {}
+          data[:is_used] = false
+          data[:order_id] = response.result&.id
+          data[:request_for] = 2 # sponsor
+          data[:request_source] = 1 # paypal
+          data[:details][:order_details] = response.as_json
+          checkout_request = game.sponsor.payment_requests.build(data)
+          if checkout_request.save
+            return json_response(true, "Successful", { order_id: checkout_request.order_id })
+          else
+            return json_response(false, "Oops, something went wrong.")
+          end
+        end
+        return json_response(false, "Oops, something went wrong on paypal.")
+      else
+        return json_response(false, "Oops, something went wrong on paypal.")
+      end
+    else
+      json_response(false, "Invalid amount.")
+    end
+  end
+
+  def sponsor_paypal_capture_order
+    begin
+      ActiveRecord::Base.transaction do
+        if paypal_order_id.present?
+          request = PaymentRequest.find_by(order_id: paypal_order_id)
+          # pay_req_able is User model here.
+          if request.pay_req_able&.sponsor&.sponsor_payment_status_unpaid?
+            if request.is_used == false
+              request.is_used = true
+              request.save
+              sponsor = request.pay_req_able
+              game = sponsor.sponsor
+              payment = sponsor.build_payment(payment_status: 1, payment_request_id: request.id)
+              if payment.save
+                capture_response = Payment::PaypalCapture.new.capture_order(paypal_order_id)
+                if capture_response.present?
+                  flash[:success] = 'Payment successful.'
+                  return json_response(true, "Payment process successfully.", { redirect_url: new_game_path(game_id: game.id) })
+                else
+                  raise "Oops, something went wrong on paypal."
+                end
+              else
+                raise "Oops, failed to save payment."
+              end
+            else
+              raise "Invalid order ID."
+            end
+          else
+            raise "Oops, something went wrong."
           end
         else
           raise "Invalid order ID."

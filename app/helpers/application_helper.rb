@@ -48,6 +48,8 @@ module ApplicationHelper
       3
     elsif step == 'fourth'
       4
+    elsif step == 'fourth_sponsor_pay'
+      4.1
     elsif step == 'fifth'
       5
     elsif step == 'sixth'

@@ -49,16 +49,16 @@
         </div>
       <% end %>
     </div>
-    <div class="palying-category-item <%= game.current_step == "fourth" ? "category-active" : "" %>">
+    <div class="palying-category-item <%= (game.current_step == "fourth" || game.current_step == "fourth_sponsor_pay") ? "category-active" : "" %>">
       <!-- <a href="" class="new-game-step-tab"> -->
-        <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(game_steps(@game.current_step) > game_steps('fourth')) && @game.new_record? ? "goToPrevious('fourth')" : '' }" do %>
+      <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{@game.current_step == 'fourth' && (game_steps(@game.current_step) > game_steps('fourth')) && @game.new_record? ? "goToPrevious('fourth')" : '' }" do %>
         <div class="category-img-holder">
-          <% if game_steps(@game.current_step) > game_steps('fourth') %>
+          <% if game_steps(@game.current_step) > game_steps(game.current_step == "fourth" ? 'fourth' : 'fourth_sponsor_pay') %>
             <%= image_tag asset_path('themes/youpra/img/user_complete.svg'), width: "100%" %>
-          <% elsif game_steps(@game.current_step) == game_steps('fourth') %>
+          <% elsif game_steps(@game.current_step) == game_steps(game.current_step == "fourth" ? 'fourth' : 'fourth_sponsor_pay') %>
             <%= image_tag asset_path('themes/youpra/img/user-select.svg'), width: "100%" %>
-          <%else %>
-          <%= image_tag asset_path('themes/youpra/img/user.svg'), width: "100%" %>
+          <% else %>
+            <%= image_tag asset_path('themes/youpra/img/user.svg'), width: "100%" %>
           <% end %>
         </div>
         <div class="playing-category-content">

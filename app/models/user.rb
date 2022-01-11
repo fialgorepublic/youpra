@@ -7,9 +7,11 @@ class User < ApplicationRecord
   belongs_to :sponsor, class_name: "Game", optional: true
   belongs_to :predictors, class_name: "Match", optional: true
   has_one :bank_detail, dependent: :destroy
+  has_one :payment, as: :paymentable, dependent: :restrict_with_error
   # has_many :games, dependent: :destroy
   has_many :predictions, dependent: :destroy
   has_many :advertises, class_name: 'Advertise', foreign_key: :advertiser_id
+  has_many :payment_requests, dependent: :restrict_with_error, as: :pay_req_able
   mount_uploader :profile_pic, LogoUploader
   # do not rename any key...
   enum role: {

@@ -38,6 +38,9 @@ Rails.application.routes.draw do
       # get :check_advertise
       get :approve_banner
       get :invite_user
+      post :sponsor_yoco
+      post :sponsor_paypal_create_order
+      post :sponsor_paypal_capture_order
     end
   end
   resources :payments, only: :create

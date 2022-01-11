@@ -68,7 +68,7 @@ class Game < ApplicationRecord
   end
 
   def steps
-    %w[first second third fourth fifth sixth]
+    %w[first second third fourth fourth_sponsor_pay fifth sixth]
   end
 
   def next_step
@@ -112,4 +112,16 @@ class Game < ApplicationRecord
     end
   end
 
+  def sponsor_need_to_pay?
+    self.sponsored_game? && self.sponsor_pay_option_before_type_cast == '1'
+  end
+
+  def sponsor_payment_status_paid?
+    self.sponsor&.payment&.payment_status_paid?
+  end
+
+  def sponsor_payment_status_unpaid?
+    status = self.sponsor&.payment&.payment_status_unpaid?
+    status == nil ? true : status
+  end
 end

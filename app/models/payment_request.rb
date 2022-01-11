@@ -7,7 +7,8 @@ class PaymentRequest < ApplicationRecord
 
   enum request_for: {
     prediction: 0,
-    advertise: 1
+    advertise: 1,
+    sponsor: 2
   }, _prefix: :request_source
 
   enum request_source: {
