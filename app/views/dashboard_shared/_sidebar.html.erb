@@ -1,73 +1,81 @@
- <nav class="sidebar sidebar-offcanvas sideBar-section" id="sidebar">
-        <ul class="nav">
-          <li class="nav-item nav-profile">
-            <div class="nav-link">
-              <div class="profile-image">
-                <%= image_tag current_user.profile_pic.present? ? current_user.profile_pic.url : "http://via.placeholder.com/100x100/f4f4f4/000000", alt: "image" %>
-                <span class="online-status online"></span>
-              </div>
-              <div class="profile-name">
-                <p class="name">
-                  <%= current_user.present? ? full_name(current_user) : '' %>
-                </p>
-                <p class="designation">
-                </p>
-              </div>
-            </div>
-          </li>
-          <% if current_user.role_unknown? || current_user.role_super_admin?  %>
-          <li class="nav-item <%= (controller_name == 'games'  && action_name == 'index') ? 'active' : '' %>">
-            <a class="nav-link" href="/dashboard/games" data-turbolinks='false' >
+<nav class="sidebar sidebar-offcanvas sideBar-section" id="sidebar">
+  <ul class="nav">
+    <li class="nav-item nav-profile">
+      <div class="nav-link">
+        <div class="profile-image">
+          <%= image_tag current_user.profile_pic.present? ? current_user.profile_pic.url : "http://via.placeholder.com/100x100/f4f4f4/000000", alt: "image" %>
+          <span class="online-status online"></span>
+        </div>
+        <div class="profile-name">
+          <p class="name">
+            <%= current_user.present? ? full_name(current_user) : '' %>
+          </p>
+          <p class="designation">
+          </p>
+        </div>
+      </div>
+    </li>
+    <% if current_user.role_unknown? || current_user.role_super_admin? %>
+      <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
+        <a class="nav-link" href="/dashboard/games" data-turbolinks='false'>
+          <i class="icon-check menu-icon"></i>
+          <span class="menu-title">Your OGP Competitions</span>
+        </a>
+      </li>
+      <li class="nav-item <%= (controller_name == 'players' && action_name == 'index') ? 'active' : '' %>">
+        <a class="nav-link" href="/dashboard/players" data-turbolinks='false'>
+          <i class="icon-shield menu-icon"></i>
+          <span class="menu-title">Manage Players</span>
+        </a>
+      </li>
+      <li class="nav-item <%= (controller_name == 'scores' && action_name == 'index') ? 'active' : '' %>">
+        <a class="nav-link" href="/dashboard/scores" data-turbolinks='false'>
+          <i class="icon-check menu-icon"></i>
+          <span class="menu-title">Update Score</span>
+        </a>
+      </li>
+      <li class="nav-item <%= (controller_name == 'manage_advertise' && action_name == 'index') ? 'active' : '' %>">
+        <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
+          <i class="icon-check menu-icon"></i>
+          <span class="menu-title">Manage Advertising</span>
+        </a>
+      </li>
+      <% if current_user.role_super_admin? %>
+        <li class="nav-item <%= (controller_name == 'manage_banners' && action_name == 'index') ? 'active' : '' %>">
+          <a class="nav-link" href="/dashboard/manage_banners" data-turbolinks='false'>
             <i class="icon-check menu-icon"></i>
-              <span class="menu-title">Your OGP Competitions</span>
-            </a> 
-          </li>
-          <li class="nav-item <%= (controller_name == 'players'  && action_name == 'index') ? 'active' : '' %>">
-            <a class="nav-link" href="/dashboard/players" data-turbolinks='false'>
-              <i class="icon-shield menu-icon"></i>
-              <span class="menu-title">Manage Players</span>
-            </a>
-          </li>
-          <li class="nav-item <%= (controller_name == 'scores'  && action_name == 'index') ? 'active' : '' %>">
-            <a class="nav-link" href="/dashboard/scores" data-turbolinks='false'>
-              <i class="icon-check menu-icon"></i>
-              <span class="menu-title">Update Score</span>
-            </a>
-          </li>
-           <li class="nav-item <%= (controller_name == 'manage_advertise'  && action_name == 'index') ? 'active' : '' %>">
-            <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
-              <i class="icon-check menu-icon"></i>
-              <span class="menu-title">Manage Advertising</span>
-            </a>
-          </li>
-          <li class="nav-item <%= (controller_name == 'share_games'  && action_name == 'index') ? '' : '' %>" id='share-game'>
-            <a class="nav-link" href="/dashboard/share_games" data-turbolinks='false'>
-              <i class="icon-share menu-icon"></i>
-              <span class="menu-title">Invite User</span>
-            </a>
-          </li>
-          <% else %>
-            <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "index") ? "active" : "" %>">
-              <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
-                <i class="icon-check menu-icon"></i>
-                <span class="menu-title">Manage Advertising</span>
-              </a>
-            </li>
-            <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "my_advertises") ? "active" : "" %>" id='my-advertises'>
-              <a class="nav-link" href="/dashboard/manage_advertise/my_advertises" data-turbolinks='false'>
-                <i class="icon-check menu-icon"></i>
-                <span class="menu-title">My Adverts</span>
-              </a>
-            </li>
-             <li class="nav-item <%= (controller_name == "registration" && action_name == "edit") ? "active" : "" %>" id='my-advertises'>
-              <a class="nav-link" href="/user/edit" data-turbolinks='false'>
-                <i class="icon-check menu-icon"></i>
-                <span class="menu-title">Edit Profile</span>
-              </a>
-            </li>
-          <% end %>
-        </ul>
-      </nav>
+            <span class="menu-title">Manage Banner</span>
+          </a>
+        </li>
+      <% end %>
+      <li class="nav-item <%= (controller_name == 'share_games' && action_name == 'index') ? '' : '' %>" id='share-game'>
+        <a class="nav-link" href="/dashboard/share_games" data-turbolinks='false'>
+          <i class="icon-share menu-icon"></i>
+          <span class="menu-title">Invite User</span>
+        </a>
+      </li>
+    <% else %>
+      <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "index") ? "active" : "" %>">
+        <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
+          <i class="icon-check menu-icon"></i>
+          <span class="menu-title">Manage Advertising</span>
+        </a>
+      </li>
+      <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "my_advertises") ? "active" : "" %>" id='my-advertises'>
+        <a class="nav-link" href="/dashboard/manage_advertise/my_advertises" data-turbolinks='false'>
+          <i class="icon-check menu-icon"></i>
+          <span class="menu-title">My Adverts</span>
+        </a>
+      </li>
+      <li class="nav-item <%= (controller_name == "registration" && action_name == "edit") ? "active" : "" %>" id='my-advertises'>
+        <a class="nav-link" href="/user/edit" data-turbolinks='false'>
+          <i class="icon-check menu-icon"></i>
+          <span class="menu-title">Edit Profile</span>
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</nav>
 
 
    

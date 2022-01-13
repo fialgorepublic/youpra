@@ -1,0 +1,54 @@
+<% content_for :custom_style do %>
+  <style>
+      th, td {
+          white-space: nowrap;
+      }
+  </style>
+<% end %>
+<div class="content-wrapper">
+  <div class="card">
+    <div class="card-body">
+      <div class="row justify-content-between mb-2">
+        <h4 class="card-title">Manage Banners</h4>
+        <div>
+          <%= link_to 'New', new_dashboard_manage_banner_path, class: 'btn btn-outline-primary' %>
+        </div>
+      </div>
+      <table id="advertise-banner-listing" class="table">
+        <thead>
+        <tr>
+          <th style="width: 0">#</th>
+          <th>Name</th>
+          <th style="width: 0">Banner</th>
+          <th style="width: 0">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% @advertise_banners.each_with_index do |advertise_banner, index| %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= advertise_banner.name %></td>
+            <td>
+              <% if advertise_banner.banner&.file.present? %>
+                <%= image_tag advertise_banner.banner_url, size: 100, alt: 'Advertise Banner' %>
+              <% end %>
+            </td>
+            <td>
+              <%= link_to 'Show', dashboard_manage_banner_path(advertise_banner), class: 'btn btn-outline-primary' %>
+              <%= link_to 'Edit', edit_dashboard_manage_banner_path(advertise_banner), class: 'btn btn-outline-primary' %>
+              <%= link_to 'Destroy', dashboard_manage_banner_path(advertise_banner), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger' %>
+            </td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% content_for :custom_javascript do %>
+  <script>
+      /*$(document).on("turbolinks:load", function () {
+          $('#advertise-banner-listing').DataTable();
+      });*/
+  </script>
+<% end %>

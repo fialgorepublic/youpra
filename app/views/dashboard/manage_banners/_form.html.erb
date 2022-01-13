@@ -1,0 +1,19 @@
+<%= form_with(model: advertise_banner, scope: :advertise_banner, url: (advertise_banner.new_record? ? dashboard_manage_banners_path : dashboard_manage_banner_path(advertise_banner)), method: (advertise_banner.new_record? ? :post : :put), multipart: true, local: true) do |form| %>
+  <% if advertise_banner.errors.any? %>
+    <% advertise_banner.errors.full_messages.each do |message| %>
+      <div class="alert alert-danger" role="alert">
+        <%= message %>
+      </div>
+    <% end %>
+  <% end %>
+  <div class="form-group">
+    <%= form.label :name %>
+    <%= form.text_field :name, class: 'form-control' %>
+  </div>
+  <div class="form-group">
+    <%= form.label :banner %>
+    <%= form.file_field :banner, class: 'form-control' %>
+  </div>
+  <%= form.submit class: "btn btn-outline-success", value: "Save", data: { disable_with: "Saving..." } %>
+  <%= link_to "Cancel", dashboard_manage_banners_path, class: "btn btn-light" %>
+<% end %>

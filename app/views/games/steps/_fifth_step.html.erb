@@ -115,7 +115,7 @@
                             <%= ff.file_field :banner, required: false, id: "banner-input",  accept: "image/*", onchange: 'loadBanner(event)' %>
                           </div>
                            <div class="banner-thumbnail">
-                              <img src="/assets/themes/youpra/img/logo-icon-6a824d448fbca28ebbbbe73addd3639cd52d05d529ebe6792e5bb90f7b610d72.svg" id='banner-placeholder'>
+                              <img src="<%= asset_path('themes/youpra/img/logo-icon.svg') %>" id='banner-placeholder'>
                             </div>
                           </div>
                         </div>
