@@ -20,7 +20,9 @@
         <div class="badge badge-outline-info">Previous Banner</div>
       </div>
       <div class="row mt-2">
-        <%= image_tag advertise_banner.banner_url, alt: 'Advertise Banner', style: "height: auto; width: auto;" %>
+        <%= link_to advertise_banner.banner_url, target: "_blank" do %>
+          <%= image_tag advertise_banner.banner_url, alt: 'Advertise Banner', style: "height: auto; width: auto;" %>
+        <% end %>
       </div>
     </div>
   <% end %>

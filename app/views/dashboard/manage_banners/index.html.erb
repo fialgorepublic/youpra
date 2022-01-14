@@ -34,7 +34,9 @@
             </td>
             <td>
               <% if advertise_banner.banner&.file.present? %>
-                <%= image_tag advertise_banner.banner_url, size: 100, alt: 'Advertise Banner' %>
+                <%= link_to advertise_banner.banner_url, target: "_blank" do %>
+                  <%= image_tag advertise_banner.banner_url, size: 100, alt: 'Advertise Banner' %>
+                <% end %>
               <% end %>
             </td>
             <td>
