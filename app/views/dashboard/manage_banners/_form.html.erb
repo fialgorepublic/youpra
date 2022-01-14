@@ -14,7 +14,16 @@
     <%= form.label :status %>
     <%= form.select :status, options_for_select(statuses, form.object.status), {}, class: 'form-control' %>
   </div>
-
+  <% if advertise_banner.banner&.file.present? %>
+    <div class="form-group">
+      <div class="row">
+        <div class="badge badge-outline-info">Previous Banner</div>
+      </div>
+      <div class="row mt-2">
+        <%= image_tag advertise_banner.banner_url, alt: 'Advertise Banner', style: "height: auto; width: auto;" %>
+      </div>
+    </div>
+  <% end %>
   <div class="form-group">
     <%= form.label :banner %>
     <%= form.file_field :banner, class: 'form-control' %>
