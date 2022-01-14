@@ -94,8 +94,8 @@ class GamesController < ApplicationController
         # else
       elsif @game.current_step == "fourth"
         if @game.all_valid?
-          @game.matches.first.home_team.logo_cache = home_logo
-          @game.matches.first.away_team.logo_cache = away_logo
+          @game.matches.first.home_team.logo_cache = home_logo if @game.matches&.first&.home_team.present?
+          @game.matches.first.away_team.logo_cache = away_logo if @game.matches&.first&.away_team.present?
           # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
           if @game.save!
             if current_user.present?
@@ -113,6 +113,7 @@ class GamesController < ApplicationController
               sign_in(:user, @game.organizer)
             end
             create_bank_detail(@game, session[:game_params])
+            set_players_for_preloaded_game(@game)
           end
         end
       else
@@ -673,16 +674,20 @@ class GamesController < ApplicationController
       preload_game = PreloadGame.find(params[:game][:preload_game_id])
       
       if params[:sport_type].present? && params[:sport_type] == '3'
-        players_data = {}
-        data = []
-        players = preload_game.players
-        players.each_with_index do |player, index|
-          players_data['players_data'] =  {'name' => player.name, player_id: player.player_id}
-          data << players_data['players_data']
-        end
+        # players_data = {}
+        # data = []
+        # players = preload_game.players
+        # players.each_with_index do |player, index|
+        #   players_data['players_data'] =  {'name' => player.name, player_id: player.player_id}
+        #   data << players_data['players_data']
+        # end
         params[:game][:league_attributes][:name] = preload_game.league.name
-        params[:game][:matches_attributes][:"0"].merge!(players_attributes: data)
+        # params[:game][:matches_attributes][:"0"].merge!(players_attributes: data)
+        params[:game]&.[](:matches_attributes)&.[](:"0")&.delete(:home_team_attributes)
+        params[:game]&.[](:matches_attributes)&.[](:"0")&.delete(:away_team_attributes)
+        params[:game]&.[](:matches_attributes)&.[](:"0")&.delete(:players_attributes)
       else
+        params[:game]&.[](:matches_attributes)&.[](:"0")&.delete(:players_attributes)
         params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
         params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
         params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
@@ -728,11 +733,25 @@ class GamesController < ApplicationController
   end
 
   def set_player_country_logos(game)
-    players_attributes = session.as_json.dig('game_params','matches_attributes', '0', 'players_attributes')
-    (players_attributes || []).each do |key, value|
-      player = game.matches.first.players.build
-      player.country_flag = params[:game][:matches_attributes]['0'][:players_attributes]["#{key}"][:country_flag]
-      session['game_params']['matches_attributes']['0']['players_attributes']["#{key}"]['country_flag'] = player.country_flag_cache
+    if game.preload_games.blank?
+      players_attributes = session.as_json.dig('game_params', 'matches_attributes', '0', 'players_attributes')
+      (players_attributes || []).each do |key, value|
+        player = game.matches.first.players.build
+        player.country_flag = params[:game][:matches_attributes]['0'][:players_attributes]["#{key}"][:country_flag]
+        session['game_params']['matches_attributes']['0']['players_attributes']["#{key}"]['country_flag'] = player.country_flag_cache
+      end
+    end
+  end
+
+  def set_players_for_preloaded_game(game)
+    if game.preload_games && game.sport&.sport_type == 3
+      players = game.preload_game&.players
+      if players.present?
+        players.each_with_index do |player|
+          player_param = { 'name' => player.name, player_id: player.player_id }
+          game.matches.first&.players&.create(player_param)
+        end
+      end
     end
   end
 
@@ -755,5 +774,8 @@ class GamesController < ApplicationController
     if params[:remove_prize_attributes].present? && params[:remove_prize_attributes].downcase == "true"
       session['game_params']['prize_attributes']['split_detail'] = {} if session['game_params'].present? && session['game_params']['prize_attributes'].present?
     end
+  end
+
+  def remove_extra_params_for_preload_game
   end
 end

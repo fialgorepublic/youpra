@@ -1,72 +1,90 @@
 <!DOCTYPE html>
 <html>
-   <head>
-      <title>Your OGP Prediction - <%= @game.matches.first.home_team.title%> vs <%= @game.matches.first.away_team.title	%></title>
-   </head>
-   <body>
-      <div class="wrapper" style="30px auto; font-family: sans-serif;">
-         <table border="0" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="5">
-   <tbody>
-      <tr>
-         <td colspan="2" style="color: #0180F4; font-weight:600;">The game is on …</td>
-      </tr>
-      <tr>
-         <td colspan="2">You have successfully created a one game prediction competition for:</td>
-      </tr>
-        <tr>
-                  <td colspan="2"></td>
-         </tr>
-      <tr>
-         <% if @game.sport.sport_type == 3 %>
-         <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.league.name %></td>
-         <% else %>
-            <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.home_team.title %> vs <%= @game.matches.first.away_team.title %></td>
-         <% end %>
-         </tr>
-      <tr>
+<head>
+  <% if @game.sport.sport_type == 3 %>
+    <title>Your OGP Prediction - <%= @game.league.name %></title>
+  <% else %>
+    <title>Your OGP Prediction - <%= @game.matches.first.home_team.title %>
+      vs <%= @game.matches.first.away_team.title %></title>
+  <% end %>
+</head>
+<body>
+<div class="wrapper" style="30px auto; font-family: sans-serif;">
+  <table border="0" width="100%" style="border-collapse: collapse; font-size:14px; table-layout: fixed; border-color: #ccc; color: #444;" cellpadding="5">
+    <tbody>
+    <tr>
+      <td colspan="2" style="color: #0180F4; font-weight:600;">The game is on …</td>
+    </tr>
+    <tr>
+      <td colspan="2">You have successfully created a one game prediction competition for:</td>
+    </tr>
+    <tr>
+      <td colspan="2"></td>
+    </tr>
+    <tr>
+      <% if @game.sport.sport_type == 3 %>
+        <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.league.name %></td>
+      <% else %>
+        <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.home_team.title %>
+          vs <%= @game.matches.first.away_team.title %></td>
+      <% end %>
+    </tr>
+    <tr>
       <td><%= @game.matches.first.start_date.strftime("%B %-d, %Y") %></td>
-      </tr>
-      <tr>
-         <td><%= @game.sport.name %></td>
-      </tr>
+    </tr>
+    <tr>
+      <td><%= @game.sport.name %></td>
+    </tr>
 
-      <tr>
-         <td colspan="2" >From your Dashboard (once logged into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank', style: 'color:#0180F4;' %>) you will be able to:</td>
-      </tr>
-      <tr>
-         <td colspan="2">
-            <ul>
-               <li style="padding: 3px;">Manage players</li>
-               <li style="padding: 3px;">Update the score (if you created your own game for which there is no live score feed)</li>
-               <li style="padding: 3px;">Manage the Advertising for your OGP (purchase space & upload banner)</li>
-               <li style="padding: 3px;">& more</li>
-            </ul>
-         </td>
-      </tr>
-      <tr>
-         <td colspan="2">Your <b> password </b> will be the same as the password you used when you first created an OGP (or if changed thereafter).</td>
-      </tr>
-      <tr>
-         <td colspan="2">Here is the<b> invitation link </b> (in case you did not share the link when you first created the game): <%= link_to "Invitation Link", match_predictions_url(@game.matches.first.link_code), target: '_blank', style: "color:#0180F4;" %> </td>
-      </tr>
-      <tr>
-         <td colspan="2">You & all the players can follow the score & the live leaderboard from the <b> same link.</b> You will only see everyone’s prediction once the game has started.
-        </td>
-      </tr>
-      <tr>
-         <td colspan="2">Remember to make your own prediction if you are also competing.</td>
-      </tr>
-      <tr>
-         <td colspan="2">You will only see everyone else’s predictions (& the live leaderboard) once the game has started.</td>
-      </tr>
-      <tr>
-         <td colspan="2" style="color: #0180F4; padding: 10px 5px; font-size: 14px; font-weight: 600;">Enjoy the game!</td>
-      </tr>
-      <tr>
-         <td colspan="2"><img src="https://youpra.com/youpra.png" width="15%"> </td>
-      </tr>
-   </tbody>
-</table>
+    <tr>
+      <td colspan="2">From your Dashboard (once logged
+        into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank', style: 'color:#0180F4;' %>) you will be
+        able to:
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <ul>
+          <li style="padding: 3px;">Manage players</li>
+          <li style="padding: 3px;">Update the score (if you created your own game for which there is no live score
+            feed)
+          </li>
+          <li style="padding: 3px;">Manage the Advertising for your OGP (purchase space & upload banner)</li>
+          <li style="padding: 3px;">& more</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">Your <b> password </b> will be the same as the password you used when you first created an OGP (or
+        if changed thereafter).
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">Here is the<b> invitation link </b> (in case you did not share the link when you first created the
+        game): <%= link_to "Invitation Link", match_predictions_url(@game.matches.first.link_code), target: '_blank', style: "color:#0180F4;" %>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">You & all the players can follow the score & the live leaderboard from the <b> same link.</b> You
+        will only see everyone’s prediction once the game has started.
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2">Remember to make your own prediction if you are also competing.</td>
+    </tr>
+    <tr>
+      <td colspan="2">You will only see everyone else’s predictions (& the live leaderboard) once the game has
+        started.
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" style="color: #0180F4; padding: 10px 5px; font-size: 14px; font-weight: 600;">Enjoy the game!</td>
+    </tr>
+    <tr>
+      <td colspan="2"><img src="https://youpra.com/youpra.png" width="15%"></td>
+    </tr>
+    </tbody>
+  </table>
 </div>
 </body>
 </html>
