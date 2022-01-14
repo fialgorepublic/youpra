@@ -5,7 +5,9 @@
         <div class="col-12">
           <div class="card">
             <div class="card-body avatar">
-              <h4 class="card-title"><%= @advertise_banner.name %></h4>
+              <h4 class="card-title"><%= @advertise_banner.name %>
+                <div class="badge badge-outline-<%= @advertise_banner.status_before_type_cast == 1 ? "success" : "warning" %>"><%= @advertise_banner.status&.humanize&.titleize %></div>
+              </h4>
               <% if @advertise_banner.banner&.file.present? %>
                 <%= image_tag @advertise_banner.banner_url, alt: 'Advertise Banner', style: "height: auto; width: 500px;" %>
               <% end %>

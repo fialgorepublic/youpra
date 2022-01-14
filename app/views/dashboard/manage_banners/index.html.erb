@@ -19,6 +19,7 @@
         <tr>
           <th style="width: 0">#</th>
           <th>Name</th>
+          <th style="width: 0">Status</th>
           <th style="width: 0">Banner</th>
           <th style="width: 0">Actions</th>
         </tr>
@@ -28,6 +29,9 @@
           <tr>
             <td><%= index + 1 %></td>
             <td><%= advertise_banner.name %></td>
+            <td>
+              <div class="badge badge-outline-<%= advertise_banner.status_before_type_cast == 1 ? "success" : "warning" %>"><%= advertise_banner.status&.humanize&.titleize %></div>
+            </td>
             <td>
               <% if advertise_banner.banner&.file.present? %>
                 <%= image_tag advertise_banner.banner_url, size: 100, alt: 'Advertise Banner' %>

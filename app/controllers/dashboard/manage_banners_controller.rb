@@ -1,5 +1,6 @@
 class Dashboard::ManageBannersController < Dashboard::BaseController
   before_action :set_advertise_banner, only: %i[ show edit update destroy ]
+  before_action :set_statuses, only: %i[ new edit ]
 
   def index
     if policy(AdvertiseBanner).index?
@@ -75,7 +76,11 @@ class Dashboard::ManageBannersController < Dashboard::BaseController
     @advertise_banner = AdvertiseBanner.find(params[:id])
   end
 
+  def set_statuses
+    @statuses = AdvertiseBanner.statuses.keys.map { |status| [status.humanize.titleize, status] }
+  end
+
   def advertise_banner_params
-    params.require(:advertise_banner).permit(:name, :banner)
+    params.require(:advertise_banner).permit(:name, :banner, :status)
   end
 end

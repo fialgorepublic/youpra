@@ -14,6 +14,10 @@ class AdvertiseBannerPolicy < ApplicationPolicy
     update?
   end
 
+  def create?
+    update?
+  end
+
   def update?
     if user&.role_super_admin?
       true
