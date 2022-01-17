@@ -8,4 +8,8 @@ class PreloadGame < ApplicationRecord
   has_many :games, dependent: :restrict_with_error 
   scope :comming_matches_dates, -> { where("match_time >= ?", DateTime.current).distinct(:match_date).order(:match_date).limit(60).pluck(:match_date) }
   scope :comming_matches, -> { where(match_date: comming_matches_dates).where.not(sport_id: nil, league_id: nil).where("match_time >= ?", DateTime.current).order(:match_time) }
+
+  def destroy
+    self.games.count > 0 ? self : super
+  end
 end

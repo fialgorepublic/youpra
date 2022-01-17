@@ -7,5 +7,6 @@ namespace :load_preload_games do
     Rake::Task['gs_football:all'].execute
     Rake::Task['gs_formula_one:all'].execute
     Rake::Task['gs_golf:all'].execute
+    PreloadGame.where('match_time <= ?', DateTime.current - 1.day).destroy_all
   end
 end
