@@ -98,7 +98,7 @@ sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Grou
 sport.save!
 
 sport = Sport.find_or_create_by(
-  name: "Formula One",
+  name: "Motor Sports",
   short_name: "formula 1",
   sport_type: 3
 )
@@ -192,7 +192,8 @@ sport.save!
 advertises = %w(YOUPRA_Advertising YOUPRA_Competition YOUPRA_Multisport_Banner YOUPRA_School_Games YOUPRA_Venue_Owner)
 advertises.each do |banner|
   advertise = AdvertiseBanner.find_or_create_by(
-  name: banner
+    name: banner,
+    status: 1
   )
   advertise.banner = File.open("#{Rails.root.join("vendor/themes/youpra/img/banners/#{banner}.gif")}")
   advertise.save!
