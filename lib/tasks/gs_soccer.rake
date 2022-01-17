@@ -60,6 +60,10 @@ def gs_soccer_save_league(league, sports)
   data[:name] = league.dig(:name)&.strip
   data[:gs_gid] = league.dig(:path)
   if data[:name].present?
+    if league[:country].present?
+      country = Country.find_or_create_by(name: league[:country])
+      data[:country_id] = country.id
+    end
     league = League.find_or_create_by(name: data[:name])
     league.assign_attributes(data)
     league.save
