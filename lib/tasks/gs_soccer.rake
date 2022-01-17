@@ -4,7 +4,7 @@ require 'gs_helpers'
 namespace :gs_soccer do
   desc "GoalServe Fetch Soccer Upcoming Games"
   # selectedLeagues = [1005,1007,1204,1205,1198,1200,1399,1225,1229,1269,1221,1425,2664,1102,1323,1141,1109,1440,1457,1185,1407,1370,1394] #We are going to fetech data for only these leagues
-  selectedLeagues = [4529, 1005, 1001, 2768, 1205, 1198, 1200, 1399, 1229, 1269, 1221, 1425, 1352, 1102, 1323, 1141, 1078, 1440, 1457, 1185, 1407, 1370, 1394, 1204] #We are going to fetch data for only these leagues
+  selectedLeagues = [4529, 1005, 1001, 2768, 1205, 1198, 1200, 1399, 1229, 1269, 1221, 1425, 1352, 1102, 1323, 1141, 1078, 1440, 1457, 1185, 1407, 1370, 1394, 1204, 1199] #We are going to fetch data for only these leagues
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}/soccerfixtures"
     mapping_url = "#{base_url}/data/mapping"
