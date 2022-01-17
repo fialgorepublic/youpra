@@ -32,7 +32,7 @@ $('.save-and-next-btn').removeClass('save-and-next-active');
 $('#leagues-dropdown-options').empty();
 $('#leagues-dropdown-options').append($('<option value="">LEAGUES / TOURN</option>'));
 <% @leagues.each do |league| %>
-$('#leagues-dropdown-options').append($('<option value="<%= league.id %>"  <%= @selected_league.present? && @selected_league.to_i == league.id ? "selected" : "" %>><%= league.name.truncate(23) %></option>'));
+$('#leagues-dropdown-options').append($('<option value="<%= league.id %>"  <%= @selected_league.present? && @selected_league.to_i == league.id ? "selected" : "" %>><%= league.name_with_country_name.truncate(35) %></option>'));
 <% end %>
 <% else %>
 $('#leagues-dropdown-options').empty();
