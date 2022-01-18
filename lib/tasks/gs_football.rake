@@ -19,8 +19,10 @@ namespace :gs_football do
               league_name = gs_tournament[:name]&.strip
               if league_name.present?
                 league = League.find_or_initialize_by(name: league_name)
+                country = Country.find_or_create_by(name: "NFL")
                 league.sport = sports
                 league.gs_id = gs_tournament[:id]
+                league.country_id = country.id
                 # league.name = gs_tournament[:name]
                 league.save
 
