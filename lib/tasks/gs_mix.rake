@@ -30,7 +30,7 @@ namespace :gs_mix do
                     # league.name = gs_league[:name]
                     league.save
 
-                    fixtures_url = "#{base_url}#{gs_league[:fixture]}"
+                    fixtures_url = "#{base_url}#{gs_league[:fixture]}".gsub!(/\s+/, '')
                     puts "debug: info #{sports.name} => fixtures_url: #{fixtures_url}"
                     fixtures_response = HTTParty.get(fixtures_url)
                     if fixtures_response.code == 200
