@@ -3,6 +3,7 @@ class Match < ApplicationRecord
   belongs_to :home_team, foreign_key: 'home_team_id', class_name: 'Team', dependent: :destroy, optional: true
   belongs_to :away_team, foreign_key: 'away_team_id', class_name: 'Team', dependent: :destroy, optional: true
   after_create :set_match_result
+  after_save :set_match_title
   has_many :predictors, foreign_key: :predictor_id, class_name: 'User'
   has_many :predictions, dependent: :destroy
   has_many :players, dependent: :destroy
@@ -25,6 +26,16 @@ class Match < ApplicationRecord
 
   def set_match_result
     self.create_match_result if self.match_result.blank?
+  end
+
+  def set_match_title
+    title = nil
+    if (1..2).include?(self.game&.sport&.sport_type)
+      title = "#{self.home_team&.title} VS #{self.away_team&.title}"
+    elsif self.game&.sport&.sport_type == 3
+      title = self.game&.preload_game&.title&.present? ? self.game&.preload_game&.title : self.game&.league&.name
+    end
+    update_column(:title, title) if title.present?
   end
 
   def generate_link_code
