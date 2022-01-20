@@ -9,8 +9,8 @@
             </div>
           </div>
           <div class="col-lg-4 col-md-4 col">
-            <div class="custom-which-game-btn-container <%= !@game.preload_games.nil? && !@game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-create-game" data-toggle="tab" href="#create-own-game-box" role="tab">
-              <a class="btn-option-categore"> CREATE YOUR OWN GAME</a>
+            <div class="custom-which-game-btn-container create-own-game <%= !@game.preload_games.nil? && !@game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-create-game" data-toggle="tab" href="#create-own-game-box" role="tab">
+              <a class="btn-option-categore"> <span class="click-here"> click here to </span> <br>CREATE YOUR OWN SPORTS EVENT <br> <span class="other"> (or other) </span> </a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2 col custom-save-notes-column">
