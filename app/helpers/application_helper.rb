@@ -131,7 +131,8 @@ module ApplicationHelper
 
   def league_name(match)
     match = Match.find(match.to_i)
-    match.game.league.name
+    match.title
+    # match.game.league.name
   end
 
   def find_player_num(match_result, player)

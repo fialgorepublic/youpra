@@ -2,7 +2,7 @@
 <html>
 <head>
   <% if @game.sport.sport_type == 3 %>
-    <title>Your OGP Prediction - <%= @game.league.name %></title>
+    <title>Your OGP Prediction - <%= @game.matches.first.title %></title>
   <% else %>
     <title>Your OGP Prediction - <%= @game.matches.first.home_team.title %>
       vs <%= @game.matches.first.away_team.title %></title>
@@ -23,7 +23,7 @@
     </tr>
     <tr>
       <% if @game.sport.sport_type == 3 %>
-        <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.league.name %></td>
+        <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.title %></td>
       <% else %>
         <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.home_team.title %>
           vs <%= @game.matches.first.away_team.title %></td>

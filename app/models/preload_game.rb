@@ -1,7 +1,7 @@
 class PreloadGame < ApplicationRecord
   mount_uploader :home_team_logo, LogoUploader
   mount_uploader :away_team_logo, LogoUploader
-
+  after_save :update_title
   belongs_to :league, optional: true
   belongs_to :sport, optional: true
   has_many :players, dependent: :destroy
@@ -11,5 +11,15 @@ class PreloadGame < ApplicationRecord
 
   def destroy
     self.games.count > 0 ? self : super
+  end
+
+  def update_title
+    title = nil
+    if (1..2).include?(self.sport&.sport_type)
+      title = "#{self.home_team} VS #{self.away_team}"
+    elsif self.sport&.sport_type == 3
+      title = self.title.present? ? self.title : self.league&.name
+    end
+    update_column(:title, title) if title.present?
   end
 end
