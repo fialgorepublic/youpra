@@ -16,9 +16,10 @@ namespace :gs_golf do
         schedule_body.find_all_values_for(:tournament).flatten.each do |gs_tournament|
           league_name = gs_tournament[:name]&.strip
           if league_name.present?
-            league = League.find_or_initialize_by(name: league_name)
+            league = League.find_or_initialize_by(name: 'PGA')
+            # league = League.find_or_initialize_by(name: league_name)
             league.sport = sports
-            league.gs_id = gs_tournament[:id]
+            # league.gs_id = gs_tournament[:id]
             # league.name = gs_tournament[:name]
             league.save
 
@@ -52,6 +53,7 @@ def get_player_info(tournament, sports, league)
         match = tournament_body[:scores][:tournament]
         data[:sport] = sports
         data[:league] = league
+        data[:title] = match['name']
         data[:venue] = match['venue']
         data[:match_id] = match.dig(:id)
         data[:match_date] = match.dig(:start_date)

@@ -1,4 +1,4 @@
-<table id="order-listing" class="table">
+<table id="order-listing" class="table table-bordered">
   <% if matches.any? %>
     <thead>
     <tr>
@@ -23,8 +23,12 @@
     <% matches.each_with_index do |match, index| %>
       <tr>
         <td><%= index + 1 %></td>
-        <td><%= match.home_team.title %></td>
-        <td><%= match.away_team.title %></td>
+        <% if match.game&.sport&.sport_type == 3 %>
+          <td colspan="2"><%= match.title %></td>
+        <% else %>
+          <td><%= match.home_team.title %></td>
+          <td><%= match.away_team.title %></td>
+        <% end %>
         <td><%= match.start_date %></td>
         <td><%= local_time(match.start_time, '%H:%M') || "N/A" %></td>
         <td><%= match.game.advertise_brand == "Yes" ? 'Yes' : 'No' %></td>
