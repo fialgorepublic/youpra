@@ -206,6 +206,11 @@ module ApplicationHelper
     match.away_team.title
   end
 
+  def match_title(match)
+    match = Match.find(match.to_i)
+    match.title
+  end
+
   def sport_name(match)
     match = Match.find(match.to_i)
     match.game.sport.name
