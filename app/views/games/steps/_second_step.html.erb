@@ -20,7 +20,7 @@
                  <!-- <div class="playing-tab-img-div"> -->
                   <%#= image_tag asset_path('themes/youpra/img/Money-Bag.png'), width: '100%' %>
                <!-- </div> -->
-                <h6>PLAYER PUT IN</h6>
+                <h6>POOLED PRIZES</h6>
               </div>
             </div>
           </div>
@@ -55,7 +55,7 @@
               <div class="col-lg-10">
                 <div class="fun-paragraph-div">
                   <h3>If your prediction game is for fun only, then you can click ‘Next’ </h3> 
-                  <h3>if its for cash or other prizes, then click on the other options above</h3>
+                  <h3>if its for cash or other prizes, then click on the <span> other options above </span></h3>
                   <div class="button-div-holder">
                     <%= form.submit "Save & Next", class: "fun-next-btn" %>
                   </div>
@@ -73,7 +73,7 @@
                 <div class="col-lg-12">
                   <div class="puts-in-form-section">
                     <div class="form-group row player-put-in-cash-other-tab">
-                      <label for="staticEmail" class="col-sm-3 col-form-label">Each Player Put in?</label>
+                      <label for="staticEmail" class="col-sm-3 col-form-label">Each Player Puts in?</label>
                       <div class="col-sm-9">
                         <div class="btn-group">
                           <a id="btn-cash" type="button" class="btn player-put-in-toggle-button <%= (@game.playing_purpose.nil? || @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' || @game.player_contribution.nil?) ? 'put-in-toggle-active' : '' %>" data-toggle="tab" href="#cash" role="tab">
@@ -124,9 +124,9 @@
                     <!-------- other tab content---------------->
                     <div class="puts-in-form-section tab-pane <%= ( @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'other') ? 'active' : '' %>" id="other">
                       <div class="form-group row" id="player-put-in-other">
-                        <label for="inputPassword" class="col-sm-3 col-form-label">Drinks / Chocolates</label>
+                        <label for="inputPassword" class="col-sm-3 col-form-label">Description:</label>
                         <div class="col-sm-5">
-                          <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of Somethings", required: true %>
+                          <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of something / chocolates", required: true %>
                         </div>
                       </div>
                     </div>

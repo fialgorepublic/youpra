@@ -1,13 +1,14 @@
+
+ 
+            
 <section id="hero" class="custom-main-hero-slider">
-   <div class="hero-container">
+ <video class="img-fluid d-block w-100 mt-4" autoplay loop muted >
+                     <source src="http://localhost:3000/YouPraAnimation.mp4" type="video/mp4" />
+                  </video>
+ <!---  <div class="hero-container">
       <div id="heroCarousel" class="carousel slide carousel-fade" data-ride="carousel">
          <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
          <div class="carousel-inner" role="listbox">
-           <!-- <div class="carousel-item active">
-               <video class="img-fluid d-block w-100" autoplay loop>
-                     <source src="http://localhost:3000/landingpage-video.mp4" type="video/mp4" />
-                  </video>
-               </div> --->
             <div class="carousel-item active">
                <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-1.jpg'), class: "d-block w-100", alt: "First slide", height: "100%" %>
             </div>
@@ -17,7 +18,7 @@
             <div class="carousel-item">
                <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-3.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
             </div>
-             <div class="carousel-item">
+            <div class="carousel-item">
                <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-4.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
             </div>
          </div>
@@ -30,7 +31,7 @@
          <span class="sr-only">Next</span>
          </a>
       </div>
-   </div>
+   </div>-->
 </section>
 <main id="main" class="landingPage">
    <section>
@@ -39,246 +40,139 @@
             <div class="col-lg-8">
                <div class="section-title">
                   <h2 class="headding-clr">Invite • Predict • Compete</h2>
-                  <p>YOUPRA let's you create a competition for friends, customers or colleagues to predict & follow the score for any sports event.</p>
+                  <p>YOUPRA let's you <span> create a competition for friends </span>, customers or colleagues to predict & follow the score for any sports event.</p>
+               </div>
+               <div class="divider">
+               </div>
+               <div class="middle-heading section-title">
+                  <h2 class="headding-clr">This is how it works</h2>
                </div>
             </div>
          </div>
       </div>
       <!-- End -->
-      <div class="main-landingPage-section">
-      <div class="container-fluid">
-         <div class="row justify-content-center">
-            <div class="col-lg-11">
-               <div class="how-it-work">
-                  <div class="heading">
-                     <h5>this is how it works ...</h5>
-                  </div>
-                  <!-- End -->
-                  <div class="row">
-                     <div class="col">
-                        <div class="step-card container">
-                           <div class="row">
-                              <div class="col-4">
-                                 <div class="icon">
-                                    <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/1.png') %>
-                                 </div>
-                              </div>
-                              <div class="col-8">
-                                 <div class="title-success">
-                                    <h6>Organise</h6>
-                                 </div>
-                                 <div class="details">
-                                    <p>Create <br> One Game Predictions <span>"OGP" Competition </span> </p>
-                                 </div>
-                                 <div class="link">
-                                    <a  class="pop" data-container="body" data-toggle="popover" data-placement="bottom" data-content="<h4>Who can organise an OGP?</h4> <ul><li>You (anyone)</li> <li>Venue Owners</li><li>Companies</li> <li>Brands</li><li>Advertisers</li> <li>Game organisers</li><li>Parents or schools (for school games)</li> <li>Etc.</li></ul>" data-original-title=" " title="">
-                                       <span>who can organise? ></span>
-                                    </a>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <!--- ---->
-                     <div class="col">
-                        <div class="step-card container">
-                           <div class="row">
-                              <div class="col-4">
-                                 <div class="icon">
-                                    <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/2.png') %>
-                                 </div>
-                              </div>
-                              <div class="col-8">
-                                 <div class="title-default">
-                                    <h6>Invite</h6>
-                                 </div>
-                                 <div class="details">
-                                    <p>[with <span>Link</span> + QR code] send via </p>
-                                 </div>
-                                 <div class="link"> 
-                                    <span>
-                                    <a href="#"> <i class="fab fa-whatsapp"></i> </a>
-                                    <a href="#"> <i class="fas fa-envelope"></i> </a>
-                                    <a href="#"> <i class="fab fa-facebook-f"></i> </a>
-                                    <a href="#"> <i class="fas fa-comment"></i> </a>
-                                    </span>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <!--- ---->
-                     <div class="col">
-                        <div class="step-card container">
-                           <div class="row">
-                              <div class="col-4">
-                                 <div class="icon">
-                                    <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/3.png') %>
-                                 </div>
-                              </div>
-                              <div class="col-8">
-                                 <div class="title-default">
-                                    <h6>Predict</h6>
-                                 </div>
-                                 <div class="details">
-                                    <p>Invites click on link (or scan QR code) & <span>make prediction</span> </p>
-                                 </div>
-                                 <div class="link">
-                                  <a  class="pop" data-container="body" data-toggle="popover" data-placement="bottom" data-content="<h4>Who can play?</h4> <p>Anyone who receives the
-Link or QR code
-to the OGP Competition
-(incl. the organiser)</p>" data-original-title=" " title="">
-                                       <span>who can play? ></span>
-                                    </a>
-                                    </div>
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <!--- ---->
-                     <div class="col">
-                        <div class="step-card container">
-                           <div class="row">
-                              <div class="col-4">
-                                 <div class="icon">
-                                    <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/4.png') %>
-                                 </div>
-                              </div>
-                              <div class="col-8">
-                                 <div class="title-default">
-                                    <h6>Compete</h6>
-                                 </div>
-                                 <div class="details">
-                                    <p>Follow <span>Live </span> Game <span> score</span> & <span> player rankings</span> (from same link) </p>
-                                 </div>
-                                 <!---  <div class="link">
-                                    <span>who can organise? ></span>
-                                    </div> --->
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <!--- ---->
-                     <div class="col">
-                        <div class="step-card container">
-                           <div class="row">
-                              <div class="col-4">
-                                 <div class="icon">
-                                    <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/5.png') %>
-                                 </div>
-                              </div>
-                              <div class="col-8">
-                                 <div class="title-success">
-                                    <h6>Claim</h6>
-                                 </div>
-                                 <div class="details">
-                                    <p>winner(s) claim <span>bragging rights </span>(+ cash if pooled or sponsored)</p>
-                                 </div>
-                                 <!---<div class="link">
-                                    <span>who can organise? ></span>
-                                    </div> -->
-                              </div>
-                           </div>
-                        </div>
-                     </div>
-                     <!--- ---->
-                  </div>
-                  <!--- ---->
-               </div>
-            </div>
-         </div>
-         <div class="row justify-content-center text-center">
-            <div class="col-md-6 col-lg-3">
-               <div class="start-btn">
-                  <%= link_to 'Start Your Own', new_game_path, class: 'btn btn-primary landingPage-btn', data: {turbolinks: false} %>
-               </div>
-            </div>
-         </div>
-         <div class="row justify-content-center text-center">
-            <div class="col-md-6 col-lg-4">
-               <div class="landingPage-link">
-                  <a class="advertise-link " onclick="myFunction()"> Why advertise on YOUPRA? </a>
-               </div>
-            </div>
-         </div>
-         <!---- --->
-         <div id="advertisingSection">
+      <div class="main-landingPage-section landingPage-five-box">
+         <div class="container-fluid">
             <div class="row justify-content-center">
-               <div class="col-md-11">
-                  <div class="landingPage-advertise-section">
-                     <div class="heading">
-                        <h5>a unique & effective <span> advertising </span> opportunity...</h5>
-                     </div>
-                     <div class="row justify-content-center">
-                        <div class="col-md-5">
-                           <div class="sub-heading">
-                              <p>Advertise to a <span> captive audience <br> </span> Who will see your banner or logo <br><span> Multiple times </span> during a single sports event</p>
-                           </div>
-                        </div>
-                     </div>
-                     <!---- --->
+               <div class="col-lg-10">
+                  <div class="how-it-work landingPage-five-box">
+                     <!--    <div class="heading">
+                        <h5>this is how it works ...</h5>
+                        </div> -->
+                     <!-- End -->
                      <div class="row">
-                        <div class="col-3">
+                        <div class="col">
                            <div class="step-card container">
-                              <div class="row">
-                                 <div class="col-4">
-                                    <div class="icon">
-                                       <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/1.png') %>
-                                    </div>
-                                 </div>
-                                 <div class="col-8">
-                                    <div class="title-success">
-                                       <h6>as an Organise</h6>
-                                    </div>
-                                    <div class="details">
-                                       <p>You can upload and display your brand when creating you OGP</p>
-                                    </div>
-                                 </div>
+                              <div class="icon">
+                                 <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/create-icon-landingPage.svg') %>
                               </div>
-                           </div>
-                        </div>
-                        <!--- ---->
-                        <div class="col-3">
-                           <div class="step-card container">
-                              <div class="row">
-                                 <div class="col-4">
-                                    <div class="icon">
-                                       <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/2.png') %>
-                                    </div>
-                                 </div>
-                                 <div class="col-8">
-                                    <div class="title-default">
-                                       <h6>as advertiser only</h6>
-                                    </div>
-                                    <div class="details">
-                                       <p>you can upload and display your brand / advert to specifically selected audience</p>
-                                    </div>
-                                 </div>
-                              </div>
-                           </div>
-                        </div>
-                        <!--- ---->
-                        <div class="col-3">
-                           <div class="step-card container no-border">
-                              <div class="title">
-                                 <h6>How many times will you be seen?</h6>
+                              <div class="title-success">
+                                 <h6>Create</h6>
                               </div>
                               <div class="details">
-                                 <ul>
-                                    <li> Each time a player makes a prediction</li>
-                                    <li> Eash time a player checks the score or how they are fairing against others.</li>
-                                    <li> Each time a player checks who won the competition.</li>
-                                 </ul>
+                                 <p>Create your own free or sponsored competition</p>
+                              </div>
+                              <div class="link">
+                                 <a  class="pop" data-container="body" data-toggle="popover" data-placement="bottom" data-content="<h4>Who can organise an OGP?</h4> <ul><li>You (anyone)</li> <li>Venue Owners</li><li>Companies</li> <li>Brands</li><li>Advertisers</li> <li>Game organisers</li><li>Parents or schools (for school games)</li> <li>Etc.</li></ul>" data-original-title=" " title="">
+                                 <span>Who can create?</span>
+                                 </a>
                               </div>
                            </div>
                         </div>
-                        <!--- --->
+                        <!--- ---->
+                        <div class="col">
+                           <div class="step-card container">
+                                    <div class="icon">
+                                       <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/invite-icon-landingPage.svg') %>
+                                    </div>
+                                 
+                                    <div class="title-default">
+                                       <h6>Invite</h6>
+                                    </div>
+                                    <div class="details">
+                                       <p> Via WhatsApp, email and Facebook or using a QR code</p>
+                                    </div>
+                                     <div class="link">
+                               </div>
+                                 <!--   <div class="link"> 
+                                       <span>
+                                       <a href="#"> <i class="fab fa-whatsapp"></i> </a>
+                                       <a href="#"> <i class="fas fa-envelope"></i> </a>
+                                       <a href="#"> <i class="fab fa-facebook-f"></i> </a>
+                                       <a href="#"> <i class="fas fa-comment"></i> </a>
+                                       </span>
+                                    </div>-->
+                              
+                           </div>
+                        </div>
+                        <!--- ---->
+                        <div class="col">
+                           <div class="step-card container">
+                                    <div class="icon">
+                                       <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/predict-icon-landingPage.svg') %>
+                                    </div>
+                                    <div class="title-default">
+                                       <h6>Predict</h6>
+                                    </div>
+                                    <div class="details">
+                                       <p>Invites click on link (or scan QR code) to predict the scor</p>
+                                    </div>
+                                    <div class="link">
+                                       <a  class="pop" data-container="body" data-toggle="popover" data-placement="bottom" data-content="<h4>Who can play?</h4> <p>Anyone who receives the
+                                          Link or QR code
+                                          to the OGP Competition
+                                          (incl. the organiser)</p>" data-original-title=" " title="">
+                                       <span>Who can play? ></span>
+                                       </a>
+                              </div>
+                           </div>
+                        </div>
+                        <!--- ---->
+                        <div class="col">
+                           <div class="step-card container">
+                                    <div class="icon">
+                                       <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/compete-icon-landingPage.svg') %>
+                                    </div>
+                              
+                                    <div class="title-default">
+                                       <h6>Compete</h6>
+                                    </div>
+                                    <div class="details">
+                                       <p>Follow Live Game score & player rankings from the same link</p>
+                                    </div>
+                           </div>
+                        </div>
+                        <!--- ---->
+                        <div class="col">
+                           <div class="step-card container">
+                              <div class="icon">
+                                 <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/claim-icon-landingPage.svg') %>
+                              </div>
+                              <div class="title-success">
+                                 <h6>Claim</h6>
+                              </div>
+                              <div class="details">
+                                 <p>Winner(s) claim bragging rights + cash if pooled or sponsored</p>
+                              </div>
+                           </div>
+                        </div>
                      </div>
-                     <!--- --->
+                     <!--- ---->
+                  </div>
+               </div>
+            </div>
+            <div class="row justify-content-center text-center landingPage-start-btn">
+               <div class="col-md-6 col-lg-3">
+                  <div class="start-btn">
+                     <%= link_to 'Start Your Own Now', new_game_path, class: 'btn btn-primary landingPage-btn', data: {turbolinks: false} %>
                   </div>
                </div>
             </div>
          </div>
+      </div>
+      </div>
+      </div>
+      </div>
       </div>
    </section>
 </main>
@@ -312,7 +206,7 @@ to the OGP Competition
              }
          }, 300);
    });
-
-
- 
+   
+  
+   
 </script>
