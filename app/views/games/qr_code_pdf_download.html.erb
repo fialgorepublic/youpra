@@ -32,6 +32,7 @@
     <p style="margin: 0px;">***</p>
     <p>You’ll be playing for …</p>
     <h2><%= game_playing_for(@game)%></h2>
+    <p>***</p>
     <% if @game.playing_purpose_before_type_cast == 'sponsor_prize' %>
       <p style="margin: 0px;">Sponsored by <%= sponsor_name(@game) %></p>
       <p >***</p>
