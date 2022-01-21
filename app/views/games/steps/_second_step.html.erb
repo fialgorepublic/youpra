@@ -509,13 +509,14 @@
     $('#btn-Fun').addClass('active');
     $('#FUN').show();
     $('#btn-other').removeClass('active put-in-toggle-active')
-    $('#other').hide()
+    // $('#other').hide()
     $('#btn-sponsored').removeClass('test-class-split-tabs');
     $('#btn-players-put-in').removeClass('test-class-split-tabs');
     $('#btn-Fun').addClass('test-class-split-tabs');
   });
 
   $("#btn-players-put-in").on('click', function() {
+    $("#btn-cash").click();
     $('.xyz').hide();
     $('#btn-cash').addClass('active put-in-toggle-active')
     $('#cash').show();
@@ -541,6 +542,7 @@
   });
 
   $("#btn-sponsored").on('click', function() {
+    $("#btn-cash-sponsored").click();
     $('#btn-cash-sponsored').addClass('active sponsored-toggle-active')
     $('#sponsored-cash').show()
     $('#btn-other-sponsored').removeClass('active sponsored-toggle-active')
