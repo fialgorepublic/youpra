@@ -10,7 +10,7 @@ class MatchResultPolicy < ApplicationPolicy
     return true if user&.role_super_admin?
     return false if match_result&.match&.game.blank?
 
-    match_result&.match&.game&.organizer_id == user&.id
+    match_result&.match&.game&.organizer_id == user&.id && match_result&.match&.game&.preload_games != true
   end
 
   def edit?
