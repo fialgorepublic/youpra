@@ -10,6 +10,43 @@
 }
 
 @media screen and (max-width: 1440px) {
+
+	.promote-design h2{
+		font-size:24px !important;
+	}
+
+.promote-design h3{
+	font-size:18px !important;
+}
+
+.promote-design p{
+	font-size:13px !important;
+}
+
+.promote-design a{
+	font-size:14px !important;
+}
+
+.invite-design p{
+	font-size:10px !important;
+}
+
+.invite-design h4{
+	font-size:17px !important;
+} 
+
+.invite-design h4 span{
+	font-size:13px !important;
+}
+
+.invite-design{
+	padding:20px 0px !important;
+}
+
+.invite-design span{
+	font-size:8px !important;
+}
+
 	.button-holder-div .custom-which-game-btn-container {
 		font-size: 14px !important;
 		padding: 30px 0px !important;
@@ -394,6 +431,9 @@
 	.multiplayer-table table tbody tr td .fa-upload, 	.multiplayer-table table tbody tr td .fa-trash{
 		margin:0px 5px;
 	}
+	.promote-design h2{
+		font-size:18px !important;
+	}
 }
 
 
@@ -569,7 +609,7 @@
 		padding: 0px !important;
 	}
 	.custom-save-notes-column {
-		top: 128% !important;
+		top: 118% !important;
 		right: 15px !important;
 		width: 120px;
 		z-index: 9999;
@@ -1059,6 +1099,7 @@
 		align-items: center;
 		justify-content: start !important;
 	}
+ 
 }
 
 
@@ -2995,6 +3036,11 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 	font-weight: 500;
 	cursor: pointer;
 	letter-spacing: 0.5px;
+	/********************/
+	display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
 }
 
 .category-item-content-holder .tab-row {
@@ -5859,7 +5905,7 @@ display: flex;
 }
 
 .invite-design{
-	padding:20px !important;
+	padding:20px;
 	background-color:#4C9F31;
 	text-align:center;
 	font-family: serif;
@@ -5873,7 +5919,7 @@ display: flex;
 }
 
 .invite-design p{
-	color: #fff;
+	color: #f3f3f3;
     font-size: 14px;
     font-family: 'Poppins';
     margin: 0px 0px 10px;
@@ -5956,4 +6002,24 @@ span.other{
 
 .home-start-icon:hover {
 	content: url("<%= asset_path("themes/youpra/img/index-green-start-icon.svg") %>") !important;
+}
+
+.invite-design .icon i{
+	font-size:32px;
+	color:#fff;
+}
+
+/***************************************************************/
+
+@media screen and (max-width: 1020px) and (min-width: 320px){
+
+	.create-own-game span.click-here{
+		font-size:10px;
+	}
+	.create-own-game span.other{
+		font-size:10px;
+	}
+
+ 
+
 }
