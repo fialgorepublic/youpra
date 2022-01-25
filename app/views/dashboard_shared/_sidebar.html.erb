@@ -55,7 +55,12 @@
         </a>
       </li>
       <li class="nav-item">
-        <%= link_to "Logout & Return  to Main Site", destroy_user_session_path, method: :delete, class: "nav-link" %>
+
+      <a class="nav-link" href="http://localhost:3000/sign_out">
+        <%#= link_to "Logout & Return  to Main Site", destroy_user_session_path, method: :delete, class: "nav-link" %>
+           <i class="icon-logout menu-icon"></i>
+          <span class="menu-title">Logout</span>
+        </a>
       </li>
     <% else %>
       <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "index") ? "active" : "" %>">
