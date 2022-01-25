@@ -15383,7 +15383,9 @@ code {
     .sidebar-icon-only .navbar .navbar-brand-wrapper .brand-logo {
       display: none; }
     .sidebar-icon-only .navbar .navbar-brand-wrapper .brand-logo-mini {
-      display: inline-block; }
+      display: table;
+    width: 45px !important;
+    height: 45px !important; }
   .sidebar-icon-only .navbar .navbar-menu-wrapper {
     width: calc(100% - 70px); }
   .sidebar-icon-only .sidebar {
@@ -15419,7 +15421,8 @@ code {
           display: flex;
           -webkit-align-items: center;
           align-items: center;
-          background: linear-gradient(88deg, #13b4ca, #18cabe);
+        /*    background: linear-gradient(88deg, #13b4ca, #18cabe); */
+          background-color:#0180f4 !important;
           color: #ffffff;
           padding: 0.5rem 1.25rem;
           left: 70px;
@@ -22545,7 +22548,7 @@ input[type=number] {
 }
 
 .navbar .navbar-brand-wrapper .navbar-brand img{
-  width:100% !important;
+  width:auto !important;
   height:100% !Important;
 }
 
