@@ -2,10 +2,10 @@
   <ul class="nav">
     <li class="nav-item nav-profile">
       <div class="nav-link">
-        <div class="profile-image">
-          <%= image_tag current_user.profile_pic.present? ? current_user.profile_pic.url : "http://via.placeholder.com/100x100/f4f4f4/000000", alt: "image" %>
+       <!-- <div class="profile-image">
+          <%#= image_tag current_user.profile_pic.present? ? current_user.profile_pic.url : "http://via.placeholder.com/100x100/f4f4f4/000000", alt: "image" %>
           <span class="online-status online"></span>
-        </div>
+        </div>-->
         <div class="profile-name">
           <p class="name">
             <%= current_user.present? ? full_name(current_user) : '' %>
@@ -54,6 +54,9 @@
           <span class="menu-title">Invite User</span>
         </a>
       </li>
+      <li class="nav-item">
+        <%= link_to "Logout & Return  to Main Site", destroy_user_session_path, method: :delete, class: "nav-link" %>
+      </li>
     <% else %>
       <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "index") ? "active" : "" %>">
         <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
@@ -73,6 +76,7 @@
           <span class="menu-title">Edit Profile</span>
         </a>
       </li>
+      
     <% end %>
   </ul>
 </nav>
