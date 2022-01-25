@@ -107,6 +107,14 @@
       }
       else {
         body.toggleClass('sidebar-icon-only');
+          var navbarTogglerBtn = $('#navbar-toggler-btn');
+          if (body.hasClass('sidebar-icon-only')) {
+              navbarTogglerBtn.removeClass('icon-arrow-left');
+              navbarTogglerBtn.addClass('icon-arrow-right');
+          } else {
+              navbarTogglerBtn.removeClass('icon-arrow-right');
+              navbarTogglerBtn.addClass('icon-arrow-left');
+          }
         applyStyles();
       }
     });
