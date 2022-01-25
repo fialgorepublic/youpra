@@ -7,7 +7,11 @@ module Payment::PayPalClient
       client_id = ENV['PAYPAL_CLIENT_ID'] || 'PAYPAL-CLIENT-ID'
       client_secret = ENV['PAYPAL_CLIENT_SECRET'] || 'PAYPAL-CLIENT-SECRET'
 
-      PayPal::SandboxEnvironment.new(client_id, client_secret)
+      if Rails.env.production?
+        PayPal::LiveEnvironment.new(client_id, client_secret)
+      else
+        PayPal::SandboxEnvironment.new(client_id, client_secret)
+      end
     end
 
     def client
