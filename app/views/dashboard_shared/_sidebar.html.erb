@@ -2,7 +2,7 @@
   <ul class="nav">
     <li class="nav-item nav-profile">
       <div class="nav-link">
-       <!-- <div class="profile-image">
+        <!-- <div class="profile-image">
           <%#= image_tag current_user.profile_pic.present? ? current_user.profile_pic.url : "http://via.placeholder.com/100x100/f4f4f4/000000", alt: "image" %>
           <span class="online-status online"></span>
         </div>-->
@@ -55,12 +55,10 @@
         </a>
       </li>
       <li class="nav-item">
-
-      <a class="nav-link" href="http://localhost:3000/sign_out">
-        <%#= link_to "Logout & Return  to Main Site", destroy_user_session_path, method: :delete, class: "nav-link" %>
-           <i class="icon-logout menu-icon"></i>
+        <%= link_to  destroy_user_session_path, method: :delete, class: "nav-link" do %>
+          <i class="icon-logout menu-icon"></i>
           <span class="menu-title">Logout</span>
-        </a>
+        <% end %>
       </li>
     <% else %>
       <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "index") ? "active" : "" %>">
@@ -81,7 +79,7 @@
           <span class="menu-title">Edit Profile</span>
         </a>
       </li>
-      
+
     <% end %>
   </ul>
 </nav>
