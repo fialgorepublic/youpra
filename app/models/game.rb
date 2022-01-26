@@ -124,4 +124,8 @@ class Game < ApplicationRecord
     status = self.sponsor&.payment&.payment_status_unpaid?
     status == nil ? true : status
   end
+
+  def first_match_start_time_passed?
+    DateTime.current > self.matches&.first&.start_time if self.matches&.first&.start_time&.present?
+  end
 end
