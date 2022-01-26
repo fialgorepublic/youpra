@@ -20,6 +20,10 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
       flash[:error] = "Oops, this game is already advertised."
       return redirect_to dashboard_manage_advertise_index_path(pre_selected: @game.id)
     end
+    if @game.first_match_start_time_passed?
+      flash[:error] = "Oops, This match is already started."
+      redirect_to dashboard_manage_advertise_index_path(pre_selected: @game.id)
+    end
   end
 
   def edit
