@@ -5,32 +5,36 @@ namespace :gs_golf do
   desc "TODO"
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    schedule_url = "#{base_url}/golf/pga_schedule"
+    schedule_urls = %W[#{base_url}/golf/pga_schedule #{base_url}/golf/european_schedule] # do not change the order of urls.
     # white_listed_leagues = [1019, 1147, 1026, 3200]
-    puts "debug: info => schedule_url: #{schedule_url}"
+    # european_schedule_wll = [1633]
+    puts "debug: info => schedule_urls: #{schedule_urls}"
     sports = Sport.find_by(short_name: 'golf')
-    schedule_response = HTTParty.get(schedule_url)
-    begin
-      if schedule_response.code == 200
-        schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
-        schedule_body.find_all_values_for(:tournament).flatten.each do |gs_tournament|
-          league_name = gs_tournament[:name]&.strip
-          if league_name.present?
-            league = League.find_or_initialize_by(name: 'PGA')
-            # league = League.find_or_initialize_by(name: league_name)
+    schedule_urls.each_with_index do |schedule_url, index|
+      schedule_response = HTTParty.get(schedule_url)
+      puts "debug: info => schedule_url: #{schedule_url}"
+      begin
+        if schedule_response.code == 200
+          schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
+          schedule_body.find_all_values_for(:tournament).flatten.each do |gs_tournament|
+            if index == 0
+              league = League.find_or_initialize_by(name: 'PGA')
+            else
+              # next unless european_schedule_wll.include?(gs_tournament[:id].strip.to_i)
+              league = League.find_or_initialize_by(name: 'DP World Tour')
+            end
             league.sport = sports
             # league.gs_id = gs_tournament[:id]
-            # league.name = gs_tournament[:name]
             league.save
 
             get_player_info(gs_tournament[:id], sports, league)
           end
+        else
+          puts "debug: error #{sports.name} => schedule response code error"
         end
-      else
-        puts "debug: error #{sports.name} => schedule response code error"
+      rescue => e
+        puts "debug: error #{sports.name} => gs_golf rescue #{e}"
       end
-    rescue => e
-      puts "debug: error #{sports.name} => gs_golf rescue #{e}"
     end
   end
 end
