@@ -7,7 +7,7 @@ namespace :gs_mix do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
     white_listed_sports = %w[rugbyleague rugby hockey bsktbl] # removed baseball, tennis_scores, 
     # white_listed_leagues = [1096,1088,1824,1847,1562,1023,1234,1021,1046, 1007] # includes only NBA,NHL & RUGBY
-    white_listed_leagues = [1096, 1151, 1088, 1824, 1847, 1562, 1023, 1234, 1562, 1021, 1007, 1046, 1878] # includes only NBA,NHL & RUGBY
+    white_listed_leagues = [1096, 1151, 1088, 1824, 1847, 1562, 1023, 1234, 1562, 1021, 1007, 1046, 1878, 1006, 1043, 16206, 16216, 16241] # includes only NBA,NHL & RUGBY
     sports_list = Sport.where(short_name: white_listed_sports)
     begin
       sports_list.each do |sports|
