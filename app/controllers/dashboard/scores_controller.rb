@@ -7,7 +7,7 @@ class Dashboard::ScoresController < Dashboard::BaseController
 
   def index
     # @matches = current_user.organizer_games.joins(:matches)
-    @matches = policy_scope(Game)
+    @matches = policy_scope(Game).where.not(preload_games: true)
   end
 
   # def create
@@ -28,12 +28,20 @@ class Dashboard::ScoresController < Dashboard::BaseController
     end
     unless policy(@score).edit?
       flash[:error] = "You are not authorized."
-      redirect_back fallback_location: root_path
+      return redirect_back fallback_location: root_path
+    end
+    if policy(@score).edit? && @match&.game&.preload_games?
+      flash[:error] = "You are not authorized."
+      return redirect_back fallback_location: root_path
     end
   end
 
   def update
     if policy(@score).update?
+      if @match&.game&.preload_games?
+        flash[:error] = "You are not authorized."
+        return redirect_back fallback_location: root_path
+      end
       if @score.match.game.sport.sport_type == 3
         data_hash = {}
         data_arr = []

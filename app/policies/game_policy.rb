@@ -13,7 +13,7 @@ class GamePolicy < ApplicationPolicy
       elsif user.role_advertiser?
         scope.left_outer_joins(:advertise).where("advertises.game_id IS NULL")
       else
-        scope.joins(:matches).where(organizer_id: user.id).where.not(preload_games: true).order(created_at: :desc)
+        scope.joins(:matches).where(organizer_id: user.id).order(created_at: :desc)
       end
     end
   end
