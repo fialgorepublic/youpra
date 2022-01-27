@@ -68,7 +68,15 @@ def get_player_info(tournament, sports, league)
         match_players = match['player']
         if match_players.present?
           match_players.each do |player|
-            game.players.find_or_create_by(name: player['name'], preload_game_id: game.id, player_id: player['id'])
+            db_player = game.players.find_or_create_by(name: player['name'], preload_game_id: game.id, player_id: player['id'])
+            player_image = gs_golf_get_file(gs_golf_file_path(db_player.player_id))
+            if player_image.present?
+              db_player.player_image = player_image
+              db_player.save
+              puts "debug: info #{sports.name} => : player #{db_player.id} image attached"
+            else
+              puts "debug: info #{sports.name} => : player #{db_player.id} image missing"
+            end
           end
           # add_players_to_match(match_players, game)
         end
@@ -105,6 +113,19 @@ def add_players_to_match(match_players, game)
       end
     end
   end
+end
+
+def gs_golf_file_path(player_id)
+  "#{Rails.root.join("public", "goal_serve", "assets", "golf")}/#{player_id}.*"
+end
+
+def gs_golf_get_file(file_path)
+  return nil if file_path.blank?
+
+  file_local_path = Dir.glob(file_path).first
+  return nil if file_local_path.blank?
+
+  File.open(file_local_path) || nil
 end
 
 # ========================================= gs_golf helper methods : end   =========================================

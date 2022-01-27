@@ -748,8 +748,12 @@ class GamesController < ApplicationController
       players = game.preload_game&.players
       if players.present?
         players.each_with_index do |player|
-          player_param = { 'name' => player.name, player_id: player.player_id }
-          game.matches.first&.players&.create(player_param)
+          player_param = { name: player.name, player_id: player.player_id }
+          new_player = game.matches.first&.players&.create(player_param)
+          if !player.player_image.file.nil?
+            new_player.player_image = player.player_image
+            new_player.save!
+          end
         end
       end
     end

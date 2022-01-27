@@ -31,7 +31,7 @@
                             <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-one' %>
                            </div>
                            <div class="prediction-team-score">
-                              <%= f.select :player_one_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: {country_flag: player.country_flag&.url}] }), { prompt: "Please select Player One" }, id: "player-one-select-option", class: "form-control" %>
+                              <%= f.select :player_one_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: {country_flag: player.country_flag&.url, player_image: player.player_image&.url}] }), { prompt: "Please select Player One" }, id: "player-one-select-option", class: "form-control" %>
                            </div>
                         </div>
                         <div class="prediction-team-score middle-column">
@@ -45,7 +45,7 @@
                             <%= image_tag asset_path('themes/youpra/img/prediction-avatar.png'), id: 'player-two' %>
                            </div>
                            <div class="prediction-team-score">
-                              <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: {country_flag: player.country_flag&.url}] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
+                              <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: {country_flag: player.country_flag&.url, player_image: player.player_image&.url}] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
                            </div>
                         </div>
                         <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
@@ -3852,10 +3852,17 @@
           const player_one = player_one_select_option().val();
           const player_two = player_two_select_option().val();
           const country_flag = $(this).find(':selected').attr('data-country-flag');
-          console.log("country_flag", country_flag);
-          const dummy_country_flag = "<%= asset_path('themes/youpra/img/prediction-avatar.png') %>";
+          const player_image = $(this).find(':selected').attr('data-player-image');
+          let src = null;
           if (country_flag) {
-              $('#player-one').attr('src', `${country_flag}`);
+              src = country_flag;
+          } else if (player_image) {
+              src = player_image;
+          }
+          // console.log("country_flag", country_flag);
+          const dummy_country_flag = "<%= asset_path('themes/youpra/img/prediction-avatar.png') %>";
+          if (src) {
+              $('#player-one').attr('src', `${src}`);
           } else {
               $('#player-one').attr('src', dummy_country_flag);
           }
@@ -3869,10 +3876,17 @@
           const player_one = player_one_select_option().val();
           const player_two = player_two_select_option().val();
           const country_flag = $(this).find(':selected').attr('data-country-flag');
-          console.log("country_flag", country_flag);
-          const dummy_country_flag = "<%= asset_path('themes/youpra/img/prediction-avatar.png') %>";
+          const player_image = $(this).find(':selected').attr('data-player-image');
+          let src = null;
           if (country_flag) {
-              $('#player-two').attr('src', `${country_flag}`);
+              src = country_flag;
+          } else if (player_image) {
+              src = player_image;
+          }
+          // console.log("country_flag", country_flag);
+          const dummy_country_flag = "<%= asset_path('themes/youpra/img/prediction-avatar.png') %>";
+          if (src) {
+              $('#player-two').attr('src', `${src}`);
           } else {
               $('#player-two').attr('src', dummy_country_flag);
           }
