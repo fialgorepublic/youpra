@@ -4083,8 +4083,33 @@
                       }
                   },
               }).render('#paypal-container');
-          }else{
-            return true;
+          } else {
+              $(".final-step-submit-btnfinal-step-submit-btn").attr("disabled", true);
+              const prediction_form = $("#prediction-form");
+              const prediction_form_data = new FormData(prediction_form[0]);
+              $.ajax({
+                  type: "POST",
+                  url: "<%= match_predictions_path(match_id: @match.link_code) %>",
+                  data: prediction_form_data,
+                  processData: false,
+                  contentType: false,
+                  success: function (response) {
+                      if (response?.success === true) {
+                          toastr.success(response?.message);
+                      } else {
+                          if (response.success === false) {
+                              toastr.error(response.message);
+                          }
+                      }
+                  },
+                  error: function () {
+                      toastr.error("Oops, something went wrong.");
+                  },
+                  complete: function () {
+                      $(".final-step-submit-btn").attr("disabled", false);
+                  }
+              });
+              return false;
           }
       })
 
