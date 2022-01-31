@@ -35,7 +35,7 @@
 </footer>
 
 <div class="cookies-notice" id="accept-cookies-container" style="display: <%= cookies[:is_cookies_accepted] == 'true' ? 'none' : '' %>;">
-  <span class="">We use cookies to improve your experience. It's all explained in our  <a href="http://localhost:3000/home/privacy_policy">Privacy Policy,</a></span>
+  <span class="">We use cookies to improve your experience. It's all explained in our  <a href="<%= privacy_policy_home_index_path %>">Privacy Policy,</a></span>
   <a id="accept-cookies-btn" class="btn btn-primary cookies-notice-btn"> Accept </a>
 </div>
 <% content_for :custom_javascript do %>
