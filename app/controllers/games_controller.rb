@@ -72,7 +72,16 @@ class GamesController < ApplicationController
     @home_logo = set_hame_team_logo(params)
     @away_logo = set_away_team_logo(params)
     @advertise_banner = set_advertise_banner(params)
-    @organizer = User.where(email: params[:game][:organizer_attributes][:email]).first if params[:game] && params[:game][:organizer_attributes] && params[:game][:organizer_attributes][:email]
+    if params[:game] && params[:game][:organizer_attributes] && params[:game][:organizer_attributes][:email]
+      @organizer = User.where(email: params[:game][:organizer_attributes][:email], role: [1, 2, 3]).first
+      if @organizer.present?
+        return redirect_back fallback_location: new_game_path, alert: 'Please use different email.' if @organizer.role_advertiser?
+        password = params[:game][:organizer_attributes][:password]
+        if password.blank? || !@organizer.valid_password?(password)
+          return redirect_back fallback_location: new_game_path, alert: 'Invalid Password.'
+        end
+      end
+    end
 
     session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
     if current_user.present?
@@ -82,6 +91,7 @@ class GamesController < ApplicationController
       @game = @organizer.organizer_games.new(session[:game_params])
     else
       @game = Game.new(session[:game_params])
+      @game.organizer&.role = 3
     end
     @game.current_step = session[:game]
     set_player_country_logos(@game) if @game.first_step?

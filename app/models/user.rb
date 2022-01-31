@@ -17,7 +17,8 @@ class User < ApplicationRecord
   enum role: {
     unknown: 0,
     super_admin: 1,
-    advertiser: 2
+    advertiser: 2,
+    organizer: 3
   }, _prefix: true
 
   def organizer_bank_detail(game)
