@@ -17,6 +17,7 @@ Rails.application.routes.draw do
     collection do
       get :privacy_policy
       get :contact_us
+      get :accept_cookies
       post :send_mail
     end
   end

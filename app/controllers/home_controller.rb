@@ -19,4 +19,8 @@ class HomeController < ApplicationController
       redirect_to root_path
     end
   end
+
+  def accept_cookies
+    cookies[:is_cookies_accepted] = true
+  end
 end

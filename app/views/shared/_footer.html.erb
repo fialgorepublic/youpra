@@ -1,6 +1,6 @@
 <footer id="footer" class="page-footer font-small indigo">
   <div class="footer-logo-div">
-      <%= image_tag asset_path('themes/youpra/img/logo-icon.svg'), width: "100%" %>
+    <%= image_tag asset_path('themes/youpra/img/logo-icon.svg'), width: "100%" %>
   </div>
   <div class="custom-footer-links-holder">
     <div class="container">
@@ -34,8 +34,21 @@
   </div>
 </footer>
 
-  <div class="cookies-notice">
-    <span class="">We use cookies to improve your experience. It's all explained in our  <a href="http://localhost:3000/home/privacy_policy">Privacy Policy,</a></span>
-    <a href="#" class="btn btn-primary cookies-notice-btn"> Accept </a>
-    
+<div class="cookies-notice" id="accept-cookies-container" style="display: <%= cookies[:is_cookies_accepted] == 'true' ? 'none' : '' %>;">
+  <span class="">We use cookies to improve your experience. It's all explained in our  <a href="http://localhost:3000/home/privacy_policy">Privacy Policy,</a></span>
+  <a id="accept-cookies-btn" class="btn btn-primary cookies-notice-btn"> Accept </a>
 </div>
+<% content_for :custom_javascript do %>
+  <script>
+      $(document).ready(function () {
+          $("#accept-cookies-btn").on('click', function () {
+              $("#accept-cookies-container").hide();
+              $.ajax({
+                  type: "GET",
+                  url: "<%= accept_cookies_home_index_path %>"
+              });
+              return false;
+          });
+      });
+  </script>
+<% end %>
