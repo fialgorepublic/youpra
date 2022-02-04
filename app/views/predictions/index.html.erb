@@ -38,7 +38,11 @@
                       <% end %>
                     <% else %>
                       <div class="score-status">
-                        <label><%= @match.match_start? ? "Live" : "" %></label>
+                        <% if @match&.game&.preload_game_id&.present? %>
+                          <label>Live</label>
+                        <% else %>
+                          <label><%= @match.match_start? ? "Live" : "" %></label>
+                        <% end %>
                       </div>
                       <div class="match-time">
                         <p id="live-time-box">
@@ -48,7 +52,22 @@
                             </script>
                             FT
                            <% elsif @match.game.sport.sport_type == 3 %>
+                            <% if @match&.game&.preload_game_id&.blank? %>
                               <%= @match.match_time %>
+                            <% else %>
+                              <%= @match.started_time_in_min %>
+                              <% content_for :custom_javascript do %>
+                                <script>
+                                    var current_time = parseInt(<%= @match.started_time_in_min %>);
+                                    var increaseCount = function () {
+                                        current_time = current_time + 1;
+                                        $('#live-time-box').text(current_time);
+                                        setTimeout(increaseCount, 60000);
+                                    };
+                                    setTimeout(increaseCount, 60000);
+                                </script>
+                              <% end %>
+                            <% end %>
                           <% else %>
                             <% if @match.started_time_in_min.present? %>
                               <%= @match.started_time_in_min %>
@@ -94,6 +113,10 @@
                       <div class="<%= (@match.match_result.home_team? && @match.match_result.home_team >= @match.match_result.away_team) ? "team-score-winner" : "team-score-looser" %>">
                         <p><%= @match.match_result.home_team ? @match.match_result.home_team : "0" %></p>
                         <!--<p><%#= @match.match_result.home_team ? @match.match_result.home_team : "-" %></p>-->
+                      </div>
+                    <% else %>
+                      <div class="team-title">
+                        <h3><%= @match.title %></h3>
                       </div>
                     <% end %>
                   </div>

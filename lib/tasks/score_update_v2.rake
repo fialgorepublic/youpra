@@ -146,10 +146,12 @@ namespace :score_update_v2 do
           end
           gs_match['player'].each do |player|
             get_player = match_result.match.players.find_by(player_id: player['id'])
-            if match_result.type_three_details.any? && match_result.type_three_details.count == gs_match['player'].count
-              match_result.type_three_details.where(player_id: get_player.id).update(actual_points_awarded: player['pos'])
-            else
-              match_result.type_three_details.create!(player_id: get_player.id, actual_points_awarded: player['pos'])
+            if get_player.present?
+              if match_result.type_three_details.any? && match_result.type_three_details.count == gs_match['player'].count
+                match_result.type_three_details.where(player_id: get_player.id).update(actual_points_awarded: player['pos'])
+              else
+                match_result.type_three_details.create!(player_id: get_player.id, actual_points_awarded: player['pos'])
+              end
             end
           end
           # -------------------------- cricket --------------------------

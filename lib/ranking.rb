@@ -198,6 +198,8 @@ class Ranking
         mod_ranks[:display] = []
         mod_ranks[:predictions][key] = {} if mod_ranks[:predictions][key].nil?
         mod_ranks[:predictions][key][:player] = value[:player]
+        next if data.dig(:result, :score, "player_id_#{value[:option_1][:player_id]}").blank?
+        next if data.dig(:result, :score, "player_id_#{value[:option_2][:player_id]}").blank?
         mod_ranks[:predictions][key][:option_point_1] = data[:result][:score]["player_id_#{value[:option_1][:player_id]}"][:actual_points_awarded]
         mod_ranks[:predictions][key][:option_point_2] = data[:result][:score]["player_id_#{value[:option_2][:player_id]}"][:actual_points_awarded]
         mod_ranks[:predictions][key][:combined_option_points] = mod_ranks[:predictions][key][:option_point_1] + mod_ranks[:predictions][key][:option_point_2]
