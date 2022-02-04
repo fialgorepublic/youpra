@@ -22,6 +22,7 @@ class PredictionsController < ApplicationController
   end
 
   def create
+    return json_response(false, "Sorry, match started.") if DateTime.current > @match.start_time
     return json_response(false, "Sorry, you have already predicted on this match.") if @match.predictors.where(email: prediction_params[:user_attributes][:email]).present?
 
     base_url = request.base_url
