@@ -208,7 +208,8 @@ namespace :score_update_v2 do
           @data = Ranking.get_predictions_hash(@predictions, match_result.match)
           if match_result.match.game.sport.sport_type == 3
             @calculate = Ranking.calculate_prediction(match_result.match.game.sport.sport_type, @data)
-          elsif (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0)
+          else
+          # elsif (@data[:result][:score][:home_team] > 0 || @data[:result][:score]dd[:away_team] > 0)
             @calculate = Ranking.calculate_prediction(match_result.match.game.sport.sport_type, @data)
           end
         end
