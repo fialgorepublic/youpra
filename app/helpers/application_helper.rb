@@ -333,4 +333,9 @@ module ApplicationHelper
       "Fun"
     end
   end
+
+  def set_page_title(page_title)
+    content_for(:title) { page_title }
+    page_title
+  end
 end

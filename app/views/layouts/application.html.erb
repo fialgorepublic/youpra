@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>YOUPRA - One Game Predictions</title>
+  <% if content_for?(:title) %>
+    <title><%= yield(:title) %></title>
+  <% else %>
+    <title>YOUPRA - One Game Predictions</title>
+  <% end %>
   <link rel="icon" type="image/x-icon" href="<%= asset_path('themes/youpra/img/logo-icon.svg') %>">
   <meta content="" name="description">
   <meta content="" name="keywords">
@@ -13,9 +17,6 @@
   <meta property="og:title" content="YOUPRA - One Game Predictions" />
   <meta property="og:description" content="YOUPRA let’s you create a competition for friends, customers or colleagues to predict & follow the score for any sports event" />
   <meta property="og:image" itemprop="image primaryImageOfPage" content="https://youpra.com/youpra-logo-v1.png" />
-  <!--<meta property="og:image:type" content="image/png">-->
-  <!--<meta property="og:image:width" content="300">-->
-  <!--<meta property="og:image:height" content="300">-->
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
   <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>

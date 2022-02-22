@@ -1,37 +1,8 @@
-
- 
-            
+<% set_page_title("YOUPRA - Home Page") %>
 <section id="hero" class="custom-main-hero-slider">
   <video class="img-fluid d-block w-100 mt-4" autoplay loop muted playsinline>
     <source src="/YouPraAnimation.mp4" type="video/mp4"/>
   </video>
- <!---  <div class="hero-container">
-      <div id="heroCarousel" class="carousel slide carousel-fade" data-ride="carousel">
-         <ol class="carousel-indicators" id="hero-carousel-indicators"></ol>
-         <div class="carousel-inner" role="listbox">
-            <div class="carousel-item active">
-               <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-1.jpg'), class: "d-block w-100", alt: "First slide", height: "100%" %>
-            </div>
-            <div class="carousel-item">
-               <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-2.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
-            </div>
-            <div class="carousel-item">
-               <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-3.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
-            </div>
-            <div class="carousel-item">
-               <%= image_tag asset_path('themes/youpra/img/landingpage-banner/banner-4.jpg'), class: "d-block w-100", alt: "Second slide", height: "100%" %>
-            </div>
-         </div>
-         <a class="carousel-control-prev" href="#heroCarousel" role="button" data-slide="prev">
-         <span class="carousel-control-prev-icon far fa-chevron-left" aria-hidden="true"></span>
-         <span class="sr-only">Previous</span>
-         </a>
-         <a class="carousel-control-next" href="#heroCarousel" role="button" data-slide="next">
-         <span class="carousel-control-next-icon far fa-chevron-right" aria-hidden="true"></span>
-         <span class="sr-only">Next</span>
-         </a>
-      </div>
-   </div>-->
 </section>
 <main id="main" class="landingPage">
    <section>
@@ -50,16 +21,11 @@
             </div>
          </div>
       </div>
-      <!-- End -->
       <div class="main-landingPage-section landingPage-five-box">
          <div class="container-fluid">
             <div class="row justify-content-center">
                <div class="col-lg-10">
                   <div class="how-it-work landingPage-five-box">
-                     <!--    <div class="heading">
-                        <h5>this is how it works ...</h5>
-                        </div> -->
-                     <!-- End -->
                      <div class="row">
                         <div class="col">
                            <div class="step-card container">
@@ -79,13 +45,12 @@
                               </div>
                            </div>
                         </div>
-                        <!--- ---->
                         <div class="col">
                            <div class="step-card container">
                                     <div class="icon">
                                        <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/invite-icon-landingPage.svg') %>
                                     </div>
-                                 
+
                                     <div class="title-default">
                                        <h6>Invite</h6>
                                     </div>
@@ -94,18 +59,8 @@
                                     </div>
                                      <div class="link">
                                </div>
-                                 <!--   <div class="link"> 
-                                       <span>
-                                       <a href="#"> <i class="fab fa-whatsapp"></i> </a>
-                                       <a href="#"> <i class="fas fa-envelope"></i> </a>
-                                       <a href="#"> <i class="fab fa-facebook-f"></i> </a>
-                                       <a href="#"> <i class="fas fa-comment"></i> </a>
-                                       </span>
-                                    </div>-->
-                              
                            </div>
                         </div>
-                        <!--- ---->
                         <div class="col">
                            <div class="step-card container">
                                     <div class="icon">
@@ -127,13 +82,12 @@
                               </div>
                            </div>
                         </div>
-                        <!--- ---->
                         <div class="col">
                            <div class="step-card container">
                                     <div class="icon">
                                        <%= image_tag asset_path('themes/youpra/img/LandingPage-step-Icon/compete-icon-landingPage.svg') %>
                                     </div>
-                              
+
                                     <div class="title-default">
                                        <h6>Compete</h6>
                                     </div>
@@ -142,7 +96,6 @@
                                     </div>
                            </div>
                         </div>
-                        <!--- ---->
                         <div class="col">
                            <div class="step-card container">
                               <div class="icon">
@@ -157,7 +110,6 @@
                            </div>
                         </div>
                      </div>
-                     <!--- ---->
                   </div>
                </div>
             </div>
@@ -176,20 +128,12 @@
       </div>
    </section>
 </main>
-
-
-
-
-
-
-
-
 <script>
    function  myFunction() {
          var cont = document.getElementById('advertisingSection');
          if (cont.style.display == 'block') {
              cont.style.display = 'none';
-   
+
              document.getElementById(ele.id).value = 'Show DIV';
          }
          else {
@@ -197,8 +141,7 @@
              document.getElementById(ele.id).value = 'Hide DIV';
          }
      }
-   
-   
+
    $(".pop").popover({ trigger: "manual" , html: true, animation:false})
      .on("mouseenter", function () {
          var _this = this;
@@ -214,7 +157,4 @@
              }
          }, 300);
    });
-   
-  
-   
 </script>
