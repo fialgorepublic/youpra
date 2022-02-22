@@ -9,6 +9,10 @@ class HomeController < ApplicationController
 
   end
 
+  def how_to
+
+  end
+
   def send_mail
     if params[:name].present? && params[:email].present? && params[:message].present?
       name = params[:name]

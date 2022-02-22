@@ -18,6 +18,7 @@ Rails.application.routes.draw do
       get :privacy_policy
       get :contact_us
       get :accept_cookies
+      get :how_to
       post :send_mail
     end
   end
