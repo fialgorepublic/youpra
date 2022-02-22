@@ -61,8 +61,9 @@ def get_player_info(tournament, sports, league)
         data[:venue] = match['venue']
         data[:match_id] = match.dig(:id)
         data[:match_date] = match.dig(:start_date)
-        data[:match_time] = DateTime.strptime("#{data[:match_date]} 12:00}", "%d.%m.%Y %H:%M")
-        game = PreloadGame.find_or_initialize_by(match_id: data[:match_id])
+        data[:match_time] = DateTime.strptime("#{data[:match_date]} 12:00", "%d.%m.%Y %H:%M")
+        game = PreloadGame.find_or_initialize_by(match_id: tournament)
+        # game = PreloadGame.find_or_initialize_by(match_id: data[:match_id])
         game.assign_attributes(data)
         game.save
         match_players = match['player']
