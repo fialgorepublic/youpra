@@ -54,6 +54,14 @@
           <span class="menu-title">Invite User</span>
         </a>
       </li>
+      <% if current_user.role_super_admin? %>
+        <li class="nav-item <%= (controller_name == 'how_to' && action_name == 'index') ? 'active' : '' %>">
+          <a class="nav-link" href="/dashboard/how_to" data-turbolinks='false'>
+            <i class="icon-check menu-icon"></i>
+            <span class="menu-title">How To</span>
+          </a>
+        </li>
+      <% end %>
       <li class="nav-item">
         <%= link_to  destroy_user_session_path, method: :delete, class: "nav-link" do %>
           <i class="icon-logout menu-icon"></i>

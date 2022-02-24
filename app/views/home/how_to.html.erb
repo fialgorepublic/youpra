@@ -1,45 +1,60 @@
 <div class="how-to-video-wrapper">
+  <% if @url.present? %>
     <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="video-wrapper">
-                    <iframe width="100%" height="550" src="https://www.youtube.com/embed/Uq1FVAe9QhQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </div>
-            </div>
+      <div class="row">
+        <div class="col-md-12">
+          <div class="video-wrapper">
+            <iframe width="100%" height="550" src="<%= @url %>" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
         </div>
+      </div>
     </div>
-
-    <!----------------->
-
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12">
-                 <div class="notes">
-                        <span>what would you like to see? …</span>
-                    </div>
-                <div class="video-content-wrapper">
-                   <div class="heading-img">
-                      <div class="img">
-                        <%= image_tag asset_path('themes/youpra/img/featured-icon.png') %>
-                      </div>
-                        <div class="heading">
-                            <h3>Featured </h3>
-                        </div>
-                    </div>
-                    <div class="video-points">
-                      <ul>
-                        <li>Overview - What is YOUPRA?</li>
-                        <li>How to create your own prediction competition for friends & colleagues</li>
-                        <li>Want to advertise to an engaged audience?</li>
-                      </ul>
-                      <span class="more-link"> <a href="#"> > more </a> </span>
-                    </div>
-
-
-                </div>
-            </div>
+  <% end %>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="notes">
+          <span>what would you like to see? …</span>
         </div>
+        <% @how_to_categories.each do |c| %>
+          <div class="video-content-wrapper mb-2">
+            <div class="heading-img">
+              <div class="img">
+                <% if c.icon&.file&.exists? %>
+                  <%= image_tag c.icon.url %>
+                <% else %>
+                  <%= image_tag asset_path('vendor/themes/youpra/img/youpra-logo.png') %>
+                <% end %>
+              </div>
+              <div class="heading">
+                <h3><%= c.name %> </h3>
+              </div>
+            </div>
+            <div class="video-points">
+              <ul>
+                <% c.how_tos.each_with_index do |h, index| %>
+                  <li style="<%= (index > 2 ? "display: none;" : "") %>"><%= link_to h.title, how_to_home_index_path(id: h.id) %></li>
+                <% end %>
+              </ul>
+              <% if c.how_tos.size > 3 %>
+                <span class="more-link"> <a href="#"> > more </a> </span>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+      </div>
     </div>
-
-
+  </div>
 </div>
+<% content_for :custom_javascript do %>
+  <script type="text/javascript" charset="utf-8">
+      $(document).ready(function () {
+          $(".more-link").on("click", function () {
+              let moreElement = $(this);
+              moreElement.prev("ul").children('li').show();
+              moreElement.hide();
+              return false;
+          });
+      });
+  </script>
+<% end %>

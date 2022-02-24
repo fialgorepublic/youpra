@@ -198,3 +198,23 @@ advertises.each do |banner|
   advertise.banner = File.open("#{Rails.root.join("vendor/themes/youpra/img/banners/#{banner}.gif")}")
   advertise.save!
 end
+
+c = HowToCategory.find_or_initialize_by(name: "Featured")
+c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/featured.png")}")
+c.save
+
+c = HowToCategory.find_or_initialize_by(name: "How-To")
+c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/howto.png")}")
+c.save
+
+c = HowToCategory.find_or_initialize_by(name: "For Venue Owners")
+c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/venue_owners.png")}")
+c.save
+
+c = HowToCategory.find_or_initialize_by(name: "For Advertisers")
+c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/advertisers.png")}")
+c.save
+
+c = HowToCategory.find_or_initialize_by(name: "Promo Video’s")
+c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/promo.png")}")
+c.save

@@ -1,0 +1,65 @@
+<% content_for :custom_style do %>
+  <style>
+      th, td {
+          white-space: nowrap;
+      }
+  </style>
+<% end %>
+<div class="content-wrapper">
+  <div class="card">
+    <div class="card-body">
+      <div class="row justify-content-between mb-2">
+        <h4 class="card-title">How To (Video)</h4>
+        <div>
+          <%= link_to 'New', new_dashboard_how_to_path, class: 'btn btn-outline-primary' %>
+        </div>
+      </div>
+      <table id="advertise-banner-listing" class="table">
+        <thead>
+        <tr>
+          <th style="width: 0">Category</th>
+          <th>Title</th>
+          <th style="width: 0">Sort Order</th>
+          <th style="width: 0">Video URL</th>
+          <th style="width: 0">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <% @how_tos.each_with_index do |how_to, index| %>
+          <tr>
+            <td><%= how_to.how_to_category&.name %></td>
+            <td><%= how_to.title %></td>
+            <td><%= how_to.sort_order %></td>
+            <td>
+              <button type="button" class="btn btn-outline-primary copy-video-url" data-toggle="tooltip" data-placement="bottom" title="<%= how_to.video_url %>" data-original-title="<%= how_to.video_url %>">
+                <i class="mdi mdi-content-copy"></i>Copy
+              </button>
+            </td>
+            <td>
+              <%#= link_to 'Show', dashboard_how_to_path(how_to), class: 'btn btn-outline-primary' %>
+              <%= link_to 'Edit', edit_dashboard_how_to_path(how_to), class: 'btn btn-outline-primary' %>
+              <%= link_to 'Destroy', dashboard_how_to_path(how_to), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger' %>
+            </td>
+          </tr>
+        <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<% content_for :custom_javascript do %>
+  <script>
+      $(document).ready(function () {
+          $(".copy-video-url").on("click", function () {
+              let element = $(this);
+              let $temp = $("<input>");
+              $("body").append($temp);
+              $temp.val(element.data("original-title")).select();
+              document.execCommand("copy");
+              $temp.remove();
+              toastr.success('Copied!')
+              return false;
+          });
+      });
+  </script>
+<% end %>

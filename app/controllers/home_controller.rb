@@ -1,4 +1,6 @@
 class HomeController < ApplicationController
+  before_action :set_how_to, only: :how_to
+
   def index
   end
 
@@ -10,7 +12,9 @@ class HomeController < ApplicationController
   end
 
   def how_to
-
+    @how_to_categories = HowToCategory.joins(:how_tos).includes(:how_tos).order(id: :asc).order("how_tos.sort_order asc")
+    @url = @how_to.video_url if @how_to.present? && @how_to.video_url.present?
+    @url ||= HowTo.joins(:how_to_category).order(id: :asc).order("how_tos.sort_order asc").first&.video_url
   end
 
   def send_mail
@@ -26,5 +30,11 @@ class HomeController < ApplicationController
 
   def accept_cookies
     cookies[:is_cookies_accepted] = true
+  end
+
+  private
+
+  def set_how_to
+    @how_to = HowTo.find_by(id: params[:id]) if params[:id].present?
   end
 end

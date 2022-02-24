@@ -81,6 +81,7 @@ Rails.application.routes.draw do
     end
     resources :share_games, only: :index
     resources :manage_banners
+    resources :how_to
   end
 
 end
