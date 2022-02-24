@@ -59,7 +59,7 @@
             class: 'mobile-nav d-lg-none'
         });
         $('body').append($mobile_nav);
-        $('body').prepend('<button type="button" class="mobile-nav-toggle d-lg-none inner-pages-header"><i class="fas fa-bars"></i></i></button>');
+        $('body').prepend('<button type="button" class="mobile-nav-toggle d-lg-none inner-pages-header header-menu-icon"><i class="fas fa-bars"></i></i></button>');
         $('body').append('<div class="mobile-nav-overly"></div>');
 
         $(document).on('click', '.mobile-nav-toggle', function(e) {
