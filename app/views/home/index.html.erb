@@ -6,11 +6,17 @@
 </section>
 <main id="main" class="landingPage">
    <section>
+  <div class="container-fluid main-heading-wrapper">
+      <div class="row justify-content-center">
+         <div class="col-lg-8">
+               <h2 class="headding-clr">Invite • Predict • Compete</h2>
+           </div>
+         </div>
+      </div>
       <div class="container">
          <div class="row justify-content-center">
             <div class="col-lg-8">
                <div class="section-title">
-                  <h2 class="headding-clr">Invite • Predict • Compete</h2>
                   <p>YOUPRA let's you <span> create a competition for friends </span>, customers or colleagues to predict & follow the score for any sports event.</p>
                </div>
             </div>
@@ -24,7 +30,7 @@
                      <%= image_tag asset_path('themes/youpra/img/video-icon.png') %>
                      </div>
                   <div class="video-heading">
-                     <p>Watch our <%= link_to 'VIDEOS', how_to_home_index_path, data: {turbolinks: false} %> ('how-to' & why)</p>
+                     <p><%= link_to 'Watch our VIDEOS', how_to_home_index_path, data: {turbolinks: false} %> ('how-to' & why)</p>
                   </div>
                </div>
             </div>
