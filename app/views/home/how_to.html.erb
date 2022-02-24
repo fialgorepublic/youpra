@@ -86,7 +86,7 @@
             <div class="video-points">
               <ul>
                 <% c.how_tos.each_with_index do |h, index| %>
-                  <li style="<%= (index > 2 ? "display: none;" : "") %>"><%= link_to h.title, how_to_home_index_path(id: h.id) %></li>
+                  <li style="<%= (index > 2 ? "display: none;" : "") %>"><%= link_to h.title, how_to_home_index_path(id: h.id), data: {turbolinks: false} %></li>
                 <% end %>
               </ul>
               <% if c.how_tos.size > 3 %>
