@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
   <%= render partial: 'shared/google_analytics' %>
   <%#= analytics_init if GoogleAnalytics.valid_tracker? %>
+  <%= yield :custom_style_sheet %>
 </head>
 <body id="home-screen" class="<%= controller_name == 'home' ? 'new-class' : '' %>">
   <%= toastr_flash %>
