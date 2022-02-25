@@ -26,9 +26,11 @@
          <div class="row justify-content-center">
             <div class="col-lg-8">
                <div class="video-heading-img">
-                  <div class="img">
+                 <%= link_to how_to_home_index_path, data: { turbolinks: false } do %>
+                   <div class="img">
                      <%= image_tag asset_path('themes/youpra/img/video-icon.png') %>
-                     </div>
+                   </div>
+                 <% end %>
                   <div class="video-heading">
                      <p><%= link_to "Watch our VIDEOS ('how-to' & why)", how_to_home_index_path, data: {turbolinks: false} %></p>
                   </div>
