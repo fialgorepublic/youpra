@@ -5,7 +5,7 @@ class Dashboard::HowToController < Dashboard::BaseController
   def index
     authorize HowTo
 
-    @how_tos = HowTo.all.order(updated_at: :desc)
+    @how_tos = HowTo.joins(:how_to_category).order(:'how_to_categories.name').order(:sort_order)
   end
 
   def show
