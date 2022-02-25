@@ -62,9 +62,9 @@ def gs_soccer_save_league(league, sports)
   if data[:name].present?
     if league[:country].present?
       country = Country.find_or_create_by(name: league[:country])
-      data[:country_id] = country.id
+      # data[:country_id] = country.id
     end
-    league = League.find_or_create_by(name: data[:name])
+    league = League.find_or_create_by(name: data[:name], country_id: country&.id)
     league.assign_attributes(data)
     league.save
     league
