@@ -39,7 +39,11 @@
                     <% else %>
                       <div class="score-status">
                         <% if @match&.game&.preload_game_id&.present? %>
-                          <label>Live</label>
+                          <% if @match.match_end? || @match.match_status_before_type_cast == "5" %>
+                            <label></label>
+                          <% else %>
+                            <label>Live</label>
+                          <% end %>
                         <% else %>
                           <label><%= @match.match_start? ? "Live" : "" %></label>
                         <% end %>
