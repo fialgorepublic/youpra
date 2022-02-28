@@ -47,7 +47,11 @@ namespace :score_update_v2 do
   end
 
   def su_v2_winner_email(match_result)
-    winners = Ranking.inform_winner(match_result)
+    begin
+      Ranking.inform_winner(match_result)
+    rescue
+      puts "debug: error su_v2_winner_email"
+    end
   end
 
   def su_v2_match_handler(gs_match, sports)
