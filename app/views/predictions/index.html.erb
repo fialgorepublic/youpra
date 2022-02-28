@@ -164,28 +164,31 @@
             <% if @match.match_end? || @match.Final? %>
               <% if @match.game.sport.sport_type == 3 %>
                 <div style="margin-top: 20px;" class='score-leaderboard'>
-                  <% players = @match.match_result.type_three_details.order(actual_points_awarded: :desc).limit(5) %>
-                  <% players.each do |player| %>
-                  <% end %>
+                  <% type_three_details = @match.match_result.type_three_details.where(actual_points_awarded: 1..Float::INFINITY).order(:actual_points_awarded).limit(5) %>
                   <table class="table">
                     <thead>
                     <tr>
                       <th>
-                        Player
+                        Pos
                       </th>
                       <th>
-                        Score
+                        Player
                       </th>
                     </tr>
                     </thead>
                     <tbody>
-                    <% players.each do |player| %>
+                    <% type_three_details.each do |type_three_detail| %>
                       <tr>
                         <td>
-                          <%= player.player.name %>
+                          <%= type_three_detail.actual_points_awarded %>
                         </td>
                         <td>
-                          <%= player.actual_points_awarded %>
+                          <div class="row">
+                            <div class="mr-1">
+                              <img src="<%= type_three_detail.player.country_flag&.url&.present? ? "#{type_three_detail.player.country_flag&.url}" : (type_three_detail.player.player_image&.url&.present? ? "#{type_three_detail.player.player_image&.url}" : "#{asset_path('themes/youpra/img/prediction-avatar.png')}") %>" width="32" height="32"/>
+                            </div>
+                            <div><%= type_three_detail.player.name %></div>
+                          </div>
                         </td>
                       </tr>
                     <% end %>
