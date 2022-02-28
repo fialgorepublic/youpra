@@ -152,9 +152,9 @@ namespace :score_update_v2 do
             get_player = match_result.match.players.find_by(player_id: player['id'])
             if get_player.present?
               if match_result.type_three_details.any? && match_result.type_three_details.count == gs_match['player'].count
-                match_result.type_three_details.where(player_id: get_player.id).update(actual_points_awarded: player['pos'])
+                match_result.type_three_details.where(player_id: get_player.id).update(actual_points_awarded: player['pos'], total: player['scoreToPar'])
               else
-                match_result.type_three_details.create!(player_id: get_player.id, actual_points_awarded: player['pos'])
+                match_result.type_three_details.create!(player_id: get_player.id, actual_points_awarded: player['pos'], total: player['scoreToPar'])
               end
             end
           end
