@@ -313,9 +313,9 @@
                     <!-------- other tab content---------------->
                     <div class="puts-in-form-section tab-pane <%= (@game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'other') ? 'active' : '' %>" id="sponsored-other">
                         <div class="form-group row" id="sponsor-put-in-other">
-                          <label for="inputPassword" class="col-sm-3 col-form-label">Drinks / Chocolates</label>
+                          <label for="inputPassword" class="col-sm-3 col-form-label">Description:</label>
                           <div class="col-sm-5">
-                            <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of Somethings", required: true %>
+                            <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of something / chocolates", required: true %>
                           </div>
                         </div>
                     </div>
