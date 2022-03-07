@@ -32,3 +32,4 @@
 /public/uploads/*
 /Gemfile.lock
 /db/schema.rb
+/.idea/**
