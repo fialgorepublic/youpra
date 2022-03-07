@@ -12,7 +12,7 @@
 //
 //= require rails-ujs
 //= require activestorage
-//= require turbolinks
+//  require turbolinks
 //= require themes/dashboard/node_modules/jquery/dist/jquery.min.js
 //= require themes/dashboard/node_modules/popper.js/dist/umd/popper.min.js
 //= require themes/dashboard/node_modules/bootstrap/dist/js/bootstrap.min.js
