@@ -4,9 +4,9 @@ class Prediction < ApplicationRecord
 								:closest_points, :total_points
 	belongs_to :user
 	belongs_to :match
-	belongs_to :player_one, class_name: 'Player', optional: true
-	belongs_to :player_two, class_name: 'Player', optional: true
-	has_one :payment, as: :paymentable
+	belongs_to :player_one, class_name: 'Player', optional: true, dependent: :destroy
+	belongs_to :player_two, class_name: 'Player', optional: true, dependent: :destroy
+	has_one :payment, as: :paymentable, dependent: :destroy
 	accepts_nested_attributes_for :user
 
 	enum predicted_result: {

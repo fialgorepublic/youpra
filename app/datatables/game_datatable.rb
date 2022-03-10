@@ -50,7 +50,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
         prize_split: record.prize&.split_type,
         if_tie: record.prize&.tie_type,
         show: link_to('Game Detail', dashboard_game_path(record)),
-        no_of_players: record.matches&.first&.predictors&.count,
+        no_of_players: record.matches&.first&.predictions&.count,
         DT_RowId: record.id
       }
     end

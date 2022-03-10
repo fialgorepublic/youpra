@@ -50,7 +50,7 @@ class AdvertiseDatatable < AjaxDatatablesRails::ActiveRecord
         prize_split: record.prize&.split_type,
         if_tie: record.prize&.tie_type,
         show: link_to("Advertise", edit_dashboard_manage_advertise_path(record), data: {turbolinks: false}),
-        no_of_players: record.matches&.first&.predictors&.count,
+        no_of_players: record.matches&.first&.predictions&.count,
         DT_RowId: record.id,
       }
     end

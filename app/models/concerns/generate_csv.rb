@@ -15,7 +15,7 @@ module GenerateCSV
           playing_for = game.playing_purpose,
           currency = game.currency&.name,
           entry_fee = game.amount,
-          no_of_players = game.matches&.first&.predictors&.count || 0,
+          no_of_players = game.matches&.first&.predictions&.count || 0,
           how_paid = game.pay_option,
           prize_split = game.prize&.split_type,
           if_tie = game.prize&.tie_type,

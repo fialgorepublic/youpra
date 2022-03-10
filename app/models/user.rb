@@ -5,7 +5,7 @@ class User < ApplicationRecord
          :recoverable, :rememberable
   has_many :organizer_games, class_name: "Game", foreign_key: :organizer_id
   belongs_to :sponsor, class_name: "Game", optional: true
-  belongs_to :predictors, class_name: "Match", optional: true
+  belongs_to :predictors, class_name: "Match", optional: true, foreign_key: :predictor_id
   has_one :bank_detail, dependent: :destroy
   has_one :payment, as: :paymentable, dependent: :restrict_with_error
   # has_many :games, dependent: :destroy

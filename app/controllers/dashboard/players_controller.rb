@@ -28,9 +28,17 @@ class Dashboard::PlayersController < Dashboard::BaseController
   def destroy
     if policy(@player).destroy?
       if @player.present?
-        @player.destroy
-        flash[:success] = 'Player deleted successfully'
-        redirect_to dashboard_players_path
+        begin
+          ActiveRecord::Base.transaction do
+            @player.user.update!(predictor_id: nil)
+            @player.destroy!
+          end
+          flash[:success] = 'Player deleted successfully.'
+          redirect_to dashboard_players_path
+        rescue
+          flash[:error] = "Oops, failed to delete player."
+          redirect_back fallback_location: root_path
+        end
       end
     else
       flash[:error] = "You are not authorized."
