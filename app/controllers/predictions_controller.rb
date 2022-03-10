@@ -64,10 +64,12 @@ class PredictionsController < ApplicationController
                     rescue
                       puts "info error: failed to send email."
                     end
-                    return redirect_to root_path
+                    # return redirect_to root_path
+                    return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url })
                   rescue
                     puts "info error: Oops, payment successful on yoco but failed to save in system."
-                    return redirect_to root_path
+                    # return redirect_to root_path
+                    return json_response(false, "Oops, something went wrong.")
                   end
                 else
                   raise "Oops something went wrong on YOCO."

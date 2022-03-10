@@ -3984,7 +3984,8 @@
                                       contentType: false,
                                       success: function (response) {
                                           if (response?.success === true) {
-                                              toastr.success(response?.message);
+                                              // toastr.success(response?.message);
+                                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
                                           } else {
                                               if (response.success === false) {
                                                   toastr.error(response.message);
