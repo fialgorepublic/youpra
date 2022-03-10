@@ -4,6 +4,7 @@
     <tr>
       <th>#</th>
       <th>Player</th>
+      <th>Email</th>
       <th>Score</th>
       <th>Points to</th>
       <th>Ranking</th>
@@ -17,8 +18,9 @@
       <% predictions.each_with_index do |prediction, index| %>
         <tr>
           <td><%= index + 1%></td>
-          <td><%= prediction.user.name %></td>
-          <td><% if prediction.match.game.sport.sport_type == 3 %>
+          <td><%= prediction.user&.name %></td>
+          <td><%= prediction.user&.email %></td>
+          <td><% if prediction.match&.game&.sport&.sport_type == 3 %>
                             <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
                           <% elsif [1, 2].include?(prediction.match.game.sport.sport_type)  %>
                             <%= prediction.home_score %> - <%= prediction.away_score %>
