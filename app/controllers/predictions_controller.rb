@@ -145,12 +145,14 @@ class PredictionsController < ApplicationController
           if @match.game.pay_option == "Provide your banking details below"
             @prediction.update(payment_status: false)
             flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
-            redirect_to bank_details_match_predictions_path(@match.link_code)
-            ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later
+            ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later rescue ''
+            # return redirect_to bank_details_match_predictions_path(@match.link_code)
+            return json_response(true, "Pay in organizer account to view your prediction on leaderboard", { redirect_url: bank_details_match_predictions_url(@match.link_code) })
           else
             flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
-            ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
-            redirect_to root_path
+            ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later rescue ''
+            # return redirect_to root_path
+            return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url })
           end
         end
       else
