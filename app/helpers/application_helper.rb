@@ -91,10 +91,11 @@ module ApplicationHelper
 
   def calculate_player_prize_amount(match, predictions)
     amount = match.game.amount.to_f
-      get_amount = player_put_in_amount(amount)
+    get_amount = player_put_in_amount(amount)
     if match.game.playing_purpose == 'Sponsor Prize'
-      value =  get_amount * amount
-      total_value = amount - value
+      # value =  get_amount * amount
+      # total_value = amount - value
+      amount
     elsif match.game.playing_purpose == 'Each Player Put in'
       predictions_count = match.predictions.count
       value = get_amount * amount
@@ -163,9 +164,10 @@ module ApplicationHelper
     get_amount = player_put_in_amount(amount)
     if match.game.prize.split_type == 'winner take all'
       if match.game.playing_purpose == 'Sponsor Prize'
-        value =  get_amount * amount
-        total_value = amount - value
-        total_amount = total_value
+        # value =  get_amount * amount
+        # total_value = amount - value
+        # total_amount = total_value
+        amount
       elsif match.game.playing_purpose == 'Each Player Put in'
         predictions_count = match.predictions.count
         value = get_amount * amount
@@ -175,8 +177,9 @@ module ApplicationHelper
       end
     else
       if match.game.playing_purpose == 'Sponsor Prize'
-        value =  get_amount * amount
-        total_value = amount - value
+        # value =  get_amount * amount
+        # total_value = amount - value
+        total_value = amount
         split_amount = percentage.to_f/100 * total_value
         total_amount = split_amount
       elsif match.game.playing_purpose == 'Each Player Put in'
