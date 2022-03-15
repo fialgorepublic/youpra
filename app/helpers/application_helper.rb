@@ -102,7 +102,7 @@ module ApplicationHelper
       total_value = amount - value
       total_amount = (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
     end
-    "%.2f" % total_amount
+    ("%.2f" % total_amount).to_f
     # amount = match.game.amount.to_i
     # total_predictions = predictions.count
     # total_amount = amount * total_predictions
