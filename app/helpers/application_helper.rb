@@ -95,13 +95,14 @@ module ApplicationHelper
     if match.game.playing_purpose == 'Sponsor Prize'
       # value =  get_amount * amount
       # total_value = amount - value
-      amount
+      total_amount = amount
     elsif match.game.playing_purpose == 'Each Player Put in'
       predictions_count = match.predictions.count
       value = get_amount * amount
       total_value = amount - value
-     (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
+      total_amount = (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
     end
+    "%.2f" % total_amount
     # amount = match.game.amount.to_i
     # total_predictions = predictions.count
     # total_amount = amount * total_predictions
