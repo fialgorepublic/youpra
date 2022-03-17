@@ -5,7 +5,8 @@
         <div class="row tab-row">
           <div class="col-lg-4 col-md-4 col">
             <div class="custom-which-game-btn-container <%= @game.preload_games.nil? || @game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-select-preaload" data-toggle="tab" href="#game-preload-box" role="tab">
-              <a class="btn-option-categore"> SELECT A PRE-LOADED GAME</a>
+              <a class="btn-option-categore"> <span> SELECT FROM</span> <br><span class="game-pre-loaded">GAME PRE-LOADED</span><br> <span> BELOW </span></a>
+              
             </div>
           </div>
           <div class="col-lg-4 col-md-4 col">

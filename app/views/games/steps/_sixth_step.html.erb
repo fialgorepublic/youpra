@@ -27,6 +27,11 @@
           <div class="col-lg-8">
             <% game = find_game @game.id %>
             <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code))%>
+            <div class="share-btn-holder">
+              <%= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: {toggle: 'modal', target: '#share-data', remote: true} do %>
+                <i class="fa fa-share-alt mr-2"></i> Click here to share
+              <% end %>
+            </div>
             <div class="qr-code-image">
               <%= get_qr_code.html_safe %>
             </div>
@@ -34,8 +39,22 @@
      <!---         <h2>Share With Your Friend To Play</h2>
               <p>You can ask your friend to either scan the QR code or you can share the game via Email, Whatsapp or Facebook.</p> -->
             </div>
+
+            <div class="barcode-text-ssection">
+
+              <p class="qr-first-text">you can also access the pricdition page bye</p>
+              <p class="qr-scanning-text">scanning the QR code above or going to the URL link below  </p>
+              <p class="share-qr-last-text">
+                (only if you want to design your own invites otherswise use the share options from the blue share button above)
+              </p>
+              
+            </div>
+
+
+
+
             <div class="shere-with-friends-inputs-holder">
-              <label class="label-shere">Share URL</label>
+             <!--  <label class="label-shere">Share URL</label> -->
               <div class="input-group mb-3">
                 <% game.matches.each do |match| %>
                 <input type="text" class="form-control" id="prediction-link" value= <%= request.base_url + match_predictions_path(match.link_code) %> readonly>
@@ -44,11 +63,6 @@
                   <span class="input-group-text input-group-text-btn-shere js-textareacopybtn" id="basic-addon2" onclick="copyLink()"><i class="fal fa-clone"></i></span>
                 </div>
               </div>
-            </div>
-            <div class="share-btn-holder">
-              <%= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: {toggle: 'modal', target: '#share-data', remote: true} do %>
-                <i class="fa fa-share-alt mr-2"></i>Share
-              <% end %>
             </div>
           </div>
         </div>
