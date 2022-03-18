@@ -1,34 +1,27 @@
-
 <div class="col-lg-10">
   <div class="category-item-content-holder h-100 invite-outer-section">
-
-
-
-<div class="invite-design row justify-content-center">
-<div class="col-12">
-  <h3>Last Step... </h3>
-    <p>your prediction competition is ready!<br> now click on the Share button below to... </p>
-
-    <h4> Invite <span> your friends, customers or colleagues </span> </p> </h4>
-
-      <div class="icon">
-        <a href="#">  <i class="fab fa-whatsapp"> </i>  </a>
-        <a href="#">  <i class="fab fa-facebook"> </i> </a>
-        <a href="#">  <i class="fas fa-envelope"> </i> </a>
+    <div class="invite-design row justify-content-center">
+      <div class="col-12">
+        <h3>Last Step... </h3>
+        <p>your prediction competition is ready!<br> now click on the Share button below to... </p>
+        <h4> Invite <span> your friends, customers or colleagues </span> </p> </h4>
+        <div class="icon">
+          <a href="#"> <i class="fab fa-whatsapp"> </i> </a>
+          <a href="#"> <i class="fab fa-facebook"> </i> </a>
+          <a href="#"> <i class="fas fa-envelope"> </i> </a>
+        </div>
+        <p class="share-text">via WhatsApp; Email; Facebook or text message </p>
+        <span> or use QR Code (below & in PDF doc) in your own promotional design <br> (players can scan the QR Code to access the prediction page)</span>
       </div>
-      <p class="share-text">via  WhatsApp; Email; Facebook or text message </p>
-      <span> or use QR Code (below & in PDF doc) in your own promotional design <br> (players can scan the QR Code to access the prediction page)</span>
-</div>
-
-</div>
+    </div>
     <div class="invite-container-holder">
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-lg-8">
             <% game = find_game @game.id %>
-            <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code))%>
+            <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code)) %>
             <div class="share-btn-holder">
-              <%= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: {toggle: 'modal', target: '#share-data', remote: true} do %>
+              <%= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: { toggle: 'modal', target: '#share-data', remote: true } do %>
                 <i class="fa fa-share-alt mr-2"></i> Click here to share
               <% end %>
             </div>
@@ -36,29 +29,17 @@
               <%= get_qr_code.html_safe %>
             </div>
             <div class="shere-with-friends-text-holder mt-5">
-     <!---         <h2>Share With Your Friend To Play</h2>
-              <p>You can ask your friend to either scan the QR code or you can share the game via Email, Whatsapp or Facebook.</p> -->
             </div>
-
             <div class="barcode-text-ssection">
-
-              <p class="qr-first-text">you can also access the pricdition page by</p>
-              <p class="qr-scanning-text">scanning the QR code above or going to the URL link below  </p>
-              <p class="share-qr-last-text">
-                (only if you want to design your own invites 
-              </p>
-              <p class="share-qr-last-text">otherswise use the share options from the blue share button above)</p>
-              
+              <p class="qr-first-text">you can also access the prediction page by</p>
+              <p class="qr-scanning-text">scanning the QR code above or going to the URL link below</p>
+              <p class="share-qr-last-text">(only if you want to design your own invites</p>
+              <p class="share-qr-last-text">otherwise use the share options from the blue share button above)</p>
             </div>
-
-
-
-
             <div class="shere-with-friends-inputs-holder">
-             <!--  <label class="label-shere">Share URL</label> -->
               <div class="input-group mb-3">
                 <% game.matches.each do |match| %>
-                <input type="text" class="form-control" id="prediction-link" value= <%= request.base_url + match_predictions_path(match.link_code) %> readonly>
+                  <input type="text" class="form-control" id="prediction-link" value=<%= request.base_url + match_predictions_path(match.link_code) %> readonly>
                 <% end %>
                 <div class="input-group-append">
                   <span class="input-group-text input-group-text-btn-shere js-textareacopybtn" id="basic-addon2" onclick="copyLink()"><i class="fal fa-clone"></i></span>
@@ -71,26 +52,21 @@
     </div>
   </div>
 </div>
-
 <div class="modal fade custom-share-model" id="share-data" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered" role="document">
     <div class="modal-content">
       <div class="modal-body" id="share-link-body">
-       
       </div>
     </div>
   </div>
 </div>
-
 <script type="text/javascript">
-  function copyLink() {
-     var copyText = document.getElementById("prediction-link");
-     copyText.select();
-     document.execCommand("Copy");
-      toastr.success('Copied!')
-  }
+    function copyLink() {
+        var copyText = document.getElementById("prediction-link");
+        copyText.select();
+        document.execCommand("Copy");
+        toastr.success('Copied!')
+    }
 
-  $('#prediction-link').bind('keypress', false);
-
-
+    $('#prediction-link').bind('keypress', false);
 </script>

@@ -5,79 +5,64 @@
   </video>
 </section>
 <main id="main" class="landingPage">
-   <section class="section-style">
-  <div class="container-fluid main-heading-wrapper">
+  <section class="section-style">
+    <div class="container-fluid main-heading-wrapper">
       <div class="row justify-content-center">
-         <div class="col-lg-8">
-               <h2 class="headding-clr">Invite • Predict • Compete</h2>
-           </div>
-         </div>
+        <div class="col-lg-8">
+          <h2 class="headding-clr">Invite • Predict • Compete</h2>
+        </div>
       </div>
+    </div>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="section-title youpra-competition">
+            <p>YOUPRA let's you <span> create a competition for friends </span>, customers or colleagues to predict &
+              follow the score for any sports event.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container-fluid video-heading-wrapper">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="video-heading-img">
+            <%= link_to how_to_home_index_path, data: { turbolinks: false } do %>
+              <div class="img">
+                <%= image_tag asset_path('youpra/img/video-icon.png') %>
+              </div>
+            <% end %>
+            <div class="video-heading">
+              <p><%= link_to "Watch our videos ('how-to' & why)", how_to_home_index_path, data: { turbolinks: false } %></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="This-is-how-it-works">
       <div class="container">
-         <div class="row justify-content-center">
-            <div class="col-lg-8">
-               <div class="section-title youpra-competition">
-                  <p>YOUPRA let's you <span> create a competition for friends </span>, customers or colleagues to predict & follow the score for any sports event.</p>
-               </div>
+        <div class="row justify-content-center how-it-work-padding ">
+          <div class="col-lg-8">
+            <div class="middle-heading section-title title-padding">
+              <h2 class="headding-clr">This is how it works</h2>
             </div>
-         </div>
+          </div>
+        </div>
       </div>
-       <div class="container-fluid video-heading-wrapper">
-         <div class="row justify-content-center">
-            <div class="col-lg-8">
-               <div class="video-heading-img">
-                 <%= link_to how_to_home_index_path, data: { turbolinks: false } do %>
-                   <div class="img">
-                     <%= image_tag asset_path('youpra/img/video-icon.png') %>
-                   </div>
-                 <% end %>
-                  <div class="video-heading">
-                     <p><%= link_to "Watch our videos ('how-to' & why)", how_to_home_index_path, data: {turbolinks: false} %></p>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div>
-
-      <div class="This-is-how-it-works">
-      <div class="container">
-         <div class="row justify-content-center how-it-work-padding ">
-            <div class="col-lg-8">
-               <div class="middle-heading section-title title-padding">
-                  <h2 class="headding-clr">This is how it works</h2>
-               </div>
-            </div>
-         </div>
-      </div>
-
-
       <div class="main-landingPage-section landingPage-five-box mb-5">
-         <div class="container-fluid">
-            <div class="row justify-content-center">
-               <div class="col-md-10">
-
-                  <div class="how-it-work-img">
-                    <img alt="" width="100%" src="<%= asset_path('youpra/img/infographic.png') %>">
-                  </div>
-                  
-               </div>
-               
+        <div class="container-fluid">
+          <div class="row justify-content-center">
+            <div class="col-md-10">
+              <div class="how-it-work-img">
+                <img alt="" width="100%" src="<%= asset_path('youpra/img/infographic.png') %>">
+              </div>
             </div>
-            
-         </div>
-         
+          </div>
+        </div>
       </div>
-
-
-
-
-
-
-
-
-<!--       <div class="main-landingPage-section landingPage-five-box">
-         <div class="container-fluid">
-            <div class="row justify-content-center">
+      <div class="main-landingPage-section landingPage-five-box">
+        <div class="container-fluid">
+          <!--<div class="row justify-content-center">
                <div class="col-lg-10">
                   <div class="how-it-work landingPage-five-box">
                      <div class="row">
@@ -166,55 +151,49 @@
                      </div>
                   </div>
                </div>
+            </div>-->
+          <div class="row justify-content-center text-center landingPage-start-btn">
+            <div class="col-md-6 col-lg-3">
+              <div class="start-btn">
+                <%= link_to 'Start Your Own Now', new_game_path, class: 'btn btn-primary landingPage-btn', data: { turbolinks: false } %>
+              </div>
             </div>
-            <div class="row justify-content-center text-center landingPage-start-btn">
-               <div class="col-md-6 col-lg-3">
-                  <div class="start-btn">
-                     <%= link_to 'Start Your Own Now', new_game_path, class: 'btn btn-primary landingPage-btn', data: {turbolinks: false} %>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </div> -->
-
-
-
-         
+          </div>
+        </div>
       </div>
-
-      </div>
-      </div>
-      </div>
-      </div>
-   </section>
+    </div>
+    </div>
+    </div>
+    </div>
+    </div>
+  </section>
 </main>
 <script>
-   function  myFunction() {
-         var cont = document.getElementById('advertisingSection');
-         if (cont.style.display == 'block') {
-             cont.style.display = 'none';
+    function myFunction() {
+        var cont = document.getElementById('advertisingSection');
+        if (cont.style.display == 'block') {
+            cont.style.display = 'none';
 
-             document.getElementById(ele.id).value = 'Show DIV';
-         }
-         else {
-             cont.style.display = 'block';
-             document.getElementById(ele.id).value = 'Hide DIV';
-         }
-     }
+            document.getElementById(ele.id).value = 'Show DIV';
+        } else {
+            cont.style.display = 'block';
+            document.getElementById(ele.id).value = 'Hide DIV';
+        }
+    }
 
-   $(".pop").popover({ trigger: "manual" , html: true, animation:false})
-     .on("mouseenter", function () {
-         var _this = this;
-         $(this).popover("show");
-         $(".popover").on("mouseleave", function () {
-             $(_this).popover('hide');
-         });
-     }).on("mouseleave", function () {
-         var _this = this;
-         setTimeout(function () {
-             if (!$(".popover:hover").length) {
-                 $(_this).popover("hide");
-             }
-         }, 300);
-   });
+    $(".pop").popover({trigger: "manual", html: true, animation: false})
+        .on("mouseenter", function () {
+            var _this = this;
+            $(this).popover("show");
+            $(".popover").on("mouseleave", function () {
+                $(_this).popover('hide');
+            });
+        }).on("mouseleave", function () {
+        var _this = this;
+        setTimeout(function () {
+            if (!$(".popover:hover").length) {
+                $(_this).popover("hide");
+            }
+        }, 300);
+    });
 </script>
