@@ -156,7 +156,7 @@
                                 <i class="fa fa-upload" aria-hidden="true"></i> Upload
                                 <%= fff.file_field :logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo' %>
                               </div>
-                              <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                              <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("youpra/img/dummy-img.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
                               <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
                             </div>
                           </div>
@@ -187,7 +187,7 @@
                                 <div class="color-picker-section home-call-picker">
                                   <%#= fff.text_field :team_color %>
                                   <i class="fas fa-eye-dropper"></i>
-                                    <%#= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
+                                    <%#= image_tag asset_path('youpra/img/colorize.png'), width: '100%' %>
                                   <div class="color-picker" id="home-color-picker" style="display: none"></div>
                                 </div>
                               </div>
@@ -224,7 +224,7 @@
                                 <i class="fa fa-upload" aria-hidden="true"></i> Upload
                                 <%= fff.file_field :logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo' %>
                               </div>
-                              <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("themes/youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                              <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
                               <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
                             </div>
                           </div>
@@ -252,7 +252,7 @@
                                 <div class="color-picker-section away-call-picker">
                                   <%#= fff.text_field :team_color %>
                                   <i class="fas fa-eye-dropper"></i>
-                                    <%#= image_tag asset_path('themes/youpra/img/colorize.png'), width: '100%' %>
+                                    <%#= image_tag asset_path('youpra/img/colorize.png'), width: '100%' %>
                                   <div class="color-picker" id="away-color-picker" style="display: none"></div>
                                 </div>
                               </div>
@@ -374,9 +374,9 @@
               $(`#game_${team}_logo`).val('')
               var output = document.getElementById(`${team}LogoPreview`);
               if (team == 'home') {
-                  output.src = "<%= asset_path("themes/youpra/img/dummy-img.png") %>"
+                  output.src = "<%= asset_path("youpra/img/dummy-img.png") %>"
               } else {
-                  output.src = "<%= asset_path("themes/youpra/img/dummy-img.png") %>"
+                  output.src = "<%= asset_path("youpra/img/dummy-img.png") %>"
               }
               $(`#${team}-file-data`).show()
               $(`#${team}-file-data :input`).removeAttr('required');

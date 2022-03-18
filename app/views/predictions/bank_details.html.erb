@@ -6,7 +6,7 @@
       <div class="row">
         <div class="col-md-12">
           <div class="advertise-banner">
-            <%= image_tag @match.game.advertise&.banner.present? ?  @match.game.advertise.banner.url : asset_path('themes/youpra/img/advertise-banner.png'), alt: 'Advertise Banner' %>
+            <%= image_tag @match.game.advertise&.banner.present? ?  @match.game.advertise.banner.url : asset_path('youpra/img/advertise-banner.png'), alt: 'Advertise Banner' %>
           </div>
           <div class="prediction-heading">
             <h3 class="text-center">Organizer Name: <span><%= @match.game&.organizer&.name %></span></h3>

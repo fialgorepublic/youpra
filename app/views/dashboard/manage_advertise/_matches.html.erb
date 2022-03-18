@@ -1,4 +1,9 @@
-<table id="order-listing" class="table table-bordered">
+<style>
+    th, td {
+        white-space: nowrap;
+    }
+</style>
+<table id="manage-advertise-datatable" class="table table-bordered">
   <% if matches.any? %>
     <thead>
     <tr>
@@ -13,7 +18,7 @@
         <th>Approve Ad</th>
         <th>Decline Ad</th>
         <th>Banner</th>
-        <th>Actions</th>
+        <th style="width: 0">Actions</th>
       <% end %>
     </tr>
     </thead>
@@ -64,12 +69,12 @@
             --
           <% end %>
         </td>
-        <td>
+        <td style="width: 0">
           <%# if policy(match.game&.advertise.present? ? match.game&.advertise : match.game.build_advertise).change_payment_status? %>
-            <%#= link_to 'Edit', edit_dashboard_manage_advertise_path(match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
+          <%#= link_to 'Edit', edit_dashboard_manage_advertise_path(match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
           <%# end %>
           <%# if policy(match.game&.advertise.present? ? match.game&.advertise : match.game.build_advertise).change_payment_status? %>
-            <%#= link_to 'delete', dashboard_manage_advertise_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+          <%#= link_to 'delete', dashboard_manage_advertise_path(match), method: :delete, class: 'btn btn-outline-danger' %>
           <%# end %>
           <% if !match.game&.advertise.present? && policy(match.game.build_advertise).new? %>
             <%= link_to 'Advertise', new_dashboard_manage_advertise_path(id: match.game_id), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
@@ -82,3 +87,7 @@
   <% end %>
   </tbody>
 </table>
+<script type="text/javascript">
+    $('#manage-advertise-datatable').DataTable().destroy();
+    $('#manage-advertise-datatable').dataTable();
+</script>

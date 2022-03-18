@@ -14,7 +14,7 @@
           <%= link_to 'New', new_dashboard_manage_banner_path, class: 'btn btn-outline-primary' %>
         </div>
       </div>
-      <table id="advertise-banner-listing" class="table">
+      <table id="advertise-banner-listing" class="table table-bordered">
         <thead>
         <tr>
           <th style="width: 0">#</th>
@@ -27,19 +27,19 @@
         <tbody>
         <% @advertise_banners.each_with_index do |advertise_banner, index| %>
           <tr>
-            <td><%= index + 1 %></td>
+            <td style="width: 0"><%= index + 1 %></td>
             <td><%= advertise_banner.name %></td>
-            <td>
+            <td style="width: 0">
               <div class="badge badge-outline-<%= advertise_banner.status_before_type_cast == 1 ? "success" : "warning" %>"><%= advertise_banner.status&.humanize&.titleize %></div>
             </td>
-            <td>
+            <td style="width: 0">
               <% if advertise_banner.banner&.file.present? %>
                 <%= link_to advertise_banner.banner_url, target: "_blank" do %>
                   <%= image_tag advertise_banner.banner_url, size: 100, alt: 'Advertise Banner' %>
                 <% end %>
               <% end %>
             </td>
-            <td>
+            <td style="width: 0">
               <%= link_to 'Show', dashboard_manage_banner_path(advertise_banner), class: 'btn btn-outline-primary' %>
               <%= link_to 'Edit', edit_dashboard_manage_banner_path(advertise_banner), class: 'btn btn-outline-primary' %>
               <%= link_to 'Destroy', dashboard_manage_banner_path(advertise_banner), method: :delete, data: { confirm: 'Are you sure?' }, class: 'btn btn-outline-danger' %>
@@ -52,9 +52,7 @@
   </div>
 </div>
 <% content_for :custom_javascript do %>
-  <script>
-      /*$(document).on("turbolinks:load", function () {
-          $('#advertise-banner-listing').DataTable();
-      });*/
+  <script type="text/javascript">
+      $('#advertise-banner-listing').dataTable();
   </script>
 <% end %>

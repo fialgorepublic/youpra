@@ -1,7 +1,14 @@
+<% content_for :custom_style do %>
+  <style>
+      th, td {
+          white-space: nowrap;
+      }
+  </style>
+<% end %>
 <div class="content-wrapper dashboard-wrapper dashboard-table">
   <% if current_user.role_super_admin? %>
     <div class="table-responsive">
-      <table id="games-datatable" class="display dt-responsive display nowrap" cellspacing="0" data-source="<%= dashboard_games_path(format: :json) %>">
+      <table id="games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
         <thead>
         <tr>
           <th>View Game Detail</th>
@@ -53,7 +60,7 @@
     </div>
   <% end %>
 </div>
-
+<% content_for :custom_javascript do %>
 <script type="text/javascript">
     $('#get_match').on('change', function () {
         $.ajax({
@@ -67,7 +74,6 @@
             }
         });
     })
-
     $(document).ready(function () {
         $('#share-game').removeClass('active')
         $('#games-datatable').dataTable({
@@ -95,15 +101,7 @@
                 {"data": 'prize_split'},
                 {"data": 'if_tie'}
             ]
-
         });
     })
 </script>
-
-<style>
-    .view-details-section .detail-section table tr td.blue-bg {
-        background-color: #0180f5;
-        color: #fff !important;
-    }
-
-</style>
+<% end %>

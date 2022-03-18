@@ -46,7 +46,7 @@ sport = Sport.find_or_create_by(
   short_name: "football",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 21.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 21.svg")}")
 sport.save!
 
 # sport = Sport.find_or_create_by(
@@ -62,7 +62,7 @@ sport = Sport.find_or_create_by(
   short_name: "baseball",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 19.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 19.svg")}")
 sport.save!
 
 sport = Sport.find_or_create_by(
@@ -70,7 +70,7 @@ sport = Sport.find_or_create_by(
   short_name: "bsktbl",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 22.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 22.svg")}")
 sport.save!
 
 sport = Sport.find_or_create_by(
@@ -78,7 +78,7 @@ sport = Sport.find_or_create_by(
   short_name: "cricket",
   sport_type: 2
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 2.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 2.svg")}")
 sport.save!
 
 # sport = Sport.find_or_create_by(
@@ -94,7 +94,7 @@ sport = Sport.find_or_create_by(
   short_name: "golf",
   sport_type: 3
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 11.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 11.svg")}")
 sport.save!
 
 sport = Sport.find_or_create_by(
@@ -102,7 +102,7 @@ sport = Sport.find_or_create_by(
   short_name: "formula 1",
   sport_type: 3
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/formula-1-blue.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/formula-1-blue.svg")}")
 sport.save!
 #
 sport = Sport.find_or_create_by(
@@ -110,7 +110,7 @@ sport = Sport.find_or_create_by(
   short_name: "hockey",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 3.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 3.svg")}")
 sport.save!
 
 # sport = Sport.find_or_create_by(
@@ -142,7 +142,7 @@ sport = Sport.find_or_create_by(
   short_name: "rugby",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 1.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 1.svg")}")
 sport.save!
 
 sport = Sport.find_or_create_by(
@@ -150,7 +150,7 @@ sport = Sport.find_or_create_by(
   short_name: "soccernew",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 18.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 18.svg")}")
 sport.save!
 
 #
@@ -159,7 +159,7 @@ sport = Sport.find_or_create_by(
   short_name: "tennis_scores",
   sport_type: 1
 )
-sport.image = File.open("#{Rails.root.join("vendor/themes/youpra/img/sports/Group 13.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 13.svg")}")
 sport.save!
 
 # sport = Sport.find_or_create_by(
@@ -195,26 +195,26 @@ advertises.each do |banner|
     name: banner
   )
   advertise.status = 1
-  advertise.banner = File.open("#{Rails.root.join("vendor/themes/youpra/img/banners/#{banner}.gif")}")
+  advertise.banner = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/banners/#{banner}.gif")}")
   advertise.save!
 end
 
 c = HowToCategory.find_or_initialize_by(name: "Featured")
-c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/featured.png")}")
+c.icon = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/cat_icons/featured.png")}")
 c.save
 
 c = HowToCategory.find_or_initialize_by(name: "How-To")
-c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/howto.png")}")
+c.icon = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/cat_icons/howto.png")}")
 c.save
 
 c = HowToCategory.find_or_initialize_by(name: "For Venue Owners")
-c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/venue_owners.png")}")
+c.icon = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/cat_icons/venue_owners.png")}")
 c.save
 
 c = HowToCategory.find_or_initialize_by(name: "For Advertisers")
-c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/advertisers.png")}")
+c.icon = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/cat_icons/advertisers.png")}")
 c.save
 
 c = HowToCategory.find_or_initialize_by(name: "Promo Video’s")
-c.icon = File.open("#{Rails.root.join("vendor/themes/youpra/img/cat_icons/promo.png")}")
+c.icon = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/cat_icons/promo.png")}")
 c.save

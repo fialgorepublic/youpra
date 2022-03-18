@@ -7,16 +7,9 @@ Rails.application.config.assets.version = '1.0'
 # Rails.application.config.assets.paths << Emoji.images_path
 # Add Yarn node_modules folder to the asset load path.
 Rails.application.config.assets.paths << Rails.root.join('node_modules')
-Rails.application.config.assets.paths << Rails.root.join('vendor')
 
 # Precompile additional assets.
 # application.js, application.css, and all non-JS/CSS in the app/assets
 # folder are already added.
-Rails.application.config.assets.precompile += %w( dashboard.js dashboard.css )
-Rails.application.config.assets.precompile += %w( themes/youpra/* )
-Rails.application.config.assets.precompile += %w( themes/dashboard/fonts/* )
-Rails.application.config.assets.precompile += %w( themes/dashboard/images/* )
-Rails.application.config.assets.precompile += %w( themes/dashboard/node_modules/mdi/fonts/* )
-Rails.application.config.assets.precompile += %w( themes/dashboard/node_modules/simple-line-icons/fonts/* )
-Rails.application.config.assets.precompile += %w( themes/dashboard/node_modules/flag-icon-css/flags/* )
-Rails.application.config.assets.precompile += %w( themes/dashboard/node_modules/font-awesome/fonts/* )
+Rails.application.config.assets.precompile += %w( *.gif *.jpeg *.jpg  *.png *.svg *.woff2 *.woff *.ttf *.eot *.ico)
+Rails.application.config.assets.precompile += %w( dashboard.js dashboard.css youpra/* )

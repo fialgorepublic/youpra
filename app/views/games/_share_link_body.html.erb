@@ -7,14 +7,14 @@
           <% get_match = find_match(match) %>
           <% sport = find_sport_type(match) %>
           <% if device == "desktop" %>
-            <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match) %>%0a<%= match_title(match) %>%0a<%= sport_name(match) %> - <%= match_date(match) %>%0a%0aClick on link to ...%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game)" target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
+            <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match) %>%0a<%= match_title(match) %>%0a<%= sport_name(match) %> - <%= match_date(match) %>%0a%0aClick on link to ...%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game)" target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('youpra/img/whatsapp.png'), width: "100%" %></a>
           <% else %>
-            <a href="https://api.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match) %>%0a<%= home_team(match) %> vs <%= away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match) %>%0a%0aClick on link to ...%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game) " target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('themes/youpra/img/whatsapp.png'), width: "100%" %></a>
+            <a href="https://api.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match) %>%0a<%= home_team(match) %> vs <%= away_team(match) %>%0a<%= sport_name(match) %> - <%= match_date(match) %>%0a%0aClick on link to ...%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game) " target="_blank" data-action="share/whatsapp/share"><%= image_tag asset_path('youpra/img/whatsapp.png'), width: "100%" %></a>
           <% end %>
         </div>
         <div class="icon-holder">
           <a href="https://www.facebook.com/sharer/sharer.php?u=<%= request.base_url + match_predictions_path(get_match) %>" target="_blank">
-            <%= image_tag asset_path('themes/youpra/img/facebook.png'), width: "100%" %>
+            <%= image_tag asset_path('youpra/img/facebook.png'), width: "100%" %>
           </a>
         </div>
         <div class="icon-holder">
@@ -27,13 +27,13 @@
             <% body  = "You've been challenged to claim some bragging rights. " + "%0D%0A%0D%0A" + "You are invited to a score prediction competition OGP competition organised by PREDISPORT (PTY) LTD." + "%0D%0A%0D%0A" + home_team(match) + "%20%20vs%20%20" + away_team(match) + "%0D%0A%0D%0A"+ sport_name(match) + "%20-%20" +match_date(match)+"%20%0D%0A%0D%0A 1. Click the link below to participate: "+request.base_url + match_predictions_path(get_match) +"%20%0D%0A%0D%0A" + "2. Follow the score %26 live leaderboard (DURING the game - updated every minute)" + "%20%0D%0A%0D%0A" + "3. See who was the closest (AFTER the game)" %>
           <% end %>
           <a href="mailto: ?subject=<%=subject%>&body=<%=body%>" >
-            <%= image_tag asset_path('themes/youpra/img/email.png'), width: "100%" %>
+            <%= image_tag asset_path('youpra/img/email.png'), width: "100%" %>
           </a>
           <%# <% end %>
         </div>
         <div class='icon-holder'>
           <%= link_to qr_code_pdf_download_games_path(match_id: match, format: :pdf), download:true do %>
-            <%= image_tag asset_path("themes/youpra/img/pdf_download.png") %>
+            <%= image_tag asset_path("youpra/img/pdf_download.png") %>
           <% end %>
         </div>
       </div>

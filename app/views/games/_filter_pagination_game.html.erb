@@ -105,7 +105,7 @@
                       <div class="name-holder home-color-holders">
                         <h5 id="home-team-text"><%= home_team_text(game)  %> </h5>
                       </div>
-                      <%#= image_tag asset_path('themes/youpra/img/eng.png'), width: '100%' %>
+                      <%#= image_tag asset_path('youpra/img/eng.png'), width: '100%' %>
                     <% end %>
                   </div>
                   <span><%= game.home_team %></span>
@@ -118,7 +118,7 @@
                     <% if game.away_team_logo? %>
                       <%= image_tag game.away_team_logo.url, width: '100%' %>
                     <% else %>
-                      <%#= image_tag asset_path('themes/youpra/img/aus.png'), width: '100%' %>
+                      <%#= image_tag asset_path('youpra/img/aus.png'), width: '100%' %>
                       <div class="name-holder home-color-holders">
                         <h5 id="home-team-text"><%= away_team_text(game) %> </h5>
                       </div>

@@ -1,5 +1,5 @@
 <% content_for :custom_style do %>
-  <%= stylesheet_link_tag 'themes/youpra/css/style', media: 'all', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag 'youpra/css/style', media: 'all', 'data-turbolinks-track': 'reload' %>
   <style>
       .checkbox-radio-btn input[type="radio"] {
           appearance: auto !important;
@@ -85,7 +85,7 @@
                                         <%= ff.file_field :banner, required: false, id: "banner-input", accept: "image/*", onchange: 'loadBanner(event)' %>
                                       </div>
                                       <div class="banner-thumbnail">
-                                        <%= image_tag asset_path('themes/youpra/img/logo-icon.svg'), id: 'banner-placeholder' %>
+                                        <%= image_tag asset_path('youpra/img/logo-icon.svg'), id: 'banner-placeholder' %>
                                       </div>
                                     </div>
                                   </div>

@@ -1,41 +1,50 @@
-<table id="order-listing" class="table">
-  <% if predictions.any?%>
-  <thead>
+<style>
+    th, td {
+        white-space: nowrap;
+    }
+</style>
+<% if predictions.any? %>
+  <table id="players-datatable" class="table table-bordered">
+    <thead>
     <tr>
       <th>#</th>
       <th>Player</th>
       <th>Email</th>
-      <th>Score</th>
-      <th>Points to</th>
-      <th>Ranking</th>
-      <th>Payment</th>
-      <th>Actions</th>
+      <th style="width: 0">Score</th>
+      <th style="width: 0">Points to</th>
+      <th style="width: 0">Ranking</th>
+      <th style="width: 0">Payment</th>
+      <th style="width: 0">Actions</th>
     </tr>
-  </thead>
-  <% end %>
-  <tbody>
-    <% if predictions.any?%>
-      <% predictions.each_with_index do |prediction, index| %>
-        <tr>
-          <td><%= index + 1%></td>
-          <td><%= prediction.user&.name %></td>
-          <td><%= prediction.user&.email %></td>
-          <td><% if prediction.match&.game&.sport&.sport_type == 3 %>
-                            <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
-                          <% elsif [1, 2].include?(prediction.match.game.sport.sport_type)  %>
-                            <%= prediction.home_score %> - <%= prediction.away_score %>
-                          <% end %></td>
-          <td><%= prediction.points&.round(4) %></td>
-          <td><%= prediction.ranking %></td>
-          <td><%= prediction.payment_status? ? 'Paid' : 'Not Paid' %></td>
-          <td>
-            <%= link_to 'Edit', edit_dashboard_player_path(prediction.id), class: 'btn btn-outline-primary' %>
-            <%= link_to 'delete', dashboard_player_path(prediction.id), method: :delete, class: 'btn btn-outline-danger' %>
-          </td>
-        </tr>
-      <% end %>
-    <% else%>
-    <h3 class="text-center">Currently, no players predicted in this game Kindly click 'Invite User' to share game link</h3>
+    </thead>
+    <tbody>
+    <% predictions.each_with_index do |prediction, index| %>
+      <tr>
+        <td><%= index + 1 %></td>
+        <td><%= prediction.user&.name %></td>
+        <td><%= prediction.user&.email %></td>
+        <td style="width: 0">
+          <% if prediction.match&.game&.sport&.sport_type == 3 %>
+            <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
+          <% elsif [1, 2].include?(prediction.match.game.sport.sport_type) %>
+            <%= prediction.home_score %> - <%= prediction.away_score %>
+          <% end %></td>
+        <td style="width: 0"><%= prediction.points&.round(4) %></td>
+        <td style="width: 0"><%= prediction.ranking %></td>
+        <td style="width: 0"><%= prediction.payment_status? ? 'Paid' : 'Not Paid' %></td>
+        <td style="width: 0">
+          <%= link_to 'Edit', edit_dashboard_player_path(prediction.id), class: 'btn btn-outline-primary' %>
+          <%= link_to 'delete', dashboard_player_path(prediction.id), method: :delete, class: 'btn btn-outline-danger' %>
+        </td>
+      </tr>
     <% end %>
-  </tbody>
+<% else %>
+  <h3 class="text-center">Currently, no players predicted in this game Kindly click 'Invite User' to share game
+    link</h3>
+<% end %>
+</tbody>
 </table>
+<script type="text/javascript">
+    $('#players-datatable').DataTable().destroy();
+    $('#players-datatable').dataTable();
+</script>

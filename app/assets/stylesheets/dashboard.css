@@ -1,12 +1,12 @@
 /*
-*= require themes/dashboard/node_modules/mdi/css/materialdesignicons.css
-*= require themes/dashboard/node_modules/simple-line-icons/css/simple-line-icons.css
-*= require themes/dashboard/node_modules/flag-icon-css/css/flag-icon.css
-*= require themes/dashboard/node_modules/perfect-scrollbar/dist/css/perfect-scrollbar.css
-*= require themes/dashboard/node_modules/font-awesome/css/font-awesome.css
-*= require themes/dashboard/node_modules/jquery-bar-rating/dist/themes/fontawesome-stars.css
-*= require themes/dashboard/scss/datatables
-*= require themes/dashboard/css/toastr.css
-*= require themes/dashboard/css/style.css
+*= require admin/node_modules/mdi/css/materialdesignicons.css
+*= require admin/node_modules/simple-line-icons/css/simple-line-icons.css
+*= require admin/node_modules/flag-icon-css/css/flag-icon.css
+*= require admin/node_modules/perfect-scrollbar/dist/css/perfect-scrollbar.css
+*= require admin/node_modules/font-awesome/css/font-awesome.css
+*= require admin/node_modules/jquery-bar-rating/dist/themes/fontawesome-stars.css
+*= require admin/node_modules/datatables.net-bs4/css/dataTables.bootstrap4.css
+*= require admin/css/toastr.css
+*= require admin/css/style.css
 */
 
