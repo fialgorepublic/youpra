@@ -13,7 +13,7 @@
       <div class="row">
         <div class="form-row">
           <div class="form-group col-12">
-            <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [match.sport.sport_type == 3 ? "#{match.matches.first.start_time.strftime('%d.%m.%Y')}" + " - " + match.sport.name + " - " + match.matches.first.title : "#{match.matches.first.start_time.strftime('%d.%m.%Y')}" + " - " + match.sport.name + " - " + match.matches.first.home_team.title + ' vs ' + match.matches.first.away_team.title, match.id, data: { sport_type: match.sport.sport_type }] }), prompt: 'Please Select Match', class: "form-control share-game-field", id: "share-game" %>
+            <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [get_match_display_detail(match.matches.first), match.id, data: { sport_type: match.sport.sport_type }] }), prompt: 'Please Select Match', class: "form-control share-game-field", id: "share-game" %>
           </div>
         </div>
         <div class="col-12">

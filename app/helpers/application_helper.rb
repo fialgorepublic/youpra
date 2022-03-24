@@ -342,4 +342,10 @@ module ApplicationHelper
     content_for(:title) { page_title }
     page_title
   end
+
+  def get_match_display_detail(match)
+    return "N/A" if match.blank?
+
+    "#{ ("%06d" % match.id)} - #{match.start_time&.strftime('%d.%m.%Y')} - #{match.game&.sport&.name} - #{match.title}"
+  end
 end
