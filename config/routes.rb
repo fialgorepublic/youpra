@@ -22,7 +22,7 @@ Rails.application.routes.draw do
       post :send_mail
     end
   end
-  resources :games do
+  resources :games, only: [:new, :create] do
     collection do
       get :share_link
       get :filter_game
