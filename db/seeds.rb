@@ -98,13 +98,21 @@ sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/spor
 sport.save!
 
 sport = Sport.find_or_create_by(
-  name: "Motor Sports",
-  short_name: "formula 1",
+  name: "Formula One",
+  short_name: "f1-schedule",
   sport_type: 3
 )
 sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/formula-1-blue.svg")}")
 sport.save!
-#
+
+sport = Sport.find_or_create_by(
+  name: "Motor Sports",
+  short_name: "motogp-schedule",
+  sport_type: 3
+)
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/formula-1-blue.svg")}")
+sport.save!
+
 sport = Sport.find_or_create_by(
   name: "Ice Hockey",
   short_name: "hockey",

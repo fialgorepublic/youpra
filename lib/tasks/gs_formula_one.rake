@@ -7,7 +7,7 @@ namespace :gs_formula_one do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
     schedule_url = "#{base_url}/motors/f1-schedule"
     puts "debug: info => schedule_url: #{schedule_url}"
-    sports = Sport.find_by(short_name: 'formula 1')
+    sports = Sport.find_by(short_name: 'f1-schedule')
     schedule_response = HTTParty.get(schedule_url)
     begin
       if schedule_response.code == 200
