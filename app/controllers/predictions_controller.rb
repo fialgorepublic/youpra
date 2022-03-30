@@ -10,6 +10,28 @@ class PredictionsController < ApplicationController
     @prediction.build_user
     @predictions = @match.predictions.where(payment_status: true).order(:ranking)
     @advertise_banner = AdvertiseBanner.dynamic_banner
+
+    # Score live status...
+    unless @match.show_prediction_form?
+      if @match.match_status.nil? || @match.match_start?
+        if @match&.game&.preload_games
+          if @match.match_time_status.present? && @match.match_timer.present?
+            @status = @match.match_time_status
+            @timer = @match.match_timer
+          else
+            @status = 'LIVE'
+            @update_time = true
+            @timer = @match.started_time_in_min || 0
+          end
+        else
+          @status = 'LIVE'
+          @update_time = true
+          @timer = @match.match_time || @match.started_time_in_min || 0
+        end
+      else
+        @status = 'FT'
+      end
+    end
   end
 
   def new

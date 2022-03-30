@@ -84,4 +84,8 @@ class Match < ApplicationRecord
   def payment_currency
     self.game&.currency&.name
   end
+
+  def show_prediction_form?
+    self.game&.preload_games ? DateTime.current < self.start_time : (self.match_status.nil? ? DateTime.current < self.start_time : false)
+  end
 end

@@ -1,0 +1,279 @@
+<div class="predictions-section">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="advertise-banner prediction-banner">
+          <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? && @match.game.advertise&.payment&.payment_status_paid? %>
+            <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: "_blank", alt: "Advertise Banner", onclick: "clickCount(#{@match.game.advertise.id})" %>
+          <% else %>
+            <%= image_tag @advertise_banner.banner.url, alt: "Advertise Banner" %>
+          <% end %>
+        </div>
+        <div class="score-leaderboard">
+          <div class="row">
+            <div class="col-lg-2 col-sm-12">
+              <div class="score-time">
+                <% if @status.present? %>
+                  <% if @status.downcase == 'ft' %>
+                    <div class="match-time">
+                      <p><%= @status %></p>
+                    </div>
+                    <% content_for :custom_javascript do %>
+                      <script>
+                          $(document).ready(function () {
+                              $('.match-time').css("background-color", "grey");
+                          });
+                      </script>
+                    <% end %>
+                  <% else %>
+                    <div class="score-status">
+                      <label><%= @status %></label>
+                    </div>
+                  <% end %>
+                <% end %>
+                <% if @timer.present? %>
+                  <div class="match-time">
+                    <p id="live-time-box"><%= @timer %></p>
+                  </div>
+                  <% if @update_time.present? %>
+                    <% content_for :custom_javascript do %>
+                      <script>
+                          let current_time = parseInt(<%= @match.started_time_in_min %>);
+                          let increaseCount = function () {
+                              current_time = current_time + 1;
+                              $('#live-time-box').text(current_time);
+                              setTimeout(increaseCount, 60000);
+                          };
+                          setTimeout(increaseCount, 60000);
+                      </script>
+                    <% end %>
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-12">
+              <div class="team-info">
+                <% if @match.game.sport.sport_type == 1 || @match.game.sport.sport_type == 2 %>
+                  <% if @match.home_team.logo.present? %>
+                    <div class="team-logo">
+                      <%= image_tag @match.home_team&.logo&.url.present? ? @match.home_team.logo.url : "" %>
+                    </div>
+                  <% else %>
+                    <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.home_team.team_color %>">
+                      <h5 id="home-team-text"><%= @match.home_team.team_letters %> </h5>
+                    </div>
+                  <% end %>
+                  <div class="team-title">
+                    <h3><%= @match.home_team&.title %></h3>
+                  </div>
+                  <div class="<%= (@match.match_result.home_team? && @match.match_result.home_team >= @match.match_result.away_team) ? "team-score-winner" : "team-score-looser" %>">
+                    <p><%= @match.match_result.home_team ? @match.match_result.home_team : "0" %></p>
+                  </div>
+                <% else %>
+                  <div class="team-title">
+                    <h3><%= @match.title %></h3>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-12">
+              <div class="team-info info-team-mobile-view">
+                <% if @match.game.sport.sport_type == 1 || @match.game.sport.sport_type == 2 %>
+                  <div class=" <%= (@match.match_result.home_team? && @match.match_result.home_team < @match.match_result.away_team) ? "team-score-winner" : "team-score-looser" %> ">
+                    <p><%= @match.match_result.away_team? ? @match.match_result.away_team : "0" %></p>
+                  </div>
+                  <div class="team-title">
+                    <h3><%= @match.away_team&.title %></h3>
+                  </div>
+                  <% if @match.away_team.logo.present? %>
+                    <div class="team-logo">
+                      <%= image_tag @match.away_team&.logo&.url.present? ? @match.away_team.logo.url : "" %>
+                    </div>
+                  <% else %>
+                    <div class="name-holder home-color-holder team-box-position" style="background-color: <%= @match.away_team.team_color %>">
+                      <h5 id="away-team-text"><%= @match.away_team.team_letters %> </h5>
+                    </div>
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+            <div class="col-lg-4 col-sm-12">
+              <div class="match-detail">
+                <ul>
+                  <li><%= @match.start_date %></li>
+                  <li><%= local_time(@match.start_time, "%H:%M") || "N/A" %></li>
+                  <li><%= @match.vanue %></li>
+                  <li class="ml-auto"><%= @match.game&.sport&.name %></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% if @match.match_end? || @match.Final? %>
+          <% if @match.game.sport.sport_type == 3 %>
+            <div style="margin-top: 20px;" class='score-leaderboard'>
+              <% type_three_details = @match.match_result.type_three_details.where(actual_points_awarded: 1..Float::INFINITY).order(:actual_points_awarded).limit(5) %>
+              <table class="table">
+                <thead>
+                <tr>
+                  <th>
+                    Pos
+                  </th>
+                  <th>
+                    Player
+                  </th>
+                  <th>
+                    Total
+                  </th>
+                </tr>
+                </thead>
+                <tbody>
+                <% type_three_details.each do |type_three_detail| %>
+                  <tr>
+                    <td>
+                      <%= type_three_detail.actual_points_awarded %>
+                    </td>
+                    <td>
+                      <div class="row">
+                        <div class="mr-1">
+                          <img src="<%= type_three_detail.player&.country_flag&.url&.present? ? "#{type_three_detail.player&.country_flag&.url}" : (type_three_detail.player&.player_image&.url&.present? ? "#{type_three_detail.player&.player_image&.url}" : "#{asset_path('youpra/img/prediction-avatar.png')}") %>" width="32" height="32"/>
+                        </div>
+                        <div><%= type_three_detail.player&.name %></div>
+                      </div>
+                    </td>
+                    <td>
+                      <%= type_three_detail.total %>
+                    </td>
+                  </tr>
+                <% end %>
+                </tbody>
+              </table>
+            </div>
+          <% end %>
+          <div style="margin-top: 20px;" class="score-leaderboard">
+            <div class="row" style="padding: 15px">
+              <%= image_tag asset_path("win.png"), style: "width: 100px; height: 100px" %>
+              <div class="col-lg-10 col-sm-12">
+                <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
+                  <% winners_count = @match.game.prize.split_detail.keys.count %>
+                  <% winners = @match.predictions.where(ranking: [1..winners_count]).order(:ranking) %>
+                <% else %>
+                  <% winners = @predictions.where(ranking: 1) %>
+                <% end %>
+                <% if winners.count == 1 %>
+                  <h5 style="color: #5687ED">Congratulations to our winner …</h5>
+                <% else %>
+                  <h5 style="color: #5687ED">Congratulations to our winners …</h5>
+                <% end %>
+                <% winners.each_with_index do |prediction, index| %>
+                  <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
+                    <div><%= prediction.user&.name&.titleize %></div>
+                    <% if @match.game.player_contribution == "other" %>
+                      <%= @match.game.other_contribution %>
+                    <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
+                      <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
+                        <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index + 1).to_s])} " %>
+                      <% else %>
+                        <%= "#{("%.2f" % (calculate_player_prize_amount(@match, @predictions) / winners.count))} " %>
+                      <% end %>
+                    <% end %>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+        <div class="leaderboard-heading">
+          <div class="row leaderboard-row">
+            <div class="col-lg-4 col-4">
+              <h3>Leaderboard</h3>
+            </div>
+            <div class="col-lg-4 col-4">
+              <div class="leaderboard-info-icon info-icon">
+                <a href="#infoViewModal" data-toggle="modal">
+                  <i class="fas fa-info-circle"></i>
+                </a>
+                <label>How scoring works?</label>
+              </div>
+            </div>
+            <div class="col-lg-4 col-4">
+              <div class="prize-pool">
+                <label>Total Prize Pool:</label>
+                <div class="prize-amount">
+                  <h3><%= "#{ format_amount(@match, @match.total_prize_pool) || " - "}" %></h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="leaderboard">
+          <div class="match-leaderboard">
+            <table class="table">
+              <thead>
+              <tr>
+                <th>
+                  Player
+                </th>
+                <th>
+                  Score
+                </th>
+                <th>
+                  Points
+                </th>
+                <th>
+                  Rank
+                </th>
+              </tr>
+              </thead>
+              <tbody>
+              <% @predictions.each do |prediction| %>
+                <tr <%= "class=winner-row" if prediction.ranking == 1 %> >
+                  <td>
+                    <%= prediction.user&.name&.titleize %>
+                  </td>
+                  <td>
+                    <% if @match.game.sport.sport_type == 3 %>
+                      <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
+                    <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
+                      <%= prediction.home_score %> - <%= prediction.away_score %>
+                    <% end %>
+                  </td>
+                  <td>
+                    <%= round_number(nan_handler(prediction.points)) %>
+                  </td>
+                  <td>
+                    <%= prediction.ranking %>
+                  </td>
+                </tr>
+              <% end %>
+              </tbody>
+            </table>
+          </div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="table-view-details-btn">
+                <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match.link_code), class: "btn", target: "_blank" %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<% content_for :custom_javascript do %>
+  <script type="text/javascript" charset="utf-8">
+      function clickCount(advert_id) {
+          $.ajax({
+              type: "GET",
+              url: `/predictions/click_count?id=${advert_id}`,
+              success: function (response) {
+                  console.log(response);
+              },
+              error: function (error) {
+                  console.log(error);
+              }
+          });
+      }
+  </script>
+<% end %>

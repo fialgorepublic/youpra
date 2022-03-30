@@ -1,0 +1,574 @@
+<%= form_for prediction, url: match_predictions_path, html: { id: "prediction-form" } do |f| %>
+   <div class="container-fluid">
+      <div class="row">
+         <div class="col-md-12">
+             <div class="advertise-banner prediction-banner"> 
+             <% if @match.game.advertise&.banner.present? && @match.game.advertise&.approved? && @match.game.advertise&.payment&.payment_status_paid? %>
+             <%= link_to image_tag(@match.game.advertise.banner.url), @match.game.advertise.website, target: '_blank', alt: 'Advertise Banner', onclick: "clickCount(#{@match.game.advertise.id})" %>
+             <% else %>
+             <%= image_tag @advertise_banner.banner.url, alt: 'Advertise Banner' %>
+            <% end %>
+            </div> 
+            <div class="prediction-heading">
+               <h3>You've been invited to a score prediction competition, organized by
+                  <span><%= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : organizer_full_name(@match.game.organizer) %></span>
+               </h3>
+            </div>
+            <div class="row edit-column">
+               <div class="col-md-4">
+                  <div class="prediction-card">
+                     <div class="heading">
+                        <span>Step 1 <i class="far fa-chevron-right"></i></span>
+                        <h4>What is your prediction?</h4>
+                     </div>
+                     <div class="prediction-card-inner">
+                        <% if @match.game.sport.sport_type == 3 %>
+                        <div class="prediction-team-score">
+                           <div class="prediction-team-title">
+                              <h4>Player One</h4>
+                           </div>
+                           <div class="player-team-img" >
+                            <%= image_tag asset_path('youpra/img/prediction-avatar.png'), id: 'player-one' %>
+                           </div>
+                           <div class="prediction-team-score">
+                              <%= f.select :player_one_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: {country_flag: player.country_flag&.url, player_image: player.player_image&.url}] }), { prompt: "Please select Player One" }, id: "player-one-select-option", class: "form-control" %>
+                           </div>
+                        </div>
+                        <div class="prediction-team-score middle-column">
+                           <span>vs</span>
+                        </div>
+                        <div class="prediction-team-score">
+                           <div class="prediction-team-title">
+                              <h4>Player Two</h4>
+                           </div>
+                           <div class="player-team-img">
+                            <%= image_tag asset_path('youpra/img/prediction-avatar.png'), id: 'player-two' %>
+                           </div>
+                           <div class="prediction-team-score">
+                              <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: {country_flag: player.country_flag&.url, player_image: player.player_image&.url}] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
+                           </div>
+                        </div>
+                        <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
+                        <div class="prediction-team-score">
+                           <% if @match.home_team.logo.present? %>
+                           <div class="player-team-img">
+                              <%= image_tag @match.home_team&.logo&.url&.present? ? @match.home_team.logo.url : "" %>
+                           </div>
+                           <% else %>
+                           <div class="name-holder home-color-holder" style="background-color: <%= @match.home_team.team_color %>">
+                              <h5 id="home-team-text"><%= @match.home_team.team_letters %> </h5>
+                           </div>
+                           <% end %>
+                           <div class="prediction-team-title">
+                              <h4><%= @match.home_team.title %></h4>
+                           </div>
+                           <div class="prediction-team-score">
+                              <%= f.number_field :home_score, placeholder: 'Score?', id: "home-score-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                           </div>
+                        </div>
+                        <div class="prediction-team-score middle-column">
+                           <span>vs</span>
+                        </div>
+                        <div class="prediction-team-score">
+                           <% if @match.away_team.logo.present? %>
+                           <div class="player-team-img">
+                              <%= image_tag @match.away_team&.logo&.url&.present? ? @match.away_team.logo.url : "" %>
+                           </div>
+                           <% else %>
+                           <div class="name-holder home-color-holder" style="background-color: <%= @match.away_team.team_color %>">
+                              <h5 id="home-team-text"><%= @match.away_team.team_letters %> </h5>
+                           </div>
+                           <% end %>
+                           <div class="prediction-team-title">
+                              <h4><%= @match.away_team.title %></h4>
+                           </div>
+                           <div class="prediction-team-score">
+                              <%= f.number_field :away_score, placeholder: 'Score?', id: "away-score-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                           </div>
+                        </div>
+                        <% end %>
+                     </div>
+                     <div class="match-detail">
+                        <ul>
+                           <li> <%= local_time(@match.start_time, '%Y-%m-%d') || "N/A" %> </li>
+                           <%# if @match.game.preload_game.present?%>
+                           <li><%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
+                           <%# else %>
+                           <!--<li><%#= @match.start_time.strftime('%H:%M') || "N/A" %></li>-->
+                           <%# end %>
+                           <li><%= @match.vanue %></li>
+                           <li class="ml-auto"><%= @match.game.sport.name %></li>
+                        </ul>
+                     </div>
+                     <div class="prediction-info">
+                        <div class="info-list">
+                           <ul>
+                              <li>Type in your scores for both teams in the blue boxes above. For info on
+                                 <b>how scoring works,</b> click on the info icon >
+                              </li>
+                           </ul>
+                        </div>
+                        <div class="info-icon">
+                           <a href="#infoViewModal" data-toggle="modal">
+                           <i class="fas fa-info-circle"></i>
+                           </a>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="col-lg-3 col-xs-12">
+                  <div class="prediction-details-section">
+                     <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize"  %>
+                     <div class="details">
+                        <label>You are playing for</label>
+                        <p><%= @match.game.playing_purpose == "Sponsor Prize" ? 'Sponsor Prize' : 'FUN'%></p>
+                        <span>[Bragging Rights]</span>
+                     </div>
+                     <div class="details">
+                        <label>Your entrance fee is ….</label>
+                        <p>FREE</p>
+                     </div>
+                     <div class="details">
+                        <label></label>
+                        <p></p>
+                     </div>
+                     <% else %>
+                     <div class="details">
+                        <label>You are playing for</label>
+                        <p><%= @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" ? 'Cash' : 'Other' %></p>
+                        <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" %>
+                        <span>[each player puts in]</span>
+                        <% end %>
+                     </div>
+                     <!--  -->
+                     <div class="details">
+                        <label>Your entrance fee is ….</label>
+                        <!--<p>R<%#= @match.game.amount %></p>-->
+                        <p><%= format_amount(@match) %></p>
+                     </div>
+                     <!--  -->
+                     <div class="details">
+                        <label>Payment method</label>
+                        <% if @match.game.pay_option == "We're watching together and will settle in person" %>
+                        <p>Together, settling in person</p>
+                        <% elsif @match.game.pay_option == "Winner will be responsible to collect from players" %>
+                        <p>Collect from players</p>
+                        <% elsif @match.game.pay_option == "Provide your banking details below" %>
+                        <p>Pay into organizer's bank account</p>
+                        <% elsif @match.game.pay_option == "Players must pay online before they make prediction" %>
+                        <p>Pay here & now when you submit</p>
+                        <% end %>
+                     </div>
+                     <% end %>
+                     <div class="detail-btn">
+                        <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match.link_code), class: 'btn', target: '_blank' %>
+                     </div>
+                  </div>
+               </div>
+               <%= f.fields_for :user do |ff| %>
+               <div class="col-md-4">
+                  <div class="prediction-card">
+                     <div class="heading">
+                        <span>Step 2 <i class="far fa-chevron-right"></i></span>
+                        <h4>WHO ARE YOU?</h4>
+                     </div>
+                     <div class="prediction-user-detail">
+                        <form>
+                           <div class="container">
+                              <div class="mb-3 row">
+                                 <div class="col-md-3">
+                                    <label for="staticEmail" class="col-form-label">Name</label>
+                                 </div>
+                                 <div class="col-md-9">
+                                    <%= ff.text_field :name, class: "form-control", placeholder: "Your Name", id: "user-name-input" %>
+                                 </div>
+                              </div>
+                              <div class="mb-3 row">
+                                 <div class="col-md-3">
+                                    <label for="inputPassword" class="col-form-label">Email</label>
+                                 </div>
+                                 <div class="col-md-9">
+                                    <%= ff.email_field :email, class: "form-control", placeholder: "Your Email", id: "user-email-input" %>
+                                    <%= ff.hidden_field :password, value: '11223344' %>
+                                 </div>
+                              </div>
+                           </div>
+                        </form>
+                     </div>
+                     <div class="prediction-info">
+                        <div class="info-list">
+                           <ul>
+                              <li>You will receive an email confirming your prediction, the winner(s) and details of how to
+                                 collect your prize(if you are a winner)
+                              </li>
+                           </ul>
+                        </div>
+                     </div>
+                  </div>
+                 <div class="submit-btn-section">
+                   <label>Final Step <i class="far fa-chevron-right"></i></label>
+                   <% if !@match.payment_required_for_prediction? %>
+                     <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
+                   <% else %>
+                     <% if !@match.payment_currency_is_zar? %>
+                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "paypal" }, class: 'btn final-step-submit-btn' %>
+                       <% content_for :custom_javascript do %>
+                         <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %><%= @match.payment_currency.present? ? "&currency=#{@match.payment_currency}" : "" %>"></script>
+                       <% end %>
+                     <% else %>
+                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "yoco" }, class: 'btn final-step-submit-btn' %>
+                     <% end %>
+                   <% end %>
+                 </div>
+               </div>
+               <% end %>
+            </div>
+         </div>
+      </div>
+   </div>
+   <% end %>
+   <div id="payment-modal" class="modal" tabindex="-1" role="dialog" data-keyboard="false" data-backdrop="static">
+      <div class="modal-dialog" role="document">
+         <div class="modal-content">
+            <div class="modal-header">
+               <h5 class="modal-title">YOCO PAYMENT</h5>
+               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+               <span aria-hidden="true">&times;</span>
+               </button>
+            </div>
+            <div class="modal-body">
+               <form id="yoco-payment-form" method="POST">
+                  <div class="one-liner">
+                     <div id="yoco-card-frame">
+                     </div>
+                     <button id="yoco-paynow-btn" class="btn btn-youpra-primary">
+                     PAY
+                     </button>
+                  </div>
+               </form>
+               <div id=""></div>
+            </div>
+         </div>
+      </div>
+   </div>
+    <div id="paypal-modal" class="modal" tabindex="-1" role="dialog" data-keyboard="false" data-backdrop="static">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">PAYPAL PAYMENT</h5>
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <div class="modal-body">
+            <div id="paypal-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+   <!-------------------------------------------------------------------------->
+   <!-- Modal -->
+   <%= render partial: 'predictions/ogp/how_scoring_works' %>
+   <!-------------------------------------------------------------------------->
+   <% content_for :custom_javascript do %>
+   <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
+   <script>
+      function yoco_instance(charge) {
+          $("#payment-form").unbind('submit');
+          const sdk = new window.YocoSDK({
+              publicKey: '<%= ENV["YOCO_PUBLIC_KEY"] %>'
+          });
+          const inline = sdk.inline({
+              layout: 'Basic',
+              amountInCents: charge,
+              currency: 'ZAR'
+          });
+          inline.mount('#yoco-card-frame');
+          return inline;
+      }
+      
+      function player_one_select_option() {
+          return $('#player-one-select-option');
+      }
+      
+      function player_two_select_option() {
+          return $('#player-two-select-option');
+      }
+
+      $("#player-one-select-option").on("change", function () {
+          const player_one = player_one_select_option().val();
+          const player_two = player_two_select_option().val();
+          const country_flag = $(this).find(':selected').attr('data-country-flag');
+          const player_image = $(this).find(':selected').attr('data-player-image');
+          let src = null;
+          if (country_flag) {
+              src = country_flag;
+          } else if (player_image) {
+              src = player_image;
+          }
+          // console.log("country_flag", country_flag);
+          const dummy_country_flag = "<%= asset_path('youpra/img/prediction-avatar.png') %>";
+          if (src) {
+              $('#player-one').attr('src', `${src}`);
+          } else {
+              $('#player-one').attr('src', dummy_country_flag);
+          }
+          if (player_one === player_two) {
+              player_two_select_option().val("");
+              $('#player-two').attr('src', dummy_country_flag);
+          }
+      });
+
+      $("#player-two-select-option").on("change", function () {
+          const player_one = player_one_select_option().val();
+          const player_two = player_two_select_option().val();
+          const country_flag = $(this).find(':selected').attr('data-country-flag');
+          const player_image = $(this).find(':selected').attr('data-player-image');
+          let src = null;
+          if (country_flag) {
+              src = country_flag;
+          } else if (player_image) {
+              src = player_image;
+          }
+          // console.log("country_flag", country_flag);
+          const dummy_country_flag = "<%= asset_path('youpra/img/prediction-avatar.png') %>";
+          if (src) {
+              $('#player-two').attr('src', `${src}`);
+          } else {
+              $('#player-two').attr('src', dummy_country_flag);
+          }
+          if (player_one === player_two) {
+              player_one_select_option().val("");
+              $('#player-one').attr('src', dummy_country_flag);
+          }
+      });
+      
+      $("form .final-step-submit-btn").on('click', function (event) {
+      
+          <% if @match.game.sport.sport_type == 3 %>
+      
+          const player_one_input = player_one_select_option().val();
+          const player_two_input = player_two_select_option().val();
+          // console.log("player_one_input", player_one_input);
+          // console.log("player_two_input", player_two_input);
+      
+          if (!player_one_input) {
+              toastr.error("Please select player one");
+              return false;
+          }
+          if (!player_two_input) {
+              toastr.error("Please select player two");
+              return false;
+          }
+          if (player_one_input === player_two_input) {
+              toastr.error("Please select different players");
+              return false;
+          }
+      
+          <% elsif [1, 2].include?(@match.game.sport.sport_type)  %>
+      
+          const home_score_input = $("#home-score-input").val();
+          const away_score_input = $("#away-score-input").val();
+          if (!home_score_input) {
+              toastr.error("Please fill home team score input");
+              return false;
+          }
+          if (!away_score_input) {
+              toastr.error("Please fill away team score input");
+              return false;
+          }
+          <% else %>
+          toastr.error("Oops, something went wrong.");
+          return false;
+          <% end %>
+      
+          const user_name_input = $("#user-name-input").val();
+          const user_email_input = $("#user-email-input").val();
+          if (!user_name_input) {
+              toastr.error("Please fill user name input");
+              return false;
+          }
+          if (!user_email_input) {
+              toastr.error("Please fill user email input");
+              return false;
+          }
+
+          var payment_type = $(this).data("payment-type");
+          if (payment_type === "yoco") {
+              $("#yoco-paynow-btn").attr("disabled", false);
+              $(".final-step-submit-btn").attr("disabled", false);
+              event.preventDefault();
+              event.stopPropagation();
+              $("#payment-modal").modal('show');
+              <% if @match.game&.amount.present? %>
+              const total_charge = <%= Payment::Yoco.rands_to_cents(@match.game.amount.to_i) %>;
+              if (total_charge) {
+                  const inline = yoco_instance(parseInt(total_charge));
+                  const payment_form = $("#yoco-payment-form");
+                  $("#yoco-paynow-btn").text(`PAY ZAR ${parseInt(parseInt(total_charge) / 100)}`)
+                  payment_form.on('submit', function (event) {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      $("#yoco-paynow-btn").attr("disabled", true);
+                      $(".final-step-submit-btn").attr("disabled", true);
+                      inline.createToken().then(function (result) {
+                          if (result.error) {
+                              const errorMessage = result.error.message;
+                              $("#yoco-paynow-btn").attr("disabled", false);
+                              $(".final-step-submit-btn").attr("disabled", false);
+                              toastr.error(errorMessage);
+                          } else {
+                              const token = result;
+                              if (token) {
+                                  const prediction_form = $("#prediction-form");
+                                  const prediction_form_data = new FormData(prediction_form[0]);
+                                  prediction_form_data.append("yoco_request_id", token.id);
+                                  $.ajax({
+                                      type: "POST",
+                                      url: "<%= match_predictions_path(match_id: @match.link_code) %>",
+                                      data: prediction_form_data,
+                                      processData: false,
+                                      contentType: false,
+                                      success: function (response) {
+                                          if (response?.success === true) {
+                                              // toastr.success(response?.message);
+                                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                                          } else {
+                                              if (response.success === false) {
+                                                  toastr.error(response.message);
+                                              }
+                                          }
+                                          $("#yoco-paynow-btn").attr("disabled", false);
+                                          $(".final-step-submit-btn").attr("disabled", false);
+                                      },
+                                      error: function () {
+                                          $("#yoco-paynow-btn").attr("disabled", false);
+                                          $(".final-step-submit-btn").attr("disabled", false);
+                                          toastr.error("Oops, something went wrong.");
+                                      }
+                                  });
+                              } else {
+                                  $("#yoco-paynow-btn").attr("disabled", false);
+                                  $(".final-step-submit-btn").attr("disabled", false);
+                                  toastr.error("Oops, something went wrong.");
+                              }
+                          }
+                      }).catch(function () {
+                          $("#yoco-paynow-btn").attr("disabled", false);
+                          $(".final-step-submit-btn").attr("disabled", false);
+                          toastr.error("Oops, something went wrong.");
+                      });
+                  });
+              } else {
+                  $("#yoco-paynow-btn").attr("disabled", false);
+                  $(".final-step-submit-btn").attr("disabled", false);
+                  toastr.error("Oop, invalid charge.");
+              }
+              <% else %>
+              $("#yoco-paynow-btn").attr("disabled", false);
+              $(".final-step-submit-btn").attr("disabled", false);
+              toastr.error("Oops, invalid amount in db.");
+              <% end %>
+          }else if (payment_type === "paypal"){
+              event.preventDefault();
+              event.stopPropagation();
+              $('#paypal-container').html('');
+              $("#paypal-modal").modal('show');
+              paypal.Buttons({
+                  createOrder: function () {
+                      const prediction_form = $("#prediction-form");
+                      const prediction_form_data = new FormData(prediction_form[0]);
+                      prediction_form_data.append("paypal_request", "true");
+                      return fetch('<%= match_predictions_path(match_id: @match.link_code) %>', {
+                          method: 'post',
+                          body: prediction_form_data
+                      }).then(function (res) {
+                          return res.json();
+                      }).then(function (response) {
+                          let id = null;
+                          if (response?.data?.paypal_response?.table?.status_code === 201) {
+                              id = response?.data?.paypal_response?.table?.result?.table?.id
+                          } else {
+                              if (response) {
+                                  if (response.success === false) {
+                                      if (response.message) {
+                                          toastr.error(response.message);
+                                      }
+                                  }
+                              } else {
+                                  toastr.error("Oops, something went wrong.");
+                              }
+                          }
+                          return id;
+                      });
+                  },
+                  onApprove: function (data) {
+                      const form_data = new FormData();
+                      form_data.append("authenticity_token", Rails.csrfToken());
+                      form_data.append("order_id", data.orderID);
+                      return fetch('<%= complete_paypal_checkout_predictions_path %>', {
+                          method: 'POST',
+                          body: form_data,
+                      }).then(function (res) {
+                          return res.json();
+                      }).then(function (response) {
+                          if (response?.success === true) {
+                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                          } else if ((response?.success === false)) {
+                              toastr.error(response?.message)
+                          } else {
+                              toastr.error("Oops, something went wrong.")
+                          }
+                      });
+                  },
+                  onCancel: function () {
+                      toastr.error('Payment process canceled.')
+                  },
+                  onError: function (data) {
+                      console.log(data);
+                      if (data && data.toString().toLowerCase().includes("expected currency from order api")) {
+                          toastr.error("Your currency is not valid according to your location");
+                      }
+                  },
+              }).render('#paypal-container');
+          } else {
+              $(".final-step-submit-btnfinal-step-submit-btn").attr("disabled", true);
+              const prediction_form = $("#prediction-form");
+              const prediction_form_data = new FormData(prediction_form[0]);
+              $.ajax({
+                  type: "POST",
+                  url: "<%= match_predictions_path(match_id: @match.link_code) %>",
+                  data: prediction_form_data,
+                  processData: false,
+                  contentType: false,
+                  success: function (response) {
+                      if (response?.success === true) {
+                          // toastr.success(response?.message);
+                          window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                      } else {
+                          if (response.success === false) {
+                              toastr.error(response.message);
+                          }
+                      }
+                  },
+                  error: function () {
+                      toastr.error("Oops, something went wrong.");
+                  },
+                  complete: function () {
+                      $(".final-step-submit-btn").attr("disabled", false);
+                  }
+              });
+              return false;
+          }
+      })
+
+      var input = document.getElementById('home-score-input');
+            input.focus();
+         input.select();
+
+      $("#paypal-modal").on("hidden.bs.modal", function () {
+          $('#paypal-container').html('');
+      });
+
+   </script>
+   <% end %>
