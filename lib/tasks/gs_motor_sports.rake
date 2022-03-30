@@ -20,7 +20,7 @@ namespace :gs_motor_sports do
             league.gs_id = gs_tournament[:id]
             league.save
 
-            get_driver_info(gs_tournament, sports, league)
+            get_motor_sports_driver_info(gs_tournament, sports, league)
           end
         end
       else
@@ -34,7 +34,7 @@ end
 
 # ========================================= gs_motor_sports helper methods : start =========================================
 
-def get_driver_info(tournament, sports, league)
+def get_motor_sports_driver_info(tournament, sports, league)
   begin
     data = {}
     data[:sport] = sports
@@ -49,10 +49,31 @@ def get_driver_info(tournament, sports, league)
     match_players = tournament.dig(:race, :results, :driver)
     if match_players.present?
       match_players.each do |player|
-        game.players.find_or_create_by(name: player['name'], preload_game_id: game.id, player_id: player['driver_id'])
+        db_player = game.players.find_or_create_by(name: player['name'], preload_game_id: game.id, player_id: player['driver_id'])
+        player_image = gs_motor_sports_get_file(gs_motor_sports_file_path(db_player.player_id))
+        if player_image.present?
+          db_player.player_image = player_image
+          db_player.save
+          puts "debug: info #{sports.name} => : player #{db_player.id} image attached"
+        else
+          puts "debug: info #{sports.name} => : player #{db_player.id} image missing"
+        end
       end
     end
   rescue => e
     puts "debug: error #{} => gs_motor_sports rescue #{e}"
   end
+end
+
+def gs_motor_sports_file_path(player_id)
+  "#{Rails.root.join("public", "goal_serve", "assets", "moto")}/#{player_id}.*"
+end
+
+def gs_motor_sports_get_file(file_path)
+  return nil if file_path.blank?
+
+  file_local_path = Dir.glob(file_path).first
+  return nil if file_local_path.blank?
+
+  File.open(file_local_path) || nil
 end
