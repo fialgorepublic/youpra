@@ -18,10 +18,7 @@ class Match < ApplicationRecord
 
   enum match_status: {
     match_start: '1',
-    match_end: '2',
-    'Round 1 - Play Complete': '3',
-    'Round 2 - In Progress': '4',
-    'Final': '5'
+    match_end: '2'
   }
 
   def set_match_result

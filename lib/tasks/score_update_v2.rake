@@ -5,7 +5,7 @@ namespace :score_update_v2 do
 
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football golf]
+    white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football golf motogp-schedule]
     sports_list = Sport.where(short_name: white_listed_sports)
     sports_list.each do |sports|
       begin
@@ -35,12 +35,14 @@ namespace :score_update_v2 do
 
   def su_v2_sport_path_wrapper(sport)
     case sport
-    # when "cricket"
-    #   %W[#{sport}/livescore]
-    # when "football"
-    #   %W[#{sport}/nfl-scores #{sport}/fbs-scores]
+      # when "cricket"
+      #   %W[#{sport}/livescore]
+      # when "football"
+      #   %W[#{sport}/nfl-scores #{sport}/fbs-scores]
     when "golf"
       %W[#{sport}/live]
+    when "motogp-schedule"
+      %W[motors/#{sport}/live]
     else
       %W[#{sport}/home]
     end
@@ -142,7 +144,7 @@ namespace :score_update_v2 do
           match_data[:match_timer] = gs_match.dig(:timer) || ""
           result_data[:home_team] = gs_match.dig(:player)[0]&.dig(:totalscore)&.to_i
           result_data[:away_team] = gs_match.dig(:player)[1]&.dig(:totalscore)&.to_i
-
+          # -------------------------- golf --------------------------
         when "golf"
           match_data[:match_status] = gs_match[:status]
           if match_data[:match_status] == 'Final'
@@ -156,6 +158,27 @@ namespace :score_update_v2 do
               else
                 match_result.type_three_details.create!(player_id: get_player.id, actual_points_awarded: player['pos'], total: player['scoreToPar'])
               end
+            end
+          end
+          # -------------------------- motogp-schedule --------------------------
+        when "motogp-schedule"
+          race = gs_match['race']
+          if race[:status] == 'Not Started'
+            match_data[:match_status] = nil
+          elsif race[:status] == 'Final'
+            match_data[:match_status] = '2' # match_end
+            su_v2_winner_email(match_result)
+          else
+            match_data[:match_status] = '1' # match_start
+          end
+
+          drivers = race['results']['driver']
+          drivers.each do |player|
+            get_player = match_result.match.players.find_by(player_id: player['driver_id'])
+            if get_player.present?
+              detail = match_result.type_three_details.find_or_initialize_by(player_id: get_player.id)
+              detail.actual_points_awarded = player['pos']
+              detail.save
             end
           end
           # -------------------------- cricket --------------------------
@@ -213,7 +236,6 @@ namespace :score_update_v2 do
           if match_result.match.game.sport.sport_type == 3
             @calculate = Ranking.calculate_prediction(match_result.match.game.sport.sport_type, @data)
           else
-          # elsif (@data[:result][:score][:home_team] > 0 || @data[:result][:score]dd[:away_team] > 0)
             @calculate = Ranking.calculate_prediction(match_result.match.game.sport.sport_type, @data)
           end
         end

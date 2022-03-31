@@ -109,7 +109,7 @@
             </div>
           </div>
         </div>
-        <% if @match.match_end? || @match.Final? %>
+        <% if @match.match_end? %>
           <% if @match.game.sport.sport_type == 3 %>
             <div style="margin-top: 20px;" class='score-leaderboard'>
               <% type_three_details = @match.match_result.type_three_details.where(actual_points_awarded: 1..Float::INFINITY).order(:actual_points_awarded).limit(5) %>
