@@ -1,8 +1,8 @@
 class Dashboard::ShareGamesController < Dashboard::BaseController
 
   def index
-    # @matches = current_user.organizer_games.joins(:matches).where('matches.match_status': nil)
-    @matches = policy_scope(Game).where('matches.match_status': nil)
+    @matches = policy_scope(Game)
+    # @matches = policy_scope(Game).where('matches.match_status': nil)
   end
 
   def get_matches
