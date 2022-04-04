@@ -35,8 +35,8 @@ namespace :score_update_v2 do
 
   def su_v2_sport_path_wrapper(sport)
     case sport
-      # when "cricket"
-      #   %W[#{sport}/livescore]
+      when "cricket"
+        %W[#{sport}/livescore]
       # when "football"
       #   %W[#{sport}/nfl-scores #{sport}/fbs-scores]
     when "golf"
