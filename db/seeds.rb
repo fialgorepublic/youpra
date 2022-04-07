@@ -110,7 +110,7 @@ sport = Sport.find_or_create_by(
   short_name: "motogp-schedule",
   sport_type: 3
 )
-sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/formula-1-blue.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/motogp-bike.svg")}")
 sport.save!
 
 sport = Sport.find_or_create_by(
