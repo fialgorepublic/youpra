@@ -198,7 +198,11 @@ module ApplicationHelper
 
   def home_team(match)
     match = Match.find(match.to_i)
-    match.home_team.title
+    if match.game&.sport&.sport_type == 3
+      match.title
+    else
+      match.home_team&.title
+    end
   end
 
   def og_image_path
@@ -207,7 +211,11 @@ module ApplicationHelper
 
   def away_team(match)
     match = Match.find(match.to_i)
-    match.away_team.title
+    if match.game&.sport&.sport_type == 3
+      match.title
+    else
+      match.away_team.title
+    end
   end
 
   def match_title(match)
