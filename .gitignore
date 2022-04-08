@@ -33,3 +33,5 @@
 /Gemfile.lock
 /db/schema.rb
 /.idea/**
+package-lock.json
+yarn.lock
