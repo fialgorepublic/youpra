@@ -146,10 +146,15 @@ namespace :score_update_v2 do
           result_data[:away_team] = gs_match.dig(:player)[1]&.dig(:totalscore)&.to_i
           # -------------------------- golf --------------------------
         when "golf"
-          match_data[:match_status] = gs_match[:status]
-          if match_data[:match_status] == 'Final'
+          if gs_match[:status] == 'Not Started'
+            match_data[:match_status] = nil
+          elsif gs_match[:status] == 'Finished'
+            match_data[:match_status] = '2' # match_end
             su_v2_winner_email(match_result)
+          else
+            match_data[:match_status] = '1' # match_start
           end
+
           gs_match['player'].each do |player|
             get_player = match_result.match.players.find_by(player_id: player['id'])
             if get_player.present?
@@ -165,7 +170,7 @@ namespace :score_update_v2 do
           race = gs_match['race']
           if race[:status] == 'Not Started'
             match_data[:match_status] = nil
-          elsif race[:status] == 'Final'
+          elsif race[:status] == 'Finished'
             match_data[:match_status] = '2' # match_end
             su_v2_winner_email(match_result)
           else
