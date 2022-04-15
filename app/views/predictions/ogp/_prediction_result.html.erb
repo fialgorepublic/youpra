@@ -109,7 +109,7 @@
             </div>
           </div>
         </div>
-        <% if @match.match_end? %>
+        <% if @match.match_end? || @match.game&.sport&.short_name == 'golf' %>
           <% if @match.game.sport.sport_type == 3 %>
             <div style="margin-top: 20px;" class='score-leaderboard'>
               <% type_three_details = @match.match_result.type_three_details.where(actual_points_awarded: 1..Float::INFINITY).order(:actual_points_awarded).limit(5) %>
@@ -150,38 +150,40 @@
               </table>
             </div>
           <% end %>
-          <div style="margin-top: 20px;" class="score-leaderboard">
-            <div class="row" style="padding: 15px">
-              <%= image_tag asset_path("win.png"), style: "width: 100px; height: 100px" %>
-              <div class="col-lg-10 col-sm-12">
-                <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
-                  <% winners_count = @match.game.prize.split_detail.keys.count %>
-                  <% winners = @match.predictions.where(ranking: [1..winners_count]).order(:ranking) %>
-                <% else %>
-                  <% winners = @predictions.where(ranking: 1) %>
-                <% end %>
-                <% if winners.count == 1 %>
-                  <h5 style="color: #5687ED">Congratulations to our winner …</h5>
-                <% else %>
-                  <h5 style="color: #5687ED">Congratulations to our winners …</h5>
-                <% end %>
-                <% winners.each_with_index do |prediction, index| %>
-                  <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
-                    <div><%= prediction.user&.name&.titleize %></div>
-                    <% if @match.game.player_contribution == "other" %>
-                      <%= @match.game.other_contribution %>
-                    <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
-                      <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
-                        <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index + 1).to_s])} " %>
-                      <% else %>
-                        <%= "#{("%.2f" % (calculate_player_prize_amount(@match, @predictions) / winners.count))} " %>
+          <% if @match.match_end? %>
+            <div style="margin-top: 20px;" class="score-leaderboard">
+              <div class="row" style="padding: 15px">
+                <%= image_tag asset_path("win.png"), style: "width: 100px; height: 100px" %>
+                <div class="col-lg-10 col-sm-12">
+                  <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
+                    <% winners_count = @match.game.prize.split_detail.keys.count %>
+                    <% winners = @match.predictions.where(ranking: [1..winners_count]).order(:ranking) %>
+                  <% else %>
+                    <% winners = @predictions.where(ranking: 1) %>
+                  <% end %>
+                  <% if winners.count == 1 %>
+                    <h5 style="color: #5687ED">Congratulations to our winner …</h5>
+                  <% else %>
+                    <h5 style="color: #5687ED">Congratulations to our winners …</h5>
+                  <% end %>
+                  <% winners.each_with_index do |prediction, index| %>
+                    <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
+                      <div><%= prediction.user&.name&.titleize %></div>
+                      <% if @match.game.player_contribution == "other" %>
+                        <%= @match.game.other_contribution %>
+                      <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
+                        <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
+                          <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index + 1).to_s])} " %>
+                        <% else %>
+                          <%= "#{("%.2f" % (calculate_player_prize_amount(@match, @predictions) / winners.count))} " %>
+                        <% end %>
                       <% end %>
-                    <% end %>
-                  </div>
-                <% end %>
+                    </div>
+                  <% end %>
+                </div>
               </div>
             </div>
-          </div>
+          <% end %>
         <% end %>
         <div class="leaderboard-heading">
           <div class="row leaderboard-row">
