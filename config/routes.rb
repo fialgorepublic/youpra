@@ -54,6 +54,7 @@ Rails.application.routes.draw do
         get :full_game_detail
         get :update_prediction
         get :player_image
+        get :scores
       end
     end
   end

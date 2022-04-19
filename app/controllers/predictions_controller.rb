@@ -1,5 +1,5 @@
 class PredictionsController < ApplicationController
-  before_action :find_match, only: %i[ index create bank_details full_game_detail ]
+  before_action :find_match, only: %i[ index create bank_details full_game_detail scores ]
   before_action :check_advertise_plan, only: %i[ create ]
   before_action :find_advertise, only: %i[click_count]
   # before_action :check_predictors, only: %i[ create ]
@@ -274,6 +274,10 @@ class PredictionsController < ApplicationController
 
   def click_count
     @advertise.increment!(:click_count)
+  end
+
+  def scores
+    redirect_to match_predictions_path(@match.link_code) unless @match.game&.sport&.sport_type == 3
   end
 
   private
