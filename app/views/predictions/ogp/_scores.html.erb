@@ -4,6 +4,9 @@
       <div class="col-md-12">
         <% if @match.game.sport.sport_type == 3 %>
           <div style="margin-top: 20px;" class='score-leaderboard'>
+            <div class="table-view-details-btn mb-2">
+              <%= link_to 'Go Back', match_predictions_path(@match.link_code), class: 'btn' %>
+            </div>
             <% type_three_details = @match.match_result.type_three_details.where(actual_points_awarded: 1..Float::INFINITY).order(:actual_points_awarded) %>
             <table class="table">
               <thead>
