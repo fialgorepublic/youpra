@@ -743,7 +743,7 @@ class GamesController < ApplicationController
   end
 
   def set_player_country_logos(game)
-    if game.preload_games.blank?
+    if game.preload_games.blank? && game.sport&.sport_type == 3
       players_attributes = session.as_json.dig('game_params', 'matches_attributes', '0', 'players_attributes')
       (players_attributes || []).each do |key, value|
         player = game.matches.first.players.build

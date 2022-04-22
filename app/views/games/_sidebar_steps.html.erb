@@ -1,8 +1,8 @@
 <div class="playing-sidebar-section-holder h-100">
   <div class="palying-category-item <%= game.current_step == "first" ? "category-active" : "" %>">
-    <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(game_steps(@game.current_step) > game_steps('first')) && @game.new_record? ? "goToPrevious('first')" : '' }" do %>
+    <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(game_steps(game.current_step) > game_steps('first')) && game.new_record? ? "goToPrevious('first')" : '' }" do %>
       <div class="category-img-holder">
-        <% if game_steps(@game.current_step) > game_steps('first') %>
+        <% if game_steps(game.current_step) > game_steps('first') %>
           <%= image_tag asset_path('youpra/img/complete.svg'), width: "100%" %>
         <% else %>
           <%= image_tag asset_path('youpra/img/white-check.svg'), width: "100%" %>
@@ -15,11 +15,11 @@
     <% end %>
   </div>
   <div class="palying-category-item <%= game.current_step == "second" ? "category-active" : "" %>">
-    <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{game_steps(@game.current_step) > game_steps('second') && @game.new_record? ? "goToPrevious('second')" : '' }" do %>
+    <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{game_steps(game.current_step) > game_steps('second') && game.new_record? ? "goToPrevious('second')" : '' }" do %>
       <div class="category-img-holder">
-        <% if game_steps(@game.current_step) > game_steps('second') %>
+        <% if game_steps(game.current_step) > game_steps('second') %>
           <%= image_tag asset_path('youpra/img/c_play.svg'), width: "100%" %>
-        <% elsif game_steps(@game.current_step) == game_steps('second') %>
+        <% elsif game_steps(game.current_step) == game_steps('second') %>
           <%= image_tag asset_path('youpra/img/start-cup-blue.svg'), width: "100%" %>
         <% else %>
           <%= image_tag asset_path('youpra/img/star-cup.svg'), width: "100%" %>
@@ -32,11 +32,11 @@
     <% end %>
   </div>
   <div class="palying-category-item <%= game.current_step == "third" ? "category-active" : "" %>">
-    <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(@game.playing_purpose != 'Fun (No physical prize)' && game_steps(@game.current_step) > game_steps('third')) && @game.new_record? ? "goToPrevious('third')" : '' }" do %>
+    <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{(game.playing_purpose != 'Fun (No physical prize)' && game_steps(game.current_step) > game_steps('third')) && game.new_record? ? "goToPrevious('third')" : '' }" do %>
       <div class="category-img-holder">
-        <% if game_steps(@game.current_step) > game_steps('third') %>
+        <% if game_steps(game.current_step) > game_steps('third') %>
           <%= image_tag asset_path('youpra/img/c_split.svg'), width: "100%" %>
-        <% elsif game_steps(@game.current_step) == game_steps('third') %>
+        <% elsif game_steps(game.current_step) == game_steps('third') %>
           <%= image_tag asset_path('youpra/img/split_prize-select.svg'), width: "100%" %>
         <% else %>
           <%= image_tag asset_path('youpra/img/cup.svg'), width: "100%" %>
@@ -49,11 +49,11 @@
     <% end %>
   </div>
   <div class="palying-category-item <%= (game.current_step == "fourth" || game.current_step == "fourth_sponsor_pay") ? "category-active" : "" %>">
-    <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{@game.current_step == 'fourth' && (game_steps(@game.current_step) > game_steps('fourth')) && @game.new_record? ? "goToPrevious('fourth')" : '' }" do %>
+    <%= link_to "javascript:void(0)", class: 'new-game-step-tab', :onclick => "#{game.current_step == 'fourth' && (game_steps(game.current_step) > game_steps('fourth')) && game.new_record? ? "goToPrevious('fourth')" : '' }" do %>
       <div class="category-img-holder">
-        <% if game_steps(@game.current_step) > game_steps(game.current_step == "fourth" ? 'fourth' : 'fourth_sponsor_pay') %>
+        <% if game_steps(game.current_step) > game_steps(game.current_step == "fourth" ? 'fourth' : 'fourth_sponsor_pay') %>
           <%= image_tag asset_path('youpra/img/user_complete.svg'), width: "100%" %>
-        <% elsif game_steps(@game.current_step) == game_steps(game.current_step == "fourth" ? 'fourth' : 'fourth_sponsor_pay') %>
+        <% elsif game_steps(game.current_step) == game_steps(game.current_step == "fourth" ? 'fourth' : 'fourth_sponsor_pay') %>
           <%= image_tag asset_path('youpra/img/user-select.svg'), width: "100%" %>
         <% else %>
           <%= image_tag asset_path('youpra/img/user.svg'), width: "100%" %>
@@ -68,9 +68,9 @@
   <div class="palying-category-item <%= game.current_step == "fifth" ? "category-active" : "" %>">
     <a href="" class="new-game-step-tab">
       <div class="category-img-holder">
-        <% if game_steps(@game.current_step) > game_steps('fifth') %>
+        <% if game_steps(game.current_step) > game_steps('fifth') %>
           <%= image_tag asset_path('youpra/img/promote.svg'), width: "100%" %>
-        <% elsif game_steps(@game.current_step) == game_steps('fifth') %>
+        <% elsif game_steps(game.current_step) == game_steps('fifth') %>
           <%= image_tag asset_path('youpra/img/prompt select.svg'), width: "100%" %>
         <% else %>
           <%= image_tag asset_path('youpra/img/announce.svg'), width: "100%" %>
@@ -85,7 +85,7 @@
   <div class="palying-category-item <%= game.current_step == "sixth" ? "category-active" : "" %>">
     <a href="" class="new-game-step-tab">
       <div class="category-img-holder">
-        <% if game_steps(@game.current_step) == game_steps('sixth') %>
+        <% if game_steps(game.current_step) == game_steps('sixth') %>
           <%= image_tag asset_path('youpra/img/share-select.svg'), width: "100%" %>
         <% else %>
           <%= image_tag asset_path('youpra/img/shere.svg'), width: "100%" %>

@@ -4,14 +4,16 @@
       <div class="container-fluid">
         <div class="row tab-row">
           <div class="col-lg-4 col-md-4 col">
-            <div class="custom-which-game-btn-container <%= @game.preload_games.nil? || @game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-select-preaload" data-toggle="tab" href="#game-preload-box" role="tab">
-              <a class="btn-option-categore"> <span class="category-text "> SELECT FROM</span> <br><span class="game-pre-loaded">GAMES PRE-LOADED</span><br> <span class="category-text"> BELOW </span></a>
-              
+            <div class="custom-which-game-btn-container <%= (@game.preload_games == nil || @game.preload_games == true) ? 'active-which-games-tabs' : '' %>" id="btn-select-preaload" data-toggle="tab" href="#game-preload-box" role="tab">
+              <a class="btn-option-categore"> <span class="category-text "> SELECT FROM</span>
+                <br><span class="game-pre-loaded">GAMES PRE-LOADED</span><br> <span class="category-text"> BELOW </span></a>
             </div>
           </div>
           <div class="col-lg-4 col-md-4 col">
-            <div class="custom-which-game-btn-container create-own-game <%= !@game.preload_games.nil? && !@game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-create-game" data-toggle="tab" href="#create-own-game-box" role="tab">
-              <a class="btn-option-categore"> <span class="click-here"> click here to </span> <br> <span class="game-pre-loaded">CREATE YOUR OWN SPORTS EVENT</span> <br> <span class="other"> (or other) </span> </a>
+            <div class="custom-which-game-btn-container create-own-game <%= @game.preload_games == false ? 'active-which-games-tabs' : '' %>" id="btn-create-game" data-toggle="tab" href="#create-own-game-box" role="tab">
+              <a class="btn-option-categore"> <span class="click-here"> click here to </span> <br>
+                <span class="game-pre-loaded">CREATE YOUR OWN SPORTS EVENT</span> <br>
+                <span class="other"> (or other) </span> </a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2 col custom-save-notes-column">
@@ -20,51 +22,40 @@
         </div>
       </div>
       <!-------------Preaload Game------------>
-      <div id="game-preload-box" class="game-preload-content-section xyz" style="<%= @game.preload_games.nil? || @game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
+      <div id="game-preload-box" class="game-preload-content-section xyz" style="<%= (@game.preload_games == nil || @game.preload_games == true) ? 'display: block !important' : 'display: none !important' %>">
         <div class="searchbar-section-preload">
           <div class="jomborton">
             <div class="row">
-            <div class="col-lg-2">
-              <div class="label-row">
-                <label>pick from list below</label>
+              <div class="col-lg-2">
+                <div class="label-row">
+                  <label>pick from list below</label>
                   <div class="label-or-text">
-                  <span>or</span>
+                    <span>or</span>
+                  </div>
                 </div>
               </div>
-            </div>
               <div class="col-lg-3 col-12">
                 <div class="form-group has-search">
                   <span class="fa fa-search form-control-feedback"></span>
                   <input id="preloaded-games-search-input" type="text" class="form-control" placeholder="Search Game?">
                 </div>
               </div>
-               <div class="col-lg-2">
-              <div class="filter-row-label">
-              <div class="label-or-text">
-                  <span>or</span>
+              <div class="col-lg-2">
+                <div class="filter-row-label">
+                  <div class="label-or-text">
+                    <span>or</span>
+                  </div>
+                  <label>filter list by:</label>
                 </div>
-                <label>filter list by:</label>
               </div>
-            </div>
               <div class="col-lg-5">
                 <div class="search-form-section">
                   <ul class="d-flex">
-              <!--            <li class="search-form-text">
-                      <span>Select from</span> <span class="right-border"> |</span>
-                    </li>-->
-                    <!--<li class="dropdown custom-search-dropdown">
-                      <a class="dropdown-toggle dropdown-headding" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">SPORTS</a>
-                      <div class="dropdown-menu">
-                        <%# @sports.each do |sport| %>
-                          <%#= link_to sport.name&.humanize, filter_game_games_path(q: sport.id, t: :sport), class: 'dropdown-item preload-game-dropdown-item sports-dropdown-item', remote: true %>
-                        <%# end %>
-                      </div>
-                    </li>-->
                     <li class="dropdown custom-search-dropdown sports-dropdown">
                       <%= render partial: 'sports_dropdown', locals: { sports: @sports } %>
                     </li>
                     <li>
-                    <label class="divider">&/or</label>
+                      <label class="divider">&/or</label>
                     </li>
                     <li class="dropdown custom-search-dropdown league-dropdown">
                       <%= render partial: 'league_dropdown', locals: { leagues: @leagues } %>
@@ -73,10 +64,9 @@
                       <button class="btn btn-primary btn-sm" id="clear-search-filter">CLEAR</button>
                     </li>
                   </ul>
-
-                  <%= form.hidden_field :preload_games, id: 'preload-game-val', value: true %>
-                  <%= form.hidden_field :preload_game_id, id: 'preload-game-id-val', value: 0 %>
-                  <%= hidden_field_tag :sport_type, '' %>
+                  <%= form.hidden_field :preload_games, id: 'preload-game-val', value: @game.preload_games == true ? true : false %>
+                  <%= form.hidden_field :preload_game_id, id: 'preload-game-id-val', value: @game.preload_games == true ? @game.preload_game_id : 0 %>
+                  <%= hidden_field_tag :sport_type, @game.preload_games == true ? (@game.preload_game&.sport&.short_name || '') : '' %>
                 </div>
               </div>
             </div>
@@ -86,9 +76,9 @@
         <div class="custom-game-match-table" id="preloaded-games-list">
           <%= render :partial => "filter_game", :locals => { preload_games: @preload_games, dates: @dates } %>
           <div id="will-paginate-container" style='display: none'>
-          <%= will_paginate @preload_games %>
+            <%= will_paginate @preload_games %>
           </div>
-          </div>
+        </div>
         <div class="row justify-content-center">
           <div class="col-lg-4 text-center mt-4">
             <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn #{@game.preload_games.nil? ? '' : 'save-and-next-active'}", id: "save-and-next-step-one" %>
@@ -96,7 +86,7 @@
         </div>
       </div>
       <!-------------create Own Game Section------------>
-      <div id="create-own-game-box" class="create-new-game-box xyz" style="<%= !@game.preload_games.nil? && !@game.preload_games?  ? 'display: block !important' : 'display: none !important' %>">
+      <div id="create-own-game-box" class="create-new-game-box xyz" style="<%= !@game.preload_games.nil? && !@game.preload_games? ? 'display: block !important' : 'display: none !important' %>">
         <div class="custom-create-game-dropdown">
           <div class="container">
             <div class="row justify-content-around">
@@ -115,13 +105,13 @@
                   <div class="form-row">
                     <label class="col-md-4 custom-create-game-dropdown-label">Sports</label>
                     <div class="form-group col-md-8">
-                      <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), {prompt: 'Please select sport'}, class: "form-control required", id: "create-own-game-sport-select-input" %>
+                      <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type }] }, form.object.sport_id || nil), { prompt: 'Please select sport' }, class: "form-control required", id: "create-own-game-sport-select-input" %>
                     </div>
                   </div>
                 </div>
               </div>
               <div class="col-md-2 upload-player-input-container" style="display: none">
-                <div class="file upload-btn btn btn-info" >
+                <div class="file upload-btn btn btn-info">
                   <i class="fa fa-upload" aria-hidden="true"></i> Upload
                   <input id="upload-player-input" type="file" accept=".csv, .xls, .xlsx, text/csv, application/csv, text/comma-separated-values, application/csv, application/excel, application/vnd.msexcel, text/anytext, application/vnd. ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
                 </div>
@@ -131,7 +121,7 @@
         </div>
         <%= form.fields_for :matches do |ff| %>
           <div class="create-own-game-header">
-            <div id="game-team-container" style="<%= @game&.sport&.sport_type != 3  ? 'display: block !important' : 'display: none !important' %>">
+            <div id="game-team-container" style="<%= @game&.sport&.sport_type != 3 ? 'display: block !important' : 'display: none !important' %>">
               <div class="row border-between" id="type-one">
                 <div class="col-lg-6 col-md-12 padding-right">
                   <div class="headding-div">
@@ -144,7 +134,7 @@
                           <div class="form-group row">
                             <label class="col-sm-4 form-data-title-label">Team Name</label>
                             <div class="col-sm-8">
-                              <%= fff.text_field :title, class: "form-control home-team-name type-one-required required", placeholder: "Alpha", required: true, value: @game.preload_game.present? ? '' : '' %>
+                              <%= fff.text_field :title, class: "form-control home-team-name type-one-required required", placeholder: "Alpha", required: true %>
                             </div>
                           </div>
                         </div>
@@ -166,11 +156,7 @@
                             <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
                             <div class="col-sm-4">
                               <div class="right-inner-addon input-container">
-                                <%# <div onclick="removeLetter()">
-
-                                  <i class="fa fa-times"></i>
-                                </div> %>
-                                <%= fff.text_field :team_letters, class: "form-control home-team-letter-class type-one-required required", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true, value: @game.preload_game.present? ? '' : '' %>
+                                <%= fff.text_field :team_letters, class: "form-control home-team-letter-class type-one-required required", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true %>
                               </div>
                               <%= fff.hidden_field :team_color, id: 'home-team-color' %>
                             </div>
@@ -185,9 +171,7 @@
                               <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
                               <div class="col-sm-8">
                                 <div class="color-picker-section home-call-picker">
-                                  <%#= fff.text_field :team_color %>
                                   <i class="fas fa-eye-dropper"></i>
-                                    <%#= image_tag asset_path('youpra/img/colorize.png'), width: '100%' %>
                                   <div class="color-picker" id="home-color-picker" style="display: none"></div>
                                 </div>
                               </div>
@@ -200,7 +184,6 @@
                     </div>
                   <% end %>
                 </div>
-                <%# unless @game.matches.first.home_team.present? %>
                 <div class="col-lg-6 col-md-12 padding-left">
                   <div class="headding-div">
                     <h4>AWAY TEAM</h4>
@@ -212,7 +195,7 @@
                           <div class="form-group row">
                             <label class="col-sm-4 form-data-title-label">Team Name</label>
                             <div class="col-sm-8">
-                              <%= fff.text_field :title, class: "form-control away-team-name type-one-required required", placeholder: "Beta", required: true, value: @game.preload_game.present? ? '' : '' %>
+                              <%= fff.text_field :title, class: "form-control away-team-name type-one-required required", placeholder: "Beta", required: true %>
                             </div>
                           </div>
                         </div>
@@ -234,8 +217,7 @@
                             <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
                             <div class="col-sm-4">
                               <div class="right-inner-addon input-container">
-                                <%= fff.text_field :team_letters, class: "form-control type-one-required required", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true, value: @game.preload_game.present? ? '' : '' %>
-                                <!-- <input type="text" class="form-control" placeholder="TA" /> -->
+                                <%= fff.text_field :team_letters, class: "form-control type-one-required required", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true %>
                                 <%= fff.hidden_field :team_color, id: 'away-team-color' %>
                               </div>
                             </div>
@@ -250,9 +232,7 @@
                               <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
                               <div class="col-sm-8">
                                 <div class="color-picker-section away-call-picker">
-                                  <%#= fff.text_field :team_color %>
                                   <i class="fas fa-eye-dropper"></i>
-                                    <%#= image_tag asset_path('youpra/img/colorize.png'), width: '100%' %>
                                   <div class="color-picker" id="away-color-picker" style="display: none"></div>
                                 </div>
                               </div>
@@ -265,10 +245,9 @@
                     </div>
                   <% end %>
                 </div>
-                <%# end %>
               </div>
             </div>
-            <div id="game-player-container" style="<%= @game&.sport&.sport_type == 3  ? 'display: block !important' : 'display: none !important' %>">
+            <div id="game-player-container" style="<%= @game&.sport&.sport_type == 3 ? 'display: block !important' : 'display: none !important' %>">
               <div id="game-players-table">
                 <div class="multiplayer-table">
                   <div class="jumbotron">
@@ -278,7 +257,7 @@
                         <tr class="">
                           <th class="col-md-2">Player / Team / Competitor</th>
                           <th class="col-md-2">Country / Team / Other</th>
-                           <th class="col-md-1"> </th>
+                          <th class="col-md-1"></th>
                           <th class="col-md-1">Image</th>
                           <th class="col-md-1"></th>
                         </tr>
@@ -291,7 +270,6 @@
                       </table>
                     </div>
                     <div class="text-center">
-                      <!--<button onclick="add_player_row();" class="btn row-add"><i class="fal fa-plus"></i> ADD NEW</button>-->
                       <%= link_to_add_row(" ADD NEW", ff, :players) %>
                     </div>
                   </div>
@@ -299,7 +277,6 @@
               </div>
             </div>
           </div>
-
           <div class="create-game-form-section">
             <div class="vanue-time-duration-section">
               <div class="container">
@@ -307,15 +284,13 @@
                   <div class="col-md-3">
                     <label class="container-label">Date</label>
                     <div class="date-container input-container">
-                      <%= ff.date_field :start_date, class: 'required', id: 'date', required: true, value: @game.preload_game.present? ? '' : '' %>
+                      <%= ff.date_field :start_date, class: 'required', id: 'date', required: true %>
                       <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
                     </div>
                   </div>
-
                   <div class="col-md-3">
                     <label class="container-label">Start Time</label>
                     <div class="time-container input-container">
-                      <!-- <span class="date-text">dd-mm-yyyy</span> -->
                       <%= ff.time_field :start_time, class: "form-control required", placeholder: "hh:mm AM", required: true %>
                       <i class="fal fa-clock" aria-hidden="true"></i>
                     </div>
@@ -323,7 +298,7 @@
                   <div class="col-md-3" id='game_duration' style="<%= @game&.sport&.sport_type == 3 ? 'display:none' : 'display: block' %>">
                     <label class="container-label">Duration</label>
                     <div class="duration-container input-container">
-                      <%= ff.text_field :duration, class: "form-control required", id:'duration-field', placeholder: "90 Minute", required: true %>
+                      <%= ff.text_field :duration, class: "form-control required", id: 'duration-field', placeholder: "90 Minute", required: true %>
                       <i class="far fa-stopwatch"></i>
                     </div>
                   </div>
@@ -350,10 +325,9 @@
     <!-------------------------------------------------------------------->
   </div>
 </div>
-
-
 <% content_for :custom_javascript do %>
   <script type="text/javascript">
+
       var colorList = ['000000', '993300', '333300', '003300', '003366', '000066', '333399', '333333',
           '660000', 'FF6633', '666633', '336633', '336666', '0066FF', '666699', '666666', 'CC3333', 'FF9933', '99CC33', '669966', '66CCCC', '3366FF', '663366', '999999', 'CC66FF', 'FFCC33', 'FFFF66', '99FF66', '99CCCC', '66CCFF', '993366', 'CCCCCC', 'FF99CC', 'FFCC99', 'FFFF99', 'CCffCC', 'CCFFff', '99CCFF', 'CC99FF', 'FFFFFF'
       ];
@@ -406,22 +380,25 @@
           $('#away-team-logo, #home-team-logo').attr('required', false)
           $("#game-player-container").hide();
           $("#game-team-container").show();
+          $("#game-player-container :input").prop("disabled", true);
+          $("#game-team-container :input").prop("disabled", false);
       }
 
       function show_player_container() {
           $("#game-team-container").hide();
           $("#game-player-container").show();
-          $('#save-and-next-step-one').prop("disabled", true);
           $('.save-and-next-btn').removeClass('save-and-next-active')
+          $("#game-team-container :input").prop("disabled", true);
+          $("#game-player-container :input").prop("disabled", false);
       }
-      
+
       function league_dropdown_item_click_handler(obj) {
           $('.league-dropdown-item').removeClass('active');
           $(obj).addClass('active');
           $('#league-dropdown').click();
       }
 
-      function sports_dropdown_item_click_handler(obj){
+      function sports_dropdown_item_click_handler(obj) {
           $('.sports-dropdown-item').removeClass('active');
           $(obj).addClass('active');
           $('.sports-dropdown').click();
@@ -432,10 +409,6 @@
           let search = $("#preloaded-games-search-input");
           let sports = $("#sport-drop-down-options");
           let leagues = $("#leagues-dropdown-options");
-
-          // console.log(search.val());
-          // console.log(sports.val());
-          // console.log(leagues.val());
 
           let url = new URL("<%= filter_game_games_url(format: :js) %>");
           url.searchParams.append("search", search.val());
@@ -459,66 +432,12 @@
       }
 
       function toggle_upload_players_visibility(visible) {
-          if (visible){
+          if (visible) {
               $(".upload-player-input-container").show();
-          }else {
+          } else {
               $(".upload-player-input-container").hide();
           }
       }
-
-      $("#preloaded-games-search-input").on('change keyup paste', function () {
-          filter_record();
-          return false;
-      });
-
-      $("#sport-drop-down-options").on('change', function () {
-          filter_record();
-          return false;
-      });
-
-      $("#leagues-dropdown-options").on('change', function () {
-          filter_record();
-          return false;
-      });
-
-      $('#clear-search-filter').on('click', function () {
-          filter_record("true");
-          return false
-      });
-
-      $("#upload-player-input").change(function (e) {
-          var files = $(this).prop("files");
-          if (files.length > 0) {
-              var form_data = new FormData();
-              form_data.append('authenticity_token', Rails.csrfToken());
-              form_data.append('file', files[0]);
-              $.ajax({
-                  url: "<%= upload_players_games_path(format: :js) %>",
-                  type: "POST",
-                  processData: false,
-                  contentType: false,
-                  data: form_data,
-                  success: function (response) {
-                      if (response?.success === false) {
-                          toastr.error(response?.message)
-                      } else {
-                          $(".player_fields").html(response);
-                          toastr.success("Operation successful.")
-                      }
-                  },
-                  error: function (data) {
-                      toastr.error("Oop, something went wrong.")
-                  }
-              });
-          } else {
-              toastr.error("Please select a file.")
-          }
-      });
-
-      $('body').click(function () {
-          home_picker.fadeOut();
-          away_picker.fadeOut();
-      });
 
       function loadPlayerLogo() {
           logoId = event.target.id.split("-")[1]
@@ -539,211 +458,17 @@
           });
       }
 
-      $("#btn-select-preaload").on('click', function () {
-          $('#create-own-game-box :input').removeAttr('required')
-          $('#game-preload-box').show();
-          $('#create-own-game-box').hide();
-          $('#btn-select-preaload').addClass('active-which-games-tabs');
-          $('#btn-create-game').removeClass('active-which-games-tabs');
-      });
-
-
-      $("#btn-create-game").on('click', function () {
-          $('#game-preload-box').hide();
-          $('#create-own-game-box').show();
-          // $('#type-one :input').attr('required', true)
-          //$('#create-own-game-box :input').attr('required', true)
-          // $('#home-team-logo').attr('required', false)
-          // $('#player-table :input').attr('disabled', true)
-          $('#away-team-logo, #home-team-logo').attr('required', false)
-          $('.player-remove-btn').attr('required', false)
-          $('#btn-select-preaload').removeClass('active-which-games-tabs');
-          $('#btn-create-game').addClass('active-which-games-tabs');
-          $('#game_matches_attributes_0_start_time').val('')
-          $('#preload-game-id-val').val('0')
-          $('#game_matches_attributes_0_vanue').val('')
-          // remove_required_from_deleted_player();
-      });
-
-      $('.home-call-picker').click(function (event) {
-          event.stopPropagation();
-          home_picker.fadeIn();
-          home_picker.children('li').click(function () {
-              var codeHex = $(this).data('hex');
-              $('.home-color-holder').css('background-color', codeHex);
-              $('#home-team-color').val(codeHex)
-              $('#pickcolor').val(codeHex);
-          });
-      });
-
-      $('.away-call-picker').click(function (event) {
-          event.stopPropagation();
-          away_picker.fadeIn();
-          away_picker.children('li').click(function () {
-              var codeHex = $(this).data('hex');
-              $('.away-color-holder').css('background-color', codeHex);
-              $('#away-team-color').val(codeHex)
-              $('#pickcolor').val(codeHex);
-          });
-      });
-      $(".home-team-name").on('change keyup paste', function () {
-          if (this.value == '') {
-              $('#home-team-text-new').text('HT')
-          } else {
-              $('#home-team-text-new').text(getInitials(this.value));
-              $('#home-team-letter').val(getInitials(this.value));
-          }
-      })
-
-      $(".away-team-name").on('change keyup paste', function () {
-          if (this.value == '') {
-              $('#away-team-text').text('AT')
-          } else {
-              $('#away-team-text').text(getInitials(this.value));
-              $('#away-team-letter').val(getInitials(this.value));
-          }
-      })
-      $("#away-team-letter").on('change keyup paste', function () {
-          if (this.value == '') {
-              $('#away-team-text').text('AT')
-          } else {
-              $('#away-team-text').text(this.value);
-          }
-      })
-
-      $("#home-team-letter").on('change keyup paste', function () {
-          if (this.value == '') {
-              $('#home-team-text-new').text('HT')
-          } else {
-              $('#home-team-text-new').text(this.value);
-          }
-      })
-
-      /*$("#preloaded-games-search-input").on('change keyup paste', function () {
-          var input = $(this).val()
-          if (!input) {
-              input = ""
-          }
-          var url = new URL("<%#= filter_game_games_url(format: :js) %>");
-          url.searchParams.append("t", "search");
-          url.searchParams.append("q", input);
-          Rails.ajax({
-              url: url.toString(),
-              type: "get",
-              success: function (data) {
-                  console.log("Search success")
-              },
-              error: function (data) {
-                  console.log("Search error")
-              }
-          })
-      })*/
-
-      $("#create-own-game-sport-select-input").on("change", function () {
-          const selected_sport = $("option:selected", this).data("sport-type");
-          $('#sport_type').val(selected_sport);
-          if (selected_sport && selected_sport === 3) {
-            $('.type-one-required').removeClass('required')
-              $('#player-table :input').attr('disabled', false)
-              show_player_container();
-              $('#game_duration').hide();
-              $('#duration-field').removeClass('required')
-              toggle_upload_players_visibility(true);
-          } else {
-            $('.type-one-required').addClass('required')
-              $('#player-table :input').attr('disabled', true)
-              show_team_container();
-              $('#game_duration').show();
-              $('#duration-field').addClass('required')
-              toggle_upload_players_visibility(false);
-          }
-      });
-
-      $('form').on('click', '.add_player_row_btn', function(event) {
-          var regexp, time;
-          time = new Date().getTime();
-          regexp = new RegExp($(this).data('id'), 'g');
-          $('.player_fields').append($(this).data('dummy-player-row').replace(regexp, time));
-          return event.preventDefault();
-      });
-
-      $(document).on('click', '.row-delete', function (event) {
-          event.stopPropagation();
-          event.preventDefault();
-          const row_count = $('.player_fields tr').filter(function () {
-              return $(this).css("display") !== "none"
-          }).length
-          if (row_count > 2) {
-              // $(this).removeAttr('required');
-              // $(this).prev('input[type=hidden]').val(true);
-              // $(this).closest('tr').hide();
-              $(this).closest('tr').remove();
-          } else {
-              toastr.error('At-least two players required.')
-          }
-          // remove_required_from_deleted_player();
-          return false;
-      });
-
-      // $('.preload-game-dropdown-item').on('click', function () {
-      //     $(this).closest('li').click();
-      // });
-
-      /*$('.sports-dropdown-item').on('click', function () {
-          $('.sports-dropdown-item').removeClass('active');
-          $(this).addClass('active');
-          $(this).closest('li').click();
-          return true;
-      });*/
-
-      /*$('#clear-search-filter').on('click', function () {
-          var url = new URL("<%#= filter_game_games_url(format: :js) %>");
-          url.searchParams.append("t", "clear");
-          Rails.ajax({
-            url: url.toString(),
-            type: "get",
-            success: function (data) {
-                $("#preloaded-games-search-input").val('');
-                $('#sport-drop-down-options').val('')
-                $('#leagues-dropdown-options').val('LEAGUES / TOURN')
-                $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
-                $('#preload-game-id-val').val('');
-                $('.save-and-next-btn').removeClass('save-and-next-active');
-                console.log("Search success")
-            },
-            error: function (data) {
-                console.log("Search error")
-            }
-          })
-          return false
-      });*/
-
-    $(document).on('change keyup', '.required', function(e){
-      let Disabled = true;
-      $(".required").each(function() {
-        let value = this.value
-        if ((value)&&(value.trim() !=''))
-            {
-              Disabled = false
-            }else{
-              Disabled = true
-              return false
-            }
-      });
-   
-      if(Disabled){
-        $('.save-and-next-btn').prop("disabled", true);
-        $('.save-and-next-btn').removeClass('save-and-next-active')
-      }else{
-        $('.save-and-next-btn').prop("disabled", false);
-        $('.save-and-next-btn').addClass('save-and-next-active')
+      var getInitials = function (name) {
+          let rgx = new RegExp(/(\p{L}{1})\p{L}+/, 'gu');
+          let initials = [...name.matchAll(rgx)] || [];
+          initials = (
+              (initials.shift()?.[1] || '') + (initials.pop()?.[1] || '')
+          ).toUpperCase();
+          return initials;
       }
-    })
 
       $(document).ready(function () {
-          $('.hideshowdiv').hide();
-          // $('.xyz').hide();
-          // $('#game-preload-box').show();
+
           type_three = '<%= @game&.sport&.sport_type == 1 || @game&.sport&.sport_type == 2  %>'
           preload_game = '<%= @game.preload_games? %>'
           <% unless @game.sport.nil? %>
@@ -767,40 +492,11 @@
           }
           <% end %>
           $('#create-own-game-box :input').removeAttr('required')
-          // $('#btn-select-preaload').addClass('active-which-games-tabs');
-          // $('#btn-create-game').removeClass('active-which-games-tabs');
-      });
-      var getInitials = function (name) {
-      let rgx = new RegExp(/(\p{L}{1})\p{L}+/, 'gu');
-      let initials = [...name.matchAll(rgx)] || [];
-      initials = (
-        (initials.shift()?.[1] || '') + (initials.pop()?.[1] || '')
-      ).toUpperCase();
-      return initials;
-    }
 
-    $("#btn-create-game").on('click', function () {
-      $('#preload-game-val').val(false);
-      $('#preload-game-id-val').val('');
-      $('#create-own-game-sport-select-input').val('')
-      $('#game-preload-box').hide();
-      $('#create-own-game-box').show();
-      $('#btn-select-preaload').removeClass('games-options-btn-action');
-      $('#btn-create-game').addClass('games-options-btn-action');
-      $('#btn-select-preaload').removeClass('test-class');
-      $('#btn-create-game').addClass('test-class');
-      $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
-      $('.type-two-required').removeClass('required')
-      $('.save-and-next-btn').prop("disabled", true);
-      $('.save-and-next-btn').removeClass('save-and-next-active')
-      });
+          // =============================================================================
 
-
-      // let today = new Date().toISOString().substr(0, 10);
-      // document.querySelector("#date").value = today;
-
-      $(document).ready(function () {
           var isBusyToLoad = false;
+
           if ($('.pagination').length) {
               $('#preloaded-games-list').scroll(function () {
                   if (!isBusyToLoad) {
@@ -834,30 +530,210 @@
           var todayMonth = todayDate[0].value
           var todayDay = todayDate[2].value
           var min = `${todayYear}-${todayMonth}-${todayDay}`;
-          // var preSelected = `${todayMonth}/${todayDay}/${todayYear}`;
-          // $("#date").val(preSelected);
           $('#date').prop('min', min);
+
+          // =============================================================================
+
+          $("#btn-create-game").on('click', function () {
+              $('#preload-game-val').val(false);
+              $('#create-own-game-sport-select-input').val('')
+              $('#game-preload-box').hide();
+              $('#create-own-game-box').show();
+              $('#btn-select-preaload').removeClass('games-options-btn-action');
+              $('#btn-create-game').addClass('games-options-btn-action');
+              $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+              $('.type-two-required').removeClass('required')
+              $('.save-and-next-btn').prop("disabled", true);
+              $('.save-and-next-btn').removeClass('save-and-next-active')
+              $('#away-team-logo, #home-team-logo').attr('required', false)
+              $('.player-remove-btn').attr('required', false)
+              $('#btn-select-preaload').removeClass('active-which-games-tabs');
+              $('#btn-create-game').addClass('active-which-games-tabs');
+              $('#game_matches_attributes_0_start_time').val('')
+              $('#preload-game-id-val').val('0')
+              $('#game_matches_attributes_0_vanue').val('')
+          });
+
+          $("#preloaded-games-search-input").on('change keyup paste', function () {
+              filter_record();
+              return false;
+          });
+
+          $("#sport-drop-down-options").on('change', function () {
+              filter_record();
+              return false;
+          });
+
+          $("#leagues-dropdown-options").on('change', function () {
+              filter_record();
+              return false;
+          });
+
+          $('#clear-search-filter').on('click', function () {
+              filter_record("true");
+              return false
+          });
+
+          $("#upload-player-input").change(function (e) {
+              var files = $(this).prop("files");
+              if (files.length > 0) {
+                  var form_data = new FormData();
+                  form_data.append('authenticity_token', Rails.csrfToken());
+                  form_data.append('file', files[0]);
+                  $.ajax({
+                      url: "<%= upload_players_games_path(format: :js) %>",
+                      type: "POST",
+                      processData: false,
+                      contentType: false,
+                      data: form_data,
+                      success: function (response) {
+                          if (response?.success === false) {
+                              toastr.error(response?.message)
+                          } else {
+                              $(".player_fields").html(response);
+                              toastr.success("Operation successful.")
+                          }
+                      },
+                      error: function (data) {
+                          toastr.error("Oop, something went wrong.")
+                      }
+                  });
+              } else {
+                  toastr.error("Please select a file.")
+              }
+          });
+
+          $('body').click(function () {
+              home_picker.fadeOut();
+              away_picker.fadeOut();
+          });
+
+          $("#btn-select-preaload").on('click', function () {
+              $('#create-own-game-box :input').removeAttr('required')
+              $('#game-preload-box').show();
+              $('#create-own-game-box').hide();
+              $('#btn-select-preaload').addClass('active-which-games-tabs');
+              $('#btn-create-game').removeClass('active-which-games-tabs');
+          });
+
+          $('.home-call-picker').click(function (event) {
+              event.stopPropagation();
+              home_picker.fadeIn();
+              home_picker.children('li').click(function () {
+                  var codeHex = $(this).data('hex');
+                  $('.home-color-holder').css('background-color', codeHex);
+                  $('#home-team-color').val(codeHex)
+                  $('#pickcolor').val(codeHex);
+              });
+          });
+
+          $('.away-call-picker').click(function (event) {
+              event.stopPropagation();
+              away_picker.fadeIn();
+              away_picker.children('li').click(function () {
+                  var codeHex = $(this).data('hex');
+                  $('.away-color-holder').css('background-color', codeHex);
+                  $('#away-team-color').val(codeHex)
+                  $('#pickcolor').val(codeHex);
+              });
+          });
+
+          $(".home-team-name").on('change keyup paste', function () {
+              if (this.value == '') {
+                  $('#home-team-text-new').text('HT')
+              } else {
+                  $('#home-team-text-new').text(getInitials(this.value));
+                  $('#home-team-letter').val(getInitials(this.value));
+              }
+          })
+
+          $(".away-team-name").on('change keyup paste', function () {
+              if (this.value == '') {
+                  $('#away-team-text').text('AT')
+              } else {
+                  $('#away-team-text').text(getInitials(this.value));
+                  $('#away-team-letter').val(getInitials(this.value));
+              }
+          })
+
+          $("#away-team-letter").on('change keyup paste', function () {
+              if (this.value == '') {
+                  $('#away-team-text').text('AT')
+              } else {
+                  $('#away-team-text').text(this.value);
+              }
+          })
+
+          $("#home-team-letter").on('change keyup paste', function () {
+              if (this.value == '') {
+                  $('#home-team-text-new').text('HT')
+              } else {
+                  $('#home-team-text-new').text(this.value);
+              }
+          })
+
+          $("#create-own-game-sport-select-input").on("change", function () {
+              const selected_sport = $("option:selected", this).data("sport-type");
+              $('#sport_type').val(selected_sport);
+              if (selected_sport && selected_sport === 3) {
+                  $('.type-one-required').removeClass('required')
+                  $('#player-table :input').attr('disabled', false)
+                  show_player_container();
+                  $('#game_duration').hide();
+                  $('#duration-field').removeClass('required')
+                  toggle_upload_players_visibility(true);
+              } else {
+                  $('.type-one-required').addClass('required')
+                  $('#player-table :input').attr('disabled', true)
+                  show_team_container();
+                  $('#game_duration').show();
+                  $('#duration-field').addClass('required')
+                  toggle_upload_players_visibility(false);
+              }
+          });
+
+          $('form').on('click', '.add_player_row_btn', function (event) {
+              var regexp, time;
+              time = new Date().getTime();
+              regexp = new RegExp($(this).data('id'), 'g');
+              $('.player_fields').append($(this).data('dummy-player-row').replace(regexp, time));
+              return event.preventDefault();
+          });
+
+          $(document).on('click', '.row-delete', function (event) {
+              event.stopPropagation();
+              event.preventDefault();
+              const row_count = $('.player_fields tr').filter(function () {
+                  return $(this).css("display") !== "none"
+              }).length
+              if (row_count > 2) {
+                  $(this).closest('tr').remove();
+              } else {
+                  toastr.error('At-least two players required.')
+              }
+              return false;
+          });
+
+          $(document).on('change keyup', '.required', function (e) {
+              let Disabled = true;
+              $(".required").each(function () {
+                  let value = this.value
+                  if ((value) && (value.trim() != '')) {
+                      Disabled = false
+                  } else {
+                      Disabled = true
+                      return false
+                  }
+              });
+
+              if (Disabled) {
+                  $('.save-and-next-btn').prop("disabled", true);
+                  $('.save-and-next-btn').removeClass('save-and-next-active')
+              } else {
+                  $('.save-and-next-btn').prop("disabled", false);
+                  $('.save-and-next-btn').addClass('save-and-next-active')
+              }
+          })
       });
-
-      /*$('#sport-drop-down-options').change(function () {
-        value = this.value
-          Rails.ajax({
-            url: `/games/filter_game?q=${value}&t=sport`,
-            type: "get",
-            success: function (data) {
-                console.log("Search success")
-            },
-            error: function (data) {
-                console.log("Search error")
-            }
-        })
-      })*/
-
-      // var dt = new Date();
-      // var yyyy = dt.getFullYear().toString();
-      // var mm = (dt.getMonth() + 1).toString(); // getMonth() is zero-based
-      // var dd = dt.getDate().toString();
-      // var min = yyyy + '-' + (mm[1] ? mm : "0" + mm[0]) + '-' + (dd[1] ? dd : "0" + dd[0]); // padding
-      // $('#date').prop('min', min);
   </script>
 <% end %>
