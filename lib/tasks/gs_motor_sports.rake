@@ -60,6 +60,7 @@ def get_motor_sports_driver_info(tournament, sports, league)
         end
       end
     end
+    Match::PlayerUpdateService.call(game.id)
   rescue => e
     puts "debug: error #{} => gs_motor_sports rescue #{e}"
   end

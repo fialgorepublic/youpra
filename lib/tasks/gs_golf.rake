@@ -81,6 +81,7 @@ def get_player_info(tournament, sports, league)
           end
           # add_players_to_match(match_players, game)
         end
+        Match::PlayerUpdateService.call(game.id)
       end
 
     end

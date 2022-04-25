@@ -60,6 +60,7 @@ def get_formula_one_driver_info(tournament, sports, league)
         end
       end
     end
+    Match::PlayerUpdateService.call(game.id)
   rescue => e
     puts "debug: error #{} => gs_formula_one rescue #{e}"
   end
