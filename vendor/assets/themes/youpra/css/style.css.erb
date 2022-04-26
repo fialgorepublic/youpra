@@ -1,4 +1,4 @@
-/*--------- Media Querry Section------------*/
+--------- Media Querry Section------------*/
 
 @media screen and (min-width: 1440px) and (max-width: 1800px) {
 
@@ -65,6 +65,11 @@
 	.button-holder-div .custom-which-game-btn-container {
 		font-size: 14px !important;
 		padding: 30px 0px !important;
+	}
+
+		.latest-btn-style-main-div .custom-which-game-btn-container {
+		font-size: 14px !important;
+		padding: 30px 10px !important;
 	}
 	.active-tab a {
 		font-size: 14px !important;
@@ -466,6 +471,10 @@
 
 
 @media screen and (max-width: 1020px) and (min-width: 320px) {
+		.searchbar-section-preload .label-row label, .searchbar-section-preload .filter-row-label label{
+		font-size: 12px;
+	    font-weight: 500;
+	}
 	.game-pre-loaded{
 		font-size: 10px !important;
 	}
@@ -624,6 +633,12 @@
 		padding: 15px 0px !important;
 		margin-bottom: 15px;
 	}
+
+	.latest-btn-style-main-div .custom-which-game-btn-container {
+		font-size: 11px !important;
+		padding: 15px 15px !important;
+		margin-bottom: 15px;
+	}
 	.btn-option-save-notes {
 		padding: 8px 10px !important;
 		font-size: 12px !important;
@@ -706,7 +721,7 @@
 	}
 	#hero {
 		width: 100%;
-		margin-top: 100px;
+		margin-top: 270px;
 		overflow: hidden;
 		padding: 0;
 		height: auto !important;
@@ -1155,6 +1170,29 @@
 		font-size: 14px !important;
 	}
 }
+
+
+@media screen and (max-width: 600px) {
+.header-bottom-layer .layer-section h3{
+ font-size:15px !important;	
+}
+.btn-option-save-notes{
+	width: 100%;
+	margin-top: 14px;
+}
+.clear-btn{
+	display: none !important;
+}
+.sports-listing-category {
+    padding: 0px !important;
+}
+.latest-btn-style-main-div{
+	padding: 20px 0px !important;
+}
+}
+
+
+
 
 
 /*--------------Media Querry End -----------------*/
@@ -2483,9 +2521,13 @@ section {
 .searchbar-section-preload .has-search .form-control {
 	padding-left: 2.375rem;
 	font-size: 14px;
+	    height: calc(1.2em + 0.75rem + 2px);
 	color: #6B6B6B;
 	width: 100%;
 	z-index: 999;
+	background-color: #f5f5f5;
+    border-radius: 7px;
+    border: 1px solid #e0e0e0;
 	font-family: "Poppins", sans-serif;
 }
 
@@ -2499,8 +2541,8 @@ section {
 	z-index: 2;
 	display: block;
 	width: 2.375rem;
-	height: 2.375rem;
-	line-height: 2.175rem;
+	/*height: 2.375rem;*/
+	line-height: 2.05rem;
 	text-align: center;
 	pointer-events: none;
 	color: #aaa;
@@ -2514,9 +2556,9 @@ section {
 	align-items: baseline;
 }
 
-.searchbar-section-preload .search-form-section ul .custom-search-dropdown {
+/*.searchbar-section-preload .search-form-section ul .custom-search-dropdown {
 	padding: 0px 10px;
-}
+}*/
 
 .searchbar-section-preload .search-form-section ul .search-form-text {
 	font-size: 14px;
@@ -3066,7 +3108,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 	padding: 45px 0px;
 	text-align: center;
 	color: #0180F5;
-	text-transform: uppercase;
+	text-transform: capitalize;
 	font-family: "Poppins", sans-serif;
 	position: relative;
 	font-size: 18px;
@@ -5731,23 +5773,28 @@ display: flex;
 /********************************************************/
 
 .header-bottom-layer .layer-section{
-	display: flex;
+	/*display: flex;*/
     align-items: center;
     justify-content: center;
 	align-items: center;
-	padding:15px 0px;
+	padding:5px 0px;
 	background-color: #0180f5;
 	box-shadow:0px 2px 2px #0000001f;
 }
 
 .header-bottom-layer .layer-section h3{
-	margin:0px 10px;
+	margin:0px 0px;
 	font-size: 24px;
 	color:#fff;
 }
 
+.header-bottom-layer .layer-section h3 a{
+	
+	color:#fff;
+}
+
 .header-bottom-layer .layer-section span{
-	margin: 0px 10px;
+	margin: 0px 0px;
     color: #fff;
     padding: 0px 10px;
     font-weight: 400;
@@ -5780,6 +5827,7 @@ display: flex;
 
 .custom-main-hero-slider{
 		background-color:#EEEEEE;
+		margin-top: 150px;
 }
 
 .landingPage .divider{
@@ -6012,8 +6060,8 @@ display: flex;
 }
 
 span.click-here{
-	color:#000;
-	font-size:14px;
+	color:#0180f5;
+	font-size:12px;
 	text-transform:lowercase;
 }
 
@@ -6299,4 +6347,265 @@ text-transform: uppercase;
 
 .category-text{
 	font-size: 14px;
+}
+
+
+/*----------------------------------------------*/
+   /*----------new updated home designs---------*/
+/*----------------------------------------------*/
+
+.sports-listing-category .sport-category-logo{
+	background-color: #fff;
+	text-align: center;
+	height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.sports-listing-category{
+padding: 10px 10px 0px 10px;
+}
+/*.sports-listing-inner-div{
+	padding-bottom: 15px;
+}*/
+
+.sports-listing-category .free-to-use{
+	text-align: center;
+}
+.col-padding{
+	padding-left: 6px;
+	padding-right: 6px;
+}
+
+
+/*-------------------------------------------------*/
+/*-------------- Latest New Design ----------------*/
+/*-------------------------------------------------*/
+
+
+.latest-btn-style-main-div .custom-which-game-btn-container{
+    background-color: #f5f5f5;
+    border-radius: 10px !important;
+    border: none;
+}
+
+.latest-btn-style-main-div .custom-btn-style{
+	text-align: left !important;
+}
+
+
+.latest-btn-style-main-div .active-which-games-tabs{
+	color: #fff;
+}
+
+.latest-btn-style-main-div .span.click-here{
+	color: #0180f5 !important;
+}
+
+.latest-btn-style-main-div{
+	padding-top: 20px;
+	padding-bottom: 20px;
+}
+.custom-back-to-screen-holder{
+padding: 0px 20px;
+}
+.custom-back-to-screen-holder a{
+	font-size: 13px;
+	color:  #444;
+	 font-family: "Poppins", sans-serif;
+}
+
+.headding-top-border-div{
+
+    background-color: #0180f5;
+    padding: 5px 20px;
+    color: #fff;
+    margin: 10px 0px;
+}
+.headding-top-border-div span{
+
+    font-size: 14px;
+    	 font-family: "Poppins", sans-serif;
+}
+.playing-for-headding h5{
+margin-bottom: 20px;
+}
+
+.playing-for-headding h5{
+	color: #0180f5;
+	font-size: 18px;
+	padding-left: 20px;
+    font-family: "Poppins", sans-serif;
+}
+
+
+.youdetail-login-register-link{
+	font-size: 13px;
+    padding-left: 11px;
+    font-family: "Poppins", sans-serif;
+}
+.your-details-tabs-option-section{
+	padding: 40px 0px 20px 0px;
+}
+
+.your-details-tabs-option-section .btn-tabs{
+	
+    padding: 15px 5px;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+    border: 2px solid #0180f5;
+    cursor: pointer;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    border-radius: 20px;
+    justify-content: center;
+}
+.your-details-tabs-option-section .btn-tabs a{
+	font-family: "Poppins", sans-serif;
+}
+
+ .active-tab{
+background-color: #0180f5;
+}
+.active-tab .active-ancortag{
+	color: #fff;
+}
+.your-details-tabs-option-section .btn-tabs .invite-now{
+	text-transform: uppercase;
+	font-weight: 500;
+	font-size: 18px;
+	letter-spacing: 0.5px;
+	margin-bottom: 10px;
+}
+
+.your-details-tabs-option-section .btn-tabs .share-friends{
+font-size: 12px;
+margin-bottom: 10px;
+}
+
+.your-details-tabs-option-section .btn-tabs .adverties-later{
+	
+	font-size: 12px;
+	margin-bottom: 15px;
+	margin-bottom: 10px;
+}
+.your-details-tabs-option-section .btn-tabs .adverties-text{
+	font-weight: 400;
+}
+.your-details-tabs-option-section .orcolumn{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.OR{
+	text-transform: uppercase;
+	font-weight: 500;
+	font-size: 16px;
+	margin-bottom: 0px;
+}
+.your-details-tabs-option-section .btn-tabs .advertising-option{
+	font-size: 18px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.your-details-tabs-option-section .btn-tabs .look-at{
+	font-size: 12px;
+	letter-spacing: 0.5px;
+	margin-bottom: 10px;
+}
+
+
+.invite-container-holder .friends-invitation-link p{
+	font-size: 14px;
+    text-align: center;
+    color: #0180f5;
+    font-family: "Poppins", sans-serif;
+}
+
+.invite-container-holder .friends-invitation-link span{
+font-weight: 500;
+}
+
+.invite-container-holder .social-menu ul{
+    padding: 0;
+    margin: 0;
+   justify-content: center;
+   display: flex;
+}
+
+.invite-container-holder .social-menu{
+	padding: 20px 0px;
+}
+
+.invite-container-holder .social-menu ul li{
+    list-style: none;
+    margin: 0 15px;
+}
+
+.invite-container-holder .social-menu ul li .fab{
+    font-size: 30px;
+    line-height: 60px;
+    transition: .3s;
+    color: #000;
+}
+
+.invite-container-holder .social-menu ul li .fab:hover{
+    color: #fff;
+}
+
+.invite-container-holder .social-menu ul li a{
+   position: relative;
+    padding: 6px;
+    display: block;
+    width: 50px;
+    border:1px solid #c9c9c9;
+    height: 50px;
+    /* border-radius: 50%; */
+    background-color: #fff;
+    text-align: center;
+    transition: .6s;
+    box-shadow: 0 5px 4px rgb(196 196 196 / 50%);
+    border-radius: 10px;
+}
+
+
+
+/*-------------------------------*/
+/*-----------media  querry-------*/
+/*--------------------------------*/
+
+@media screen and (max-width: 600px) {
+.header-bottom-layer .layer-section h3{
+ font-size:15px !important;	
+}
+.btn-option-save-notes{
+	width: 100%;
+	margin-top: 14px;
+}
+
+.clear-btn{
+	display: none !important;
+}
+.sports-listing-category {
+    padding: 0px !important;
+}
+
+.latest-btn-style-main-div{
+	padding: 20px 0px !important;
+}
+
+.latest-btn-style-main-div .game-pre-loaded {
+   font-size: 14px !important;
+}
+.latest-btn-style-main-div .create-own-game span.click-here {
+    font-size: 13px;
+}
+
+.or-text{
+	margin: 10px 0px;
+}
 }
