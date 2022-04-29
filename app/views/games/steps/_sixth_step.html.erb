@@ -1,5 +1,8 @@
 <div class="col-lg-10">
   <div class="category-item-content-holder h-100 invite-outer-section">
+     <div class="custom-back-to-screen-holder">
+         <a href=""><i class="fa fa-angle-left"></i> back to pre-loaded games</a>
+      </div>
     <div class="invite-design row justify-content-center">
       <div class="col-12">
         <h3>Last Step... </h3>
@@ -18,6 +21,30 @@
       <div class="container-fluid">
         <div class="row justify-content-center">
           <div class="col-lg-8">
+            <div class="friends-invitation-link">
+              <p>Click on options to share <span>INVITE LINKS</span> with friends customers or colleagues...</p>
+            </div>
+
+
+            <!----------------------------->
+            <!-- share button icon style -->
+            <!----------------------------->
+            <div class="social-menu">
+           <ul>
+            <li><a href="#"><img width="100%" src="/assets/youpra/img/whatsapp-651fcb6998ea5f27815ed3479bac4ba5cddb13e64fb55a9609902e7e10bb7763.png"></a></li>
+
+            <li><a href="#" ><img width="100%" src="/assets/youpra/img/facebook-36ad613f0f49b31784cdf279d3a147f4d40e465e66825cbbb6e4f7734880ae23.png"></a></li>
+
+            <li><a href="#" ><img width="100%" src="/assets/youpra/img/email-398d14befd8e95430e1191720cb877beedc8f357a840015b39c85f7ebed3b608.png"></a></li>
+
+            <li><a href="#"><img src="/assets/youpra/img/pdf_download-f48a8fbe6cbe2015cbde60d4bce40cd8fa536b036320e843891df800c7209074.png" width="100%"></a></li>
+        </ul>
+    </div>
+          
+            <!--------->
+            <!-- end -->
+            <!---=----->
+
             <% game = find_game @game.id %>
             <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code)) %>
             <div class="share-btn-holder">
