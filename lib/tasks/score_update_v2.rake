@@ -5,7 +5,8 @@ namespace :score_update_v2 do
 
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football golf motogp-schedule]
+    white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football]
+    # white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football golf motogp-schedule]
     sports_list = Sport.where(short_name: white_listed_sports)
     sports_list.each do |sports|
       begin
