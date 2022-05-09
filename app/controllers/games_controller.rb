@@ -48,6 +48,10 @@ class GamesController < ApplicationController
       # @preload_games = PreloadGame.where(match_date: @dates).where('match_time > ?', DateTime.now).order(:match_time)
       @sports = Sport.where.not(short_name: nil)
       @all_sports = Sport.all
+      if session[:selected_sport_id].present?
+        @selected_sport_id = session[:selected_sport_id]
+        session.delete(:selected_sport_id)
+      end
       @leagues = League.preload_leagues
       @currencies = Currency.all
       if @game.current_step == "second"
@@ -65,6 +69,11 @@ class GamesController < ApplicationController
         @selected_currency = currency.id if currency.present?
       end
     end
+  end
+
+  def custom_new
+    session[:selected_sport_id] = params[:sport_id].present? ? params[:sport_id] : nil
+    redirect_to new_game_path
   end
 
   def create

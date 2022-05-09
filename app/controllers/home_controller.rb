@@ -2,6 +2,7 @@ class HomeController < ApplicationController
   before_action :set_how_to, only: :how_to
 
   def index
+    @sports = Sport.where.not(short_name: nil)
   end
 
   def privacy_policy

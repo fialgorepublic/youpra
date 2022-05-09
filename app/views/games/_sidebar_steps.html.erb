@@ -103,4 +103,18 @@
         $('#game-form').append(`<input type="hidden" name="back_button" value=${e} />`);
         $('#game-form').submit()
     }
+
+    function goToPreviousFromContainer(step) {
+        if (!step) {
+            return false;
+        }
+        let currentStep = parseInt(step)
+        if (currentStep === 1) {
+            return false
+        }
+        $($('.playing-sidebar-section-holder > div.palying-category-item.category-active')[0]).prevAll().filter(function () {
+            return $('a[onclick!=""]', this).length > 0
+        }).first().children('a').click();
+
+    }
 </script>
