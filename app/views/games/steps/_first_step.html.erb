@@ -713,6 +713,14 @@
           $("#sport-drop-down-options").on('change', function () {
               $('.sport-category-logo').removeClass('active-category');
               $(`.sport-category-logo[data-sport-id="${$(this).val()}"]`).addClass('active-category');
+
+              let backgroundImage = $('option:selected', this).data('background-image')
+              if (backgroundImage){
+                  $("#main").css("background-image", "url(" + backgroundImage + ")");
+              }else{  
+                  $("#main").css("background-image", "url(" + $(this).data('default-background-image') + ")");
+              }
+
               filter_record();
               return false;
           });

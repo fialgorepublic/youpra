@@ -356,4 +356,14 @@ module ApplicationHelper
 
     "#{ ("%06d" % match.id)} - #{match.start_time&.strftime('%d.%m.%Y')} - #{match.game&.sport&.name} - #{match.title}"
   end
+
+  def background_image_path(sport)
+    return "youpra/img/stadium.jpg" if sport&.name&.blank?
+
+    if File.file?("#{Rails.root}/vendor/assets/themes/youpra/img/#{sport&.name&.downcase}.jpg")
+      asset_url "youpra/img/#{sport&.name&.downcase}.jpg"
+    else
+      asset_url "youpra/img/stadium.jpg"
+    end
+  end
 end
