@@ -3,7 +3,7 @@
 //$('.save-and-next-btn').removeClass('save-and-next-active');
 <%# if @leagues.present? %>
 //$('#leagues-dropdown-options').empty();
-//$('#leagues-dropdown-options').append( $('<option><%#= @league.present? ?  @league.name.truncate(23) : 'LEAGUES / TOURN' %></option>'));
+//$('#leagues-dropdown-options').append( $('<option><%#= @league.present? ?  @league.name.truncate(23) : 'All' %></option>'));
 <%# @leagues.each do |league| %>
 //    $('#leagues-dropdown-options').append($('<option value="<%#= league.id %>"><%#= league.name.truncate(23) %></option>'));
 <%# end %>
@@ -11,7 +11,7 @@
 <%# else %>
 <%# if @empty_league_menu.present? %>
 //$('#leagues-dropdown-options').empty();
-//$('#leagues-dropdown-options').append( $('<option>LEAGUES / TOURN</option>'));
+//$('#leagues-dropdown-options').append( $('<option>All</option>'));
 <%# end %>
 <%# end %>
 <%# if @reset_sports.present? %>
@@ -30,13 +30,13 @@ $('.save-and-next-btn').removeClass('save-and-next-active');
 
 <% if @leagues.present? %>
 $('#leagues-dropdown-options').empty();
-$('#leagues-dropdown-options').append($('<option value="">LEAGUES / TOURN</option>'));
+$('#leagues-dropdown-options').append($('<option value="">All</option>'));
 <% @leagues.each do |league| %>
 $('#leagues-dropdown-options').append($('<option value="<%= league.id %>"  <%= @selected_league.present? && @selected_league.to_i == league.id ? "selected" : "" %>><%= league.name_with_country_name.truncate(35) %></option>'));
 <% end %>
 <% else %>
 $('#leagues-dropdown-options').empty();
-$('#leagues-dropdown-options').append($('<option value="">LEAGUES / TOURN</option>'));
+$('#leagues-dropdown-options').append($('<option value="">All</option>'));
 <% end %>
 
 <% if @preload_games.present? %>

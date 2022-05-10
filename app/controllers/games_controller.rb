@@ -220,6 +220,7 @@ class GamesController < ApplicationController
       @leagues = League.preload_leagues
       @clear_all = true
     end
+    @selected_league = @leagues.first.id if @selected_league.blank? && @leagues.count == 1
     @preload_games = @preload_games.paginate(page: params[:page], per_page: 10)
   end
 
