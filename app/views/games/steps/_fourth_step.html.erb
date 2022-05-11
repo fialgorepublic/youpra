@@ -1,7 +1,7 @@
 <div class="col-lg-10">
   <div class="category-item-content-holder h-100">
     <div class="custom-back-to-screen-holder mb-2">
-      <a href=""><i class="fa fa-angle-left"></i> back </a>
+      <a href="javascript:void(0)"><i class="fa fa-angle-left"></i> back </a>
     </div>
     <div class="yours-detail-holder-container">
       <div class="custom-details-header-container">
@@ -116,7 +116,7 @@
         <div class="row">
           <div class="col-lg-5 col-md-5">
             <div class="btn-tabs active-tab">
-              <a href="" class="active-ancortag">
+              <a href="javascript:void(0)" class="active-ancortag" onclick="handleInviteClick();">
                 <span class="invite-now">invite now</span>
                 <br>
                 <span class="share-friends">share with friends colleauges or customers</span>
@@ -130,7 +130,7 @@
           </div>
           <div class="col-lg-5 col-md-5">
             <div class="btn-tabs">
-              <a href="">
+              <a href="javascript:void(0)" onclick="handleAdvertiseClick();">
                 <span class="look-at">look at</span>
                 <br>
                 <span class="advertising-option">advertising options</span>
@@ -143,34 +143,32 @@
       </div>
     </div>
     <div class="custom-your-btn-detail-holder">
-      <%= form.submit "Save & Next", name: "", class: "btn custom-detail-save-btn" %>
+      <%= form.submit "invite-now", class: "btn custom-detail-save-btn", style: 'display:none;', id: "invite-sub-btn" %>
+      <%= form.submit "advertise", class: "btn custom-detail-save-btn", style: 'display:none;', id: "advertise-sub-btn" %>
     </div>
-    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
-  Launch demo modal
-</button>
+    <!--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
+      Launch demo modal
+    </button>-->
   </div>
 </div>
 
-<!-- Modal -->
 <div class="custom-details-option-model">
   <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-       <!--  <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5> -->
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <!--  <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5> -->
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <a class="btn btn-primary">Invite Now</a>
+          <a class="btn btn-primary">Advertising Options</a>
+        </div>
       </div>
-      <div class="modal-body">
-       <a class="btn btn-primary">Invite Now</a>
-        <a class="btn btn-primary">Advertising Options</a>
-    
-      </div>
-
     </div>
   </div>
-</div>
 </div>
 
 <script type="text/javascript">
@@ -217,4 +215,12 @@
             }
         });
     });
+
+    function handleInviteClick() {
+        $("#invite-sub-btn").click();
+    }
+
+    function handleAdvertiseClick() {
+        $("#advertise-sub-btn").click();
+    }
 </script>

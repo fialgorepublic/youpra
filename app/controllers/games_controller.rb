@@ -19,7 +19,8 @@ class GamesController < ApplicationController
       if @game.sponsor_need_to_pay? && @game.sponsor_payment_status_unpaid?
         @game.current_step = "fourth_sponsor_pay"
       else
-        @game.current_step = "fifth"
+        @game.current_step = session[:next_step]
+        # @game.current_step = "fifth"
       end
       @plans = Currency.find_by(name: "ZAR")&.plans
     else
@@ -112,29 +113,36 @@ class GamesController < ApplicationController
         @game.current_step = params[:back_button]
         # else
       elsif @game.current_step == "fourth"
-        if @game.all_valid?
-          @game.matches.first.home_team.logo_cache = home_logo if @game.matches&.first&.home_team.present?
-          @game.matches.first.away_team.logo_cache = away_logo if @game.matches&.first&.away_team.present?
-          # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
-          if @game.save!
-            if current_user.present?
-              # current_user.update(password: code)
-              @game.update(organizer: current_user)
-              sign_in(:user, @game.organizer)
-            elsif @organizer.present?
-              # @organizer.update(password: code)
-                @game.update(organizer: @organizer)
-                @organizer.update(organizer_params)
-                 sign_in(:user, @organizer)
-            else
-              @game.update(user_id: @game.organizer.id)
-              # @game.organizer.update(password: code)
-              sign_in(:user, @game.organizer)
-            end
-            create_bank_detail(@game, session[:game_params])
-            set_players_for_preloaded_game(@game)
+        # if @game.all_valid?
+        @game.matches.first.home_team.logo_cache = home_logo if @game.matches&.first&.home_team.present?
+        @game.matches.first.away_team.logo_cache = away_logo if @game.matches&.first&.away_team.present?
+        # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
+        if @game.save!
+          if current_user.present?
+            # current_user.update(password: code)
+            @game.update(organizer: current_user)
+            sign_in(:user, @game.organizer)
+          elsif @organizer.present?
+            # @organizer.update(password: code)
+            @game.update(organizer: @organizer)
+            @organizer.update(organizer_params)
+            sign_in(:user, @organizer)
+          else
+            @game.update(user_id: @game.organizer.id)
+            # @game.organizer.update(password: code)
+            sign_in(:user, @game.organizer)
+          end
+          create_bank_detail(@game, session[:game_params])
+          set_players_for_preloaded_game(@game)
+          if params[:commit] == "invite-now"
+            @game.advertise_brand = "No"
+            @game.save
+            @game.current_step = "sixth"
+          else
+            @game.current_step = "fifth"
           end
         end
+        # end
       else
         @game.next_step if @game.current_step == "second" && (@game.playing_purpose_before_type_cast == "fun")
         @game.next_step
@@ -150,8 +158,9 @@ class GamesController < ApplicationController
     if @game.new_record?
       redirect_to new_game_path
     else
+      session[:next_step] = session[:game]
       session[:game] = session[:game_params] = nil
-      @game.next_step
+      # @game.next_step
       ApplicationMailer.game_detail(@game, code).deliver_later
       redirect_to new_game_path(game_id: @game.id)
     end
