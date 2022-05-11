@@ -1,8 +1,8 @@
 <div class="col-lg-10">
   <div class="category-item-content-holder h-100">
-        <div class="custom-back-to-screen-holder mb-2">
-          <a href="javascript:void(0)" onclick="goToPreviousFromContainer(4);"><i class="fa fa-angle-left"></i> back</a>
-      </div>
+    <div class="custom-back-to-screen-holder mb-2">
+      <a href=""><i class="fa fa-angle-left"></i> back </a>
+    </div>
     <div class="yours-detail-holder-container">
       <div class="custom-details-header-container">
         <div class="row">
@@ -14,176 +14,181 @@
         </div>
       </div>
       <%= form.fields_for :organizer do |ff| %>
-      <div class="your-detail-form-section">
-        <div class="container-fluid">
-          <div class="row justify-content-center">
-            <div class="col-lg-9">
-              <div class="custom-form-div">
+        <div class="your-detail-form-section">
+          <div class="container-fluid">
+            <div class="row justify-content-center">
+              <div class="col-lg-9">
+                <div class="custom-form-div">
                   <div class="form-row">
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Your Name</label>
-                      <%= ff.text_field :name, class: "form-control custom-form-input-style organizer_0", placeholder: "Your name", required: true, value: current_user.present? ? current_user.name : '', disabled: current_user.present? ? true : false %>
+                    <div class="form-group custom-form-group-style col-md-6 mb-1">
+                      <label class="input-label">organiser's name</label>
+                      <%= ff.text_field :name, class: "form-control custom-form-input-style organizer_0", placeholder: "Your name or company / vanue name", required: true, value: current_user.present? ? current_user.name : '', disabled: current_user.present? ? true : false %>
                     </div>
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Your Surname</label>
-                      <%= ff.text_field :surname, class: "form-control custom-form-input-style organizer_1", placeholder: "Your surname", required: true, value: current_user.present? ? current_user.surname : '', disabled: current_user.present? ? true : false %>
+                    <div class="form-group custom-form-group-style col-md-6 mb-1">
+                      <label class="input-label">organiser's email</label>
+                      <%= ff.text_field :email, class: "form-control custom-form-input-style organizer_1", placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.surname : '', disabled: current_user.present? ? true : false %>
                     </div>
                   </div>
-                  <div class="form-row">
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Your Email Address</label>
-                      <%= ff.email_field :email, class: "form-control custom-form-input-style organizer_2", id: 'organizer_email', placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.email : '', disabled: current_user.present? ? true : false %>
-                      <!-- <span class="error" id="organizer-email-error" style="display: none; color: red">*Email already Exist</span> -->
-                    </div>
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Your Contact Number</label>
-                      <%= ff.text_field :contact_no, class: "form-control custom-form-input-style organizer_3", placeholder: "+00 0000 123456789", required: true, value: current_user.present? ? current_user.contact_no : '', disabled: current_user.present? ? true : false %>
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <a class="youdetail-login-register-link">You can login / register later to manage you games</a>
                     </div>
                   </div>
-                  <div class="form-row">
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Your Password</label>
-                      <%= ff.password_field :password, class: "form-control custom-form-input-style", placeholder: "********", id: 'organizer-password' , value: current_user.present? ? current_user.password : '', disabled: current_user.present? ? true : false, required: true, minlength: 6 %>
-                      <span class="error" id="organizer-password-error" style="display: none; color: red">*Minimum six character</span>
-                    </div>
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Your Business Name <span class="optional">(Optional)</span></label>
-                      <%= ff.text_field :business_name, class: "form-control custom-form-input-style organizer_4", placeholder: "Business Name", value: current_user.present? ? current_user.business_name : '', disabled: current_user.present? ? true : false %>
-                    </div>
-                  </div>
-                  <div class="form-row">
-                    <div class="form-group custom-form-group-style col-md-12">
-                      <label class="input-label">Your Competition Name <span class="optional">(Optional)</span> </label>
-                      <%= ff.text_field :competition_name, class: "form-control custom-form-input-style organizer_5", placeholder: "Your Competition name", value: current_user.present? ? current_user.competition_name : '', disabled: current_user.present? ? true : false %>
-                    </div>
-                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-    <% end %>
+      <% end %>
       </div>
     </div>
     <!-------sponsor-details-section--------->
     <% if @game.sponsored_game? %>
-    <div class="sponsor-details-holder-container">
-      <div class="custom-sponsor-header-container">
-        <div class="row">
-          <div class="col-lg-12">
-            <div class="custom-sponsor-detail">
-              <h2>Sponsor Details</h2>
+      <div class="sponsor-details-holder-container">
+        <div class="custom-sponsor-header-container">
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="custom-sponsor-detail">
+                <h2>Sponsor Details</h2>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div class="sponsor-details-form-checkbox-section">
-        <div class="container-fluid">
-          <div class="row justify-content-center">
-            <div class="col-lg-10 checkbox-radio-btn">
-              <div class="sponsor-checkbox-div">
-                <% Game.sponsor_detail_options.each do |key, val| %>
-                <div class="form-check form-check-inline">
-                  <%= form.radio_button :sponsor_detail_option, val, class: 'form-check-input', id: "inlineRadio", onchange: "addSponsorDetail(this)" %>
-                  <label class="form-check-label" for="inlineCheckbox1"><%= key %></label>
+        <div class="sponsor-details-form-checkbox-section">
+          <div class="container-fluid">
+            <div class="row justify-content-center">
+              <div class="col-lg-10 checkbox-radio-btn">
+                <div class="sponsor-checkbox-div">
+                  <% Game.sponsor_detail_options.each do |key, val| %>
+                    <div class="form-check form-check-inline">
+                      <%= form.radio_button :sponsor_detail_option, val, class: 'form-check-input', id: "inlineRadio", onchange: "addSponsorDetail(this)" %>
+                      <label class="form-check-label" for="inlineCheckbox1"><%= key %></label>
+                    </div>
+                  <% end %>
                 </div>
-                <% end %>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <%= form.fields_for :sponsor do |ff| %>
-      <div class="custom-same-organizer-form-section">
-        <div class="container-fluid">
-          <div class="row justify-content-center">
-            <div class="col-lg-9">
-              <div class="custom-form-div-same-organizer">
-                  <div class="form-row">
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Name</label>
-                      <%= ff.text_field :name, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Name", required: true %>
+        <%= form.fields_for :sponsor do |ff| %>
+          <div class="custom-same-organizer-form-section">
+            <div class="container-fluid">
+              <div class="row justify-content-center">
+                <div class="col-lg-9">
+                  <div class="custom-form-div-same-organizer">
+                    <div class="form-row">
+                      <div class="form-group custom-form-group-style col-md-6">
+                        <label class="input-label">Name</label>
+                        <%= ff.text_field :name, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Name", required: true %>
+                      </div>
+                      <div class="form-group custom-form-group-style col-md-6">
+                        <label class="input-label">Surname</label>
+                        <%= ff.text_field :surname, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Surname", required: true %>
+                      </div>
                     </div>
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Surname</label>
-                      <%= ff.text_field :surname, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Surname", required: true %>
+                    <%= ff.hidden_field :password, value: '1234asdf' %>
+                    <div class="form-row">
+                      <div class="form-group custom-form-group-style col-md-6">
+                        <label class="input-label">Email Address</label>
+                        <%= ff.email_field :email, class: "form-control custom-form-input-style sponsor_detail", id: 'sponsor_email', placeholder: "John.smith@xyz.com", required: true %>
+                        <span class="error" id="sponsor-email-error" style="display: none; color: red">*Email already Exist</span>
+                      </div>
+                      <div class="form-group custom-form-group-style col-md-6">
+                        <label class="input-label">Contact Number</label>
+                        <%= ff.text_field :contact_no, class: "form-control custom-form-input-style sponsor_detail", placeholder: "+00 0000 123456789", required: true %>
+                      </div>
+                    </div>
+                    <div class="form-row">
+                      <div class="form-group custom-form-group-style col-md-12">
+                        <label class="input-label">Business Name <span class="optional">(Optional)</span></label>
+                        <%= ff.text_field :business_name, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Business name" %>
+                      </div>
                     </div>
                   </div>
-                  <%= ff.hidden_field :password, value: '1234asdf' %>
-                  <div class="form-row">
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Email Address</label>
-                      <%= ff.email_field :email, class: "form-control custom-form-input-style sponsor_detail", id: 'sponsor_email', placeholder: "John.smith@xyz.com", required: true %>
-                      <span class="error" id="sponsor-email-error" style="display: none; color: red">*Email already Exist</span>
-                    </div>
-                    <div class="form-group custom-form-group-style col-md-6">
-                      <label class="input-label">Contact Number</label>
-                      <%= ff.text_field :contact_no, class: "form-control custom-form-input-style sponsor_detail", placeholder: "+00 0000 123456789", required: true %>
-                    </div>
-                  </div>
-                  <div class="form-row">
-                    <div class="form-group custom-form-group-style col-md-12">
-                      <label class="input-label">Business Name <span class="optional">(Optional)</span></label>
-                      <%= ff.text_field :business_name, class: "form-control custom-form-input-style sponsor_detail", placeholder: "Business name" %>
-                    </div>
-                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        <% end %>
       </div>
-      <% end %>
-    </div>
     <% end %>
+    <div class="your-details-tabs-option-section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-lg-5 col-md-5">
+            <div class="btn-tabs active-tab">
+              <a href="" class="active-ancortag">
+                <span class="invite-now">invite now</span>
+                <br>
+                <span class="share-friends">share with friends colleauges or customers</span>
+                <br>
+                <span class="adverties-later">(you can <span class="adverties-text">advertise later</span> when logged in)</span>
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-2 orcolumn">
+            <p class="OR">OR</p>
+          </div>
+          <div class="col-lg-5 col-md-5">
+            <div class="btn-tabs">
+              <a href="">
+                <span class="look-at">look at</span>
+                <br>
+                <span class="advertising-option">advertising options</span>
+                <br>
+                <span class="adverties-later">before inviting players</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="custom-your-btn-detail-holder">
       <%= form.submit "Save & Next", name: "", class: "btn custom-detail-save-btn" %>
     </div>
   </div>
 </div>
-
 <script type="text/javascript">
-  function addSponsorDetail(e){
-    var own = e;
-    var sponsor_detail = $(".sponsor_detail");
-    if (e.value == '1') {
-      for (var i = 0 ; i < sponsor_detail.length ; i++) {
-        if(own !== sponsor_detail[i] ){
-          if(own.checked == true){
-            $(sponsor_detail[i]).val($(`.organizer_${i}`).val())
-            $(sponsor_detail[i]).prop("readonly", true);
-            sponsor_detail[i].style.backgroundColor = "#ffffff"
-         }
+    function addSponsorDetail(e) {
+        var own = e;
+        var sponsor_detail = $(".sponsor_detail");
+        if (e.value == '1') {
+            for (var i = 0; i < sponsor_detail.length; i++) {
+                if (own !== sponsor_detail[i]) {
+                    if (own.checked == true) {
+                        $(sponsor_detail[i]).val($(`.organizer_${i}`).val())
+                        $(sponsor_detail[i]).prop("readonly", true);
+                        sponsor_detail[i].style.backgroundColor = "#ffffff"
+                    }
+                }
+            }
+        } else {
+            for (var i = 0; i < sponsor_detail.length; i++) {
+                if (own !== sponsor_detail[i]) {
+                    if (own.checked == true) {
+                        $(sponsor_detail[i]).val('')
+                        $(sponsor_detail[i]).prop("readonly", false);
+                    }
+                }
+            }
         }
-      }
     }
-    else {
-      for (var i = 0 ; i < sponsor_detail.length ; i++) {
-        if(own !== sponsor_detail[i] ){
-          if(own.checked == true){
-            $(sponsor_detail[i]).val('')
-            $(sponsor_detail[i]).prop("readonly", false);
-         }
-        }
-      }
-    }
-  }
 
-    $('#organizer-password').on('focusout',function(){
+    $('#organizer-password').on('focusout', function () {
         var Password = $(this).val();
-        if (Password.length < 6){
-          $('#organizer-password-error').show()
-        }else{
-          $('#organizer-password-error').hide()
+        if (Password.length < 6) {
+            $('#organizer-password-error').show()
+        } else {
+            $('#organizer-password-error').hide()
         }
-   });
-
-    $("#sponsor_email").on('change keyup paste',function(){
-    $.get('/games/check_email?organizer=sponsor&email='+$("#sponsor_email").val(),function(data){
-      if (data.email_exists == true) {
-        $('#sponsor-email-error').show();
-      }
-      else{
-        $('#sponsor-email-error').hide();
-      }
     });
-  });
+
+    $("#sponsor_email").on('change keyup paste', function () {
+        $.get('/games/check_email?organizer=sponsor&email=' + $("#sponsor_email").val(), function (data) {
+            if (data.email_exists == true) {
+                $('#sponsor-email-error').show();
+            } else {
+                $('#sponsor-email-error').hide();
+            }
+        });
+    });
 </script>
