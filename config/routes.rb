@@ -1,16 +1,24 @@
 Rails.application.routes.draw do
 
-  devise_for :users,path: '',
-  path_names: {
-    sign_in: "login",
-    sign_up: "/advertiser/sign_up",
-    edit:'user/edit',
-  },
-  controllers: {
-    sessions: 'users/sessions',
-    registrations: 'users/registrations',
-    passwords: 'users/passwords'
-  }
+  devise_for :users, path: '',
+             path_names: {
+               sign_in: "login",
+               sign_up: "/advertiser/sign_up",
+               edit: 'user/edit',
+             },
+             controllers: {
+               sessions: 'users/sessions',
+               registrations: 'users/registrations',
+               passwords: 'users/passwords'
+             }
+
+  devise_for :organizers,
+             path: 'organizers',
+             class_name: 'User',
+             controllers: {
+               registrations: 'organizers/registrations',
+             },
+             only: [:registrations]
 
   root to: 'home#index'
   resources :home, only: :index do
