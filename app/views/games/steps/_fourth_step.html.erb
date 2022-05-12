@@ -26,7 +26,8 @@
                     </div>
                     <div class="form-group custom-form-group-style col-md-6 mb-1">
                       <label class="input-label">organiser's email</label>
-                      <%= ff.text_field :email, class: "form-control custom-form-input-style organizer_1", placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.surname : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.text_field :email, class: "form-control custom-form-input-style organizer_1", placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.email : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.hidden_field :password, disabled: current_user.present? ? true : false, id: "game_organizer_attributes_password" %>
                     </div>
                   </div>
                   <div class="row">
@@ -116,7 +117,7 @@
         <div class="row">
           <div class="col-lg-5 col-md-5">
             <div class="btn-tabs active-tab">
-              <a href="javascript:void(0)" class="active-ancortag" onclick="handleInviteClick();">
+              <a href="javascript:void(0)" class="active-ancortag" id="invite-btn">
                 <span class="invite-now">invite now</span>
                 <br>
                 <span class="share-friends">share with friends colleauges or customers</span>
@@ -130,7 +131,7 @@
           </div>
           <div class="col-lg-5 col-md-5">
             <div class="btn-tabs">
-              <a href="javascript:void(0)" onclick="handleAdvertiseClick();">
+              <a href="javascript:void(0)" id="advertise-btn">
                 <span class="look-at">look at</span>
                 <br>
                 <span class="advertising-option">advertising options</span>
@@ -146,39 +147,41 @@
       <%= form.submit "invite-now", class: "btn custom-detail-save-btn", style: 'display:none;', id: "invite-sub-btn" %>
       <%= form.submit "advertise", class: "btn custom-detail-save-btn", style: 'display:none;', id: "advertise-sub-btn" %>
     </div>
-    <!--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
+    <!--<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#password-confirm-modal">
       Launch demo modal
     </button>-->
   </div>
 </div>
 
-<div class="custom-details-option-model">
-  <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <!--  <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5> -->
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
+<div class="modal fade" id="password-confirm-modal" data-clicked-by="">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Please confirm your password</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="pcm-password-input">Organiser's password</label>
+          <input type="password" id="pcm-password-input" class="form-control">
         </div>
-        <div class="modal-body">
-          <a class="btn btn-primary">Invite Now</a>
-          <a class="btn btn-primary">Advertising Options</a>
-        </div>
+        <a class="btn btn-primary" id="pcm-ok-btn">OK</a>
       </div>
     </div>
   </div>
 </div>
 
 <script type="text/javascript">
+
     function addSponsorDetail(e) {
         var own = e;
         var sponsor_detail = $(".sponsor_detail");
-        if (e.value == '1') {
+        if (e.value === '1') {
             for (var i = 0; i < sponsor_detail.length; i++) {
                 if (own !== sponsor_detail[i]) {
-                    if (own.checked == true) {
+                    if (own.checked === true) {
                         $(sponsor_detail[i]).val($(`.organizer_${i}`).val())
                         $(sponsor_detail[i]).prop("readonly", true);
                         sponsor_detail[i].style.backgroundColor = "#ffffff"
@@ -188,7 +191,7 @@
         } else {
             for (var i = 0; i < sponsor_detail.length; i++) {
                 if (own !== sponsor_detail[i]) {
-                    if (own.checked == true) {
+                    if (own.checked === true) {
                         $(sponsor_detail[i]).val('')
                         $(sponsor_detail[i]).prop("readonly", false);
                     }
@@ -197,30 +200,49 @@
         }
     }
 
-    $('#organizer-password').on('focusout', function () {
-        var Password = $(this).val();
-        if (Password.length < 6) {
-            $('#organizer-password-error').show()
-        } else {
-            $('#organizer-password-error').hide()
-        }
-    });
+    $(document).ready(function () {
 
-    $("#sponsor_email").on('change keyup paste', function () {
-        $.get('/games/check_email?organizer=sponsor&email=' + $("#sponsor_email").val(), function (data) {
-            if (data.email_exists == true) {
-                $('#sponsor-email-error').show();
+        $('#organizer-password').on('focusout', function () {
+            var Password = $(this).val();
+            if (Password.length < 6) {
+                $('#organizer-password-error').show()
             } else {
-                $('#sponsor-email-error').hide();
+                $('#organizer-password-error').hide()
             }
         });
+
+        $("#sponsor_email").on('change keyup paste', function () {
+            $.get('/games/check_email?organizer=sponsor&email=' + $("#sponsor_email").val(), function (data) {
+                if (data.email_exists === true) {
+                    $('#sponsor-email-error').show();
+                } else {
+                    $('#sponsor-email-error').hide();
+                }
+            });
+        });
+
+        $("#invite-btn").on("click", function () {
+            $("#password-confirm-modal").attr("data-clicked-by", "invite");
+            $("#invite-sub-btn").click();
+        });
+
+        $("#advertise-btn").on("click", function () {
+            $("#password-confirm-modal").attr("data-clicked-by", "advertise");
+            $("#advertise-sub-btn").click();
+        });
+
+        $("#pcm-ok-btn").on("click", function () {
+            $("#game_organizer_attributes_password").val($("#pcm-password-input").val());
+            $("#password-confirm-modal").modal("hide");
+            let clickedBy = $("#password-confirm-modal").data("clicked-by");
+            if (clickedBy === "invite") {
+                $("#invite-btn").click();
+            } else if (clickedBy === "advertise") {
+                $("#advertise-btn").click();
+            } else {
+            }
+        });
+
     });
 
-    function handleInviteClick() {
-        $("#invite-sub-btn").click();
-    }
-
-    function handleAdvertiseClick() {
-        $("#advertise-sub-btn").click();
-    }
 </script>

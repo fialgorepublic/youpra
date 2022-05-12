@@ -1,6 +1,6 @@
 <main id="main" class="custom-main-background-div custom-category-siidebar-screen" style="background-image: url('<%= asset_path(@game.sport.present? ? "youpra/img/#{@game.sport.name.downcase}.jpg" : "youpra/img/stadium.jpg") %>');">
   <%= render partial: 'shared/games_header' %>
-  <%= form_for(user_signed_in? ? @game : game, local: true, html: { id: "game-form" }) do |form| %>
+  <%= form_for(user_signed_in? ? @game : game, remote: @remote_request ? true : false , html: { id: "game-form" }) do |form| %>
   <div class="playing-category-option-section">
     <div class="container-fluid">
       <div class="row">

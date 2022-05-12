@@ -1,0 +1,4 @@
+<% if @error.present? && @error[:type] == :password  %>
+toastr.error("<%= @error[:message] %>")
+$("#password-confirm-modal").modal("show");
+<% end %>

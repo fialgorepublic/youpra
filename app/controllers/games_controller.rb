@@ -69,6 +69,7 @@ class GamesController < ApplicationController
         end
         @selected_currency = currency.id if currency.present?
       end
+      @remote_request = true if @game.current_step == "fourth"
     end
   end
 
@@ -88,7 +89,15 @@ class GamesController < ApplicationController
         return redirect_back fallback_location: new_game_path, alert: 'Please use different email.' if @organizer.role_advertiser?
         password = params[:game][:organizer_attributes][:password]
         if password.blank? || !@organizer.valid_password?(password)
-          return redirect_back fallback_location: new_game_path, alert: 'Invalid Password.'
+          if request.xhr?
+            @error = {
+              type: :password,
+              message: 'Invalid Password.'
+            }
+            return
+          else
+            return redirect_back fallback_location: new_game_path, alert: 'Invalid Password.'
+          end
         end
       end
     end
@@ -162,7 +171,11 @@ class GamesController < ApplicationController
       session[:game] = session[:game_params] = nil
       # @game.next_step
       ApplicationMailer.game_detail(@game, code).deliver_later
-      redirect_to new_game_path(game_id: @game.id)
+      if request.xhr?
+        render :js => "window.location = '#{new_game_path(game_id: @game.id)}'"
+      else
+        redirect_to new_game_path(game_id: @game.id)
+      end
     end
   end
 
