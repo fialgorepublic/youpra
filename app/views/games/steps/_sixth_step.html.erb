@@ -3,7 +3,7 @@
 <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code)) %>
 <div class="col-lg-10">
   <div class="category-item-content-holder h-100 invite-outer-section">
-    <div class="custom-back-to-screen-holder">
+    <!--<div class="custom-back-to-screen-holder">
       <a href=""><i class="fa fa-angle-left"></i> back to pre-loaded games</a>
     </div>
     <div class="invite-design row justify-content-center">
@@ -19,7 +19,7 @@
         <p class="share-text">via WhatsApp; Email; Facebook or text message </p>
         <span> or use QR Code (below & in PDF doc) in your own promotional design <br> (players can scan the QR Code to access the prediction page)</span>
       </div>
-    </div>
+    </div>-->
     <div class="invite-container-holder">
       <div class="container-fluid">
         <div class="row justify-content-center">
@@ -75,11 +75,11 @@
             <!--------->
             <!-- end -->
             <!---=----->
-            <div class="share-btn-holder">
-              <%= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: { toggle: 'modal', target: '#share-data', remote: true } do %>
+            <!--<div class="share-btn-holder">
+              <%#= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: { toggle: 'modal', target: '#share-data', remote: true } do %>
                 <i class="fa fa-share-alt mr-2"></i> Click here to share
-              <% end %>
-            </div>
+              <%# end %>
+            </div>-->
             <div class="qr-code-image">
               <%= get_qr_code.html_safe %>
             </div>
