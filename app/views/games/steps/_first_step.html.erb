@@ -24,10 +24,10 @@
                 <div class="row d-flex justify-content-center">
                   <div class="col-md-12">
                     <div class="sports-listing-inner-div">
-                      <div class="row">
+                      <div class="row justify-content-between">
                         <% @sports.each do |sport| %>
                           <% if sport&.image&.file.present? %>
-                            <div class="col-md-2 col-2 col-padding">
+                            <div class="col-md-1 col-1 col-padding">
                               <a href="<%= custom_new_games_path(sport_id: sport.id) %>" data-sport-id="<%= sport.id %>" class="sport-category-logo <%= (@selected_sport_id.present? && @selected_sport_id&.to_i == sport.id) ? 'active-category' : '' %>">
                                 <%= show_svg sport&.image&.current_path, 32 %>
                               </a>
