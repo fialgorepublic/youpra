@@ -72,7 +72,7 @@
                 <div class="row">
                   <div class="col-md-2 col-lg-2 col-12 d-flex">
                     <div class="label-row">
-                      <label>Leage</label>
+                      <label>League</label>
                     </div>
                   </div>
                   <div class="col-md-10 col-12">
@@ -114,7 +114,7 @@
                 <div class="col-2 col-md-2 col-lg-2">
                 </div>
                 <div class="col-lg-10 d-flex justify-content-end">
-                  <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one", disabled: true %>
+                  <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn step-one-save-and-next-btn", id: "save-and-next-step-one", disabled: true %>
                   <button class="btn btn-primary btn-sm ml-2 clear-btn" id="clear-search-filter">CLEAR</button>
                 </div>
               </div>
@@ -122,6 +122,11 @@
           </div>
         </div>
       </div>
+      <p class="motorsport-note" style="display: none;">Please note that for all motorsport events,
+        players will only be able to make their
+        predictions <span>24 HOURS </span> before the race. You
+        can still create the challenge and share the
+        invite in the meantime.</p>
       <div class="latest-btn-style-main-div">
         <div class="container-fluid">
           <div class="row tab-row">
@@ -142,7 +147,7 @@
               </div>
             </div>
             <!-- <div class="col-lg-2 col-md-2 col custom-save-notes-column">
-              <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one", disabled: true %>
+              <%#= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn step-one-save-and-next-btn", id: "save-and-next-step-one", disabled: true %>
             </div> -->
           </div>
         </div>
@@ -230,7 +235,7 @@
         </div>
         <div class="row justify-content-center">
           <div class="col-lg-4 text-center mt-4">
-            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn #{@game.preload_games.nil? ? '' : 'save-and-next-active'}", id: "save-and-next-step-one" %>
+            <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn step-one-save-and-next-btn #{@game.preload_games.nil? ? '' : 'save-and-next-active'}", id: "save-and-next-step-one" %>
           </div>
         </div>
       </div>
@@ -472,6 +477,23 @@
       </div>
     </div>
     <!-------------------------------------------------------------------->
+  </div>
+</div>
+<div class="custom-popup-section">
+  <div class="container">
+    <div id="prediction-notification-popup" class="popup hide" data-once-clicked="no">
+      <div class="popup-header">
+        <span class="close toggle" id="close-prediction-notification-popup-btn" data-target="prediction-notification-popup">close</span>
+      </div>
+      <div class="popup-body">
+        <p>Please note that for all motorsport events ... players will only be able to make their predictions
+          <span class="hourdate">24 HOURS</span> before the race.</p>
+        <p>You can still create the challenge and share the invite in the meantime.</p>
+        <div class="custom-btn">
+          <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 <% content_for :custom_javascript do %>
@@ -721,6 +743,13 @@
                   $("#main").css("background-image", `url("${$(this).data('default-background-image')}")`);
               }
 
+              let sportShortName = $('option:selected', this).data("sport-short-name");
+              if (sportShortName === "motogp-schedule") {
+                  $(".motorsport-note").show();
+              } else {
+                  $(".motorsport-note").hide();
+              }
+
               filter_record();
               return false;
           });
@@ -906,6 +935,32 @@
                   $('.save-and-next-btn').addClass('save-and-next-active')
               }
           })
+
+          $(".step-one-save-and-next-btn").on("click", function (e) {
+              let sportName = $(".match-fixes-schdule-active:first").data("sport-short-name");
+
+              if (sportName === "motogp-schedule") {
+                  let onceClicked = $("#prediction-notification-popup").data("once-clicked");
+                  if (onceClicked !== "yes") {
+                      e.preventDefault();
+                      $("#prediction-notification-popup").removeClass("hide");
+                  }
+              }
+          });
+
+          $("#close-prediction-notification-popup-btn").on("click", function (e) {
+              e.preventDefault();
+
+              $("#prediction-notification-popup").addClass("hide");
+          });
+
+          $("#ok-prediction-notification-popup-btn").on("click", function (e) {
+              e.preventDefault();
+
+              $("#prediction-notification-popup").data("once-clicked", "yes");
+              $("#close-prediction-notification-popup-btn").click();
+              $("#save-and-next-step-one").click();
+          });
 
           <% if @selected_sport_id.present? %>
           $('#sport-drop-down-options option[value="<%= @selected_sport_id %>"]').prop("selected", true).trigger("change");

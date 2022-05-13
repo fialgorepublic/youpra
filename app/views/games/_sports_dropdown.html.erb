@@ -2,4 +2,4 @@
 <%#= link_to sport.name&.humanize, filter_game_games_path(q: sport.id, t: :sport), class: 'dropdown-item preload-game-dropdown-item sports-dropdown-item', remote: true, onclick: "sports_dropdown_item_click_handler(this);" %>
 <%# end %>
 
-<%= select_tag(:sport, options_for_select(sports.collect { |sport| [sport.name&.humanize, sport.id, { data: { 'background-image': background_image_path(sport) } }] }), prompt: 'SPORTS', class: "dropdown-toggle dropdown-headding", id: 'sport-drop-down-options', data: { 'default-background-image': background_image_path(nil) }) %>
+<%= select_tag(:sport, options_for_select(sports.collect { |sport| [sport.name&.humanize, sport.id, { data: { 'background-image': background_image_path(sport), 'sport-short-name': sport.short_name } }] }), prompt: 'SPORTS', class: "dropdown-toggle dropdown-headding", id: 'sport-drop-down-options', data: { 'default-background-image': background_image_path(nil) }) %>
