@@ -744,7 +744,7 @@
               }
 
               let sportShortName = $('option:selected', this).data("sport-short-name");
-              if (sportShortName === "motogp-schedule") {
+              if (sportShortName === "motogp-schedule" || sportShortName === "f1-schedule") {
                   $(".motorsport-note").show();
               } else {
                   $(".motorsport-note").hide();
@@ -939,7 +939,7 @@
           $(".step-one-save-and-next-btn").on("click", function (e) {
               let sportName = $(".match-fixes-schdule-active:first").data("sport-short-name");
 
-              if (sportName === "motogp-schedule") {
+              if (sportName === "motogp-schedule" || sportName === "f1-schedule") {
                   let onceClicked = $("#prediction-notification-popup").data("once-clicked");
                   if (onceClicked !== "yes") {
                       e.preventDefault();
