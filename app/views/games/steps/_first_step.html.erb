@@ -17,7 +17,7 @@
       <%= form.hidden_field :preload_game_id, id: 'preload-game-id-val', value: @game.preload_games == true ? @game.preload_game_id : 0 %>
       <%= hidden_field_tag :sport_type, @game.preload_games == true ? (@game.preload_game&.sport&.sport_type || '') : '' %>
       <div class="container-fluid preload-game-filter-container">
-        <div class="row justify-content-center">
+        <div class="row justify-content-center ">
           <div class="col-md-12">
             <div class="sports-listing-category">
               <div class="container">
@@ -738,9 +738,9 @@
 
               let backgroundImage = $('option:selected', this).data('background-image')
               if (backgroundImage){
-                  $("#main").css("background-image", `url("${backgroundImage}")`);
+                  $("#main").css("background-image", "url(" + backgroundImage + ")");
               }else{  
-                  $("#main").css("background-image", `url("${$(this).data('default-background-image')}")`);
+                  $("#main").css("background-image", "url(" + $(this).data('default-background-image') + ")");
               }
 
               let sportShortName = $('option:selected', this).data("sport-short-name");
@@ -887,9 +887,9 @@
               // change background image...
               let backgroundImage = $('option:selected', this).data('background-image')
               if (backgroundImage){
-                  $("#main").css("background-image", `url("${backgroundImage}")`);
+                  $("#main").css("background-image", "url(" + backgroundImage + ")");
               }else{
-                  $("#main").css("background-image", `url("${$(this).data('default-background-image')}")`);
+                  $("#main").css("background-image", "url(" + $(this).data('default-background-image') + ")");
               }
           });
 
