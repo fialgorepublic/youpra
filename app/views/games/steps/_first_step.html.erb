@@ -28,7 +28,7 @@
                         <% @sports.each do |sport| %>
                           <% if sport&.image&.file.present? %>
                             <div class="col-md-1 col-2 col-padding">
-                              <a href="<%= custom_new_games_path(sport_id: sport.id) %>" data-sport-id="<%= sport.id %>" class="sport-category-logo <%= (@selected_sport_id.present? && @selected_sport_id&.to_i == sport.id) ? 'active-category' : '' %> " tooltip="I'm up above it!">
+                              <a href="<%= custom_new_games_path(sport_id: sport.id) %>" data-sport-id="<%= sport.id %>" class="sport-category-logo <%= (@selected_sport_id.present? && @selected_sport_id&.to_i == sport.id) ? 'active-category' : '' %> " tooltip="<%= sport.name %>  ">
                                 <%= show_svg sport&.image&.current_path, 28 %>
                               </a>
                             </div>
