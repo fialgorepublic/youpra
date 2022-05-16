@@ -94,7 +94,7 @@ sport = Sport.find_or_create_by(
   short_name: "golf",
   sport_type: 3
 )
-sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/Group 11.svg")}")
+sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/sports/golf_icon_color.svg")}")
 sport.save!
 
 sport = Sport.find_or_create_by(
