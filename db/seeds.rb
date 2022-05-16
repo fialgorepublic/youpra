@@ -106,7 +106,7 @@ sport.image = File.open("#{Rails.root.join("vendor/assets/themes/youpra/img/spor
 sport.save!
 
 sport = Sport.find_or_create_by(
-  name: "Motor Sports",
+  name: "MotoGP",
   short_name: "motogp-schedule",
   sport_type: 3
 )
