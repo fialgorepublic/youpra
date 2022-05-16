@@ -2258,7 +2258,7 @@ section {
 }
 
 .game-preload-content-section {
-	margin: 25px 0px 10px;
+	margin: 10px 0px 10px;
 }
 
 .fun-paragraph-div h3 {
@@ -6391,7 +6391,7 @@ padding: 10px 10px 0px 10px;
 
 
 .latest-btn-style-main-div .custom-which-game-btn-container{
-    background-color: #f5f5f5;
+    background-color: #ffffff;
     border-radius: 10px !important;
 /*    border: none;*/
 }
@@ -6461,6 +6461,7 @@ margin-bottom: 20px;
     text-align: center;
     font-family: "Poppins", sans-serif;
     border: 2px solid #0180f5;
+    background-color: #fff;
     cursor: pointer;
     display: flex;
     height: 100%;
@@ -6473,7 +6474,7 @@ margin-bottom: 20px;
 }
 
  .active-tab{
-background-color: #0180f5;
+background-color: #0180f5 !important;
 }
 .active-tab .active-ancortag{
 	color: #fff;
@@ -6610,6 +6611,12 @@ text-transform: capitalize;
 /*--------------------------------*/
 
 @media screen and (max-width: 600px) {
+
+	.sports-listing-category .sport-category-logo{
+	height: auto !important;
+	padding: 3px 0px;
+
+}
 
 	.note-message-main-div p {
     font-size: 11px !important;
@@ -6773,4 +6780,116 @@ text-transform: capitalize;
 .motorsport-note span{
 	font-size: 24px;
 	font-weight: 600;
+}
+
+
+
+/* START TOOLTIP STYLES */
+.sports-listing-inner-div [tooltip] {
+  position: relative; /* opinion 1 */
+}
+
+/* Applies to all tooltips */
+.sports-listing-inner-div [tooltip]::before,
+[tooltip]::after {
+  text-transform: none; /* opinion 2 */
+  font-size: .9em; /* opinion 3 */
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  position: absolute;
+  display: none;
+  opacity: 0;
+}
+.sports-listing-inner-div [tooltip]::before {
+  content: '';
+  border: 5px solid transparent; /* opinion 4 */
+  z-index: 1001; /* absurdity 1 */
+}
+.sports-listing-inner-div [tooltip]::after {
+  content: attr(tooltip); /* magic! */
+  
+  /* most of the rest of this is opinion */
+  font-family: Helvetica, sans-serif;
+  text-align: center;
+  
+  /* 
+    Let the content set the size of the tooltips 
+    but this will also keep them from being obnoxious
+    */
+  min-width: 3em;
+  max-width: 21em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 1ch 1.5ch;
+  border-radius: .3ch;
+  box-shadow: 0 1em 2em -.5em rgba(0, 0, 0, 0.35);
+  background: #1e66a8;
+  color: #fff;
+  z-index: 1000; /* absurdity 2 */
+}
+
+/* Make the tooltips respond to hover */
+[tooltip]:hover::before,
+[tooltip]:hover::after {
+  display: block;
+}
+
+/* don't show empty tooltips */
+.sports-listing-inner-div [tooltip='']::before,
+[tooltip='']::after {
+  display: none !important;
+}
+
+/* FLOW: UP */
+.sports-listing-inner-div [tooltip]:not([flow])::before,
+[tooltip][flow^="up"]::before {
+  bottom: 100%;
+  border-bottom-width: 0;
+  border-top-color: #1e66a8;
+}
+.sports-listing-inner-div [tooltip]:not([flow])::after,
+[tooltip][flow^="up"]::after {
+  bottom: calc(100% + 5px);
+}
+.sports-listing-inner-div [tooltip]:not([flow])::before,
+[tooltip]:not([flow])::after,
+[tooltip][flow^="up"]::before,
+[tooltip][flow^="up"]::after {
+  left: 50%;
+  transform: translate(-50%, -.5em);
+}
+
+
+/* KEYFRAMES */
+@keyframes tooltips-vert {
+  to {
+    opacity: .9;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes tooltips-horz {
+  to {
+    opacity: .9;
+    transform: translate(0, -50%);
+  }
+}
+
+/* FX All The Things */ 
+.sports-listing-inner-div [tooltip]:not([flow]):hover::before,
+[tooltip]:not([flow]):hover::after,
+[tooltip][flow^="up"]:hover::before,
+[tooltip][flow^="up"]:hover::after,
+[tooltip][flow^="down"]:hover::before,
+[tooltip][flow^="down"]:hover::after {
+  animation: tooltips-vert 300ms ease-out forwards;
+}
+
+.sports-listing-inner-div [tooltip][flow^="left"]:hover::before,
+[tooltip][flow^="left"]:hover::after,
+[tooltip][flow^="right"]:hover::before,
+[tooltip][flow^="right"]:hover::after {
+  animation: tooltips-horz 300ms ease-out forwards;
 }
