@@ -6900,3 +6900,126 @@ text-transform: capitalize;
 [tooltip][flow^="right"]:hover::after {
   animation: tooltips-horz 300ms ease-out forwards;
 }
+
+.custom-popup-section-main .bold-text{
+	font-weight: 500;
+	text-transform: uppercase;
+}
+.custom-popup-section-main .text-style{
+	font-size: 20px;
+	text-transform: uppercase;
+}
+.custom-popup-section-main .yourposition{
+	font-weight: 500;
+	text-transform: capitalize;
+}
+
+.bg-color-class .popup{
+	background-color: #b45645;
+}
+
+.custom-popup-section-main .hide {
+	visibility: hidden;
+	opacity: 0;
+	transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
+	-moz-transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
+	-o-transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
+	-webkit-transform: translateX(-50%) translateY(-50%) scale(0.8) !important;
+}
+.custom-popup-section-main .close {
+	position: absolute;
+	right: 0;
+	top: 0;
+	width: 51px;
+	height: 51px;
+	font-size: 0;
+	cursor: pointer;
+}
+.custom-popup-section-main .close:before, .close:after {
+	content: '';
+	position: absolute;
+	background: #fff;
+	-moz-border-radius: 1px;
+	-webkit-border-radius: 1px;
+	-o-border-radius: 1px;
+	border-radius: 1px;
+	left: 14px;
+	right: 14px;
+	top: 30px;
+	height: 3px;
+	-webkit-transform: rotate(45deg);
+	-moz-transform: rotate(45deg);
+	-o-transform: rotate(45deg);
+	transform: rotate(45deg);
+	transition: all 100ms ease-in;
+	-moz-transition: all 100ms ease-in;
+	-webkit-transition: all 100ms ease-in;
+	-o-transition: all 100ms ease-in;
+}
+.custom-popup-section-main .close:after {
+	-moz-transform: rotate(-45deg);
+	-webkit-transform: rotate(-45deg);
+	-o-transform: rotate(-45deg);
+	transform: rotate(-45deg);
+}
+.custom-popup-section-main .popup {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	-webkit-transform: translateX(-50%) translateY(-50%);
+	-moz-transform: translateX(-50%) translateY(-50%);
+	-o-transform: translateX(-50%) translateY(-50%);
+	transform: translateX(-50%) translateY(-50%);
+	background-color: #0180f5;
+	-moz-border-radius: 5px;
+	-o-border-radius: 5px;
+	-webkit-border-radius: 5px;
+	border-radius: 5px;
+	width: 600px;
+	text-align: center;
+	box-shadow: 0px 7px 10px rgba(0, 0, 0, 0.09), 0px 11px 12px 7px rgba(0, 0, 0, 0.02);
+	-moz-transition: all 120ms;
+	-webkit-transition: all 120ms;
+	-o-transition: all 120ms;
+	transition: all 120ms;
+	z-index: 99;
+	padding: 25px;
+	color: #fff;
+	border: 3px solid #f5f5f5;
+}
+.custom-popup-section-main .popup-header {
+	text-transform: uppercase;
+	font-size: 18px;
+}
+.custom-popup-section-main .popup-body {
+	padding: 25px 0;
+}
+@media screen and (max-width: 1000px) {
+	.custom-popup-section-main  .popup {
+		width: 80%;
+	}
+}
+@media screen and (max-width: 600px) {
+	.custom-popup-section-main .popup-body p{
+		font-size: 18px !important;
+		font-weight: 400;
+	}
+	.topheadding{
+		font-size: 25px !important}
+}
+.custom-btn .btn-warning{
+	background-color: #fff;
+	color: #0180f5;
+	font-size: 16px;
+	border: none;
+	padding: 8px 15px;
+}
+
+.custom-popup-section .popup-body p{
+	font-size: 16px;
+	font-weight: 400;
+}
+
+.bg-color-class .popup{
+	background-color: #b45645;
+}

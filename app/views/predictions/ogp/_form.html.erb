@@ -208,15 +208,15 @@
                  <div class="submit-btn-section">
                    <label>Final Step <i class="far fa-chevron-right"></i></label>
                    <% if !@match.payment_required_for_prediction? %>
-                     <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn' %>
+                     <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn', disabled: true %>
                    <% else %>
                      <% if !@match.payment_currency_is_zar? %>
-                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "paypal" }, class: 'btn final-step-submit-btn' %>
+                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "paypal" }, class: 'btn final-step-submit-btn', disabled: true %>
                        <% content_for :custom_javascript do %>
                          <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %><%= @match.payment_currency.present? ? "&currency=#{@match.payment_currency}" : "" %>"></script>
                        <% end %>
                      <% else %>
-                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "yoco" }, class: 'btn final-step-submit-btn' %>
+                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "yoco" }, class: 'btn final-step-submit-btn', disabled: true  %>
                      <% end %>
                    <% end %>
                  </div>
@@ -227,7 +227,7 @@
       </div>
    </div>
    <% end %>
-   <div id="payment-modal" class="modal" tabindex="-1" role="dialog" data-keyboard="false" data-backdrop="static">
+   <div id="payment-modal" class="modal close-payment-modal-btn" tabindex="-1" role="dialog" data-keyboard="false" data-backdrop="static">
       <div class="modal-dialog" role="document">
          <div class="modal-content">
             <div class="modal-header">
@@ -251,7 +251,7 @@
          </div>
       </div>
    </div>
-    <div id="paypal-modal" class="modal" tabindex="-1" role="dialog" data-keyboard="false" data-backdrop="static">
+    <div id="paypal-modal" class="modal close-payment-modal-btn" tabindex="-1" role="dialog" data-keyboard="false" data-backdrop="static">
       <div class="modal-dialog" role="document">
         <div class="modal-content">
           <div class="modal-header">
@@ -272,16 +272,85 @@
    <!-------------------------------------------------------------------------->
     <div class="custom-popup-section">
       <div class="container">
-        <div id="prediction-notification-popup" class="popup hide" data-once-clicked="no">
+        <div id="prediction-note-popup" class="popup hide" data-once-clicked="no">
           <div class="popup-header">
-            <span class="close toggle" id="close-prediction-notification-popup-btn" data-target="prediction-notification-popup">close</span>
+            <span class="close toggle" id="close-prediction-note-popup-btn" data-target="prediction-note-popup">close</span>
           </div>
           <div class="popup-body">
             <p>Please note that for all motorsport events ... players will only be able to make their predictions
               <span class="hourdate">24 HOURS</span> before the race.</p>
             <p>You can still create the challenge and share the invite in the meantime.</p>
             <div class="custom-btn">
-              <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
+              <a class="btn-payment btn btn-warning" id="ok-prediction-note-popup-btn">Ok, got it!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="custom-popup-section-main">
+      <div class="container">
+        <div id="prediction-success-popup" class="popup hide">
+          <div class="popup-header">
+            <span class="close toggle" data-target="close-prediction-success-popup-btn">close</span>
+          </div>
+          <div class="popup-body">
+            <h2 class="topheadding">You’re in the game!</h2>
+            <p class="mb-2">Your prediction is in & we’ve sent you a confirmation email.</p>
+            <p class="bold-text text-style mb-2">Next...</p>
+            <p>follow the <span class="bold-text">LIVE SCORE &</span> <span class="yourposition">your position</span></p>
+            <p class="mb-2">by refreshing this pageShortly after the game has started (or by following the same link / QR
+              code that got you here)</p>
+            <p class="bold-text text-style mb-2">+</p>
+            <p>you can also <span class="yourposition">create your own prediction</span> competitions, using www.YOUPRA.com
+              You’re in the game! Your prediction is in & we’ve sent you a confirmation </p>
+            <div class="custom-btn">
+              <a id="ok-prediction-success-popup-btn" class="btn-payment btn btn-warning">Ok, got it!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="custom-popup-section-main bg-color-class">
+      <div class="container">
+        <div id="prediction-error-popup" class="popup hide">
+          <div class="popup-header">
+            <span class="close toggle" data-target="close-prediction-error-popup">close</span>
+          </div>
+          <div class="popup-body">
+            <p class="mb-2">You’ve already submitted your prediction.</p>
+            <p>You can only change your prediction from your Dashboard once you’ve logged into YOUPRA.com</p>
+            <div class="custom-btn">
+              <a id="ok-prediction-error-popup" class="btn-payment btn btn-warning">Ok, got it!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="custom-popup-section-main">
+      <div class="container">
+        <div id="success-popup" class="popup hide">
+          <div class="popup-header">
+            <span class="close toggle" data-target="close-success-popup-btn">close</span>
+          </div>
+          <div class="popup-body">
+            <h2 id="success-popup-body"></h2>
+            <div class="custom-btn">
+              <a id="ok-success-popup-btn" class="btn-payment btn btn-warning">Ok, got it!</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="custom-popup-section-main bg-color-class">
+      <div class="container">
+        <div id="error-popup" class="popup hide">
+          <div class="popup-header">
+            <span class="close toggle" data-target="close-error-popup">close</span>
+          </div>
+          <div class="popup-body">
+            <h2 id="error-popup-body"></h2>
+            <div class="custom-btn">
+              <a id="ok-error-popup" class="btn-payment btn btn-warning">Ok, got it!</a>
             </div>
           </div>
         </div>
@@ -310,6 +379,58 @@
       
       function player_two_select_option() {
           return $('#player-two-select-option');
+      }
+
+      function show_popup(response) {
+          let type = response?.data?.type
+          let message = ""
+
+          $(".close-payment-modal-btn").modal("hide")
+
+          if (type) {
+              switch (type) {
+                  case 4:
+                      $("#prediction-note-popup").addClass("hide");
+                      $("#prediction-error-popup").addClass("hide");
+                      $("#error-popup").addClass("hide");
+                      $("#success-popup").addClass("hide");
+                      $("#prediction-success-popup").removeClass("hide");
+                      break;
+                  case 3:
+                      $("#prediction-note-popup").addClass("hide");
+                      $("#prediction-success-popup").addClass("hide");
+                      $("#success-popup").addClass("hide");
+                      $("#error-popup").addClass("hide");
+                      $("#prediction-error-popup").removeClass("hide");
+                      break;
+                  case 2:
+                      message = response?.message
+
+                      $("#error-popup-body").empty(message);
+                      $("#error-popup-body").text(message);
+
+                      $("#prediction-note-popup").addClass("hide");
+                      $("#prediction-success-popup").addClass("hide");
+                      $("#success-popup").addClass("hide");
+                      $("#prediction-error-popup").addClass("hide");
+                      $("#error-popup").removeClass("hide");
+                      break;
+                  case 1:
+                      message = response?.message
+
+                      $("#success-popup").empty(message);
+                      $("#success-popup").text(message);
+
+                      $("#prediction-note-popup").addClass("hide");
+                      $("#prediction-success-popup").addClass("hide");
+                      $("#prediction-error-popup").addClass("hide");
+                      $("#error-popup").addClass("hide");
+                      $("#success-popup").removeClass("hide");
+                      break;
+                  default:
+
+              }
+          }
       }
 
       $("#player-one-select-option").on("change", function () {
@@ -370,15 +491,18 @@
           // console.log("player_two_input", player_two_input);
       
           if (!player_one_input) {
-              toastr.error("Please select player one");
+              // toastr.error("Please select player one");
+              show_popup({message: "Please select player one", data: {type: 2}});
               return false;
           }
           if (!player_two_input) {
-              toastr.error("Please select player two");
+              // toastr.error("Please select player two");
+              show_popup({message: "Please select player two", data: {type: 2}});
               return false;
           }
           if (player_one_input === player_two_input) {
-              toastr.error("Please select different players");
+              // toastr.error("Please select different players");
+              show_popup({message: "Please select different players", data: {type: 2}});
               return false;
           }
       
@@ -387,26 +511,31 @@
           const home_score_input = $("#home-score-input").val();
           const away_score_input = $("#away-score-input").val();
           if (!home_score_input) {
-              toastr.error("Please fill home team score input");
+              // toastr.error("Please fill home team score input");
+              show_popup({message: "Please fill home team score input", data: {type: 2}});
               return false;
           }
           if (!away_score_input) {
-              toastr.error("Please fill away team score input");
+              // toastr.error("Please fill away team score input");
+              show_popup({message: "Please fill away team score input", data: {type: 2}});
               return false;
           }
           <% else %>
-          toastr.error("Oops, something went wrong.");
+          // toastr.error("Oops, something went wrong.");
+          show_popup({message: "Oops, something went wrong.", data: {type: 2}});
           return false;
           <% end %>
       
           const user_name_input = $("#user-name-input").val();
           const user_email_input = $("#user-email-input").val();
           if (!user_name_input) {
-              toastr.error("Please fill user name input");
+              // toastr.error("Please fill user name input");
+              show_popup({message: "Please fill user name input", data: {type: 2}});
               return false;
           }
           if (!user_email_input) {
-              toastr.error("Please fill user email input");
+              // toastr.error("Please fill user email input");
+              show_popup({message: "Please fill user email input", data: {type: 2}});
               return false;
           }
 
@@ -433,7 +562,8 @@
                               const errorMessage = result.error.message;
                               $("#yoco-paynow-btn").attr("disabled", false);
                               $(".final-step-submit-btn").attr("disabled", false);
-                              toastr.error(errorMessage);
+                              // toastr.error(errorMessage);
+                              // show_popup({message: errorMessage, data: {type: 2}});
                           } else {
                               const token = result;
                               if (token) {
@@ -449,10 +579,12 @@
                                       success: function (response) {
                                           if (response?.success === true) {
                                               // toastr.success(response?.message);
-                                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                                              // window.location.replace(response?.data?.redirect_url || "<%#= root_url %>");
+                                              show_popup(response);
                                           } else {
                                               if (response.success === false) {
-                                                  toastr.error(response.message);
+                                                  // toastr.error(response.message);
+                                                  show_popup(response);
                                               }
                                           }
                                           $("#yoco-paynow-btn").attr("disabled", false);
@@ -461,30 +593,35 @@
                                       error: function () {
                                           $("#yoco-paynow-btn").attr("disabled", false);
                                           $(".final-step-submit-btn").attr("disabled", false);
-                                          toastr.error("Oops, something went wrong.");
+                                          // toastr.error("Oops, something went wrong.");
+                                          show_popup({message: "Oops, something went wrong.", data: {type: 2}});
                                       }
                                   });
                               } else {
                                   $("#yoco-paynow-btn").attr("disabled", false);
                                   $(".final-step-submit-btn").attr("disabled", false);
-                                  toastr.error("Oops, something went wrong.");
+                                  // toastr.error("Oops, something went wrong.");
+                                  show_popup({message: "Oops, something went wrong.", data: {type: 2}});
                               }
                           }
                       }).catch(function () {
                           $("#yoco-paynow-btn").attr("disabled", false);
                           $(".final-step-submit-btn").attr("disabled", false);
-                          toastr.error("Oops, something went wrong.");
+                          // toastr.error("Oops, something went wrong.");
+                          show_popup({message: "Oops, something went wrong.", data: {type: 2}});
                       });
                   });
               } else {
                   $("#yoco-paynow-btn").attr("disabled", false);
                   $(".final-step-submit-btn").attr("disabled", false);
-                  toastr.error("Oop, invalid charge.");
+                  // toastr.error("Oop, invalid charge.");
+                  show_popup({message: "Oop, invalid charge.", data: {type: 2}});
               }
               <% else %>
               $("#yoco-paynow-btn").attr("disabled", false);
               $(".final-step-submit-btn").attr("disabled", false);
-              toastr.error("Oops, invalid amount in db.");
+              // toastr.error("Oops, invalid amount in db.");
+              show_popup({message: "Oops, invalid amount in db.", data: {type: 2}});
               <% end %>
           }else if (payment_type === "paypal"){
               event.preventDefault();
@@ -509,11 +646,13 @@
                               if (response) {
                                   if (response.success === false) {
                                       if (response.message) {
-                                          toastr.error(response.message);
+                                          // toastr.error(response.message);
+                                          show_popup(response)
                                       }
                                   }
                               } else {
-                                  toastr.error("Oops, something went wrong.");
+                                  // toastr.error("Oops, something went wrong.");
+                                  show_popup({message: "Oops, something went wrong.", data: {type: 2}});
                               }
                           }
                           return id;
@@ -530,26 +669,31 @@
                           return res.json();
                       }).then(function (response) {
                           if (response?.success === true) {
-                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                              // window.location.replace(response?.data?.redirect_url || "<%#= root_url %>");
+                              show_popup(response);
                           } else if ((response?.success === false)) {
-                              toastr.error(response?.message)
+                              // toastr.error(response?.message)
+                              show_popup(response)
                           } else {
-                              toastr.error("Oops, something went wrong.")
+                              // toastr.error("Oops, something went wrong.");
+                              show_popup({message: "Oops, something went wrong.", data: {type: 2}});
                           }
                       });
                   },
                   onCancel: function () {
-                      toastr.error('Payment process canceled.')
+                      // toastr.error('Payment process canceled.')
+                      show_popup({message: "Payment process canceled.", data: {type: 2}});
                   },
                   onError: function (data) {
                       console.log(data);
                       if (data && data.toString().toLowerCase().includes("expected currency from order api")) {
-                          toastr.error("Your currency is not valid according to your location");
+                          // toastr.error("Your currency is not valid according to your location");
+                          show_popup({message: "Your currency is not valid according to your location", data: {type: 2}});
                       }
                   },
               }).render('#paypal-container');
           } else {
-              $(".final-step-submit-btnfinal-step-submit-btn").attr("disabled", true);
+              $(".final-step-submit-btn").attr("disabled", true);
               const prediction_form = $("#prediction-form");
               const prediction_form_data = new FormData(prediction_form[0]);
               $.ajax({
@@ -561,15 +705,18 @@
                   success: function (response) {
                       if (response?.success === true) {
                           // toastr.success(response?.message);
-                          window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                          // window.location.replace(response?.data?.redirect_url || "<%#= root_url %>");
+                          show_popup(response);
                       } else {
                           if (response.success === false) {
-                              toastr.error(response.message);
+                              // toastr.error(response.message);
+                              show_popup(response);
                           }
                       }
                   },
                   error: function () {
-                      toastr.error("Oops, something went wrong.");
+                      // toastr.error("Oops, something went wrong.");
+                      show_popup({message: "Oops, something went wrong.", data: {type: 2}});
                   },
                   complete: function () {
                       $(".final-step-submit-btn").attr("disabled", false);
@@ -590,21 +737,41 @@
    </script>
   <script>
       $(document).ready(function () {
-          <% if %w[motogp-schedule f1-schedule].include?(@match&.game&.sport&.short_name) %>
-          $("#prediction-notification-popup").removeClass("hide");
 
-          $("#close-prediction-notification-popup-btn").on("click", function (e) {
+          $(".final-step-submit-btn").attr("disabled", false);
+
+          <% if %w[motogp-schedule f1-schedule].include?(@match&.game&.sport&.short_name) %>
+          $("#prediction-note-popup").removeClass("hide");
+
+          $("#close-prediction-note-popup-btn").on("click", function (e) {
               e.preventDefault();
 
-              $("#prediction-notification-popup").addClass("hide");
+              $("#prediction-note-popup").addClass("hide");
           });
 
-          $("#ok-prediction-notification-popup-btn").on("click", function (e) {
+          $("#ok-prediction-note-popup-btn").on("click", function (e) {
               e.preventDefault();
 
-              $("#prediction-notification-popup").addClass("hide");
+              $("#prediction-note-popup").addClass("hide");
           });
           <% end %>
       });
+
+      $("#close-prediction-success-popup-btn, #ok-prediction-success-popup-btn").on("click", function () {
+          $("#prediction-success-popup").addClass("hide");
+      });
+
+      $("#close-prediction-error-popup, #ok-prediction-error-popup").on("click", function () {
+          $("#prediction-error-popup").addClass("hide");
+      });
+
+      $("#close-success-popup-btn, #ok-success-popup-btn").on("click", function () {
+          $("#success-popup").addClass("hide");
+      });
+
+      $("#close-error-popup, #ok-error-popup").on("click", function () {
+          $("#error-popup").addClass("hide");
+      });
+
   </script>
    <% end %>
