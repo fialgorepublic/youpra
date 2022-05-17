@@ -47,8 +47,8 @@ class GamesController < ApplicationController
       @preload_games = @preload_games.where("home_team ILIKE :search OR away_team ILIKE :search OR venue ILIKE :search", search: "%#{params[:search]}%") if params[:search].present?
       @preload_games = @preload_games.paginate(page: params[:page], per_page: 10)
       # @preload_games = PreloadGame.where(match_date: @dates).where('match_time > ?', DateTime.now).order(:match_time)
-      @sports = Sport.where.not(short_name: nil)
-      @all_sports = Sport.all
+      @sports = Sport.sorted.where.not(short_name: nil)
+      @all_sports = Sport.sorted.all
       if session[:selected_sport_id].present?
         @selected_sport_id = session[:selected_sport_id]
         session.delete(:selected_sport_id)

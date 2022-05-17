@@ -6,4 +6,6 @@ class Sport < ApplicationRecord
   has_many :leagues, dependent: :restrict_with_error
   validates :name, presence: true, uniqueness: { case_sensitive: false }
   validates :sport_type, presence: true
+
+  scope :sorted, -> { order(sort_order: :asc) }
 end
