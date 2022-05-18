@@ -44,8 +44,8 @@ class PredictionsController < ApplicationController
   end
 
   def create
-    return json_response(false, "Sorry, match started.") if DateTime.current > @match.start_time
-    return json_response(false, "Sorry, you have already predicted on this match.") if @match.predictors.where(email: prediction_params[:user_attributes][:email]).present?
+    return json_response(false, "Sorry, match started.", { type: 2 }) if DateTime.current > @match.start_time
+    return json_response(false, "Sorry, you have already predicted on this match.", { type: 3 }) if @match.predictors.where(email: prediction_params[:user_attributes][:email]).present?
 
     base_url = request.base_url
     @prediction = @match.predictions.new(prediction_params)
@@ -80,18 +80,18 @@ class PredictionsController < ApplicationController
                     payment.save
                     @prediction.user.update(predictor_id: @match.id)
                     puts "+++++++++++++++++++Done+++++++++++++++++++"
-                    flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
+                    # flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
                     begin
                       ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later
                     rescue
                       puts "info error: failed to send email."
                     end
                     # return redirect_to root_path
-                    return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url })
+                    return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url, type: 4 })
                   rescue
                     puts "info error: Oops, payment successful on yoco but failed to save in system."
                     # return redirect_to root_path
-                    return json_response(false, "Oops, something went wrong.")
+                    return json_response(false, "Oops, something went wrong.", { type: 2 })
                   end
                 else
                   raise "Oops something went wrong on YOCO."
@@ -110,7 +110,7 @@ class PredictionsController < ApplicationController
           # end
         end
       rescue => e
-        return json_response(false, (e&.message || "Oops, something went wrong."))
+        return json_response(false, (e&.message || "Oops, something went wrong."), type: 2)
       end
     elsif paypal_request?
       if @prediction.valid?
@@ -134,33 +134,33 @@ class PredictionsController < ApplicationController
                   payment_request = @match.payment_requests.build(data)
                   if payment_request.save
                     puts "info: success => payment_request created #{payment_request}."
-                    return json_response(true, "Successful", { paypal_response: co_response })
+                    return json_response(true, "Successful", { paypal_response: co_response, type: 1 })
                   else
                     puts "info: error => payment_request validation #{payment_request.errors}."
-                    return json_response(false, "Oops, something went wrong.")
+                    return json_response(false, "Oops, something went wrong.", { type: 2 })
                   end
                 end
                 puts "info: error => co_response.status_code != 201."
-                return json_response(false, "Oops, something went wrong on paypal.")
+                return json_response(false, "Oops, something went wrong on paypal.", { type: 2 })
               else
                 puts "info: error => Something went wrong in Paypal create_order request."
-                return json_response(false, "Oops, something went wrong on paypal.")
+                return json_response(false, "Oops, something went wrong on paypal.", { type: 2 })
               end
             else
               puts "info: error => match currency is ZAR."
-              return json_response(false, "ZAR is not allowed in Paypal.")
+              return json_response(false, "ZAR is not allowed in Paypal.", { type: 2 })
             end
           else
             puts "info: error => Invalid charge amount."
-            return json_response(false, "Oops, invalid charge amount.")
+            return json_response(false, "Oops, invalid charge amount.", { type: 2 })
           end
         else
           puts "info: error => Oops, invalid charge."
-          return json_response(false, "Oops, invalid charge.")
+          return json_response(false, "Oops, invalid charge.", { type: 2 })
         end
       else
         puts "info: error => prediction object is not valid #{prediction_params}."
-        return json_response(false, "Oops, invalid fields.")
+        return json_response(false, "Oops, invalid fields.", { type: 2 })
       end
     else
       if !@match.payment_required_for_prediction?
@@ -168,20 +168,21 @@ class PredictionsController < ApplicationController
           @prediction.user.update(predictor_id: @match.id)
           if @match.game.pay_option == "Provide your banking details below"
             @prediction.update(payment_status: false)
-            flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
+            # flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
             ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later rescue ''
             # return redirect_to bank_details_match_predictions_path(@match.link_code)
-            return json_response(true, "Pay in organizer account to view your prediction on leaderboard", { redirect_url: bank_details_match_predictions_url(@match.link_code) })
+            return json_response(true, "Pay in organizer account to view your prediction on leaderboard", { redirect_url: bank_details_match_predictions_url(@match.link_code), type: 4 })
           else
-            flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
+            # flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
             ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later rescue ''
             # return redirect_to root_path
-            return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url })
+            return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url, type: 4 })
           end
         end
       else
-        flash[:alert] = 'Please first pay to create prediction.'
-        return redirect_back fallback_location: root_path
+        # flash[:alert] = 'Please first pay to create prediction.'
+        # return redirect_back fallback_location: root_path
+        return json_response(false, "Please first pay to create prediction.", { redirect_back: root_path, type: 2 })
       end
     end
   end
@@ -213,8 +214,8 @@ class PredictionsController < ApplicationController
                 rescue
                   puts "Oops, failed to send email."
                 end
-                flash[:success] = "Prediction saved successfully."
-                return json_response(true, "Prediction saved successfully.", { redirect_url: root_url })
+                # flash[:success] = "Prediction saved successfully."
+                return json_response(true, "Prediction saved successfully.", { redirect_url: root_url, type: 4 })
               else
                 raise "Oops, failed to capture order."
               end
@@ -229,7 +230,7 @@ class PredictionsController < ApplicationController
         end
       end
     rescue => e
-      return json_response(false, e&.message || "Oops, something went wrong.")
+      return json_response(false, (e&.message || "Oops, something went wrong."), { type: 2 })
     end
   end
 

@@ -40,8 +40,8 @@
                     <div class="row justify-content-center header-category-list">
                       <% @sports.each do |sport| %>
                         <% if sport&.image&.file.present? %>
-                          <div class="col-2 col-xl-1 p-1 ">
-                            <a href="<%= custom_new_games_path(sport_id: sport.id) %>" class="sport-category-logo"  tooltip="I'm up above it!">
+                          <div class="col-2 col-xl-1 p-1">
+                            <a href="<%= custom_new_games_path(sport_id: sport.id) %>" class="sport-category-logo"  tooltip="<%= sport.name %>">
                               <%= show_svg sport&.image&.current_path, 28 %>
                             </a>
                           </div>

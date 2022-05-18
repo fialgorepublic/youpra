@@ -23,16 +23,30 @@
                     <div class="form-group custom-form-group-style col-md-6 mb-1">
                       <label class="input-label">organiser's name</label>
                       <%= ff.text_field :name, class: "form-control custom-form-input-style custom-organizer-input organizer_0", placeholder: "Your name or company / vanue name", required: true, value: current_user.present? ? current_user.name : '', disabled: current_user.present? ? true : false %>
+
                     </div>
                     <div class="form-group custom-form-group-style col-md-6 mb-1">
                       <label class="input-label">organiser's email</label>
-                      <%= ff.text_field :email, class: "form-control custom-form-input-style organizer_1", placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.email : '', disabled: current_user.present? ? true : false %>
-                      <%= ff.hidden_field :password, disabled: current_user.present? ? true : false, id: "game_organizer_attributes_password" %>
+                      <%= ff.text_field :email, class: "form-control custom-form-input-style organizer_1", placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.email : '' %>
+                      <%#= ff.hidden_field :password, disabled: current_user.present? ? true : false, id: "game_organizer_attributes_password" %>
                     </div>
                   </div>
+                  <!--old flow-->
+                  <!--<div class="form-row">
+                    <div class="form-group custom-form-group-style col-md-6 mb-1">
+                      <label class="input-label">organiser's name</label>
+                      <%#= ff.text_field :name, class: "form-control custom-form-input-style organizer_0", placeholder: "Your name or company / vanue name", required: true, value: current_user.present? ? current_user.name : '', disabled: current_user.present? ? true : false %>
+                    </div>
+                    <div class="form-group custom-form-group-style col-md-6 mb-1">
+                      <label class="input-label">organiser's email</label>
+                      <%#= ff.text_field :email, class: "form-control custom-form-input-style organizer_1", placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.email : '', disabled: current_user.present? ? true : false %>
+                      <%#= ff.hidden_field :password, disabled: current_user.present? ? true : false, id: "game_organizer_attributes_password" %>
+                    </div>
+                  </div>-->
                   <div class="row">
                     <div class="col-lg-12">
                       <a class="youdetail-login-register-link" href="<%= new_organizer_registration_path %>">You can login / register later to manage you games</a>
+                      <!--<a class="youdetail-login-register-link" href="<%#= new_organizer_registration_path %>" style="<%#= current_user&.present? ? "pointer-events: none;" : "" %>">You can login / register later to manage you games</a>-->
                     </div>
                   </div>
                 </div>
