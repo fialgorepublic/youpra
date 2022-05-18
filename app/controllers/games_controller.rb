@@ -729,6 +729,7 @@ class GamesController < ApplicationController
         #   players_data['players_data'] =  {'name' => player.name, player_id: player.player_id}
         #   data << players_data['players_data']
         # end
+        params[:game][:league_attributes] = {}
         params[:game][:league_attributes][:name] = preload_game.league.name
         # params[:game][:matches_attributes][:"0"].merge!(players_attributes: data)
         params[:game]&.[](:matches_attributes)&.[](:"0")&.delete(:home_team_attributes)
