@@ -69,7 +69,7 @@ class GamesController < ApplicationController
         end
         @selected_currency = currency.id if currency.present?
       end
-      @remote_request = true if @game.current_step == "fourth"
+      # @remote_request = true if @game.current_step == "fourth"
     end
   end
 
@@ -86,24 +86,26 @@ class GamesController < ApplicationController
     if params[:game] && params[:game][:organizer_attributes] && params[:game][:organizer_attributes][:email]
       @organizer = User.where(email: params[:game][:organizer_attributes][:email], role: [1, 2, 3]).first
       if @organizer.present?
-        return redirect_back fallback_location: new_game_path, alert: 'Please use different email.' if @organizer.role_advertiser?
-        password = params[:game][:organizer_attributes][:password]
-        if password.blank? || !@organizer.valid_password?(password)
-          if request.xhr?
-            @error = {
-              type: :password,
-              message: 'Invalid Password.'
-            }
-            return
-          else
-            return redirect_back fallback_location: new_game_path, alert: 'Invalid Password.'
-          end
-        end
+        # return redirect_back fallback_location: new_game_path, alert: 'Please use different email.' if @organizer.role_advertiser?
+        # password = params[:game][:organizer_attributes][:password]
+        # if password.blank? || !@organizer.valid_password?(password)
+        #   if request.xhr?
+        #     @error = {
+        #       type: :password,
+        #       message: 'Invalid Password.'
+        #     }
+        #     return
+        #   else
+        #     return redirect_back fallback_location: new_game_path, alert: 'Invalid Password.'
+        #   end
+        # end
+      else
+        # return redirect_back fallback_location: new_game_path, alert: 'Please first register.'
       end
     end
 
     session[:game_params].deep_merge!(params[:game].to_unsafe_h) if params[:game]
-    if current_user.present?
+    if false && current_user.present?
       @game = current_user.organizer_games.new(session[:game_params])
     elsif @organizer.present?
       session[:game_params].delete('organizer_attributes')
@@ -127,19 +129,19 @@ class GamesController < ApplicationController
         @game.matches.first.away_team.logo_cache = away_logo if @game.matches&.first&.away_team.present?
         # @game.advertise.banner_cache = advertise_banner if advertise_banner.present?
         if @game.save!
-          if current_user.present?
+          if false && current_user.present?
             # current_user.update(password: code)
             @game.update(organizer: current_user)
-            sign_in(:user, @game.organizer)
+            # sign_in(:user, @game.organizer)
           elsif @organizer.present?
             # @organizer.update(password: code)
             @game.update(organizer: @organizer)
             @organizer.update(organizer_params)
-            sign_in(:user, @organizer)
+            # sign_in(:user, @organizer)
           else
             @game.update(user_id: @game.organizer.id)
             # @game.organizer.update(password: code)
-            sign_in(:user, @game.organizer)
+            # sign_in(:user, @game.organizer)
           end
           create_bank_detail(@game, session[:game_params])
           set_players_for_preloaded_game(@game)
