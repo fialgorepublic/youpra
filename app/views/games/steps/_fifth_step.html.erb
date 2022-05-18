@@ -5,7 +5,8 @@
         <div class="row">
           <div class="col-lg-12">
             <div class="d-flex">
-              <button class="btn btn-dark" id="back-to-no-thanks-btn" style="display: none">
+              <!--<button class="btn btn-dark" id="back-to-no-thanks-btn" style="display: none">-->
+              <button class="btn btn-dark" id="back-to-no-thanks-btn">
                 <i class="fa fa-arrow-circle-left" style="font-size:20px">&nbsp;&nbsp;<span style='font-size: 20px;'>Back</span></i>
               </button>
               <!-- <div class="custom-adverties-heading">
@@ -18,7 +19,8 @@
       </div>
     </div>
     <!----------------no-thanks details section data------------------>
-    <div id="div_no-thanks-checkbox">
+    <!--<div id="div_no-thanks-checkbox">-->
+    <div id="div_no-thanks-checkbox" style="display: none;">
       <div class="advertising-brand-no-thanks hideshowdiv promote-main-section">
         <div class="container-fluid">
           <div class="row d-flex justify-content-center">
@@ -84,7 +86,8 @@
     </div>
     <!------------advisor details section data--------------------------->
     <%= form.fields_for :advertise do |ff| %>
-      <div id="div_advertiser-details" class="hideshowdiv" id="advertise-detail" style="display: none;">
+      <!--<div id="div_advertiser-details" class="hideshowdiv" id="advertise-detail" style="display: none;">-->
+      <div id="div_advertiser-details" class="hideshowdiv" id="advertise-detail">
         <div class="promote-brand-advertiesment-form-sectio advertising-section">
           <div class="container-fluid">
             <div class="row justify-content-center">
@@ -397,13 +400,6 @@
           $("#back-to-no-thanks-btn").hide();
       }
 
-      $("#back-to-no-thanks-btn").on('click', function (e) {
-          e.stopPropagation();
-          e.preventDefault();
-          $("#no-thanks-checkbox").click();
-          return false;
-      });
-
       function yoco_instance(charge) {
           $("#payment-form").unbind('submit');
           const sdk = new window.YocoSDK({
@@ -418,439 +414,6 @@
           return inline;
       }
 
-      $(".custom-no-thanks-input:radio").on('click', function () {
-          hide_back_button();
-          // $('.hideshowdiv').hide();
-          $('#div_advertiser-details :input').attr("disabled", true);
-          var $box = $(this);
-          var id = $($box).attr('id');
-          if ($box.is(":checked")) {
-              $('#div_no-thanks-checkbox').show();
-              $('#div_advertiser-details').hide();
-              $('#advertiser-details-checkbox').prop('checked', false);
-          } else {
-              $('#div_no-thanks-checkbox').hide();
-              $('#div_advertiser-details').show();
-              $('#advertiser-details-checkbox').prop('checked', true);
-          }
-      });
-
-      $(".custom-advertisement-input:radio").on('click', function () {
-          show_back_button();
-          // $('.hideshowdiv').hide();
-          $('#div_advertiser-details :input').attr("disabled", false);
-          if ($("#us-dollar-radio-input").is(":checked")) {
-              $("#pay-now-btn").attr("disabled", true);
-              $("#pay-now-paypal-btn").attr("disabled", false);
-          } else {
-              $("#pay-now-btn").attr("disabled", false);
-              $("#pay-now-paypal-btn").attr("disabled", true);
-          }
-          var $box = $(this);
-          var id = $($box).attr('id');
-          if ($box.is(":checked")) {
-              $('#div_no-thanks-checkbox').hide();
-              $('#div_advertiser-details').show();
-              $('#no-thanks-checkbox').prop('checked', false);
-          } else {
-              $('#div_no-thanks-checkbox').show();
-              $('#div_advertiser-details').hide();
-              $('#no-thanks-checkbox').prop('checked', true);
-          }
-      });
-
-      $("#us-dollar-radio-input").on('click', function () {
-          var $box = $(this);
-          if (!isBusyTOLoadPlan) {
-              isBusyTOLoadPlan = true
-              $("#pay-now-btn").attr("disabled", true);
-              $("#pay-now-paypal-btn").attr("disabled", true);
-
-              var form_data = new FormData();
-              form_data.append("authenticity_token", Rails.csrfToken())
-              if ($box.is(":checked")) {
-                  form_data.append("plan", "USD")
-              } else {
-                  form_data.append("plan", "ZAR")
-              }
-              $.ajax({
-                  type: "POST",
-                  url: "<%= advertise_plans_games_path(format: :js) %>",
-                  data: form_data,
-                  processData: false,
-                  contentType: false,
-                  complete: function () {
-                      isBusyTOLoadPlan = false
-                      if ($box.is(":checked")) {
-                          $("#pay-now-btn").attr("disabled", true);
-                          $("#pay-now-paypal-btn").attr("disabled", false);
-                      } else {
-                          $("#pay-now-btn").attr("disabled", false);
-                          $("#pay-now-paypal-btn").attr("disabled", true);
-                      }
-                  },
-              });
-          } else {
-              if ($box.is(":checked")) {
-                  $box.prop('checked', false);
-              } else {
-                  $box.prop('checked', true);
-              }
-              toastr.error("Please wait...");
-          }
-      });
-
-      $('#no-thanks-checkbox').click(function () {
-          $('#no-thanks-section').attr('disabled', false);
-          $('#no-thanks-section').addClass('advertiesment-next-btn')
-      })
-      $("#pay-now-btn").on("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-
-          var business_name_input = $("#business-name-input").val();
-          var vat_no_input = $("#vat-no-input").val();
-          var competition_name_input = $("#competition-name-input").val();
-          var website_input = $("#website-input").val();
-          var further_detail_input = $("#further-detail-input").val();
-          var banner_input = $("#banner-input")[0].files.length;
-          var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
-
-          if (!business_name_input) {
-              toastr.error("Business Name is required.");
-              return false;
-          }
-
-          if (!competition_name_input) {
-              toastr.error("Competition Name is required.");
-              return false;
-          }
-
-          if (!website_input) {
-              toastr.error("Website Name is required.");
-              return false;
-          }
-
-
-          if (banner_input === 0) {
-              toastr.error("Banner Image is required.");
-              return false;
-          }
-
-          if (!plan_input) {
-              toastr.error("Plan is required.");
-              return false;
-          }
-
-          $("#pay-button").attr("disabled", false);
-          <% if @game.present? %>
-          const game_id = "<%= @game.id %>";
-          const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
-          if (total_charge) {
-              const inline = yoco_instance(parseFloat(total_charge));
-              const payment_form = $("#payment-form");
-              const pay_now_text = `PAY R ${parseInt(parseInt(total_charge) / 100)}`
-              const please_wait_text = `PLEASE WAIT...`
-              $("#pay-button").text(pay_now_text);
-              payment_form.on('submit', function (event) {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  $("#pay-button").attr("disabled", true);
-                  $("#pay-button").text(please_wait_text);
-                  inline.createToken().then(function (result) {
-                      if (result.error) {
-                          const errorMessage = result.error.message;
-                          errorMessage && console.log("error occurred: " + errorMessage);
-                          toastr.error(errorMessage);
-                          $("#pay-button").attr("disabled", false);
-                          $("#pay-button").text(pay_now_text);
-                      } else {
-                          const token = result;
-                          if (token) {
-                              const game_form = $("#game-form");
-                              const game_form_data = new FormData(game_form[0]);
-                              game_form_data.delete("_method");
-                              game_form_data.append("game_id", game_id);
-                              game_form_data.append("yoco_request_id", token.id);
-                              $.ajax({
-                                  type: "POST",
-                                  url: "<%= pay_now_games_path %>",
-                                  data: game_form_data,
-                                  processData: false,
-                                  contentType: false,
-                                  success: function (response) {
-                                      if (!response) {
-                                          // $("#pay-now-btn").click();
-                                          toastr.error("Oops, something went wrong.");
-                                      } else {
-                                          if (response.success === true) {
-                                              if (response.data.redirect_url) {
-                                                  toastr.success("Payment success.");
-                                                  window.location.replace(response.data.redirect_url);
-                                              }
-                                          } else {
-                                              if (response.success === false) {
-                                                  // var errorMessage = JSON.parse(response.data).errorMessage
-                                                  // if (errorMessage) {
-                                                  //     toastr.error(errorMessage);
-                                                  // } else {
-                                                  toastr.error(response.message);
-                                                  // }
-                                              }
-                                          }
-                                      }
-                                      $("#pay-button").attr("disabled", false);
-                                      $("#pay-button").text(pay_now_text);
-                                  },
-                                  error: function (error) {
-                                      toastr.error("Oops, something went wrong.");
-                                      $("#pay-button").attr("disabled", false);
-                                      $("#pay-button").text(pay_now_text);
-                                  }
-                              });
-                          } else {
-                              toastr.error("Oops, something went wrong.");
-                              $("#pay-button").attr("disabled", false);
-                              $("#pay-button").text(pay_now_text);
-                          }
-                      }
-                      // $("#pay-now-btn").click();
-                  }).catch(function (error) {
-                      toastr.error("Oops, something went wrong.");
-                      $("#pay-button").attr("disabled", false);
-                      $("#pay-button").text(pay_now_text);
-                      console.log("error occurred in catch: " + error);
-                  });
-              });
-              show_payment_container();
-          } else {
-              $("#pay-button").attr("disabled", false);
-              toastr.error("Oop, invalid charge.");
-          }
-          <% else %>
-          $("#pay-button").attr("disabled", false);
-          console.log("game_id not passed.")
-          <% end %>
-      })
-
-      $("#pay-now-paypal-btn").on("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-
-          var business_name_input = $("#business-name-input").val();
-          var vat_no_input = $("#vat-no-input").val();
-          var competition_name_input = $("#competition-name-input").val();
-          var website_input = $("#website-input").val();
-          var further_detail_input = $("#further-detail-input").val();
-          var banner_input = $("#banner-input")[0].files.length;
-          var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
-
-          if (!business_name_input) {
-              toastr.error("Business Name is required.");
-              return false;
-          }
-
-          if (!competition_name_input) {
-              toastr.error("Competition Name is required.");
-              return false;
-          }
-
-          if (!website_input) {
-              toastr.error("Website Name is required.");
-              return false;
-          }
-
-          if (banner_input === 0) {
-              toastr.error("Banner Image is required.");
-              return false;
-          }
-
-          if (!plan_input) {
-              toastr.error("Plan is required.");
-              return false;
-          }
-
-          $("#pay-button").attr("disabled", false);
-          <% if @game.present? %>
-          const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
-          if (total_charge) {
-              $("#paypal-button-container").empty();
-              paypal.Buttons({
-                  createOrder: function () {
-                      const game_form = $("#game-form");
-                      const form_data = new FormData(game_form[0]);
-                      form_data.delete("_method");
-                      form_data.delete("game[advertise_attributes][banner]");
-                      form_data.append("game_id", "<%= @game.id%>");
-                      return fetch('<%= advertise_paypal_create_order_games_path %>', {
-                          method: 'POST',
-                          body: form_data,
-                      }).then(function (res) {
-                          return res.json();
-                      }).then(function (response) {
-                          if (response?.success === true) {
-                              return response?.data?.order_id
-                          } else if ((response?.success === false)) {
-                              toastr.error(response?.message)
-                          } else {
-                              toastr.error("Oops, something went wrong.")
-                          }
-                          return null;
-                      });
-                  },
-                  onApprove: function (data) {
-                      const form_data = new FormData();
-                      form_data.append("authenticity_token", Rails.csrfToken());
-                      form_data.append("order_id", data.orderID);
-                      var banner_input = $("#banner-input")[0].files;
-                      if (banner_input.length > 0) {
-                          form_data.append("banner", banner_input[0]);
-                      }
-                      return fetch('<%= advertise_paypal_capture_order_games_path %>', {
-                          method: 'POST',
-                          body: form_data,
-                      }).then(function (res) {
-                          return res.json();
-                      }).then(function (response) {
-                          if (response?.success === true) {
-                              toastr.success(response?.message);
-                              window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
-                          } else if ((response?.success === false)) {
-                              toastr.error(response?.message)
-                          } else {
-                              toastr.error("Oops, something went wrong.")
-                          }
-                      });
-                  }
-              }).render('#paypal-button-container');
-              show_payment_paypal_container();
-          } else {
-              toastr.error("Oop, invalid charge.");
-          }
-          <% else %>
-          toastr.error("Oop, something went wrong.");
-          <% end %>
-      });
-
-      $("#pay-now-eft-btn").on("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-
-          var business_name_input = $("#business-name-input").val();
-          var vat_no_input = $("#vat-no-input").val();
-          var competition_name_input = $("#competition-name-input").val();
-          var website_input = $("#website-input").val();
-          var further_detail_input = $("#further-detail-input").val();
-          var banner_input = $("#banner-input")[0].files.length;
-          var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
-
-          if (!business_name_input) {
-              toastr.error("Business Name is required.");
-              return false;
-          }
-
-          if (!competition_name_input) {
-              toastr.error("Competition Name is required.");
-              return false;
-          }
-
-          if (!website_input) {
-              toastr.error("Website Name is required.");
-              return false;
-          }
-
-          if (banner_input === 0) {
-              toastr.error("Banner Image is required.");
-              return false;
-          }
-
-          if (!plan_input) {
-              toastr.error("Plan is required.");
-              return false;
-          }
-
-          $("#save-and-next-eft-btn").attr("disabled", false);
-          <% if @game.present? %>
-          const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
-          if (total_charge) {
-              $("#save-and-next-eft-btn").unbind("click");
-              $("#save-and-next-eft-btn").on("click", function (e) {
-                  const please_wait_text = "PLEASE WAIT...";
-                  const save_and_next_text = "Save & Next";
-                  $("#save-and-next-eft-btn").text(please_wait_text);
-
-                  const game_form = $("#game-form");
-                  const game_form_data = new FormData(game_form[0]);
-                  game_form_data.delete("_method");
-                  game_form_data.append("game_id", "<%= @game.id %>");
-                  $.ajax({
-                      type: "POST",
-                      url: "<%= pay_now_eft_games_path %>",
-                      data: game_form_data,
-                      processData: false,
-                      contentType: false,
-                      success: function (response) {
-                          if (!response) {
-                              toastr.error("Oops, something went wrong.");
-                          } else {
-                              if (response.success === true) {
-                                  if (response.data.redirect_url) {
-                                      toastr.success("Payment success.");
-                                      window.location.replace(response.data.redirect_url);
-                                  }
-                              } else {
-                                  if (response.success === false) {
-                                      toastr.error(response.message);
-                                  }
-                              }
-                          }
-                          $("#save-and-next-eft-btn").attr("disabled", false);
-                          $("#save-and-next-eft-btn").text(save_and_next_text);
-                      },
-                      error: function () {
-                          toastr.error("Oops, something went wrong.");
-                          $("#save-and-next-eft-btn").attr("disabled", false);
-                          $("#save-and-next-eft-btn").text(save_and_next_text);
-                      }
-                  });
-                  return e.preventDefault();
-              });
-              show_payment_eft_container();
-          } else {
-              toastr.error("Oop, invalid charge.");
-          }
-          <% else %>
-          toastr.error("Oop, something went wrong.");
-          <% end %>
-      });
-
-      $(".back-to-promote-brand-btn").on("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          show_promote_brand_container();
-          return false;
-      })
-
-      $(document).ready(function () {
-          $('.advertise-checkbox').attr('disabled', false)
-          // $('.hideshowdiv').hide();
-          $('#div_advertiser-details :input').attr("disabled", true);
-          $('#div_no-thanks-checkbox').show();
-
-          /*const sponsor_detail_options = "
-          <%#= Game.sponsor_detail_options[@game.sponsor_detail_option] == "3" %>";
-       if (sponsor_detail_options === 'true') {
-           $('#advertiser-details-checkbox').prop('checked', true);
-           $('#div_advertiser-details').show()
-           $('#div_no-thanks-checkbox').hide()
-           $('#div_advertiser-details :input').attr("disabled", false);
-       } else {
-           $('#div_advertiser-details :input').attr("disabled", true);
-           $('#no-thanks-checkbox').prop('checked', true);
-           $('#advertiser-details-checkbox').prop('checked', false);
-       }*/
-      });
-
       var loadBanner = function (event) {
           var reader = new FileReader();
           reader.onload = function () {
@@ -860,23 +423,445 @@
           reader.readAsDataURL(event.target.files[0]);
       };
 
-      $('#website-input').on('focusout', function () {
-          var $th = $(this);
-          if (isValidUrl($th.val()) == 1) {
-              $('#advertise-website').hide()
-          } else {
-              $('#advertise-website').show()
-          }
+      $(document).ready(function () {
 
-          function isValidUrl(url) {
+          $('.advertise-checkbox').attr('disabled', false)
+          $('#div_advertiser-details :input').attr("disabled", false);
+          $("#pay-now-btn").attr("disabled", true);
+          $("#pay-now-paypal-btn").attr("disabled", false);
+          $('#no-thanks-checkbox').prop('checked', false);
+          $('#advertiser-details-checkbox').prop('checked', true);
 
-              var myVariable = url;
-              if (/^(http:\/\/|https:\/\/|ftp:\/\/|)[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/i.test(myVariable)) {
-                  return 1;
+          $(".custom-no-thanks-input:radio").on('click', function () {
+              hide_back_button();
+              // $('.hideshowdiv').hide();
+              $('#div_advertiser-details :input').attr("disabled", true);
+              var $box = $(this);
+              var id = $($box).attr('id');
+              if ($box.is(":checked")) {
+                  $('#div_no-thanks-checkbox').show();
+                  $('#div_advertiser-details').hide();
+                  $('#advertiser-details-checkbox').prop('checked', false);
               } else {
-                  return -1;
+                  $('#div_no-thanks-checkbox').hide();
+                  $('#div_advertiser-details').show();
+                  $('#advertiser-details-checkbox').prop('checked', true);
               }
-          }
+          });
+          $(".custom-advertisement-input:radio").on('click', function () {
+              show_back_button();
+              // $('.hideshowdiv').hide();
+              $('#div_advertiser-details :input').attr("disabled", false);
+              if ($("#us-dollar-radio-input").is(":checked")) {
+                  $("#pay-now-btn").attr("disabled", true);
+                  $("#pay-now-paypal-btn").attr("disabled", false);
+              } else {
+                  $("#pay-now-btn").attr("disabled", false);
+                  $("#pay-now-paypal-btn").attr("disabled", true);
+              }
+              var $box = $(this);
+              var id = $($box).attr('id');
+              if ($box.is(":checked")) {
+                  $('#div_no-thanks-checkbox').hide();
+                  $('#div_advertiser-details').show();
+                  $('#no-thanks-checkbox').prop('checked', false);
+              } else {
+                  $('#div_no-thanks-checkbox').show();
+                  $('#div_advertiser-details').hide();
+                  $('#no-thanks-checkbox').prop('checked', true);
+              }
+          });
+          $("#us-dollar-radio-input").on('click', function () {
+              var $box = $(this);
+              if (!isBusyTOLoadPlan) {
+                  isBusyTOLoadPlan = true
+                  $("#pay-now-btn").attr("disabled", true);
+                  $("#pay-now-paypal-btn").attr("disabled", true);
+
+                  var form_data = new FormData();
+                  form_data.append("authenticity_token", Rails.csrfToken())
+                  if ($box.is(":checked")) {
+                      form_data.append("plan", "USD")
+                  } else {
+                      form_data.append("plan", "ZAR")
+                  }
+                  $.ajax({
+                      type: "POST",
+                      url: "<%= advertise_plans_games_path(format: :js) %>",
+                      data: form_data,
+                      processData: false,
+                      contentType: false,
+                      complete: function () {
+                          isBusyTOLoadPlan = false
+                          if ($box.is(":checked")) {
+                              $("#pay-now-btn").attr("disabled", true);
+                              $("#pay-now-paypal-btn").attr("disabled", false);
+                          } else {
+                              $("#pay-now-btn").attr("disabled", false);
+                              $("#pay-now-paypal-btn").attr("disabled", true);
+                          }
+                      },
+                  });
+              } else {
+                  if ($box.is(":checked")) {
+                      $box.prop('checked', false);
+                  } else {
+                      $box.prop('checked', true);
+                  }
+                  toastr.error("Please wait...");
+              }
+          });
+          $('#no-thanks-checkbox').click(function () {
+              $('#no-thanks-section').attr('disabled', false);
+              $('#no-thanks-section').addClass('advertiesment-next-btn')
+          })
+          $("#pay-now-btn").on("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+
+              var business_name_input = $("#business-name-input").val();
+              var vat_no_input = $("#vat-no-input").val();
+              var competition_name_input = $("#competition-name-input").val();
+              var website_input = $("#website-input").val();
+              var further_detail_input = $("#further-detail-input").val();
+              var banner_input = $("#banner-input")[0].files.length;
+              var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
+
+              if (!business_name_input) {
+                  toastr.error("Business Name is required.");
+                  return false;
+              }
+
+              if (!competition_name_input) {
+                  toastr.error("Competition Name is required.");
+                  return false;
+              }
+
+              if (!website_input) {
+                  toastr.error("Website Name is required.");
+                  return false;
+              }
+
+
+              if (banner_input === 0) {
+                  toastr.error("Banner Image is required.");
+                  return false;
+              }
+
+              if (!plan_input) {
+                  toastr.error("Plan is required.");
+                  return false;
+              }
+
+              $("#pay-button").attr("disabled", false);
+              <% if @game.present? %>
+              const game_id = "<%= @game.id %>";
+              const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
+              if (total_charge) {
+                  const inline = yoco_instance(parseFloat(total_charge));
+                  const payment_form = $("#payment-form");
+                  const pay_now_text = `PAY R ${parseInt(parseInt(total_charge) / 100)}`
+                  const please_wait_text = `PLEASE WAIT...`
+                  $("#pay-button").text(pay_now_text);
+                  payment_form.on('submit', function (event) {
+                      event.preventDefault();
+                      event.stopPropagation();
+                      $("#pay-button").attr("disabled", true);
+                      $("#pay-button").text(please_wait_text);
+                      inline.createToken().then(function (result) {
+                          if (result.error) {
+                              const errorMessage = result.error.message;
+                              errorMessage && console.log("error occurred: " + errorMessage);
+                              toastr.error(errorMessage);
+                              $("#pay-button").attr("disabled", false);
+                              $("#pay-button").text(pay_now_text);
+                          } else {
+                              const token = result;
+                              if (token) {
+                                  const game_form = $("#game-form");
+                                  const game_form_data = new FormData(game_form[0]);
+                                  game_form_data.delete("_method");
+                                  game_form_data.append("game_id", game_id);
+                                  game_form_data.append("yoco_request_id", token.id);
+                                  $.ajax({
+                                      type: "POST",
+                                      url: "<%= pay_now_games_path %>",
+                                      data: game_form_data,
+                                      processData: false,
+                                      contentType: false,
+                                      success: function (response) {
+                                          if (!response) {
+                                              // $("#pay-now-btn").click();
+                                              toastr.error("Oops, something went wrong.");
+                                          } else {
+                                              if (response.success === true) {
+                                                  if (response.data.redirect_url) {
+                                                      toastr.success("Payment success.");
+                                                      window.location.replace(response.data.redirect_url);
+                                                  }
+                                              } else {
+                                                  if (response.success === false) {
+                                                      // var errorMessage = JSON.parse(response.data).errorMessage
+                                                      // if (errorMessage) {
+                                                      //     toastr.error(errorMessage);
+                                                      // } else {
+                                                      toastr.error(response.message);
+                                                      // }
+                                                  }
+                                              }
+                                          }
+                                          $("#pay-button").attr("disabled", false);
+                                          $("#pay-button").text(pay_now_text);
+                                      },
+                                      error: function (error) {
+                                          toastr.error("Oops, something went wrong.");
+                                          $("#pay-button").attr("disabled", false);
+                                          $("#pay-button").text(pay_now_text);
+                                      }
+                                  });
+                              } else {
+                                  toastr.error("Oops, something went wrong.");
+                                  $("#pay-button").attr("disabled", false);
+                                  $("#pay-button").text(pay_now_text);
+                              }
+                          }
+                          // $("#pay-now-btn").click();
+                      }).catch(function (error) {
+                          toastr.error("Oops, something went wrong.");
+                          $("#pay-button").attr("disabled", false);
+                          $("#pay-button").text(pay_now_text);
+                          console.log("error occurred in catch: " + error);
+                      });
+                  });
+                  show_payment_container();
+              } else {
+                  $("#pay-button").attr("disabled", false);
+                  toastr.error("Oop, invalid charge.");
+              }
+              <% else %>
+              $("#pay-button").attr("disabled", false);
+              console.log("game_id not passed.")
+              <% end %>
+          })
+          $("#pay-now-paypal-btn").on("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+
+              var business_name_input = $("#business-name-input").val();
+              var vat_no_input = $("#vat-no-input").val();
+              var competition_name_input = $("#competition-name-input").val();
+              var website_input = $("#website-input").val();
+              var further_detail_input = $("#further-detail-input").val();
+              var banner_input = $("#banner-input")[0].files.length;
+              var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
+
+              if (!business_name_input) {
+                  toastr.error("Business Name is required.");
+                  return false;
+              }
+
+              if (!competition_name_input) {
+                  toastr.error("Competition Name is required.");
+                  return false;
+              }
+
+              if (!website_input) {
+                  toastr.error("Website Name is required.");
+                  return false;
+              }
+
+              if (banner_input === 0) {
+                  toastr.error("Banner Image is required.");
+                  return false;
+              }
+
+              if (!plan_input) {
+                  toastr.error("Plan is required.");
+                  return false;
+              }
+
+              $("#pay-button").attr("disabled", false);
+              <% if @game.present? %>
+              const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
+              if (total_charge) {
+                  $("#paypal-button-container").empty();
+                  paypal.Buttons({
+                      createOrder: function () {
+                          const game_form = $("#game-form");
+                          const form_data = new FormData(game_form[0]);
+                          form_data.delete("_method");
+                          form_data.delete("game[advertise_attributes][banner]");
+                          form_data.append("game_id", "<%= @game.id%>");
+                          return fetch('<%= advertise_paypal_create_order_games_path %>', {
+                              method: 'POST',
+                              body: form_data,
+                          }).then(function (res) {
+                              return res.json();
+                          }).then(function (response) {
+                              if (response?.success === true) {
+                                  return response?.data?.order_id
+                              } else if ((response?.success === false)) {
+                                  toastr.error(response?.message)
+                              } else {
+                                  toastr.error("Oops, something went wrong.")
+                              }
+                              return null;
+                          });
+                      },
+                      onApprove: function (data) {
+                          const form_data = new FormData();
+                          form_data.append("authenticity_token", Rails.csrfToken());
+                          form_data.append("order_id", data.orderID);
+                          var banner_input = $("#banner-input")[0].files;
+                          if (banner_input.length > 0) {
+                              form_data.append("banner", banner_input[0]);
+                          }
+                          return fetch('<%= advertise_paypal_capture_order_games_path %>', {
+                              method: 'POST',
+                              body: form_data,
+                          }).then(function (res) {
+                              return res.json();
+                          }).then(function (response) {
+                              if (response?.success === true) {
+                                  toastr.success(response?.message);
+                                  window.location.replace(response?.data?.redirect_url || "<%= root_url %>");
+                              } else if ((response?.success === false)) {
+                                  toastr.error(response?.message)
+                              } else {
+                                  toastr.error("Oops, something went wrong.")
+                              }
+                          });
+                      }
+                  }).render('#paypal-button-container');
+                  show_payment_paypal_container();
+              } else {
+                  toastr.error("Oop, invalid charge.");
+              }
+              <% else %>
+              toastr.error("Oop, something went wrong.");
+              <% end %>
+          });
+          $("#pay-now-eft-btn").on("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+
+              var business_name_input = $("#business-name-input").val();
+              var vat_no_input = $("#vat-no-input").val();
+              var competition_name_input = $("#competition-name-input").val();
+              var website_input = $("#website-input").val();
+              var further_detail_input = $("#further-detail-input").val();
+              var banner_input = $("#banner-input")[0].files.length;
+              var plan_input = $("input[name='game[advertise_attributes][plan_id]']:checked").val()
+
+              if (!business_name_input) {
+                  toastr.error("Business Name is required.");
+                  return false;
+              }
+
+              if (!competition_name_input) {
+                  toastr.error("Competition Name is required.");
+                  return false;
+              }
+
+              if (!website_input) {
+                  toastr.error("Website Name is required.");
+                  return false;
+              }
+
+              if (banner_input === 0) {
+                  toastr.error("Banner Image is required.");
+                  return false;
+              }
+
+              if (!plan_input) {
+                  toastr.error("Plan is required.");
+                  return false;
+              }
+
+              $("#save-and-next-eft-btn").attr("disabled", false);
+              <% if @game.present? %>
+              const total_charge = $("#game-form input[name='game[advertise_attributes][plan_id]']:checked").data("charge");
+              if (total_charge) {
+                  $("#save-and-next-eft-btn").unbind("click");
+                  $("#save-and-next-eft-btn").on("click", function (e) {
+                      const please_wait_text = "PLEASE WAIT...";
+                      const save_and_next_text = "Save & Next";
+                      $("#save-and-next-eft-btn").text(please_wait_text);
+
+                      const game_form = $("#game-form");
+                      const game_form_data = new FormData(game_form[0]);
+                      game_form_data.delete("_method");
+                      game_form_data.append("game_id", "<%= @game.id %>");
+                      $.ajax({
+                          type: "POST",
+                          url: "<%= pay_now_eft_games_path %>",
+                          data: game_form_data,
+                          processData: false,
+                          contentType: false,
+                          success: function (response) {
+                              if (!response) {
+                                  toastr.error("Oops, something went wrong.");
+                              } else {
+                                  if (response.success === true) {
+                                      if (response.data.redirect_url) {
+                                          toastr.success("Payment success.");
+                                          window.location.replace(response.data.redirect_url);
+                                      }
+                                  } else {
+                                      if (response.success === false) {
+                                          toastr.error(response.message);
+                                      }
+                                  }
+                              }
+                              $("#save-and-next-eft-btn").attr("disabled", false);
+                              $("#save-and-next-eft-btn").text(save_and_next_text);
+                          },
+                          error: function () {
+                              toastr.error("Oops, something went wrong.");
+                              $("#save-and-next-eft-btn").attr("disabled", false);
+                              $("#save-and-next-eft-btn").text(save_and_next_text);
+                          }
+                      });
+                      return e.preventDefault();
+                  });
+                  show_payment_eft_container();
+              } else {
+                  toastr.error("Oop, invalid charge.");
+              }
+              <% else %>
+              toastr.error("Oop, something went wrong.");
+              <% end %>
+          });
+          $(".back-to-promote-brand-btn").on("click", function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              show_promote_brand_container();
+              return false;
+          })
+          $('#website-input').on('focusout', function () {
+              var $th = $(this);
+              if (isValidUrl($th.val()) == 1) {
+                  $('#advertise-website').hide()
+              } else {
+                  $('#advertise-website').show()
+              }
+
+              function isValidUrl(url) {
+
+                  var myVariable = url;
+                  if (/^(http:\/\/|https:\/\/|ftp:\/\/|)[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/i.test(myVariable)) {
+                      return 1;
+                  } else {
+                      return -1;
+                  }
+              }
+          });
+          $("#back-to-no-thanks-btn").on('click', function (e) {
+              e.stopPropagation();
+              e.preventDefault();
+              $("#no-thanks-checkbox").click();
+              return false;
+          });
       });
   </script>
 <% end %>
