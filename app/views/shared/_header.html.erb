@@ -34,13 +34,13 @@
           </div>
           <div class="sports-listing-category">
             <div class="container-fluid">
-              <div class="row d-flex justify-content-center">
+              <div class="row justify-content-center">
                 <div class="col-md-6">
                   <div class="sports-listing-inner-div">
-                    <div class="row header-category-list">
+                    <div class="row justify-content-center header-category-list">
                       <% @sports.each do |sport| %>
                         <% if sport&.image&.file.present? %>
-                          <div class="col-md-1 col-2 col-padding">
+                          <div class="col-2 col-xl-1 p-1 ">
                             <a href="<%= custom_new_games_path(sport_id: sport.id) %>" class="sport-category-logo"  tooltip="I'm up above it!">
                               <%= show_svg sport&.image&.current_path, 28 %>
                             </a>

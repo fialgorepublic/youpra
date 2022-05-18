@@ -104,6 +104,12 @@
 }
 
 @media screen and (max-width: 1024px) {
+
+
+	.col-padding {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+}
 	.button-holder-div .custom-which-game-btn-container {
 		border: 1px solid #0180F5;
 		padding: 37px 2px !important;
@@ -184,7 +190,7 @@
 		padding: 0px !important;
 	}
 	.match-preload-info-section {
-		padding: 10px !important;
+		padding: 0px 10px 10px 10px !important;
 	}
 	.match-preload-info-section .match-fixes-schdule .teams-name-icon span {
 		padding: 5px !important;
@@ -1177,6 +1183,13 @@
 
 
 @media screen and (max-width: 600px) {
+	.your-details-tabs-option-section .btn-tabs .share-friends {
+    font-size: 13px !important;
+    margin-bottom: 10px;
+}
+.your-details-tabs-option-section .btn-tabs .adverties-later {
+    font-size: 12px !important;
+}
 .header-bottom-layer .layer-section h3{
  font-size:15px !important;	
 }
@@ -1192,6 +1205,49 @@
 }
 .latest-btn-style-main-div{
 	padding: 20px 0px !important;
+}
+}
+
+
+
+
+@media screen and (max-width: 1920px) {
+.header-category-list {
+    justify-content: space-between !important;
+	}
+
+		.your-details-tabs-option-section .btn-tabs .share-friends {
+    font-size: 11px !important;
+    margin-bottom: 10px;
+}
+.your-details-tabs-option-section .btn-tabs .adverties-later {
+    font-size: 10px !important;
+}
+
+}
+
+
+@media screen and (max-width: 1440px) {
+.header-category-list {
+    justify-content: space-between !important;
+	}
+}
+
+
+
+@media screen and (max-width: 1024px) {
+.header-category-list {
+    justify-content: center !important;
+	}
+}
+
+@media screen and (max-width: 769px) {
+.header-category-list {
+    justify-content: center !important;
+}
+.col-padding {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
 }
 }
 
@@ -6380,8 +6436,8 @@ padding: 10px 10px 0px 10px;
 	text-align: center;
 }
 .col-padding{
-	padding-left: 6px;
-	padding-right: 6px;
+	padding-left: 3px;
+	padding-right: 3px;
 }
 
 
@@ -6397,7 +6453,7 @@ padding: 10px 10px 0px 10px;
 }
 
 .latest-btn-style-main-div .custom-btn-style{
-	text-align: left !important;
+	text-align: center !important;
 }
 
 
@@ -6411,7 +6467,7 @@ padding: 10px 10px 0px 10px;
 
 .latest-btn-style-main-div{
 	padding-top: 20px;
-	padding-bottom: 20px;
+/*	padding-bottom: 20px;*/
 }
 .custom-back-to-screen-holder{
 padding: 0px 20px;
@@ -6457,16 +6513,16 @@ margin-bottom: 20px;
 
 .your-details-tabs-option-section .btn-tabs{
 	
-    padding: 15px 5px;
+    padding: 5px 5px 10px 5px;
     text-align: center;
     font-family: "Poppins", sans-serif;
     border: 2px solid #0180f5;
     background-color: #fff;
     cursor: pointer;
-    display: flex;
+/*    display: flex;*/
     height: 100%;
     align-items: center;
-    border-radius: 20px;
+    border-radius: 15px;
     justify-content: center;
 }
 .your-details-tabs-option-section .btn-tabs a{
@@ -6488,20 +6544,20 @@ background-color: #0180f5 !important;
 }
 
 .your-details-tabs-option-section .btn-tabs .share-friends{
-font-size: 12px;
+font-size: 11px;
 margin-bottom: 10px;
 }
 
 .your-details-tabs-option-section .btn-tabs .adverties-later{
 	
-	font-size: 12px;
+	font-size: 10px;
 	margin-bottom: 15px;
 	margin-bottom: 10px;
 	font-weight: 500;
 }
 .your-details-tabs-option-section .btn-tabs .adverties-text{
-	font-weight: 500;
-	font-size: 15px;
+	font-weight: 600;
+	font-size: 13px;
 }
 .your-details-tabs-option-section .orcolumn{
 	display: flex;
@@ -6639,7 +6695,10 @@ text-transform: capitalize;
 }
 
 .latest-btn-style-main-div{
-	padding: 20px 0px !important;
+	padding: 20px 0px 10px 0px !important;
+}
+.match-preload-info-section {
+    padding: 0px 15px 0px 15px !important;
 }
 
 .latest-btn-style-main-div .game-pre-loaded {
@@ -6899,4 +6958,13 @@ text-transform: capitalize;
 [tooltip][flow^="right"]:hover::before,
 [tooltip][flow^="right"]:hover::after {
   animation: tooltips-horz 300ms ease-out forwards;
+}
+
+
+.custom-form-group-style input::placeholder{
+font-size: 11px !important;
+}
+
+.custom-form-group-style input {
+  padding: 0.375rem 0.2rem 0.375rem 0.5rem;
 }
