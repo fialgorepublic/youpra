@@ -244,12 +244,12 @@
         <div class="custom-create-game-dropdown">
           <div class="container">
             <div class="row justify-content-around">
-              <div class="col-md-5 col-8">
+              <div class="col-md-5 col-8" style="display: none" id="cyog-tournament-name-container">
                 <div class="form-row">
                   <%= form.fields_for :league do |ff| %>
                     <label class="col-md-4 custom-create-game-dropdown-label">Tournament</label>
                     <div class="form-group col-md-8">
-                      <%= ff.text_field :name, class: "form-control required", placeholder: "Tournament Name" %>
+                      <%= ff.text_field :name, class: "form-control", placeholder: "Tournament Name", id: "cyog-tournament-name-input", disabled: true %>
                     </div>
                   <% end %>
                 </div>
@@ -891,6 +891,17 @@
                   $("#main").css("background-image", "url(" + backgroundImage + ")");
               }else{
                   $("#main").css("background-image", "url(" + $(this).data('default-background-image') + ")");
+              }
+
+              // show and hide tournament name input
+              if (selected_sport && selected_sport === 3) {
+                  $('#cyog-tournament-name-container').show();
+                  $('#cyog-tournament-name-container :input').attr('disabled', false)
+                  $('#cyog-tournament-name-container :input').addClass('required')
+              } else {
+                  $('#cyog-tournament-name-container').hide();
+                  $('#cyog-tournament-name-container :input').attr('disabled', true)
+                  $('#cyog-tournament-name-container :input').removeClass('required')
               }
           });
 
