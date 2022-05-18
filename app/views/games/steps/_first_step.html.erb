@@ -130,17 +130,17 @@
       <div class="latest-btn-style-main-div">
         <div class="container-fluid">
           <div class="row tab-row">
-            <div class="col-lg-4 col-md-4 col-12">
+            <div class="col-lg-4 col-md-5 col-12">
               <div class="custom-which-game-btn-container custom-btn-style <%= @game.preload_games.nil? || @game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-select-preaload" data-toggle="tab" href="#game-preload-box" role="tab">
-                <a class="btn-option-categore"> <!-- <span class="category-text ">SELECT FROM</span> <br> -->
-                  <span class="game-pre-loaded">Select from the list of Pre-loaded games below... </span> <!-- <br> <span class="category-text"> BELOW </span> -->
+                <a class="btn-option-categore text-center"> <!-- <span class="category-text ">SELECT FROM</span> <br> -->
+                  <span class="game-pre-loaded"><span class="click-here">Select from the list of </span><br/><span class="game-pre-loaded">PRE-LOADED GAMES BELOW... </span> </span> <!-- <br> <span class="category-text"> BELOW </span> -->
                 </a>
               </div>
             </div>
             <div class="col-md-2 col-lg-2 d-flex align-items-center justify-content-center">
               <span class="or-text">or</span>
             </div>
-            <div class="col-lg-4 col-md-4 col-12">
+            <div class="col-lg-4 col-md-5 col-12">
               <div class="custom-which-game-btn-container create-own-game <%= !@game.preload_games.nil? && !@game.preload_games? ? 'active-which-games-tabs' : '' %>" id="btn-create-game" data-toggle="tab" href="#create-own-game-box" role="tab">
                 <a class="btn-option-categore"> <span class="click-here"> click here if you want to </span> <br>
                   <span class="game-pre-loaded">CREATE YOUR OWN SPORTS EVENT</span></a>
@@ -479,6 +479,7 @@
     <!-------------------------------------------------------------------->
   </div>
 </div>
+
 <div class="custom-popup-section">
   <div class="container">
     <div id="prediction-notification-popup" class="popup hide" data-once-clicked="no">
