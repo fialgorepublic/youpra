@@ -207,6 +207,9 @@
                   </div>
                  <div class="submit-btn-section">
                    <label>Final Step <i class="far fa-chevron-right"></i></label>
+
+                      <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">model</button>
+
                    <% if !@match.payment_required_for_prediction? %>
                      <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn', disabled: true %>
                    <% else %>
@@ -270,7 +273,10 @@
    <!-- Modal -->
    <%= render partial: 'predictions/ogp/how_scoring_works' %>
    <!-------------------------------------------------------------------------->
-    <div class="custom-popup-section">
+
+   <!-------Popup old 1-------->
+
+<!--     <div class="custom-popup-section">
       <div class="container">
         <div id="prediction-note-popup" class="popup hide" data-once-clicked="no">
           <div class="popup-header">
@@ -286,8 +292,38 @@
           </div>
         </div>
       </div>
+    </div> -->
+
+
+ 
+<!-- latest popup 1 -->
+<div class="popup-model-main-section">
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered custom-model-width" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"><i class="fa fa-times" aria-hidden="true"></i></span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+     <p>Please note that for all <span id="sports-name"></span> events ... players will only be able to make their predictions<span class="hourdate"> 24 HOURS</span> before the race.</p>
+      <p>You can still create the challenge and share the invite in the meantime.</p>
+
+     <div class="custom-btn-model">
+      <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
+     </div>
+      </div>
     </div>
-    <div class="custom-popup-section-main">
+  </div>
+</div>
+</div>
+
+<!----old 1popup end--->
+
+   <!-------Popup old 2-------->
+<!-- <div class="custom-popup-section-main">
       <div class="container">
         <div id="prediction-success-popup" class="popup hide">
           <div class="popup-header">
@@ -309,8 +345,48 @@
           </div>
         </div>
       </div>
+    </div> -->
+
+
+<!--latest 2 model -->
+<!-- <div class="popup-model-main-section">
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered custom-model-width" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"><i class="fa fa-times" aria-hidden="true"></i></span>
+        </button>
+      </div>
+      <div class="modal-body you-are-in-just">
+
+         <h2 class="topheadding">You’re in the game!</h2>
+            <p class="mb-2">Your prediction is in & we’ve sent you a confirmation email.</p>
+            <p class="bold-text text-style mb-2">Next...</p>
+         
+            <p class="mb-2">follow the <span class="bold-text">LIVE SCORE &</span> <span class="yourposition">your position </span> by refreshing this page Shortly after the game has started (or by following the same link / QR
+              code that got you here)</p>
+            <p class="bold-text text-style mb-2">+</p>
+            <p>you can also <span class="yourposition">create your own </span>  predictioncompetitions, using www.YOUPRA.com</p>
+
+
+     <div class="custom-btn-model">
+      <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
+     </div>
+
+      </div>
+      
     </div>
-    <div class="custom-popup-section-main bg-color-class">
+  </div>
+</div>
+</div> -->
+
+    <!-- End Popup old 2 -->
+
+
+
+<!-- popup old 3 -->
+<!-- <div class="custom-popup-section-main bg-color-class">
       <div class="container">
         <div id="prediction-error-popup" class="popup hide">
           <div class="popup-header">
@@ -318,15 +394,47 @@
           </div>
           <div class="popup-body">
             <p class="mb-2">You’ve already submitted your prediction.</p>
-            <p>You can only change your prediction from your Dashboard once you’ve logged into YOUPRA.com</p>
+            <p>You can only <span class="yourposition"> change your prediction </span> from your Dashboard once you’ve logged into YOUPRA.com</p>
             <div class="custom-btn">
               <a id="ok-prediction-error-popup" class="btn-payment btn btn-warning">Ok, got it!</a>
             </div>
           </div>
         </div>
       </div>
+    </div> -->
+
+<!-- latest 3 model -->
+<!-- <div class="popup-model-main-section">
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered custom-model-width" role="document">
+    <div class="modal-content bg-color-class">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"><i class="fa fa-times" aria-hidden="true"></i></span>
+        </button>
+      </div>
+      <div class="modal-body">
+
+     <p class="mb-2">You’ve already submitted your prediction.</p>
+      <p>You can only <span class="yourposition">change your prediction </span> from your Dashboard once you’ve logged into YOUPRA.com</p>
+
+
+     <div class="custom-btn-model">
+      <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
+     </div>
+
+      </div>
+      
     </div>
-    <div class="custom-popup-section-main">
+  </div>
+</div>
+</div> -->
+
+<!-- End Popup old 3 -->
+
+
+<!----popup old 4 ----->
+<!--     <div class="custom-popup-section-main">
       <div class="container">
         <div id="success-popup" class="popup hide">
           <div class="popup-header">
@@ -340,8 +448,39 @@
           </div>
         </div>
       </div>
+    </div> -->
+
+
+<!-- latest 4 model -->
+<!-- <div class="popup-model-main-section">
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered custom-model-width" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"><i class="fa fa-times" aria-hidden="true"></i></span>
+        </button>
+      </div>
+      <div class="modal-body">
+         <h2 class="success-popup-text" id="success-popup-body"></h2>
+
+     <div class="custom-btn-model">
+      <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
+     </div>
+
+      </div>
+      
     </div>
-    <div class="custom-popup-section-main bg-color-class">
+  </div>
+</div>
+</div> -->
+
+<!-- End Popup old 4 -->
+
+
+
+ <!----popup old 5---->
+<!--     <div class="custom-popup-section-main bg-color-class">
       <div class="container">
         <div id="error-popup" class="popup hide">
           <div class="popup-header">
@@ -356,6 +495,35 @@
         </div>
       </div>
     </div>
+ -->
+
+<!-- latest 5 model -->
+<!-- <div class="popup-model-main-section">
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered custom-model-width" role="document">
+    <div class="modal-content bg-color-class">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"><i class="fa fa-times" aria-hidden="true"></i></span>
+        </button>
+      </div>
+      <div class="modal-body">
+
+     <h2 class="success-popup-text" id="error-popup-body">sadadasd</h2>
+
+     <div class="custom-btn-model">
+      <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
+     </div>
+
+      </div>
+      
+    </div>
+  </div>
+</div>
+</div> -->
+
+<!-- End Popup old 5 -->
+
    <% content_for :custom_javascript do %>
    <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
    <script>
