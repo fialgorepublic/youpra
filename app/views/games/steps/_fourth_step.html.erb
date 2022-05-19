@@ -17,7 +17,7 @@
         <div class="your-detail-form-section">
           <div class="container-fluid">
             <div class="row justify-content-center">
-              <div class="col-lg-9">
+              <div class="col-lg-10">
                 <div class="custom-form-div">
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6 mb-1">
@@ -27,7 +27,7 @@
                     </div>
                     <div class="form-group custom-form-group-style col-md-6 mb-1">
                       <label class="input-label">organiser's email</label>
-                      <%= ff.text_field :email, class: "form-control custom-form-input-style organizer_1", placeholder: "youremail@xyz.com", required: true, value: current_user.present? ? current_user.email : '' %>
+                      <%= ff.text_field :email, class: "form-control custom-form-input-style organizer_1", placeholder: "youemail@xyz.com", required: true, value: current_user.present? ? current_user.email : '' %>
                       <%#= ff.hidden_field :password, disabled: current_user.present? ? true : false, id: "game_organizer_attributes_password" %>
                     </div>
                   </div>
