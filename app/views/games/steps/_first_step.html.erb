@@ -116,8 +116,6 @@
                 <div class="col-lg-10 d-flex justify-content-end">
                   <%= form.submit "Save & Next", name: "", class: "btn-option-save-notes save-and-next-btn step-one-save-and-next-btn",  id: "save-and-next-step-one", disabled: true %>
                   <button class="btn btn-primary btn-sm ml-2 clear-btn" id="clear-search-filter">CLEAR</button>
-                  <!-- Button trigger modal -->
-                  <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">model</button>
                 </div>
               </div>
             </div>
@@ -505,33 +503,27 @@
 </div> -->
 <!----------end------------>
 
-
-
 <!-- Modal -->
 <div class="popup-model-main-section">
-<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered custom-model-width" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true"><i class="fa fa-times" aria-hidden="true"></i></span>
-        </button>
+  <div class="modal fade" id="prediction-notification-popup" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered custom-model-width" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true"><i class="fa fa-times" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p>Please note that for all <span id="sports-name"></span> events ... players will only be able to make their
+            predictions<span class="hourdate"> 24 HOURS</span> before the race.</p>
+          <p>You can still create the challenge and share the invite in the meantime.</p>
+          <div class="custom-btn-model">
+            <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
+          </div>
+        </div>
       </div>
-      <div class="modal-body">
-
-     <p>Please note that for all <span id="sports-name"></span> events ... players will only be able to make their predictions<span class="hourdate"> 24 HOURS</span> before the race.</p>
-      <p>You can still create the challenge and share the invite in the meantime.</p>
-
-
-     <div class="custom-btn-model">
-      <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
-     </div>
-
-      </div>
-      
     </div>
   </div>
-</div>
 </div>
 
 <% content_for :custom_javascript do %>
@@ -996,15 +988,9 @@
                       e.preventDefault();
                       $("#sports-name").empty();
                       $("#sports-name").text(sportName);
-                      $("#prediction-notification-popup").removeClass("hide");
+                      $("#prediction-notification-popup").modal("show");
                   }
               }
-          });
-
-          $("#close-prediction-notification-popup-btn").on("click", function (e) {
-              e.preventDefault();
-
-              $("#prediction-notification-popup").addClass("hide");
           });
 
           $("#ok-prediction-notification-popup-btn").on("click", function (e) {
