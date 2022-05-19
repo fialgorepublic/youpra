@@ -22,7 +22,7 @@
                   <div class="form-row">
                     <div class="form-group custom-form-group-style col-md-6 mb-1">
                       <label class="input-label">organiser's name</label>
-                      <%= ff.text_field :name, class: "form-control custom-form-input-style custom-organizer-input organizer_0", placeholder: "Your name or company / venue name", required: true, value: current_user.present? ? current_user.name : '', disabled: current_user.present? ? true : false %>
+                      <%= ff.text_field :name, class: "form-control custom-form-input-style custom-organizer-input organizer_0", placeholder: "Your name or company / venue name", required: true, value: current_user.present? ? current_user.name : '' %>
 
                     </div>
                     <div class="form-group custom-form-group-style col-md-6 mb-1">
