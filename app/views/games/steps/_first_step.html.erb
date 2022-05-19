@@ -257,7 +257,7 @@
               <div class="col-md-5">
                 <div class="custom-own-game-dropdown">
                   <div class="form-row">
-                    <label class="col-md-4 custom-create-game-dropdown-label">Sports Type?</label>
+                    <label class="col-md-4 custom-create-game-dropdown-label mb-1 pt-2">Sports Type?</label>
                     <div class="form-group col-md-8">
                       <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type, 'background-image': background_image_path(sport) }] }, form.object.sport_id || nil), { prompt: 'Please select sport' }, class: "form-control required", id: "create-own-game-sport-select-input", data: { 'default-background-image': background_image_path(nil) } %>
                     </div>
