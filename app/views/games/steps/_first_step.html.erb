@@ -243,22 +243,22 @@
       <div id="create-own-game-box" class="create-new-game-box xyz" style="<%= !@game.preload_games.nil? && !@game.preload_games? ? 'display: block !important' : 'display: none !important' %>">
         <div class="custom-create-game-dropdown">
           <div class="container">
-            <div class="row justify-content-around">
-              <div class="col-md-5 col-8" style="display: none" id="cyog-tournament-name-container">
+            <div class="row justify-content-around align-items-center">
+              <div class="col-md-5 col-8 align-items-center" style="display: none" id="cyog-tournament-name-container">
                 <div class="form-row">
                   <%= form.fields_for :league do |ff| %>
-                    <label class="col-md-4 custom-create-game-dropdown-label">Tournament</label>
-                    <div class="form-group col-md-8">
+                    <label class="col-md-4 custom-create-game-dropdown-label mb-1 pt-2">Tournament</label>
+                    <div class="form-group col-md-8 mb-0">
                       <%= ff.text_field :name, class: "form-control", placeholder: "Tournament Name", id: "cyog-tournament-name-input", disabled: true %>
                     </div>
                   <% end %>
                 </div>
               </div>
-              <div class="col-md-5">
+              <div class="col-md-5 align-items-center">
                 <div class="custom-own-game-dropdown">
                   <div class="form-row">
                     <label class="col-md-4 custom-create-game-dropdown-label mb-1 pt-2">Sports Type?</label>
-                    <div class="form-group col-md-8">
+                    <div class="form-group col-md-8 mb-0">
                       <%= form.select :sport_id, options_for_select(@all_sports.collect { |sport| [sport.name, sport.id, data: { sport_type: sport.sport_type, 'background-image': background_image_path(sport) }] }, form.object.sport_id || nil), { prompt: 'Please select sport' }, class: "form-control required", id: "create-own-game-sport-select-input", data: { 'default-background-image': background_image_path(nil) } %>
                     </div>
                   </div>

@@ -40,16 +40,20 @@
                     <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match) %>%0a<%= match_title(match) %>%0a<%= sport_name(match) %> - <%= match_date(match) %>%0a%0aClick on link to ...%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game)" target="_blank" data-action="share/whatsapp/share">
                       <img width="100%" src="<%= asset_path("youpra/img/whatsapp.png") %>">
                     </a>
+                    <span class="social-label">WhatsApp</span>
+
                   <% else %>
                     <a href="https://api.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match) %>%0a<%= match_title(match) %>%0a<%= sport_name(match) %> - <%= match_date(match) %>%0a%0aClick on link to ...%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game)" target="_blank" data-action="share/whatsapp/share">
                       <img width="100%" src="<%= asset_path("youpra/img/whatsapp.png") %>">
                     </a>
+                     <span class="social-label">WhatsApp</span>
                   <% end %>
                 </li>
                 <li class="icon-holder">
                   <a href="https://www.facebook.com/sharer/sharer.php?u=<%= request.base_url + match_predictions_path(get_match) %>" target="_blank">
                     <img width="100%" src="<%= asset_path("youpra/img/facebook.png") %>">
                   </a>
+                  <span class="social-label">Facebook</span>
                 </li>
                 <li class="icon-holder">
                   <% if sport.sport_type == 3 %>
@@ -62,13 +66,16 @@
                   <a href="mailto: ?subject=<%= subject %>&body=<%= body %>">
                     <img width="100%" src="
                       <%= asset_path("youpra/img/email.png") %>">
+                      
                   </a>
+                  <span class="social-label">Email</span>
                 </li>
                 <li class='icon-holder'>
                   <%= link_to qr_code_pdf_download_games_path(match_id: match, format: :pdf), download: true do %>
                     <img width="100%" src="
                       <%= asset_path("youpra/img/pdf_download.png") %>">
                   <% end %>
+                  <span class="social-label">PDF</span>
                 </li>
               </ul>
             </div>
