@@ -113,6 +113,7 @@ class GamesController < ApplicationController
     else
       @game = Game.new(session[:game_params])
       @game.organizer&.role = 3
+      @game.organizer&.is_registered = false
     end
     @game.current_step = session[:game]
     set_player_country_logos(@game) if @game.first_step?

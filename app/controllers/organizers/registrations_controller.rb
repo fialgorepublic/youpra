@@ -14,11 +14,18 @@ class Organizers::RegistrationsController < Devise::RegistrationsController
 
   # POST /resource
   def create
-    if User.where(email: sign_up_params[:email], role: [1, 2, 3]).exists?
+    if User.where(email: sign_up_params[:email], role: [1, 2]).exists? || User.where(email: sign_up_params[:email], role: 3, is_registered: true).exists?
       flash[:error] = 'Sorry, user already exist with this email address.'
       redirect_back fallback_location: new_organizer_registration_path
     else
-      build_resource(sign_up_params)
+      existed_user = User.where(email: sign_up_params[:email], role: 3).first
+      if existed_user.present?
+        resource = User.find(existed_user.id)
+        resource.assign_attributes(sign_up_params)
+        resource.is_registered = true
+      else
+        build_resource(sign_up_params)
+      end
 
       resource.role = 'organizer'
       resource.save
