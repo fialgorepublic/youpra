@@ -768,7 +768,7 @@
 
               let backgroundImage = $('option:selected', this).data('background-image')
               if (backgroundImage){
-                  $("#main").css("background-image", "url(" + backgroundImage + ")");
+                  $("#main").css("background-image", `url("${backgroundImage}")`);
               }else{  
                   $("#main").css("background-image", "url(" + $(this).data('default-background-image') + ")");
               }
@@ -918,7 +918,7 @@
               // change background image...
               let backgroundImage = $('option:selected', this).data('background-image')
               if (backgroundImage){
-                  $("#main").css("background-image", "url(" + backgroundImage + ")");
+                  $("#main").css("background-image", `url("${backgroundImage}")`);
               }else{
                   $("#main").css("background-image", "url(" + $(this).data('default-background-image') + ")");
               }
