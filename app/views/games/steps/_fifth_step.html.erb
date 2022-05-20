@@ -859,7 +859,14 @@
           $("#back-to-no-thanks-btn").on('click', function (e) {
               e.stopPropagation();
               e.preventDefault();
-              $("#no-thanks-checkbox").click();
+              // $("#no-thanks-checkbox").click();
+
+              // don't switch page... direct submit.
+              $('#div_advertiser-details :input').attr("disabled", true);
+              $('#advertiser-details-checkbox').prop('checked', false);
+              $('#no-thanks-checkbox').prop('checked', true);
+              $('#no-thanks-section').attr('disabled', false);
+              $('#no-thanks-section').click();
               return false;
           });
       });
