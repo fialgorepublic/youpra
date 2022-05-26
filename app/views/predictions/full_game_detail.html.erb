@@ -24,7 +24,7 @@
                       <p>Organised by:</p>
                     </td>
                     <td style="width: 635.8px;" colspan="6" class="blue-font-color">
-                      <p><%= organizer_name(@match.game) %></p>
+                      <p><%= @match&.game&.sponsor.business_name.present? ? @match.game.sponsor.business_name : organizer_full_name(@match.game.organizer) %></p>
                     </td>
                   </tr>
                   <tr>

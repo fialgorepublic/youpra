@@ -122,7 +122,7 @@
                      <div class="details">
                         <label>You are playing for</label>
                         <p><%= @match.game.playing_purpose == "Sponsor Prize" ? 'Sponsor Prize' : 'FUN'%></p>
-                        <span>[Bragging Rights]</span>
+                        <span><%= amount_format_with_letter(@match.game) %> Sponsored By <%= full_name(@match.game.sponsor) %></span>
                      </div>
                      <div class="details">
                         <label>Your entrance fee is ….</label>
@@ -135,7 +135,7 @@
                      <% else %>
                      <div class="details">
                         <label>You are playing for</label>
-                        <p><%= @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" ? 'Cash' : 'Other' %></p>
+                        <p><%= @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" ? 'Cash' : @match.game.other_contribution %></p>
                         <% if @match.game.playing_purpose == "Each Player Put in" && @match.game.player_contribution == "cash" %>
                         <span>[each player puts in]</span>
                         <% end %>

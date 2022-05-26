@@ -309,6 +309,10 @@ module ApplicationHelper
     "#{match.game&.currency&.name} #{ amount || match.game&.amount}"
   end
 
+  def amount_format_with_letter(game)
+    return game.amount.present? ? "R #{game.amount}.00" : game.other_contribution
+  end
+
   def decimal_with_scale(number, precise = 2)
     "%.#{precise}f" % (number || 0)
   end
