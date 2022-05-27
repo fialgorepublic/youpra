@@ -166,61 +166,61 @@
                   </div>
                </div>
                <%= f.fields_for :user do |ff| %>
-               <div class="col-md-4">
-                  <div class="prediction-card">
-                     <div class="heading">
-                        <span>Step 2 <i class="far fa-chevron-right"></i></span>
-                        <h4>WHO ARE YOU?</h4>
-                     </div>
-                     <div class="prediction-user-detail">
-                        <form>
-                           <div class="container">
-                              <div class="mb-3 row">
-                                 <div class="col-md-3">
-                                    <label for="staticEmail" class="col-form-label">Name</label>
+                  <div class="col-md-4">
+                     <div class="prediction-card">
+                        <div class="heading">
+                           <span>Step 2 <i class="far fa-chevron-right"></i></span>
+                           <h4>WHO ARE YOU?</h4>
+                        </div>
+                        <div class="prediction-user-detail">
+                           <form>
+                              <div class="container">
+                                 <div class="mb-3 row">
+                                    <div class="col-md-3">
+                                       <label for="staticEmail" class="col-form-label">Name</label>
+                                    </div>
+                                    <div class="col-md-9">
+                                       <%= ff.text_field :name, class: "form-control", placeholder: "Your Name", id: "user-name-input" %>
+                                    </div>
                                  </div>
-                                 <div class="col-md-9">
-                                    <%= ff.text_field :name, class: "form-control", placeholder: "Your Name", id: "user-name-input" %>
+                                 <div class="mb-3 row">
+                                    <div class="col-md-3">
+                                       <label for="inputPassword" class="col-form-label">Email</label>
+                                    </div>
+                                    <div class="col-md-9">
+                                       <%= ff.email_field :email, class: "form-control", placeholder: "Your Email", id: "user-email-input" %>
+                                       <%= ff.hidden_field :password, value: '11223344' %>
+                                    </div>
                                  </div>
                               </div>
-                              <div class="mb-3 row">
-                                 <div class="col-md-3">
-                                    <label for="inputPassword" class="col-form-label">Email</label>
-                                 </div>
-                                 <div class="col-md-9">
-                                    <%= ff.email_field :email, class: "form-control", placeholder: "Your Email", id: "user-email-input" %>
-                                    <%= ff.hidden_field :password, value: '11223344' %>
-                                 </div>
-                              </div>
+                           </form>
+                        </div>
+                        <div class="prediction-info">
+                           <div class="info-list">
+                              <ul>
+                                 <li>You will receive an email confirming your prediction, the winner(s) and details of how to
+                                    collect your prize(if you are a winner)
+                                 </li>
+                              </ul>
                            </div>
-                        </form>
-                     </div>
-                     <div class="prediction-info">
-                        <div class="info-list">
-                           <ul>
-                              <li>You will receive an email confirming your prediction, the winner(s) and details of how to
-                                 collect your prize(if you are a winner)
-                              </li>
-                           </ul>
                         </div>
                      </div>
+                    <div class="submit-btn-section">
+                      <label>Final Step <i class="far fa-chevron-right"></i></label>
+                      <% if !@match.payment_required_for_prediction? %>
+                        <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn', disabled: true %>
+                      <% else %>
+                        <% if !@match.payment_currency_is_zar? %>
+                          <%= f.submit "Pay & Submit your prediction", data: { payment_type: "paypal" }, class: 'btn final-step-submit-btn', disabled: true %>
+                          <% content_for :custom_javascript do %>
+                            <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %><%= @match.payment_currency.present? ? "&currency=#{@match.payment_currency}" : "" %>"></script>
+                          <% end %>
+                        <% else %>
+                          <%= f.submit "Pay & Submit your prediction", data: { payment_type: "yoco" }, class: 'btn final-step-submit-btn', disabled: true  %>
+                        <% end %>
+                      <% end %>
+                    </div>
                   </div>
-                 <div class="submit-btn-section">
-                   <label>Final Step <i class="far fa-chevron-right"></i></label>
-                   <% if !@match.payment_required_for_prediction? %>
-                     <%= f.submit "Submit your prediction", class: 'btn final-step-submit-btn', disabled: true %>
-                   <% else %>
-                     <% if !@match.payment_currency_is_zar? %>
-                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "paypal" }, class: 'btn final-step-submit-btn', disabled: true %>
-                       <% content_for :custom_javascript do %>
-                         <script src="https://www.paypal.com/sdk/js?client-id=<%= ENV['PAYPAL_CLIENT_ID'] %><%= @match.payment_currency.present? ? "&currency=#{@match.payment_currency}" : "" %>"></script>
-                       <% end %>
-                     <% else %>
-                       <%= f.submit "Pay & Submit your prediction", data: { payment_type: "yoco" }, class: 'btn final-step-submit-btn', disabled: true  %>
-                     <% end %>
-                   <% end %>
-                 </div>
-               </div>
                <% end %>
             </div>
          </div>
@@ -349,8 +349,8 @@
       </div>
     </div> -->
 
-        <div class="popup-model-main-section">
-      <div class="modal fade" id="prediction-error-popup" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+   <div class="popup-model-main-section">
+      <div class="modal fade prediction-popup-updation" id="prediction-error-popup" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered custom-model-width" role="document">
           <div class="modal-content bg-color-class-new-model">
             <div class="modal-header">
@@ -364,14 +364,14 @@
              <!--  <p>You can only <span class="yourposition">change your prediction </span> from your Dashboard once you’ve
                 logged into YOUPRA.com</p> -->
               <div class="custom-btn-model">
-                <a class="btn-payment btn btn-success mr-3  custom-btn-options-btn" id="ok-prediction-error-popup">YES</a>
-                <a class="btn-payment btn btn-danger ml-3  custom-btn-options-btn" id="ok-prediction-error-popup">NO</a>
+                <a class="btn-payment btn btn-success mr-3  custom-btn-options-btn" onclick="update_predictation();">YES</a>
+                <a class="btn-payment btn btn-danger ml-3  custom-btn-options-btn" onclick="hide_pop_on_predictation_cancel();">NO</a>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+   </div>
 
 
 
@@ -417,6 +417,15 @@
    <% content_for :custom_javascript do %>
    <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
    <script>
+
+      function hide_pop_on_predictation_cancel(){
+         $(".prediction-popup-updation").modal("hide")
+      }
+
+      function update_predictation(argument) {
+         // body...
+         debugger
+      }
       function yoco_instance(charge) {
           $("#payment-form").unbind('submit');
           const sdk = new window.YocoSDK({
