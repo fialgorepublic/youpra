@@ -121,8 +121,8 @@
                      <% if @match.game.playing_purpose == "Fun (No physical prize)" || @match.game.playing_purpose == "Sponsor Prize"  %>
                      <div class="details">
                         <label>You are playing for</label>
-                        <p><%= @match.game.playing_purpose == "Sponsor Prize" ? 'Sponsor Prize' : 'FUN'%></p>
-                        <span><%= amount_format_with_letter(@match.game) %> Sponsored By <%= full_name(@match.game.sponsor) %></span>
+                        <p><%= @match.game.playing_purpose == "Sponsor Prize" ? 'Sponsor Prize' : 'Bragging Rights'%></p>
+                        <span><%= amount_format_with_letter(@match.game) %> Sponsored By <%= full_name(@match.game.sponsor.present? ? @match.game.sponsor : @match&.game&.organizer) %></span>
                      </div>
                      <div class="details">
                         <label>Your entrance fee is ….</label>
