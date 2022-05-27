@@ -272,7 +272,7 @@ module ApplicationHelper
   end
 
   def full_name(user)
-     [user.name, user.surname].select(&:present?).join(' ').titleize
+     [user&.name, user&.surname].select(&:present?).join(' ').titleize
   end
 
   def show_svg(path, size = nil)
