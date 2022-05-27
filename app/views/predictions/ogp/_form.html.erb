@@ -424,7 +424,25 @@
 
       function update_predictation(argument) {
          // body...
-         debugger
+         prediction = $('#prediction-error-popup').data().predictionId
+         home_score = $('#home-score-input').val()
+         away_score = $('#away-score-input').val()
+          $.ajax({
+            type: "GET",
+            url: "<%= update_prediction_predictions_path %>",
+            data: {home_score: home_score, away_score: away_score, prediction_id: prediction},
+            success: function (response) {
+               $("#prediction-success-popup").modal("show");
+                $("#prediction-error-popup").modal("hide")
+            },
+            error: function () {
+                // toastr.error("Oops, something went wrong.");
+                show_popup({message: "Oops, something went wrong.", data: {type: 2}});
+            },
+            complete: function () {
+                $(".final-step-submit-btn").attr("disabled", false);
+            }
+        });
       }
       function yoco_instance(charge) {
           $("#payment-form").unbind('submit');
@@ -777,6 +795,8 @@
                       } else {
                           if (response.success === false) {
                               // toastr.error(response.message);
+
+                            $('#prediction-error-popup').attr('data-prediction-id', response.data.predection_id)
                               show_popup(response);
                           }
                       }

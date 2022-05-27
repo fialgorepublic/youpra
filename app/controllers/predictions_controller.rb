@@ -45,7 +45,7 @@ class PredictionsController < ApplicationController
 
   def create
     return json_response(false, "Sorry, match started.", { type: 2 }) if DateTime.current > @match.start_time
-    return json_response(false, "Sorry, you have already predicted on this match.", { type: 3 }) if @match.predictors.where(email: prediction_params[:user_attributes][:email]).present?
+    return json_response(false, "Sorry, you have already predicted on this match.", { type: 3, predection_id: @match.predictions.where(user_id: @match.predictors.where(email: prediction_params[:user_attributes][:email]).first).first.id}) if @match.predictors.where(email: prediction_params[:user_attributes][:email]).present?
 
     base_url = request.base_url
     @prediction = @match.predictions.new(prediction_params)
@@ -239,10 +239,10 @@ class PredictionsController < ApplicationController
   def full_game_detail; end
 
   def update_prediction
-    prediction = Prediction.find(params[:prediction])
+    prediction = Prediction.find(params[:prediction_id])
     if prediction.update(home_score: params[:home_score], away_score: params[:away_score])
       flash[:success] = 'Prediction Updated successfully'
-      redirect_to match_predictions_path
+      redirect_to match_predictions_path(prediction.match.link_code)
     end
   end
 

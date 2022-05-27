@@ -61,7 +61,6 @@ Rails.application.routes.draw do
       collection do
         get :bank_details
         get :full_game_detail
-        get :update_prediction
         get :player_image
         get :scores
       end
@@ -72,6 +71,7 @@ Rails.application.routes.draw do
     collection do
       post :complete_paypal_checkout
       get :click_count
+      get :update_prediction
     end
   end
 
