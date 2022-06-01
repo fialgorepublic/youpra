@@ -43,7 +43,7 @@ end
 
 def get_player_info(tournament, sports, league)
   base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-  tournament_players = "#{base_url}/golf/#{tournament}"
+  tournament_players = "#{base_url}/golf/#{tournament}_field"
   puts "debug: info => schedule_url: #{tournament_players}"
   tournament_response = HTTParty.get(tournament_players)
 

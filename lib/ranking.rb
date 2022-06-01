@@ -7,7 +7,7 @@ class Ranking
       match.match_result.type_three_details.each do |type_three_detail|
         score["player_id_#{type_three_detail.player.id}"] = {
           home_team: type_three_detail.player.name,
-          actual_points_awarded: type_three_detail.actual_points_awarded
+          actual_points_awarded: type_three_detail.actual_points_awarded || 0
         }
       end
       match.predictions.each do |prediction|
@@ -232,7 +232,7 @@ class Ranking
         mod_ranks[:predictions].each do |key, value|
           display_item[:player] << value[:player] if value[:rank] == rank
           prediction = Prediction.find(key.to_s.split("_")[2].to_i)
-          prediction.update(ranking: value[:rank], points: value[:total_points])
+          prediction.update(ranking: value[:rank], points: is_numeric?(value[:total_points]) ? value[:total_points] : 0)
         end
         display_item[:player].sort!
         mod_ranks[:display] << display_item
@@ -277,6 +277,14 @@ class Ranking
         emails << winner.user.email
       end
       ApplicationMailer.winner_email(match, emails, '').deliver_later if score.match.predictions.any? && !score.match.winner_informed?
+    end
+  end
+
+  def self.is_numeric?(obj)
+    begin
+      obj.to_s.match(/\A[+-]?\d+?(\.\d+)?\Z/) == nil ? false : true
+    rescue
+      false
     end
   end
 end
