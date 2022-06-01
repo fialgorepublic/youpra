@@ -1,63 +1,163 @@
-
+<% game = find_game(@game.id) %>
+<% match = game&.matches&.first&.id %>
+<% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code)) %>
 <div class="col-lg-12">
-<div class="category-item-content-holder h-100 dashboard-invite-screen">
-  <div class="invite-container-holder">
-    <div class="container-fluid">
-      <div class="row justify-content-center text-center">
-        <div class="col-lg-10">
-          <% game = find_game @game.id %>
-          <% get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code))%>
-          <div class="qr-code-image">
-            <%= get_qr_code.html_safe %>
-          </div>
-          <div class="shere-with-friends-text-holder mt-5">
-            <h2>Share With Your Friend To Play</h2>
-            <p>You can ask your friend to either scan the QR code or you can share the game via Email, Whatsapp or Facebook.              </p>
-          </div>
-          <div class="shere-with-friends-inputs-holder">
-            <label class="label-shere">Share URL</label>
-              <div class="row justify-content-center text-center">
-                <div class="input-group mb-3 col-8">
-                  <% game.matches.each do |match| %>
-                  <input type="text" class="form-control" id="prediction-link" value= <%= request.base_url + match_predictions_path(match.link_code) %> readonly>
+  <div class="category-item-content-holder h-100 invite-outer-section">
+    <div class="invite-container-holder">
+      <div class="container-fluid">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="friends-invitation-link">
+              <p>Click on options to share <span>INVITE LINKS</span> with friends customers or colleagues...</p>
+            </div>
+            <div class="social-menu">
+              <ul>
+                <li>
+                  <% device = check_device %>
+                  <% get_match = find_match(match) %>
+                  <% sport = find_sport_type(match) %>
+                  <% if device == "desktop" %>
+                    <a href="https://web.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match) %>%0a<%= match_title(match) %>%0a<%= sport_name(match) %> - <%= match_date(match) %>%0a%0aClick on link to ...%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game)" target="_blank" data-action="share/whatsapp/share">
+                      <img width="100%" src="<%= asset_path("youpra/img/whatsapp.png") %>">
+                    </a>
+                    <span class="social-label">WhatsApp</span>
+                  <% else %>
+                    <a href="https://api.whatsapp.com/send?text=<%= request.base_url + match_predictions_path(get_match) %>%0aYou've been invited to a score prediction Competition, Organised by <%= find_organizer(match) %>%0a<%= match_title(match) %>%0a<%= sport_name(match) %> - <%= match_date(match) %>%0a%0aClick on link to ...%0a1. Predict your score (BEFORE the game) %0a2. Follow the score %26 live leaderboard (DURING the game - updated every minute) %0a3. See who was the closest (AFTER the game)" target="_blank" data-action="share/whatsapp/share">
+                      <img width="100%" src="<%= asset_path("youpra/img/whatsapp.png") %>">
+                    </a>
+                    <span class="social-label">WhatsApp</span>
                   <% end %>
-                  <div class="input-group-append">
-                    <span class="input-group-text input-group-text-btn-shere js-textareacopybtn" id="basic-addon2" onclick="copyLink()"><i class="fa far fa-clone" style="color:#0180f4"></i></span>
-                  </div>
+                </li>
+                <li class="icon-holder">
+                  <a href="https://www.facebook.com/sharer/sharer.php?u=<%= request.base_url + match_predictions_path(get_match) %>" target="_blank">
+                    <img width="100%" src="<%= asset_path("youpra/img/facebook.png") %>">
+                  </a>
+                  <span class="social-label">Facebook</span>
+                </li>
+                <li class="icon-holder">
+                  <% if sport.sport_type == 3 %>
+                    <% subject = "You've been invited to a score prediction competition - " + match_title(match) + " - " + match_date(match) %>
+                    <% body = "You've been challenged to claim some bragging rights. " + "%0D%0A%0D%0A" + "You are invited to a score prediction competition OGP competition organised by PREDISPORT (PTY) LTD." + "%0D%0A%0D%0A" + league_name(match) + "%0D%0A%0D%0A" + sport_name(match) + "%20-%20" + match_date(match) + "%20%0D%0A%0D%0A 1. Click the link below to participate: " + request.base_url + match_predictions_path(get_match) + "%20%0D%0A%0D%0A" + "2. Follow the score %26 live leaderboard (DURING the game - updated every minute)" + "%20%0D%0A%0D%0A" + "3. See who was the closest (AFTER the game)" %>
+                  <% else %>
+                    <% subject = "You've been invited to a score prediction competition - " + home_team(match) + " vs " + away_team(match) + " - " + match_date(match) %>
+                    <% body = "You've been challenged to claim some bragging rights. " + "%0D%0A%0D%0A" + "You are invited to a score prediction competition OGP competition organised by PREDISPORT (PTY) LTD." + "%0D%0A%0D%0A" + home_team(match) + "%20%20vs%20%20" + away_team(match) + "%0D%0A%0D%0A" + sport_name(match) + "%20-%20" + match_date(match) + "%20%0D%0A%0D%0A 1. Click the link below to participate: " + request.base_url + match_predictions_path(get_match) + "%20%0D%0A%0D%0A" + "2. Follow the score %26 live leaderboard (DURING the game - updated every minute)" + "%20%0D%0A%0D%0A" + "3. See who was the closest (AFTER the game)" %>
+                  <% end %>
+                  <a href="mailto: ?subject=<%= subject %>&body=<%= body %>">
+                    <img width="100%" src="
+                      <%= asset_path("youpra/img/email.png") %>">
+                  </a>
+                  <span class="social-label">Email</span>
+                </li>
+                <li class='icon-holder'>
+                  <%= link_to qr_code_pdf_download_games_path(match_id: match, format: :pdf), download: true do %>
+                    <img width="100%" src="
+                      <%= asset_path("youpra/img/pdf_download.png") %>">
+                  <% end %>
+                  <span class="social-label">PDF</span>
+                </li>
+              </ul>
+            </div>
+            <div class="qr-code-image">
+              <%= get_qr_code.html_safe %>
+            </div>
+            <div class="shere-with-friends-text-holder mt-5">
+            </div>
+            <div class="barcode-text-ssection">
+              <p class="qr-first-text">you can also access the prediction page by</p>
+              <p class="qr-scanning-text">scanning the QR code above or going to the URL link below</p>
+              <p class="share-qr-last-text">(only if you want to design your own invites</p>
+              <p class="share-qr-last-text">otherwise use the share options from the blue share button above)</p>
+            </div>
+            <div class="shere-with-friends-inputs-holder">
+              <div class="input-group mb-3">
+                <% game.matches.each do |match| %>
+                  <input type="text" class="form-control" id="prediction-link" value=<%= request.base_url + match_predictions_path(match.link_code) %> readonly>
+                <% end %>
+                <div class="input-group-append">
+                  <span class="input-group-text input-group-text-btn-shere js-textareacopybtn" id="basic-addon2" onclick="copyLink()"><i class="fa far fa-clone" style="color:#0180f4"></i></span>
                 </div>
               </div>
             </div>
-          <div class="share-btn-holder">
-            <%= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: {toggle: 'modal', target: '#share-data', remote: true} do %>
-              <i class="icon-share"></i>Share
-            <% end %>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
-</div>
-
 <div class="modal fade custom-share-model" id="share-data" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
-<div class="modal-dialog modal-dialog-centered" role="document">
-  <div class="modal-content">
-    <div class="modal-body" id="share-link-body">
-     
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-body" id="share-link-body">
+      </div>
     </div>
   </div>
 </div>
-</div>
-
 <script type="text/javascript">
-function copyLink() {
-   var copyText = document.getElementById("prediction-link");
-   copyText.select();
-   document.execCommand("Copy");
-    toastr.success('Copied!')
-}
+    function copyLink() {
+        var copyText = document.getElementById("prediction-link");
+        copyText.select();
+        document.execCommand("Copy");
+        toastr.success('Copied!')
+    }
 
-$('#prediction-link').bind('keypress', false);
-
-
+    $('#prediction-link').bind('keypress', false);
 </script>
+<!--Old page-->
+<!--<div class="col-lg-12">
+  <div class="category-item-content-holder h-100 dashboard-invite-screen">
+    <div class="invite-container-holder">
+      <div class="container-fluid">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-10">
+            <%# game = find_game @game.id %>
+<%# get_qr_code = generate_qr_code(request.base_url + match_predictions_path(game.matches.first.link_code)) %>
+            <div class="qr-code-image">
+              <%#= get_qr_code.html_safe %>
+            </div>
+            <div class="shere-with-friends-text-holder mt-5">
+              <h2>Share With Your Friend To Play</h2>
+              <p>You can ask your friend to either scan the QR code or you can share the game via Email, Whatsapp or
+                Facebook. </p>
+            </div>
+            <div class="shere-with-friends-inputs-holder">
+              <label class="label-shere">Share URL</label>
+              <div class="row justify-content-center text-center">
+                <div class="input-group mb-3 col-8">
+                  <%# game.matches.each do |match| %>
+                    <input type="text" class="form-control" id="prediction-link" value=<%#= request.base_url + match_predictions_path(match.link_code) %> readonly>
+                  <%# end %>
+                  <div class="input-group-append">
+                    <span class="input-group-text input-group-text-btn-shere js-textareacopybtn" id="basic-addon2" onclick="copyLink()"><i class="fa far fa-clone" style="color:#0180f4"></i></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="share-btn-holder">
+              <%#= link_to share_link_games_path(match_id: game.matches.first.id), class: "btn btn-share", data: { toggle: 'modal', target: '#share-data', remote: true } do %>
+                <i class="icon-share"></i>Share
+              <%# end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade custom-share-model" id="share-data" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-body" id="share-link-body">
+
+      </div>
+    </div>
+  </div>
+</div>
+<script type="text/javascript">
+    function copyLink() {
+        var copyText = document.getElementById("prediction-link");
+        copyText.select();
+        document.execCommand("Copy");
+        toastr.success('Copied!')
+    }
+    $('#prediction-link').bind('keypress', false);
+</script>-->
