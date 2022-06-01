@@ -1,28 +1,24 @@
-
-
 <div class="content-wrapper">
   <div class="card">
     <div class="card-body">
       <div class="row">
-          <div class="form-row">
-            <div class="form-group col-12">
-              
-              </div>
+        <div class="form-row">
+          <div class="form-group col-12">
           </div>
-      	<div class="col-12">
-  <div class="table-responsive" id="player-predictions">
-  
-<%= render partial: 'match_detail', :locals => { match: @match } %>
-  </div>
-</div>
+        </div>
+        <div class="col-12">
+          <div class="table-responsive" id="player-predictions">
+            <%= render partial: 'match_detail', :locals => { match: @match } %>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </div>
 
-<style >
-	.view-details-section .detail-section table tr td.blue-bg {
-    background-color: #0180f5;
-    color: #fff !important;
-
+<style>
+    .view-details-section .detail-section table tr td.blue-bg {
+        background-color: #0180f5;
+        color: #fff !important;
+    }
 </style>

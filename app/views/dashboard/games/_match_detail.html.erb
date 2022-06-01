@@ -135,7 +135,8 @@
                     <td style="width: 149px;" colspan="2" class="<%= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'cash' ? 'blue-bg' : '' %> text-center">
                       <p>Total Players</p>
                       <!--<p>x <%#= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'cash' ? "R #{match.game.amount}" : '' %></p>-->
-                      <p>x <%= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'cash' ? "#{format_amount(match)}" : '' %></p>
+                      <!--<p>x <%#= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'cash' ? "#{format_amount(match)}" : '' %></p>-->
+                      <p><%= match.predictions.count %> <%= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'cash' ? "#{format_amount(match)}" : '' %></p>
                     </td>
                     <td style="width: 171px;" class="<%= match.game.playing_purpose == 'Sponsor Prize' && match.game.player_contribution == 'cash' ? 'blue-bg' : '' %> text-center">
                       <% if match.game.playing_purpose == 'Sponsor Prize' && match.game.player_contribution == 'cash' %>
@@ -145,7 +146,8 @@
                     </td>
                     <td style="width: 149px;" colspan="3" class="<%= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'other' ? 'blue-bg' : '' %> text-center">
                       <p>Total Players</p>
-                      <p>x <%= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'other' ? match.game.other_contribution : '' %></p>
+                      <!--<p>x <%#= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'other' ? match.game.other_contribution : '' %></p>-->
+                      <p><%= match.predictions.count %> <%= match.game.playing_purpose == 'Each Player Put in' && match.game.player_contribution == 'other' ? match.game.other_contribution : '' %></p>
                     </td>
                     <td style="width: 150px;" class="<%= match.game.playing_purpose == 'Sponsor Prize' && match.game.player_contribution == 'other' ? 'blue-bg' : '' %> text-center">
                       <p><%= match.game.playing_purpose == 'Sponsor Prize' && match.game.player_contribution == 'other' ? match.game.other_contribution : '' %></p>
