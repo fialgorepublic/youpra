@@ -35,7 +35,7 @@
                            </div>
                         </div>
                         <div class="prediction-team-score middle-column">
-                           <span>vs</span>
+                           <span>&</span>
                         </div>
                         <div class="prediction-team-score">
                            <div class="prediction-team-title">
@@ -101,13 +101,23 @@
                         </ul>
                      </div>
                      <div class="prediction-info">
-                        <div class="info-list">
+                       <% if @match.game.sport.sport_type == 3 %>
+                         <div class="info-list">
                            <ul>
-                              <li>Type in your scores for both teams in the blue boxes above. For info on
-                                 <b>how scoring works,</b> click on the info icon >
-                              </li>
+                             <li>Pick the one you think will win (1st pick) + pick your 2nd choice. For info on
+                               <b>how scoring works,</b> click on the info icon >
+                             </li>
                            </ul>
-                        </div>
+                         </div>
+                       <% else %>
+                         <div class="info-list">
+                           <ul>
+                             <li>Type in your scores for both teams in the blue boxes above. For info on
+                               <b>how scoring works,</b> click on the info icon >
+                             </li>
+                           </ul>
+                         </div>
+                       <% end %>
                         <div class="info-icon">
                            <a href="#infoViewModal" data-toggle="modal">
                            <i class="fas fa-info-circle"></i>
