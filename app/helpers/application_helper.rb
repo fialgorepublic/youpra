@@ -22,12 +22,27 @@ module ApplicationHelper
   end
 
   def find_organizer(match)
-    match = Match.find(match.to_i)
-    if match.game&.organizer&.business_name.present?
-      match.game&.organizer&.business_name
-    else
-      [match.game.organizer.name, match.game.organizer.surname].select(&:present?).join(' ').titleize
-      
+    begin
+      match = Match.find(match.to_i)
+      if match.game.organizer.business_name.present?
+        match.game.organizer.business_name
+      else
+        [match.game.organizer.name, match.game.organizer.surname].select(&:present?).join(' ').titleize
+      end
+    rescue
+      nil
+    end
+  end
+
+  def find_sponsor(match)
+    begin
+      if match.game.sponsor.business_name.present?
+        match.game.sponsor.business_name
+      else
+        [match.game.sponsor.name, match.game.sponsor.surname].select(&:present?).join(' ').titleize
+      end
+    rescue
+      nil
     end
   end
 

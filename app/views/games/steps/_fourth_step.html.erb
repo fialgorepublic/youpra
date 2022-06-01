@@ -198,7 +198,9 @@
             for (var i = 0; i < sponsor_detail.length; i++) {
                 if (own !== sponsor_detail[i]) {
                     if (own.checked === true) {
-                        $(sponsor_detail[i]).val($(`.organizer_${i}`).val())
+                        if(i === 0){
+                            $(sponsor_detail[i]).val($(`.organizer_${i}`).val())
+                        }
                         $(sponsor_detail[i]).prop("readonly", true);
                         sponsor_detail[i].style.backgroundColor = "#ffffff"
                     }
