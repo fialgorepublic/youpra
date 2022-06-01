@@ -5,7 +5,7 @@ namespace :score_update_v2 do
 
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football]
+    white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football golf]
     # white_listed_sports = %w[soccernew baseball rugbyleague rugby hockey bsktbl tennis_scores cricket football golf motogp-schedule]
     sports_list = Sport.where(short_name: white_listed_sports)
     sports_list.each do |sports|
@@ -158,12 +158,18 @@ namespace :score_update_v2 do
 
           gs_match['player'].each do |player|
             get_player = match_result.match.players.find_by(player_id: player['id'])
+            # if get_player.present?
+            #   if match_result.type_three_details.any? && match_result.type_three_details.count == gs_match['player'].count
+            #     match_result.type_three_details.where(player_id: get_player.id).update(actual_points_awarded: player['pos'], total: player['scoreToPar'])
+            #   else
+            #     match_result.type_three_details.create!(player_id: get_player.id, actual_points_awarded: player['pos'], total: player['scoreToPar'])
+            #   end
+            # end
             if get_player.present?
-              if match_result.type_three_details.any? && match_result.type_three_details.count == gs_match['player'].count
-                match_result.type_three_details.where(player_id: get_player.id).update(actual_points_awarded: player['pos'], total: player['scoreToPar'])
-              else
-                match_result.type_three_details.create!(player_id: get_player.id, actual_points_awarded: player['pos'], total: player['scoreToPar'])
-              end
+              detail = match_result.type_three_details.find_or_initialize_by(player_id: get_player.id)
+              detail.actual_points_awarded = player['pos']
+              detail.total = player['scoreToPar']
+              detail.save
             end
           end
           # -------------------------- motogp-schedule --------------------------
