@@ -45,7 +45,7 @@ class PredictionsController < ApplicationController
 
   def create
     return json_response(false, "Sorry, match started.", { type: 2 }) if DateTime.current > @match.start_time
-    return json_response(false, "Sorry, you have already predicted on this match.", { type: 3, predection_id: @match.predictions.where(user_id: @match.predictors.where(email: prediction_params[:user_attributes][:email]).first).first.id}) if @match.predictors.where(email: prediction_params[:user_attributes][:email]).present?
+    return json_response(false, "Sorry, you have already predicted on this match.", { type: 3, prediction_id: @match.predictions.where(user_id: @match.predictors.where(email: prediction_params[:user_attributes][:email]).first).first.id}) if @match.predictors.where(email: prediction_params[:user_attributes][:email]).present?
 
     base_url = request.base_url
     @prediction = @match.predictions.new(prediction_params)
@@ -240,9 +240,13 @@ class PredictionsController < ApplicationController
 
   def update_prediction
     prediction = Prediction.find(params[:prediction_id])
-    if prediction.update(home_score: params[:home_score], away_score: params[:away_score])
+    new_params = prediction.match.game.sport.sport_type == 3 ? { player_one_id: params[:player_one], player_two_id: params[:player_two] } : { home_score: params[:home_score], away_score: params[:away_score] }
+    prediction.assign_attributes(new_params)
+    if prediction.save
       flash[:success] = 'Prediction Updated successfully'
       redirect_to match_predictions_path(prediction.match.link_code)
+    else
+      raise
     end
   end
 

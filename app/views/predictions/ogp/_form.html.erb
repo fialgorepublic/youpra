@@ -378,8 +378,8 @@
              <!--  <p>You can only <span class="yourposition">change your prediction </span> from your Dashboard once you’ve
                 logged into YOUPRA.com</p> -->
               <div class="custom-btn-model">
-                <a class="btn-payment btn btn-success mr-3  custom-btn-options-btn" onclick="update_predictation();">YES</a>
-                <a class="btn-payment btn btn-danger ml-3  custom-btn-options-btn" onclick="hide_pop_on_predictation_cancel();">NO</a>
+                <a class="btn-payment btn btn-success mr-3  custom-btn-options-btn" onclick="update_predication();">YES</a>
+                <a class="btn-payment btn btn-danger ml-3  custom-btn-options-btn" onclick="hide_pop_on_predication_cancel();">NO</a>
               </div>
             </div>
           </div>
@@ -432,32 +432,41 @@
    <script src="https://js.yoco.com/sdk/v1/yoco-sdk-web.js"></script>
    <script>
 
-      function hide_pop_on_predictation_cancel(){
+      function hide_pop_on_predication_cancel(){
          $(".prediction-popup-updation").modal("hide")
       }
 
-      function update_predictation(argument) {
-         // body...
-         prediction = $('#prediction-error-popup').data().predictionId
-         home_score = $('#home-score-input').val()
-         away_score = $('#away-score-input').val()
+      function update_predication(argument) {
+          // body...
+          const prediction = $('#prediction-error-popup').data().predictionId;
+          const home_score = $('#home-score-input').val();
+          const away_score = $('#away-score-input').val();
+          const player_one = $('#player-one-select-option :selected').val();
+          const player_two = $('#player-two-select-option :selected').val();
+
+          const url = new URL("<%= update_prediction_predictions_url %>");
+          url.searchParams.append("home_score", home_score);
+          url.searchParams.append("away_score", away_score);
+          url.searchParams.append("player_one", player_one);
+          url.searchParams.append("player_two", player_two);
+          url.searchParams.append("prediction_id", prediction);
+
           $.ajax({
-            type: "GET",
-            url: "<%= update_prediction_predictions_path %>",
-            data: {home_score: home_score, away_score: away_score, prediction_id: prediction},
-            success: function (response) {
-               $("#prediction-success-popup").modal("show");
-                $("#prediction-error-popup").modal("hide")
-            },
-            error: function () {
-                // toastr.error("Oops, something went wrong.");
-                show_popup({message: "Oops, something went wrong.", data: {type: 2}});
-            },
-            complete: function () {
-                $(".final-step-submit-btn").attr("disabled", false);
-            }
-        });
+              type: "GET",
+              url: url,
+              success: function (response) {
+                  $("#prediction-success-popup").modal("show");
+                  $("#prediction-error-popup").modal("hide")
+              },
+              error: function () {
+                  show_popup({message: "Oops, something went wrong.", data: {type: 2}});
+              },
+              complete: function () {
+                  $(".final-step-submit-btn").attr("disabled", false);
+              }
+          });
       }
+
       function yoco_instance(charge) {
           $("#payment-form").unbind('submit');
           const sdk = new window.YocoSDK({
@@ -810,7 +819,7 @@
                           if (response.success === false) {
                               // toastr.error(response.message);
 
-                            $('#prediction-error-popup').attr('data-prediction-id', response.data.predection_id)
+                            $('#prediction-error-popup').attr('data-prediction-id', response.data.prediction_id)
                               show_popup(response);
                           }
                       }
