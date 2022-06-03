@@ -112,4 +112,23 @@ class ApplicationMailer < ActionMailer::Base
     end
     subject
   end
+
+  # params [:prediction_id]
+  def player_not_playing_reminder
+    prediction = Prediction.find(params[:prediction_id])
+
+    if prediction.player_one.is_playing.blank? || prediction.player_two.is_playing.blank?
+      if prediction.player_not_playing_email_sent.blank?
+        prediction.player_not_playing_email_sent = true
+        if prediction.valid?
+          @prediction = prediction
+          @player_names = []
+          @player_names << prediction.player_one.name if prediction.player_one.is_playing.blank?
+          @player_names << prediction.player_two.name if prediction.player_two.is_playing.blank?
+          mail(from: 'info@youpra.com', to: prediction.user.email, bcc: 'ali.raza@algorepublic.com, asad@thoughtinc.co.za', subject: 'You need to change your prediction (change in participants)')
+          prediction.save
+        end
+      end
+    end
+  end
 end
