@@ -87,7 +87,7 @@ class PredictionsController < ApplicationController
                       puts "info error: failed to send email."
                     end
                     # return redirect_to root_path
-                    return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url, type: 4 })
+                    return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url, type: 4, prediction_id: @prediction.id })
                   rescue
                     puts "info error: Oops, payment successful on yoco but failed to save in system."
                     # return redirect_to root_path
@@ -171,12 +171,12 @@ class PredictionsController < ApplicationController
             # flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
             ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later rescue ''
             # return redirect_to bank_details_match_predictions_path(@match.link_code)
-            return json_response(true, "Pay in organizer account to view your prediction on leaderboard", { redirect_url: bank_details_match_predictions_url(@match.link_code), type: 4 })
+            return json_response(true, "Pay in organizer account to view your prediction on leaderboard", { redirect_url: bank_details_match_predictions_url(@match.link_code), type: 4, prediction_id: @prediction.id })
           else
             # flash[:success] = 'Your prediction has been submitted. Lookout for email confirmation'
             ApplicationMailer.user_prediction(@match, @prediction, base_url).deliver_later rescue ''
             # return redirect_to root_path
-            return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url, type: 4 })
+            return json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url, type: 4, prediction_id: @prediction.id })
           end
         end
       else
@@ -215,7 +215,7 @@ class PredictionsController < ApplicationController
                   puts "Oops, failed to send email."
                 end
                 # flash[:success] = "Prediction saved successfully."
-                return json_response(true, "Prediction saved successfully.", { redirect_url: root_url, type: 4 })
+                return json_response(true, "Prediction saved successfully.", { redirect_url: root_url, type: 4, prediction_id: prediction.id })
               else
                 raise "Oops, failed to capture order."
               end

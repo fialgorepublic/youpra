@@ -494,6 +494,7 @@
           let message = ""
 
           $(".close-payment-modal-btn").modal("hide")
+          $('#prediction-error-popup').attr('data-prediction-id', response?.data?.prediction_id)
 
           if (type) {
               switch (type) {
@@ -818,8 +819,6 @@
                       } else {
                           if (response.success === false) {
                               // toastr.error(response.message);
-
-                            $('#prediction-error-popup').attr('data-prediction-id', response.data.prediction_id)
                               show_popup(response);
                           }
                       }
