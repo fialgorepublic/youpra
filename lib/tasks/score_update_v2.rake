@@ -149,7 +149,7 @@ namespace :score_update_v2 do
         when "golf"
           if gs_match[:status] == 'Not Started'
             match_data[:match_status] = nil
-          elsif gs_match[:status] == 'Finished'
+          elsif gs_match[:status] == 'Finished' || gs_match[:status] == 'Final'
             match_data[:match_status] = '2' # match_end
             su_v2_winner_email(match_result)
           else
