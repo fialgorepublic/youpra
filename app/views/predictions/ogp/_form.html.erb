@@ -135,7 +135,7 @@
                          <span>
                            <!--<%#= amount_format_with_letter(@match.game) %> Sponsored By <%#= full_name(@match.game.sponsor.present? ? @match.game.sponsor : @match&.game&.organizer) %>-->
                            <!--<%#= amount_format_with_letter(@match.game) %> Sponsored By <%#= @match.game.sponsor.present? ? find_sponsor(@match) : find_organizer(@match&.id) %>-->
-                           <%= amount_format_with_letter(@match.game) %> Sponsored By <%= @match.game.sponsor.present? ? find_organizer(@match&.id) : find_organizer(@match&.id) %>
+                           <%= amount_format_with_letter(@match.game) %> Sponsored By <%= @match.game.sponsor.present? ? find_sponsor(@match) : find_organizer(@match&.id) %>
                          </span>
                      </div>
                      <div class="details">
