@@ -49,7 +49,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
         how_paid: record.pay_option,
         prize_split: record.prize&.split_type,
         if_tie: record.prize&.tie_type,
-        show: link_to('Game Detail', dashboard_game_path(record)),
+        show: link_to('Game Detail', dashboard_game_path(record.matches&.first&.id || 0)),
         no_of_players: record.matches&.first&.predictions&.count,
         DT_RowId: record.id
       }
