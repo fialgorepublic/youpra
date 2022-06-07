@@ -37,7 +37,7 @@ class Game < ApplicationRecord
   enum pay_option: {
     "We're watching together and will settle in person": '1',
     'Winner will be responsible to collect from players': '2',
-    'Provide your banking details below': '3',
+    'Players pay into organiser’s bank account and organiser pays the winner(s)': '3',
     'Players must pay online before they make prediction': '4'
   }
 

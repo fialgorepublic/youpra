@@ -166,7 +166,7 @@ class PredictionsController < ApplicationController
       if !@match.payment_required_for_prediction?
         if @prediction.save
           @prediction.user.update(predictor_id: @match.id)
-          if @match.game.pay_option == "Provide your banking details below"
+          if @match.game.pay_option == "Players pay into organiser’s bank account and organiser pays the winner(s)"
             @prediction.update(payment_status: false)
             # flash[:success] = 'Pay in organizer account to view your prediction on leaderboard'
             ApplicationMailer.leaderboard_link(@match, @prediction, base_url).deliver_later rescue ''

@@ -144,7 +144,7 @@ class GamesController < ApplicationController
             # @game.organizer.update(password: code)
             # sign_in(:user, @game.organizer)
           end
-          create_bank_detail(@game, session[:game_params])
+          # create_bank_detail(@game, session[:game_params])
           set_players_for_preloaded_game(@game)
           if params[:commit] == "invite-now"
             @game.advertise_brand = "No"

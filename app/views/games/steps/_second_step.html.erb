@@ -140,17 +140,17 @@
                 </div>
               </div>
             </div>
-            <div id="div_defaultCheck3" class="banking-detail-section hideshowdiv" style="<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Provide your banking details below')  ? 'display: block' : 'display: none' %>">
+            <div id="div_defaultCheck3" class="banking-detail-section hideshowdiv" style="<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Players pay into organiser’s bank account and organiser pays the winner(s)')  ? 'display: block' : 'display: none' %>">
               <div class="banking-headding-row">
                 <div class="row">
                   <div class="col-lg-12">
                     <div class="banking-detail-header-section">
-                      <h4>Provide your banking details below:</h4>
+                      <h4>Remember to add and send the players your banking details (with instructions) with the WhatsApp or Email invite</h4>
                     </div>
                   </div>
                 </div>
               </div>
-              <div class="banking-content-form-section">
+              <!--<div class="banking-content-form-section">
                 <div class="container-fluid">
                   <div class="row">
                     <div class="col-lg-6">
@@ -158,19 +158,19 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom">Bank Name</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Bank Name", value: @game.bank_name.present? ? @game.bank_name : '', disabled: true, required: true %>
+                            <%#= text_field_tag 'game[bank_name]', '', class: "form-control banking-detail-input", placeholder: "Bank Name", value: @game.bank_name.present? ? @game.bank_name : '', disabled: true, required: true %>
                           </div>
                         </div>
                          <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom">Account Name</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_account_name]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "Account Name", value: @game.bank_account_name.present? ? @game.bank_account_name : '', disabled: true, required: true %>
+                            <%#= text_field_tag 'game[bank_account_name]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "Account Name", value: @game.bank_account_name.present? ? @game.bank_account_name : '', disabled: true, required: true %>
                           </div>
                         </div>
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom ">Reference</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_reference]', '', class: "form-control banking-detail-input", placeholder: "Use Reference", value: @game.bank_reference.present? ? @game.bank_reference : '', disabled: true, required: true %>
+                            <%#= text_field_tag 'game[bank_reference]', '', class: "form-control banking-detail-input", placeholder: "Use Reference", value: @game.bank_reference.present? ? @game.bank_reference : '', disabled: true, required: true %>
                           </div>
                         </div>
                       </div>
@@ -180,26 +180,26 @@
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom ">Branch Code</label>
                           <div class="col-sm-6">
-                            <%= number_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57", value: @game.bank_branch.present? ? @game.bank_branch : '', placeholder: "Branch Code", disabled: true, required: true %>
+                            <%#= number_field_tag 'game[bank_branch]', '', class: "form-control banking-detail-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57", value: @game.bank_branch.present? ? @game.bank_branch : '', placeholder: "Branch Code", disabled: true, required: true %>
                           </div>
                         </div>
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom">Account Number</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_account_number]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_account_number.present? ? @game.bank_account_number : '', disabled: true, required: true %>
+                            <%#= text_field_tag 'game[bank_account_number]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_account_number.present? ? @game.bank_account_number : '', disabled: true, required: true %>
                           </div>
                         </div>
                         <div class="form-group row">
                           <label for="inputPassword" class="col-sm-6 form-label-custom">Other Details (optional)</label>
                           <div class="col-sm-6">
-                            <%= text_field_tag 'game[bank_others]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_others.present? ? @game.bank_others : '', disabled: true %>
+                            <%#= text_field_tag 'game[bank_others]', '', class: "form-control amount-indigit banking-detail-input", placeholder: "0000 12345678 00 000", value: @game.bank_others.present? ? @game.bank_others : '', disabled: true %>
                           </div>
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </div>-->
             </div>
             <div id="div_defaultCheck4" class="how-paid-detail-section hideshowdiv" style="<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Players must pay online before they make prediction')  ? 'display: block' : 'display: none' %>">
               <div class="player-how-paid-row">
@@ -472,7 +472,7 @@
       $('#PLAYER_PUT :input').attr("disabled", false);
       $('#game_other_contribution').attr('disabled', true)
       $('#sponsored_prize :input').attr("disabled", true);
-      if ('<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Provide your banking details below') %>' == 'true') {
+      if ('<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Players pay into organiser’s bank account and organiser pays the winner(s)') %>' == 'true') {
         $('#div_defaultCheck3 :input').attr('disabled', false)
       }else {
         $('#div_defaultCheck3 :input').attr('disabled', true)
