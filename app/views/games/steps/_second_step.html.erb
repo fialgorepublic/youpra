@@ -203,11 +203,29 @@
             </div>
             <div id="div_defaultCheck4" class="how-paid-detail-section hideshowdiv" style="<%= (@game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'cash' && @game.pay_option == 'Players must pay online before they make prediction')  ? 'display: block' : 'display: none' %>">
               <div class="player-how-paid-row">
-                <div class="row">
+             <!--    <div class="row">
                   <div class="col-lg-12">
                     <div class="player-how-paid-header-section">
                       <h4>we will deduct a Transaction Fee from each player's entry fee, which is calculated as follows:</h4>
                     </div>
+                  </div>
+                </div> -->
+
+                  <div class="row">
+                  <div class="col-lg-12">
+                    <div class="players-transections-banking-details">
+                    <div class="container-fluid">
+                     <h6>Transaction fees:</h6>
+                    <p class="fee-text">We will deduct a transaction Fee from each player's entry fee, when they pay online.</p>
+
+                    <div class="calculated-link-div">
+                      <a href="#" data-toggle="modal" data-target="#calculator-preview" class="fee-Calculated-link"> Click here to see how the Transaction Fees are calculated></a>
+                    </div>
+
+                    <h6>Your Bank Details:</h6>
+                    <p class="fee-text">We will send you an email requesting your bank details once your players start paying their entry fees online.</p>
+                  </div>
+                  </div>  
                   </div>
                 </div>
               </div>
@@ -225,6 +243,14 @@
                       </div>
                     </div>
                   </div>-->
+                  <div class="row">
+                    <div class="col-lg-12">
+                      <div class="players-transections-banking-details">
+                       <h6 >Fee calculator:</h6>
+                     </div>
+                    </div>
+                    
+                  </div>
                   <div class="row ">
                     <div class="col-lg-6">
                       <div class="form-group custom-paid-amount-option row">
@@ -246,11 +272,11 @@
                         </div>
                       </div>
                   </div>
-                  <div class="col-lg-6">
+             <!--      <div class="col-lg-6">
                     <div class="transaction-calculated-preview">
                       <a href="#" data-toggle="modal" data-target="#calculator-preview"> Click here to see how the Transaction Fees are calculated></a>
                     </div>
-                  </div>
+                  </div> -->
                   </div>
                 </div>
               </div>
