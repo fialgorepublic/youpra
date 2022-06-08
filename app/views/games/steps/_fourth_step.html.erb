@@ -1,5 +1,5 @@
 <div class="col-lg-10">
-  <div class="category-item-content-holder h-100">
+  <div class="category-item-content-holder  h-100">
     <div class="custom-back-to-screen-holder mb-2">
       <a href="javascript:void(0)"><i class="fa fa-angle-left"></i> back </a>
     </div>
@@ -68,17 +68,34 @@
             </div>
           </div>
         </div>
-        <div class="sponsor-details-form-checkbox-section">
+        <div class="sponsor-details-form-checkbox-section user-details-sponsered">
           <div class="container-fluid">
             <div class="row justify-content-center">
               <div class="col-lg-10 checkbox-radio-btn">
                 <div class="sponsor-checkbox-div">
-                  <% Game.sponsor_detail_options.each do |key, val| %>
+ <% Game.sponsor_detail_options.each do |key, val| %>
                     <div class="form-check form-check-inline">
                       <%= form.radio_button :sponsor_detail_option, val, class: 'form-check-input', id: "inlineRadio", onchange: "addSponsorDetail(this)" %>
                       <label class="form-check-label" for="inlineCheckbox1"><%= key %></label>
                     </div>
-                  <% end %>
+                  <% end %>  
+<!-- 
+                  <div class="form-check form-check-inline players-label-checkbox">
+                    <input type="radio" value="1" id="defaultCheck1" name="1" class="form-check-input choose-pay-option">
+                    <label class="form-check-label label-clr" for="defaultCheck1"> 
+                          Same as Organizer
+                           </label>
+                  </div>
+                    <div class="form-check form-check-inline players-label-checkbox">
+                    <input type="radio" value="2" id="defaultCheck2" name="1" class="form-check-input choose-pay-option">
+                    <label class="form-check-label label-clr" for="defaultCheck2"> 
+                          Not Same as Organizer
+                           </label>
+                  </div> -->
+
+
+
+
                 </div>
               </div>
             </div>
