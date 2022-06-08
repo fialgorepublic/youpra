@@ -60,7 +60,7 @@ class Game < ApplicationRecord
   enum sponsor_detail_option: {
     'Same as Organizer': '1',
     'Not Same as Organizer': '2',
-    'Promote sponsor brand also?': '3'
+    # 'Promote sponsor brand also?': '3'
   }
 
   def current_step
