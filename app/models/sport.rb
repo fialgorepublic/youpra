@@ -8,4 +8,7 @@ class Sport < ApplicationRecord
   validates :sport_type, presence: true
 
   scope :sorted, -> { order(sort_order: :asc) }
+
+  # One Game Prediction -> Create Own Game Sports
+  scope :ogp_cog_sports, -> { sorted.where("short_name != 'f1-schedule' OR short_name IS NULL") }
 end
