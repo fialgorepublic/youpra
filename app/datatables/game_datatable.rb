@@ -14,7 +14,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
     # or in aliased_join_table.column_name format
     @view_columns ||= {
       date: { source: 'Match.start_date', searchable: true },
-      id: { source: 'Game.id', searchable: true },
+      id: { source: 'Match.id', searchable: true },
       sport: { source: 'Sport.name', searchable: true },
       game: { source: 'Team.title', searchable: true },
       organizer_name: { source: 'User.name', searchable: true },
