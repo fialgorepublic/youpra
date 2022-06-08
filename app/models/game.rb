@@ -42,7 +42,7 @@ class Game < ApplicationRecord
   }
 
   enum sponsor_pay_option: {
-    'Sponsor pays online and player withdraws winning from site': '1',
+    'Sponsor pays online and site pays prize money to winner': '1',
     'Winners to collect from sponsor': '2'
   }
 
