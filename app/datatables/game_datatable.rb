@@ -36,7 +36,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
     records.map do |record|
       {
         date: record.matches&.first&.start_date,
-        id: record.id,
+        id: record.matches&.first&.id,
         sport: record.sport&.name,
         game: record.sport&.sport_type == 3 ? record.league&.name : "#{record.matches&.first&.home_team&.title} vs #{record.matches&.first&.away_team&.title}",
         organizer_name: record.organizer&.name,
@@ -51,7 +51,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
         if_tie: record.prize&.tie_type,
         show: link_to('Game Detail', dashboard_game_path(record.matches&.first&.id || 0)),
         no_of_players: record.matches&.first&.predictions&.count,
-        DT_RowId: record.id
+        DT_RowId: record.matches&.first&.id
       }
     end
   end
