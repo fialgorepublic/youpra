@@ -73,29 +73,12 @@
             <div class="row justify-content-center">
               <div class="col-lg-10 checkbox-radio-btn">
                 <div class="sponsor-checkbox-div">
- <% Game.sponsor_detail_options.each do |key, val| %>
-                    <div class="form-check form-check-inline">
-                      <%= form.radio_button :sponsor_detail_option, val, class: 'form-check-input', id: "inlineRadio", onchange: "addSponsorDetail(this)" %>
-                      <label class="form-check-label" for="inlineCheckbox1"><%= key %></label>
-                    </div>
-                  <% end %>  
-<!-- 
-                  <div class="form-check form-check-inline players-label-checkbox">
-                    <input type="radio" value="1" id="defaultCheck1" name="1" class="form-check-input choose-pay-option">
-                    <label class="form-check-label label-clr" for="defaultCheck1"> 
-                          Same as Organizer
-                           </label>
-                  </div>
+                  <% Game.sponsor_detail_options.each do |key, val| %>
                     <div class="form-check form-check-inline players-label-checkbox">
-                    <input type="radio" value="2" id="defaultCheck2" name="1" class="form-check-input choose-pay-option">
-                    <label class="form-check-label label-clr" for="defaultCheck2"> 
-                          Not Same as Organizer
-                           </label>
-                  </div> -->
-
-
-
-
+                      <%= form.radio_button :sponsor_detail_option, val, class: 'form-check-input choose-pay-option', id: "game_sponsor_detail_option_#{val}", onchange: "addSponsorDetail(this)" %>
+                      <%= form.label key, class: "form-check-label label-clr", for: "game_sponsor_detail_option_#{val}" %>
+                    </div>
+                  <% end %>
                 </div>
               </div>
             </div>
