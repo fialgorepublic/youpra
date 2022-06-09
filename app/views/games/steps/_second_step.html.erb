@@ -131,9 +131,17 @@
                     <div class="puts-in-form-section tab-pane <%= ( @game.playing_purpose == 'Each Player Put in') && (@game.player_contribution == 'other') ? 'active' : '' %>" id="other">
                       <div class="form-group row" id="player-put-in-other">
                         <label for="inputPassword" class="col-sm-3 col-form-label">Description:</label>
-                        <div class="col-sm-5">
-                          <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of something / chocolates", required: true %>
+                        <div class="col-sm-9">
+                          <div class="col-sm-5">
+                            <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of something / chocolates", required: true %>
+                          </div>
+                          <div class="content-other-text">
+                         <p>This is what each player will need to put into the prize pot.</p> 
+                         <p>As organiser, remember to let your players know how the winner(s) must collect from each other.</p>
                         </div>
+
+                        </div>
+                    
                       </div>
                     </div>
                   </div>
@@ -348,7 +356,15 @@
                           <label for="inputPassword" class="col-sm-3 col-form-label">Description:</label>
                           <div class="col-sm-5">
                             <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of something / chocolates", required: true %>
+
                           </div>
+                        </div>
+                        <div class="sponsored_other-section_textarea">
+                          <div class="form-group">
+                            <label class="col-form-label">Provide details (instructions) about how the winner(s) can collect this prize from the sponsor:</label>
+                            <textarea class="form-control" rows="3"></textarea>
+                          </div>
+                          
                         </div>
                     </div>
                   </div>
