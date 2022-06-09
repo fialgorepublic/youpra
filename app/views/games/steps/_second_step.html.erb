@@ -356,15 +356,13 @@
                           <label for="inputPassword" class="col-sm-3 col-form-label">Description:</label>
                           <div class="col-sm-5">
                             <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of something / chocolates", required: true %>
-
                           </div>
-                        </div>
-                        <div class="sponsored_other-section_textarea">
-                          <div class="form-group">
-                            <label class="col-form-label">Provide details (instructions) about how the winner(s) can collect this prize from the sponsor:</label>
-                            <textarea class="form-control" rows="3"></textarea>
+                          <div class="sponsored_other-section_textarea">
+                            <div class="form-group">
+                              <label class="col-form-label">Provide details (instructions) about how the winner(s) can collect this prize from the sponsor:</label>
+                              <%= form.text_area :collect_from_sponsor, class: 'form-control', rows: '4'%>
+                            </div>
                           </div>
-                          
                         </div>
                     </div>
                   </div>
@@ -681,6 +679,7 @@
     $('#sponsored-cash :input').attr('disabled', false)
     $('#div_sponsoredcheck1').hide()
     $('#div_sponsoredcheck2').hide()
+    $('#div_sponsoredcheck2 :input').attr('disabled', false)
     $('#btn-other-sponsored').removeClass('active');
     $('#sponsored-other').removeClass('active');
     $('#btn-other-sponsored').removeClass('sponsored-toggle-active');
@@ -714,6 +713,7 @@
     $('#btn-other-sponsored').addClass('sponsored-toggle-active');
     $('#div_sponsoredcheck1').hide()
     $('#div_sponsoredcheck2').hide()
+    $('#div_sponsoredcheck2 :input').attr('disabled', true)
 
   });
 
