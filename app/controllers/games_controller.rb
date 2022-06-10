@@ -156,6 +156,7 @@ class GamesController < ApplicationController
         end
         # end
       else
+        @game.next_step if @game.current_step == "second" && (@game.playing_purpose_before_type_cast == "each_player_contribute" && @game.player_contribution_before_type_cast == "2")
         @game.next_step if @game.current_step == "second" && (@game.playing_purpose_before_type_cast == "fun")
         @game.next_step
       end
@@ -825,9 +826,9 @@ class GamesController < ApplicationController
   end
 
   def session_remove_prize_attr
-    if params[:remove_prize_attributes].present? && params[:remove_prize_attributes].downcase == "true"
-      session['game_params']['prize_attributes']['split_detail'] = {} if session['game_params'].present? && session['game_params']['prize_attributes'].present?
-    end
+    # if params[:remove_prize_attributes].present? && params[:remove_prize_attributes].downcase == "true"
+    #   session['game_params']['prize_attributes']['split_detail'] = {} if session['game_params'].present? && session['game_params']['prize_attributes'].present?
+    # end
   end
 
   def remove_extra_params_for_preload_game
