@@ -158,21 +158,28 @@
                      <div class="details">
                         <label>Your entrance fee is ….</label>
                         <!--<p>R<%#= @match.game.amount %></p>-->
-                        <p><%= format_amount(@match) %></p>
+                       <% if @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "2" %>
+                         <p><%= @match.game.other_contribution %></p>
+                       <% else %>
+                         <p><%= format_amount(@match) %></p>
+                       <% end %>
                      </div>
                      <!--  -->
-                     <div class="details">
-                        <label>Payment method</label>
+                      <div class="details">
                         <% if @match.game.pay_option == "We're watching together and will settle in person" %>
-                        <p>Together, settling in person</p>
+                          <label>Payment method</label>
+                          <p>Together, settling in person</p>
                         <% elsif @match.game.pay_option == "Winner will be responsible to collect from players" %>
-                        <p>Collect from players</p>
+                          <label>Payment method</label>
+                          <p>Collect from players</p>
                         <% elsif @match.game.pay_option == "Players pay into organiser’s bank account and organiser pays the winner(s)" %>
-                        <p>Pay into organizer's bank account</p>
+                          <label>Payment method</label>
+                          <p>Pay into organizer's bank account</p>
                         <% elsif @match.game.pay_option == "Players must pay online before they make prediction" %>
-                        <p>Pay here & now when you submit</p>
+                          <label>Payment method</label>
+                          <p>Pay here & now when you submit</p>
                         <% end %>
-                     </div>
+                      </div>
                      <% end %>
                      <div class="detail-btn">
                         <%= link_to "view full competition details", full_game_detail_match_predictions_path(@match.link_code), class: 'btn', target: '_blank' %>
