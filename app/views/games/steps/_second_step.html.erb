@@ -352,20 +352,22 @@
                     </div>
                     <!-------- other tab content---------------->
                     <div class="puts-in-form-section tab-pane <%= (@game.playing_purpose == 'Sponsor Prize') && (@game.player_contribution == 'other') ? 'active' : '' %>" id="sponsored-other">
+                       
                         <div class="form-group row" id="sponsor-put-in-other">
                           <label for="inputPassword" class="col-sm-3 col-form-label">Description:</label>
                           <div class="col-sm-5">
                             <%= form.text_field :other_contribution, class: 'form-control amount-indigit', placeholder: "Bottle of something / chocolates", required: true %>
                           </div>
-                     
-                        </div>
-                     
-                              <div class="sponsored_other-section_textarea">
+
+                             <div class="sponsored_other-section_textarea ">
                             <div class="form-group">
                               <label class="col-form-label">Provide details (instructions) about how the winner(s) can collect this prize from the sponsor:</label>
                               <%= form.text_area :collect_from_sponsor, class: 'form-control', rows: '4'%>
                             </div>
                           </div> 
+                     
+                        </div>
+               
                         
                         
                     </div>
