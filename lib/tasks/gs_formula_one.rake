@@ -44,7 +44,7 @@ def get_formula_one_driver_info(tournament, sports, league)
     data[:venue] = tournament.dig(:race, :track)
     data[:match_id] = tournament.dig(:id)
     data[:match_date] = tournament.dig(:race, :date)
-    data[:match_time] = DateTime.strptime("#{data[:match_date]} 12:00", "%d.%m.%Y %H:%M")
+    data[:match_time] = DateTime.strptime("#{data[:match_date]} #{tournament.dig(:race, :time)}", "%d.%m.%Y %H:%M")
     game = PreloadGame.find_or_initialize_by(match_id: data[:match_id])
     game.assign_attributes(data)
     game.save
