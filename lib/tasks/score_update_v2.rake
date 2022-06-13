@@ -213,6 +213,7 @@ namespace :score_update_v2 do
             if get_player.present?
               detail = match_result.type_three_details.find_or_initialize_by(player_id: get_player.id)
               detail.actual_points_awarded = player['pos']
+              detail.total = player['time']
               detail.save
             end
           end
