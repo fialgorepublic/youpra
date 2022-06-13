@@ -20,18 +20,24 @@
     <tr>
       <% if @match.game.playing_purpose_before_type_cast == "fun" %>
         <td colspan="2" style="color: #0180F4; font-weight:600;">Bragging Rights (you were playing for fun)</td>
-      <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
-        <% if @winners && @winners.any? %>
-          <% if @match.game.prize.present? && (@match.game.prize.split_type == 'equally split' || @match.game.prize.split_type == 'custom split') %>
+      <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.player_contribution_before_type_cast == "2" %>
+        <% if @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.player_contribution_before_type_cast == "2" %>
+          <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.predictions.count}x #{@match.game.other_contribution}" %></td>
+        <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" || @match.game.player_contribution_before_type_cast == "2" %>
+          <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.game.other_contribution}" %></td>
+        <% else %>
+          <% if @winners && @winners.any? %>
+            <% if @match.game.prize.present? && (@match.game.prize.split_type == 'equally split' || @match.game.prize.split_type == 'custom split') %>
+              <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
+            <% else %>
+              <% calculate_winners = calculate_equally_split(@match, '').split(" ")[1].to_f %>
+              <!--<td colspan="2" style="color: #0180F4; font-weight:600;">R <%#= calculate_winners/@winners.count %> </td>-->
+              <td colspan="2" style="color: #0180F4; font-weight:600;"><%= format_amount(@match, calculate_winners / @winners.count) %></td>
+            <% end %>
+          <% elsif @match.game.prize.present? %>
+            <!--<td colspan="2" style="color: #0180F4; font-weight:600;"><%#= calculate_equally_split(@match, @split_percent) %> </td>-->
             <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
-          <% else %>
-            <% calculate_winners = calculate_equally_split(@match, '').split(" ")[1].to_f %>
-            <!--<td colspan="2" style="color: #0180F4; font-weight:600;">R <%#= calculate_winners/@winners.count %> </td>-->
-            <td colspan="2" style="color: #0180F4; font-weight:600;"><%= format_amount(@match, calculate_winners / @winners.count) %></td>
           <% end %>
-        <% elsif @match.game.prize.present? %>
-          <!--<td colspan="2" style="color: #0180F4; font-weight:600;"><%#= calculate_equally_split(@match, @split_percent) %> </td>-->
-          <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
         <% end %>
       <% end %>
     </tr>
@@ -51,6 +57,36 @@
           <p style="font-weight: 600;">
             Please send us your BANK DETAILS so that we can make payment to you (If you are outside of South Africa,
             then please provide us with your SWIFT or BIC code).
+          </p>
+        </td>
+      </tr>
+    <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.player_contribution_before_type_cast == "2" %>
+      <tr>
+        <td colspan="2">This is how you claim the prize:</td>
+      </tr>
+      <tr>
+        <td>
+          <p style="font-weight: 600;">
+            The organiser set up the competition so that the winner will be responsible to collect from everyone, so we
+            hope you're up to it (or get some help from the organiser):)
+          </p>
+        </td>
+      </tr>
+    <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" || @match.game.player_contribution_before_type_cast == "2" %>
+      <tr>
+        <td colspan="2">This is how you claim the prize:</td>
+      </tr>
+      <tr>
+        <td>
+          <p style="font-weight: 600;">
+            The organiser said that this is what you need to do to claim the sponsored prize:
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p style="font-weight: 600;">
+            <%= @match.game.collect_from_sponsor %>
           </p>
         </td>
       </tr>
