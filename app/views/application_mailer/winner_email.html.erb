@@ -22,7 +22,7 @@
         <td colspan="2" style="color: #0180F4; font-weight:600;">Bragging Rights (you were playing for fun)</td>
       <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.player_contribution_before_type_cast == "2" %>
         <% if @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "2" %>
-          <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.predictions.count}x #{@match.game.other_contribution}" %></td>
+          <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.predictions.count > 0 ? @match.predictions.count - 1 : 0}x #{@match.game.other_contribution}" %></td>
         <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "2" %>
           <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.game.other_contribution}" %></td>
         <% else %>
