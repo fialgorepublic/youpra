@@ -201,7 +201,7 @@
                         if(i === 0){
                             $(sponsor_detail[i]).val($(`.organizer_${i}`).val())
                         }
-                        $(sponsor_detail[i]).prop("readonly", true);
+                        // $(sponsor_detail[i]).prop("readonly", true);
                         sponsor_detail[i].style.backgroundColor = "#ffffff"
                     }
                 }
@@ -211,7 +211,7 @@
                 if (own !== sponsor_detail[i]) {
                     if (own.checked === true) {
                         $(sponsor_detail[i]).val('')
-                        $(sponsor_detail[i]).prop("readonly", false);
+                        // $(sponsor_detail[i]).prop("readonly", false);
                     }
                 }
             }
