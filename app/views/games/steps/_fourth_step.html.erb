@@ -192,7 +192,7 @@
 <script type="text/javascript">
 
     function addSponsorDetail(e) {
-        var own = e;
+        /*var own = e;
         var sponsor_detail = $(".sponsor_detail");
         if (e.value === '1') {
             for (var i = 0; i < sponsor_detail.length; i++) {
@@ -215,6 +215,13 @@
                     }
                 }
             }
+        }*/
+        if (e.value === '1') {
+            let name = $("#game_organizer_attributes_name").val();
+            let email = $("#game_organizer_attributes_email").val();
+
+            $("#game_sponsor_attributes_name").val(name);
+            $("#sponsor_email").val(email);
         }
     }
 
