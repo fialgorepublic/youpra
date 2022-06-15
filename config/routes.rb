@@ -72,6 +72,7 @@ Rails.application.routes.draw do
       post :complete_paypal_checkout
       get :click_count
       get :update_prediction
+      post :prediction_info
     end
   end
 

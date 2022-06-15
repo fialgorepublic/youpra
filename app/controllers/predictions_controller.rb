@@ -239,15 +239,44 @@ class PredictionsController < ApplicationController
   def full_game_detail; end
 
   def update_prediction
-    prediction = Prediction.find(params[:prediction_id])
+    begin
+      prediction = Prediction.find(params[:prediction_id])
+
+      if DateTime.current > prediction.match.start_time
+        return json_response(false, "Sorry, match started.", { type: 2, prediction_id: prediction.id })
+      end
+
+      if prediction.match.payment_required_for_prediction? && (prediction.payment.payment_status_unpaid? || prediction.payment_status.blank?)
+        return json_response(false, "Please first pay to create prediction.", { type: 2, prediction_id: prediction.id })
+      end
+    rescue
+      return json_response(false, "Oops, Something went wrong.", { type: 2 })
+    end
+
     new_params = prediction.match.game.sport.sport_type == 3 ? { player_one_id: params[:player_one], player_two_id: params[:player_two] } : { home_score: params[:home_score], away_score: params[:away_score] }
     prediction.assign_attributes(new_params)
     if prediction.save
-      flash[:success] = 'Prediction Updated successfully'
-      redirect_to match_predictions_path(prediction.match.link_code)
+      json_response(true, "Your prediction has been submitted. Lookout for email confirmation", { redirect_url: root_url, type: 4, prediction_id: prediction.id })
     else
-      raise
+      json_response(false, "Oops, Something went wrong.", { type: 2, prediction_id: prediction.id })
     end
+  end
+
+  def prediction_info
+    if params[:email].blank? || params[:match_id].blank?
+      return json_response(false, "Oops, invalid params.", { type: 2 })
+    end
+
+    match = Match.find(params[:match_id])
+
+    if DateTime.current > match.start_time
+      return json_response(false, "Sorry, match started.", { type: 2 })
+    end
+    if match.predictors.where(email: params[:email]).present?
+      return json_response(false, "Sorry, you have already predicted on this match.", { type: 3, prediction_id: match.predictions.where(user_id: match.predictors.where(email: params[:email]).first).first.id })
+    end
+
+    json_response(true, "Yes, you can make prediction.")
   end
 
   def player_image
