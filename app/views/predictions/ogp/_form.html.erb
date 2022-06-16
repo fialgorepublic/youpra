@@ -383,7 +383,7 @@
           <!--  <p>You can only <span class="yourposition">change your prediction </span> from your Dashboard once you’ve
              logged into YOUPRA.com</p> -->
           <div class="custom-btn-model">
-            <a class="btn-payment btn btn-success mr-3  custom-btn-options-btn" onclick="update_predication();">YES</a>
+            <a class="btn-payment btn btn-success mr-3  custom-btn-options-btn" id="ok-prediction-error-popup">YES</a>
             <a class="btn-payment btn btn-danger ml-3  custom-btn-options-btn" onclick="hide_pop_on_predication_cancel();">NO</a>
           </div>
         </div>
@@ -437,7 +437,7 @@
           $(".prediction-popup-updation").modal("hide")
       }
 
-      function update_predication(argument) {
+      /*function update_predication(argument) {
           // body...
 
           $(".final-step-submit-btn").attr("disabled", true);
@@ -448,7 +448,7 @@
           const player_one = $('#player-one-select-option :selected').val();
           const player_two = $('#player-two-select-option :selected').val();
 
-          const url = new URL("<%= update_prediction_predictions_url %>");
+          const url = new URL("<%#= update_prediction_predictions_url %>");
           url.searchParams.append("home_score", home_score);
           url.searchParams.append("away_score", away_score);
           url.searchParams.append("player_one", player_one);
@@ -469,7 +469,7 @@
                   $(".final-step-submit-btn").attr("disabled", false);
               }
           });
-      }
+      }*/
 
       function yoco_instance(charge) {
           $("#payment-form").unbind('submit');
@@ -565,7 +565,7 @@
               $("#prediction-note-popup").modal("hide");
           });
           <% end %>
-      });
+
       // select home score input on page load...
       let input = document.getElementById('home-score-input');
       if (input){
@@ -901,6 +901,42 @@
           <% end %>
       });
 
+      //update prediction...
+      $("#ok-prediction-error-popup").on("click", function () {
+          // body...
+
+          $(".final-step-submit-btn").attr("disabled", true);
+
+          let prediction = $('#prediction-error-popup').attr("data-prediction-id");
+          console.log("prediction", prediction)
+          let home_score = $('#home-score-input').val();
+          let away_score = $('#away-score-input').val();
+          let player_one = $('#player-one-select-option :selected').val();
+          let player_two = $('#player-two-select-option :selected').val();
+
+          let url = new URL("<%= update_prediction_predictions_url %>");
+          url.searchParams.append("home_score", home_score);
+          url.searchParams.append("away_score", away_score);
+          url.searchParams.append("player_one", player_one);
+          url.searchParams.append("player_two", player_two);
+          url.searchParams.append("prediction_id", prediction);
+
+          $.ajax({
+              type: "GET",
+              url: url,
+              success: function (response) {
+                  $("#prediction-success-popup").modal("show");
+                  $("#prediction-error-popup").modal("hide")
+              },
+              error: function () {
+                  show_popup({message: "Oops, something went wrong.", data: {type: 2}});
+              },
+              complete: function () {
+                  $(".final-step-submit-btn").attr("disabled", false);
+              }
+          });
+      });
+
       // prediction popups...
       $("#ok-prediction-success-popup-btn").on("click", function () {
           $("#prediction-success-popup").modal("hide");
@@ -916,6 +952,8 @@
       });
       $("#ok-error-popup").on("click", function () {
           $("#error-popup").modal("hide");
+      });
+
       });
   </script>
 <% end %>
