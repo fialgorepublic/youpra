@@ -114,7 +114,11 @@ module ApplicationHelper
     elsif match.game.playing_purpose == 'Each Player Put in'
       predictions_count = match.predictions.count
       value = get_amount * amount
-      total_value = amount - value
+      if match.game.pay_option_before_type_cast == '1'
+        total_value = amount
+      else
+        total_value = amount - value
+      end
       total_amount = (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
     end
     ("%.2f" % total_amount).to_f
@@ -187,7 +191,11 @@ module ApplicationHelper
       elsif match.game.playing_purpose == 'Each Player Put in'
         predictions_count = match.predictions.count
         value = get_amount * amount
-        total_value = amount - value
+        if match.game.pay_option_before_type_cast == '1'
+          total_value = amount
+        else
+          total_value = amount - value
+        end
         get_total_amount = (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
         total_amount = get_total_amount
       end
@@ -201,7 +209,11 @@ module ApplicationHelper
       elsif match.game.playing_purpose == 'Each Player Put in'
         predictions_count = match.predictions.count
         value = get_amount * amount
-        total_value = amount - value
+        if match.game.pay_option_before_type_cast == '1'
+          total_value = amount
+        else
+          total_value = amount - value
+        end
         get_total_amount = (total_value * predictions_count) if predictions_count.positive? && match.game&.amount.present?
         split_amount = percentage.to_f/100 * get_total_amount
         total_amount = split_amount
