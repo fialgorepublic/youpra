@@ -13,6 +13,7 @@ class HomeController < ApplicationController
   end
 
   def how_to
+    @sports = Sport.sorted.where.not(short_name: nil)
     @how_to_categories = HowToCategory.joins(:how_tos).includes(:how_tos).order(id: :asc).order("how_tos.sort_order asc").order("how_tos.title asc")
     @url = @how_to.video_url if @how_to.present? && @how_to.video_url.present?
     @url ||= HowTo.joins(:how_to_category).order(id: :asc).order("how_tos.sort_order asc").order("how_tos.title asc").first&.video_url
