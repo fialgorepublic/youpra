@@ -75,7 +75,7 @@ class Match < ApplicationRecord
   end
 
   def payment_required_for_prediction?
-    !(self.game.playing_purpose == "Fun (No physical prize)" || self.game.playing_purpose == "Sponsor Prize" || self.game.pay_option == "We're watching together and will settle in person" || self.game.pay_option == "Winner will be responsible to collect from players" || self.game.player_contribution == "other")
+    !(self.game.playing_purpose == "Fun (No physical prize)" || self.game.playing_purpose == "Sponsor Prize" || self.game.pay_option == "We're watching together and will settle in person" || self.game.pay_option_before_type_cast == "3" || self.game.pay_option == "Winner will be responsible to collect from players" || self.game.player_contribution == "other")
   end
 
   def payment_currency_is_zar?
