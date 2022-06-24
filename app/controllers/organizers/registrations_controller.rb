@@ -24,7 +24,7 @@ class Organizers::RegistrationsController < Devise::RegistrationsController
         resource.assign_attributes(sign_up_params)
         resource.is_registered = true
       else
-        build_resource(sign_up_params)
+        resource = build_resource(sign_up_params)
       end
 
       resource.role = 'organizer'
