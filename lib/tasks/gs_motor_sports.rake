@@ -5,26 +5,28 @@ namespace :gs_motor_sports do
   desc "TODO"
   task all: :environment do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
-    schedule_url = "#{base_url}/motors/motogp-schedule"
-    puts "debug: info => schedule_url: #{schedule_url}"
+    schedule_urls = %W[#{base_url}/motors/motogp-schedule #{base_url}/motors/motogp-live]
+    puts "debug: info => schedule_url: #{schedule_urls}"
     sports = Sport.find_by(short_name: 'motogp-schedule')
-    schedule_response = HTTParty.get(schedule_url)
     begin
-      if schedule_response.code == 200
-        schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
-        schedule_body.find_all_values_for(:tournament).flatten.each do |gs_tournament|
-          league_name = gs_tournament[:name]&.strip
-          if league_name.present?
-            league = League.find_or_initialize_by(name: league_name)
-            league.sport = sports
-            league.gs_id = gs_tournament[:id]
-            league.save
+      schedule_urls.each do |schedule_url|
+        schedule_response = HTTParty.get(schedule_url)
+        if schedule_response.code == 200
+          schedule_body = Hash.from_xml(schedule_response.body).with_indifferent_access
+          schedule_body.find_all_values_for(:tournament).flatten.each do |gs_tournament|
+            league_name = gs_tournament[:name]&.strip
+            if league_name.present?
+              league = League.find_or_initialize_by(name: league_name)
+              league.sport = sports
+              league.gs_id = gs_tournament[:id]
+              league.save
 
-            get_motor_sports_driver_info(gs_tournament, sports, league)
+              get_motor_sports_driver_info(gs_tournament, sports, league)
+            end
           end
+        else
+          puts "debug: error #{sports.name} => schedule response code error"
         end
-      else
-        puts "debug: error #{sports.name} => schedule response code error"
       end
     rescue => e
       puts "debug: error #{sports.name} => gs_motor_sports rescue #{e}"
@@ -60,7 +62,7 @@ def get_motor_sports_driver_info(tournament, sports, league)
         end
       end
     end
-    # Match::PlayerUpdateService.call(game.id)
+    Match::PlayerUpdateService.call(game.id)
   rescue => e
     puts "debug: error #{} => gs_motor_sports rescue #{e}"
   end
