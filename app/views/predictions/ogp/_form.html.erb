@@ -551,20 +551,23 @@
           $(".final-step-submit-btn").attr("disabled", false);
 
           <% if %w[motogp-schedule f1-schedule].include?(@match&.game&.sport&.short_name) %>
-          $("#prediction-note-popup").modal("show")
+            <% if (@match.start_time - 1.day) <= Time.now %>
+              $("#prediction-note-popup").modal("hide")
+            <% else %>
+              $("#prediction-note-popup").modal("show")
+              $("#close-prediction-note-popup-btn").on("click", function (e) {
+                  e.preventDefault();
 
-          $("#close-prediction-note-popup-btn").on("click", function (e) {
-              e.preventDefault();
+                  $("#prediction-note-popup").modal("hide");
+              });
 
-              $("#prediction-note-popup").modal("hide");
-          });
+              $("#ok-prediction-note-popup-btn").on("click", function (e) {
+                  e.preventDefault();
 
-          $("#ok-prediction-note-popup-btn").on("click", function (e) {
-              e.preventDefault();
-
-              $("#prediction-note-popup").modal("hide");
-          });
-          <% end %>
+                  $("#prediction-note-popup").modal("hide");
+              });
+            <% end %>
+          <% end -%>
 
       // select home score input on page load...
       let input = document.getElementById('home-score-input');
