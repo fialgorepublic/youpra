@@ -174,7 +174,7 @@
                   <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
                     <div><%= prediction.user&.name&.titleize %></div>
                     <% if @match.game.player_contribution == "other" %>
-                      <%= @match.game.other_contribution %>
+                      <%= "#{@match.predictions.count > 0 ? @match.predictions.count - 1 : 0}x " + @match.game.other_contribution %>
                     <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.playing_purpose_before_type_cast == "sponsor_prize" %>
                       <% if @match.game.prize.present? && @match.game.prize.split_detail.present? %>
                         <%= "#{calculate_equally_split(@match, @match.game.prize.split_detail[(index + 1).to_s])} " %>
