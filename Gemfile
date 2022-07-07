@@ -14,6 +14,7 @@ gem 'jbuilder', '~> 2.5'
 gem 'httparty'
 gem 'ransack'
 gem 'carrierwave', '~> 2.0'
+gem 'rmagick'
 gem "rqrcode", "~> 2.0"
 gem 'devise'
 gem 'whenever', require: false
