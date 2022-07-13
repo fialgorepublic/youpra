@@ -38,7 +38,7 @@ class Organizers::RegistrationsController < Devise::RegistrationsController
           # respond_with resource, location: after_sign_up_path_for(resource)
           # updated code
           flash[:notice] = "Please continue to login"
-          sign_up(resource_name, resource)
+          # sign_up(resource_name, resource)
           respond_with resource, location: new_user_session_path
         else
           set_flash_message! :notice, :"signed_up_but_#{resource.inactive_message}"
