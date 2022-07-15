@@ -11,6 +11,15 @@
               <hr>
               <h2>Sign Up</h2>
               <h4 class="font-weight-light">Hello! let's get started</h4>
+              <% if resource.errors.any? %>
+                <div id="error_explanation">
+                  <ul>
+                    <% resource.errors.full_messages.each do |msg| %>
+                      <li><%= msg %></li>
+                    <% end %>
+                  </ul>
+                </div>
+              <% end %>
               <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: {class: "pt-4"}) do |f| %>
                 <div class="form-row">
                   <div class="col-6">
