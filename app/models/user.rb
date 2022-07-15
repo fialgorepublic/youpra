@@ -3,6 +3,7 @@ class User < ApplicationRecord
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable
+  devise :validatable, password_length: 6..128
   before_save :default_values
   has_many :organizer_games, class_name: "Game", foreign_key: :organizer_id
   belongs_to :sponsor, class_name: "Game", optional: true
