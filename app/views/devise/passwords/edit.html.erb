@@ -19,14 +19,14 @@
                   </ul>
                 </div>
               <% end %>
-                <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { class: "pt-4", method: "put" }) do |f| %>
+              <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { class: "pt-4", method: "put" }) do |f| %>
                 <%= f.hidden_field :reset_password_token %>
                 <div class="form-group">
                   <label for="newPassword">New Password</label>
                   <% if @minimum_password_length %>
                     <em>(<%= @minimum_password_length %> characters minimum)</em><br />
                   <% end %>
-                  <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-control", minlength: 6 %>
+                  <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-control", required: true, minlength: 6 %>
                 </div>
                 <div class="form-group">
                   <%= f.label :password_confirmation, "Confirm new password" %>
