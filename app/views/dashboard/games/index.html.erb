@@ -3,11 +3,19 @@
       th, td {
           white-space: nowrap;
       }
+.table-responsive-admin{
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    max-height: 470px;
+}
+
   </style>
 <% end %>
 <div class="content-wrapper dashboard-wrapper dashboard-table">
   <% if current_user.role_super_admin? %>
-    <div class="table-responsive">
+    <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
+    <div class="table-responsive-admin">
       <table id="games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
         <thead>
         <tr>
@@ -30,7 +38,7 @@
         </tr>
         </thead>
         <tbody>
-        <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
+
         </tbody>
       </table>
     </div>
@@ -82,6 +90,11 @@
             "ajax": {
                 "url": $('#users-datatable').data('source')
             },
+            fixedHeader: {
+                header: true,
+                footer: true
+            },
+            order: [[2, 'desc']],
             "pagingType": "full_numbers",
             "columns": [
                 {"data": 'show'},
