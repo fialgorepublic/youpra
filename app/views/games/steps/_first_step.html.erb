@@ -1,3 +1,10 @@
+<div class="loading-overlay">
+  <div class="loading-content-div">
+    <p class="fas fa-spinner fa-3x fa-spin"></p>
+    <p>Loading...</p>
+  </div>
+
+</div>
 <div class="col-lg-10 col-md-12">
   <div class="category-item-content-holder">
     <!--<div class="custom-back-to-screen-holder">
@@ -672,6 +679,7 @@
 
           type_three = '<%= @game&.sport&.sport_type == 1 || @game&.sport&.sport_type == 2  %>'
           preload_game = '<%= @game.preload_games? %>'
+          let overlay = document.getElementsByClassName('loading-overlay')[0]
           <% unless @game.sport.nil? %>
           if (type_three === 'false') {
               $('.type-one-required').removeClass('required')
@@ -797,6 +805,7 @@
           });
 
           $("#upload-player-input").change(function (e) {
+              overlay.classList.toggle('is-active')
               var files = $(this).prop("files");
               if (files.length > 0) {
                   var form_data = new FormData();
@@ -813,10 +822,12 @@
                               toastr.error(response?.message)
                           } else {
                               $(".player_fields").html(response);
+                              overlay.classList.toggle('is-active')
                               toastr.success("Operation successful.")
                           }
                       },
                       error: function (data) {
+                          overlay.classList.toggle('is-active')
                           toastr.error("Oop, something went wrong.")
                       }
                   });
@@ -1006,4 +1017,34 @@
           <% end %>
       });
   </script>
+  <style>
+      .loading-overlay {
+          display: none;
+          background: rgba(255, 255, 255, 0.7);
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          top: 0;
+          z-index: 9998;
+          align-items: center;
+          justify-content: center;
+      }
+      .loading-overlay.is-active {
+          display: block;
+      }
+      .code {
+          font-family: monospace;
+          /*   font-size: .9em; */
+          color: #DD4A68;
+          background-color: rgb(238, 238, 238);
+          padding: 0 3px;
+      }
+      .loading-content-div{
+          position: absolute;
+          left: 50%;
+          top: 50%;
+
+      }
+  </style>
 <% end %>
