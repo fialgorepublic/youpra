@@ -16,7 +16,9 @@ class Organizers::RegistrationsController < Devise::RegistrationsController
   def create
     if User.where(email: sign_up_params[:email], role: [1, 2]).exists? || User.where(email: sign_up_params[:email], role: 3, is_registered: true).exists?
       flash[:error] = 'Sorry, user already exist with this email address.'
-      redirect_back fallback_location: new_organizer_registration_path
+      @resource = User.new
+      @resource.assign_attributes(sign_up_params.slice(:email, :name, :surname, :contact_no, :business_name))
+      render :new, locals: { resource: @resource}
     else
       existed_user = User.where(email: sign_up_params[:email], role: 3).first
       if existed_user.present?
@@ -24,7 +26,7 @@ class Organizers::RegistrationsController < Devise::RegistrationsController
         resource.assign_attributes(sign_up_params)
         resource.is_registered = true
       else
-        build_resource(sign_up_params)
+        resource = build_resource(sign_up_params)
       end
 
       resource.role = 'organizer'
@@ -32,9 +34,14 @@ class Organizers::RegistrationsController < Devise::RegistrationsController
       yield resource if block_given?
       if resource.persisted?
         if resource.active_for_authentication?
-          set_flash_message! :notice, :signed_up
-          sign_up(resource_name, resource)
-          respond_with resource, location: after_sign_up_path_for(resource)
+          # previous code
+          # set_flash_message! :notice, :signed_up
+          # sign_up(resource_name, resource)
+          # respond_with resource, location: after_sign_up_path_for(resource)
+          # updated code
+          flash[:notice] = "Please continue to login"
+          # sign_up(resource_name, resource)
+          respond_with resource, location: new_user_session_path
         else
           set_flash_message! :notice, :"signed_up_but_#{resource.inactive_message}"
           expire_data_after_sign_in!

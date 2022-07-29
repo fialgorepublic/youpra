@@ -16,5 +16,7 @@ module Youpra
     # -- all .rb files in that directory are automatically loaded after loading
     # the framework and any gems in your application.
     config.autoload_paths << "#{Rails.root}/lib"
+    config.session_store :active_record_store,
+      :key => '_redmine_session'
   end
 end

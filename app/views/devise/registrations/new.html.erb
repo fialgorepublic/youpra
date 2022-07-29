@@ -22,11 +22,11 @@
                 </div>
                 <div class="form-group">
                   <label for="contact">Contact No</label>
-                  <%= f.number_field :contact_no, autofocus: true, autocomplete: "surname", class: "form-control", placeholder: "Contact no", oninput: "if(value.length>13)value=value.slice(0,13)", required: true %>
+                  <%= f.number_field :contact_no, autofocus: true, autocomplete: "surname", class: "form-control", placeholder: "Optional Only", oninput: "if(value.length>13)value=value.slice(0,13)" %>
                 </div>
                 <div class="form-group">
                   <label for="businessName">Business Name</label>
-                  <%= f.text_field :business_name, autofocus: true, autocomplete: "surname", class: "form-control", placeholder: "Business name", required: true %>
+                  <%= f.text_field :business_name, autofocus: true, autocomplete: "surname", class: "form-control", placeholder: "Optional Only"%>
                 </div>
                 <div class="form-group">
                   <label for="exampleInputEmail1">Email</label>

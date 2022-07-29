@@ -272,8 +272,8 @@ class PredictionsController < ApplicationController
     if DateTime.current > match.start_time
       return json_response(false, "Sorry, match started.", { type: 2 })
     end
-    if match.predictors.where(email: params[:email]).present?
-      return json_response(false, "Sorry, you have already predicted on this match.", { type: 3, prediction_id: match.predictions.where(user_id: match.predictors.where(email: params[:email]).first).first.id })
+    if match.predictors.where('lower(email) = ?', params[:email].downcase).present?
+      return json_response(false, "Sorry, you have already predicted on this match.", { type: 3, prediction_id: match.predictions.where(user_id: match.predictors.where('lower(email) = ?', params[:email].downcase).first).first.id })
     end
 
     json_response(true, "Yes, you can make prediction.")
