@@ -87,6 +87,9 @@
         $('#games-datatable').dataTable({
             "processing": true,
             "serverSide": true,
+            "scrollY": 400,
+            "scrollX":true,
+            "scrollCollapse": true,
             "ajax": {
                 "url": $('#users-datatable').data('source')
             },
