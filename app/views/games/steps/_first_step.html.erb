@@ -819,6 +819,7 @@
                       data: form_data,
                       success: function (response) {
                           if (response?.success === false) {
+                              overlay.classList.toggle('is-active')
                               toastr.error(response?.message)
                           } else {
                               $(".player_fields").html(response);
@@ -832,6 +833,7 @@
                       }
                   });
               } else {
+                  overlay.classList.toggle('is-active')
                   toastr.error("Please select a file.")
               }
           });
