@@ -14,9 +14,14 @@
 <% end %>
 <div class="content-wrapper dashboard-wrapper dashboard-table">
   <% if current_user.role_super_admin? %>
-    <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
-    <div class="table-responsive-admin">
-      <table id="games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
+   
+    <div class="table-responsive-adminsss">
+      <div class="export-btn-div">
+
+         <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
+        
+      </div>
+      <table id="games-datatable" class="table  table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
         <thead>
         <tr>
           <th>View Game Detail</th>
@@ -85,8 +90,12 @@
     $(document).ready(function () {
         $('#share-game').removeClass('active')
         $('#games-datatable').dataTable({
+
             "processing": true,
             "serverSide": true,
+            "scrollY": 400,
+            "scrollX":true,
+            "scrollCollapse": true,
             "ajax": {
                 "url": $('#users-datatable').data('source')
             },
