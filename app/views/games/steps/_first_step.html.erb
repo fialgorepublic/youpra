@@ -803,9 +803,11 @@
               filter_record("true");
               return false
           });
-
+          $('#upload-player-input').on('click touchstart' , function(){
+            $(this).val('');
+          });
           $("#upload-player-input").change(function (e) {
-              overlay.classList.toggle('is-active')
+              overlay.classList.toggle('is-active');
               var files = $(this).prop("files");
               if (files.length > 0) {
                   var form_data = new FormData();
@@ -1005,7 +1007,7 @@
                   }
               }
           });
-
+          
           $("#ok-prediction-notification-popup-btn").on("click", function (e) {
               e.preventDefault();
 
