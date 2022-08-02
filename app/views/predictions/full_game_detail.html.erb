@@ -267,9 +267,11 @@
                   <tr>
                     <td style="width: 304.6px;" colspan="3">
                       <p style="text-align: center">
-                        <%= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.sponsor_pay_option == 'Winners to collect from sponsor' ? @match.game.collect_from_sponsor : '&nbsp;'.html_safe %>
-                        <%= amount_format_with_letter(@match.game) %>
-                        <%= @match.game.playing_purpose_before_type_cast == "sponsor_prize" ? "Sponsored By " : "Organised By " %> <%= @match.game.sponsor.present? ? find_sponsor(@match) : find_organizer(@match&.id) %>
+                        <%= prize_claim_instruction(@match) %>
+                        <!--zain commented below code-->
+                        <%#= @match.game.playing_purpose == 'Sponsor Prize' && @match.game.sponsor_pay_option == 'Winners to collect from sponsor' ? @match.game.collect_from_sponsor : '&nbsp;'.html_safe %>
+                        <%#= amount_format_with_letter(@match.game) %>
+                        <%#= @match.game.playing_purpose_before_type_cast == "sponsor_prize" ? "Sponsored By " : "Organised By " %> <%#= @match.game.sponsor.present? ? find_sponsor(@match) : find_organizer(@match&.id) %>
                       </p>
                     </td>
                   </tr>
