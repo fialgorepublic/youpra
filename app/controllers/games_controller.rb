@@ -137,7 +137,10 @@ class GamesController < ApplicationController
           elsif @organizer.present?
             # @organizer.update(password: code)
             @game.update(organizer: @organizer)
-            @organizer.update(organizer_params)
+            @game.update(organizer_name:organizer_params[:name])
+            # @organizer.update(organizer_params)
+            #after adding organizer_name in game table
+            @organizer.update(email:organizer_params[:email])
             # sign_in(:user, @organizer)
           else
             @game.update(user_id: @game.organizer.id)
