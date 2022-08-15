@@ -27,7 +27,8 @@ module ApplicationHelper
       if match.game.organizer.business_name.present?
         match.game.organizer.business_name
       else
-        [match.game.organizer.name, match.game.organizer.surname].select(&:present?).join(' ').titleize
+        # [match.game.organizer.name, match.game.organizer.surname].select(&:present?).join(' ').titleize
+        match.game.organizer_name
       end
     rescue
       nil
