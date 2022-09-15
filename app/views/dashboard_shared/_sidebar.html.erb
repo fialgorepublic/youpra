@@ -68,6 +68,12 @@
           <span class="menu-title">Logout</span>
         <% end %>
       </li>
+      <li class="nav-item <%= (controller_name == "registration" && action_name == "edit") ? "active" : "" %>" id='my-advertises'>
+        <a class="nav-link" href="/user/edit" data-turbolinks='false'>
+          <i class="icon-check menu-icon"></i>
+          <span class="menu-title">Edit Profile</span>
+        </a>
+      </li>
     <% else %>
       <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "index") ? "active" : "" %>">
         <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
