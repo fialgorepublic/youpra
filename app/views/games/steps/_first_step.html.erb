@@ -1,9 +1,8 @@
 <div class="loading-overlay">
-  <div class="loading-content-div">
+  <div class="loading-content-div d-none">
     <p class="fas fa-spinner fa-3x fa-spin"></p>
     <p>Loading...</p>
   </div>
-
 </div>
 <% set_page_title("YOUPRA - Create Own Game Step 1") %>
 <div class="col-lg-10 col-md-12">
@@ -808,6 +807,7 @@
             $(this).val('');
           });
           $("#upload-player-input").change(function (e) {
+              $('.loading-content-div').removeClass('d-none')
               overlay.classList.toggle('is-active');
               var files = $(this).prop("files");
               if (files.length > 0) {
@@ -822,20 +822,24 @@
                       data: form_data,
                       success: function (response) {
                           if (response?.success === false) {
+                              $('.loading-content-div').addClass('d-none')
                               overlay.classList.toggle('is-active')
                               toastr.error(response?.message)
                           } else {
                               $(".player_fields").html(response);
+                              $('.loading-content-div').addClass('d-none')
                               overlay.classList.toggle('is-active')
                               toastr.success("Operation successful.")
                           }
                       },
                       error: function (data) {
+                          $('.loading-content-div').addClass('d-none')
                           overlay.classList.toggle('is-active')
                           toastr.error("Oop, something went wrong.")
                       }
                   });
               } else {
+                  $('.loading-content-div').addClass('d-none')
                   overlay.classList.toggle('is-active')
                   toastr.error("Please select a file.")
               }
