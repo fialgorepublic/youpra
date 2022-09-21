@@ -23,10 +23,16 @@
                     <td style="width: 249px;" colspan="2" class="light-grey-bg">
                       <p>Organised by:</p>
                     </td>
-                    <td style="width: 635.8px;" colspan="6" class="blue-font-color">
+                    <td style="width: 249px;"  class="blue-font-color">
 <!--                      after adding organizer_name in game-->
 <!--                      <p><%#= @match&.game&.organizer&.business_name.present? ? @match.game.organizer.business_name : organizer_full_name(@match.game.organizer) %></p>-->
                       <p><%= @match&.game&.organizer&.business_name.present? ? @match.game.organizer.business_name : @match.game.organizer_name %></p>
+                    </td>
+                    <td style="width: 249px;"  class="light-grey-bg">
+                      <p>Prize sponsered by:</p>
+                    </td>
+                    <td style="width: 249px;" colspan="4" class="blue-font-color">
+                      <p><%= @match.game.sponsor.present? ? find_sponsor(@match) : "" %></p>
                     </td>
                   </tr>
                   <tr>
