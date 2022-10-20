@@ -210,6 +210,14 @@ sport = Sport.find_or_create_by(
 sport.sort_order = 101
 sport.save!
 
+sport = Sport.find_or_create_by(
+  name: "Other (Number prediction)",
+  short_name: nil,
+  sport_type: 4
+)
+sport.sort_order = 100
+sport.save!
+
 advertises = %w(YOUPRA_Advertising YOUPRA_Competition YOUPRA_Multisport_Banner YOUPRA_School_Games YOUPRA_Venue_Owner)
 advertises.each do |banner|
   advertise = AdvertiseBanner.find_or_create_by(
