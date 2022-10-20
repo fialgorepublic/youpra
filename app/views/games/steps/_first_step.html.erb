@@ -437,6 +437,32 @@
                 </div>
               </div>
             </div>
+            <div class="row border-between justify-content-center pb-3 pt-3" id="type-four">
+              <div class="col-lg-10 col-md-12 padding-right">
+                  <div id="type-four-container" style="display: none">
+                    <div class="container">
+                      <div class="row">
+                        <div class="col-md-6">
+                          <div class="form-group row">
+                            <label class="form-data-title-label col-sm-6">What will the instruction be?</label>
+                            <div class="col-md-6 p-0">
+                              <%= ff.text_area :instruction, class: "form-control type-one-required required", placeholder: "Enter Instruction", required: true %>
+                            </div>
+                          </div>
+                        </div>
+                        <div class="col-md-6">
+                          <div class="form-group row">
+                            <label class=" form-data-title-label col-sm-5">Enter Your Number</label>
+                            <div class="col-md-5 p-0">
+                              <%= ff.number_field :number, min: 0, class: "form-control type-one-required required", placeholder: "Enter Number", required: true %>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
           </div>
           <div class="create-game-form-section">
             <div class="vanue-time-duration-section">
@@ -463,10 +489,10 @@
                       <i class="far fa-stopwatch"></i>
                     </div>
                   </div>
-                  <div class="col-md-3">
+                  <div class="col-md-3" id="game_venue">
                     <label class="container-label">Venue?</label>
                     <div class="vanue-container input-container">
-                      <%= ff.text_field :vanue, cols: "", rows: "", class: "form-control required", placeholder: "Enter Venue here", required: true %>
+                      <%= ff.text_field :vanue, cols: "", rows: "", class: "form-control required", id: "venue-field",  placeholder: "Enter Venue here", required: true %>
                       <i class="fa fa-map-marker-alt" aria-hidden="true"></i>
                     </div>
                   </div>
@@ -587,17 +613,32 @@
       function show_team_container() {
           $('#away-team-logo, #home-team-logo').attr('required', false)
           $("#game-player-container").hide();
+          $("#type-four-container").hide();
           $("#game-team-container").show();
           $("#game-player-container :input").prop("disabled", true);
+          $("#type-four-container :input").prop("disabled", true);
           $("#game-team-container :input").prop("disabled", false);
       }
 
       function show_player_container() {
           $("#game-team-container").hide();
+          $("#type-four-container").hide();
           $("#game-player-container").show();
           $('.save-and-next-btn').removeClass('save-and-next-active')
           $("#game-team-container :input").prop("disabled", true);
+          $("#type-four-container :input").prop("disabled", true);
           $("#game-player-container :input").prop("disabled", false);
+      }
+
+      function show_type_four_container() {
+          $("#game-team-container").hide();
+          $("#game-player-container").hide();
+          $("#type-four-container").show();
+          // $('.save-and-next-btn').removeClass('save-and-next-active')
+          $("#game-team-container :input").prop("disabled", true);
+          $("#game-player-container :input").prop("disabled", true);
+          $("#type-four-container :input").prop("disabled", false);
+          $(".vanue-time-duration-section :input").prop("disabled", false);
       }
 
       function league_dropdown_item_click_handler(obj) {
@@ -924,13 +965,28 @@
                   $('#player-table :input').attr('disabled', false)
                   show_player_container();
                   $('#game_duration').hide();
+                  $("#game_venue").show();
                   $('#duration-field').removeClass('required')
                   toggle_upload_players_visibility(true);
+              } else if(selected_sport && selected_sport === 4){
+                  show_type_four_container();
+                  toggle_upload_players_visibility(false);
+                  $('.type-one-required').removeClass('required')
+                  $("#type-four-container :input").addClass('required');
+                  // $(".vanue-time-duration-section :input").removeClass('required');
+                  // $('#create-own-game-header :input').attr('disabled', true)
+                  // $('#type-four :input').attr('disabled', false)
+                  $('#game_duration').hide();
+                  $('#duration-field').removeClass('required')
+                  $('#game_venue').hide();
+                  $('#venue-field').removeClass('required')
               } else {
                   $('.type-one-required').addClass('required')
+                  $("#type-four-container :input").removeClass('required');
                   $('#player-table :input').attr('disabled', true)
                   show_team_container();
                   $('#game_duration').show();
+                  $("#game_venue").show();
                   $('#duration-field').addClass('required')
                   toggle_upload_players_visibility(false);
               }
@@ -980,6 +1036,7 @@
           $(document).on('change keyup', '.required', function (e) {
               let Disabled = true;
               $(".required").each(function () {
+                  console.log($(this).attr("name"))
                   let value = this.value
                   if ((value) && (value.trim() != '')) {
                       Disabled = false
