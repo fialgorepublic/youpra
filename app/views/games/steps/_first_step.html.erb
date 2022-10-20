@@ -437,23 +437,30 @@
                 </div>
               </div>
             </div>
+            <div class="row">
+              <div class="col-12">
+                <div class="headding-div" style="background-color: #e9e9e9;padding: 18px 0px;margin-bottom: 20px;">
+                </div>
+              </div>
+            </div>
             <div class="row border-between justify-content-center pb-3 pt-3" id="type-four">
               <div class="col-lg-10 col-md-12 padding-right">
                   <div id="type-four-container" style="display: none">
                     <div class="container">
-                      <div class="row">
-                        <div class="col-md-6">
+                      <div class="row" style="display: flex;align-items: center;">
+                        <div class="col-md-6" >
                           <div class="form-group row">
-                            <label class="form-data-title-label col-sm-6">What will the instruction be?</label>
-                            <div class="col-md-6 p-0">
-                              <%= ff.text_area :instruction, class: "form-control type-one-required required", placeholder: "Enter Instruction", required: true %>
+                            <label class="form-data-title-label col-sm-5" style="display: flex;align-items: center;">What will the instruction be?</label>
+                            <div class="col-md-7 p-0">
+                              <%= ff.text_area :instruction,  :rows => 5, class: "form-control type-one-required required", placeholder: "Enter Instruction", required: true %>
                             </div>
                           </div>
                         </div>
-                        <div class="col-md-6">
+                        <div class="col-1"></div>
+                        <div class="col-md-5">
                           <div class="form-group row">
                             <label class=" form-data-title-label col-sm-5">Enter Your Number</label>
-                            <div class="col-md-5 p-0">
+                            <div class="col-md-7 p-0">
                               <%= ff.number_field :number, min: 0, class: "form-control type-one-required required", placeholder: "Enter Number", required: true %>
                             </div>
                           </div>
