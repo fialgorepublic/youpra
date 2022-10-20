@@ -59,7 +59,7 @@ Rails.application.configure do
     address: 'in-v3.mailjet.com',
     port: 587,
     user_name: '43a06e35ad2587b47f2d319e5c5b9ace',
-    password: '112806e0ff5c7ef482af6ced3f6053df',
+    password: '668619dfaf0535f6b49c39b39ace72d5',
     authentication: :login,
     enable_starttls_auto: true
   }
