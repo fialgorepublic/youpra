@@ -258,6 +258,7 @@ module ApplicationHelper
 
   def match_date(match)
     match = Match.find(match.to_i)
+    return match.created_at.strftime('%d %B %Y') if match.game.sport.sport_type == 4
     match.start_date.strftime('%d %B %Y')
   end
 
