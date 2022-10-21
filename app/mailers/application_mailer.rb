@@ -58,7 +58,7 @@ class ApplicationMailer < ActionMailer::Base
     match_id = match.id
     @prediction = prediction
     predictor_email = prediction.user.email
-    if game&.sport&.sport_type == 4
+    if match.game&.sport&.sport_type == 4
       subject = "Your Prediction for OGP Competition – #{match.start_date.strftime("%B %-d, %Y")}"
     else
       subject = "Your Prediction for OGP Competition – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
