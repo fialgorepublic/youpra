@@ -80,7 +80,11 @@ class ApplicationMailer < ActionMailer::Base
       @code = code
     end
     match.update(winner_informed: true)
-    subject = "You were the closest – [#{a_vs_b_subject_formatter(match)}] – [#{match.start_date.strftime("%B %-d, %Y")}]"
+    if match.game&.sport&.sport_type == 4
+      subject = "You were the closest – [#{match.start_date.strftime("%B %-d, %Y")}]"
+    else
+      subject = "You were the closest – [#{a_vs_b_subject_formatter(match)}] – [#{match.start_date.strftime("%B %-d, %Y")}]"
+    end
     mail(from: 'results@youpra.com', to: email, subject: subject)
   end
 

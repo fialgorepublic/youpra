@@ -11,9 +11,15 @@
       <td colspan="2" style="color: #0180F4; font-weight:600;">Congratulations!</td>
     </tr>
     <tr></tr>
+    <% if @match.game.sport.sport_type == 4 %>
+      <tr>
+        <td colspan="2">You are a winner … as your prediction in the above mentioned competition was the closest.</td>
+      </tr>
+    <% else %>
     <tr>
       <td colspan="2">You are a winner … as your prediction in the above mentioned game was the closest.</td>
     </tr>
+      <% end %>
     <tr>
       <td colspan="2">This is what you won:</td>
     </tr>
@@ -141,15 +147,22 @@
         <% end %>
         <tr>
           <td style="color: #0180F4; font-weight:100; font-style:italic">[Note: Please give us 24-48 hours to process
-            your payment, as we still must receive the monies from the payment gateway company that processed the
+            your payment, as we still must receive the mpredictiononies from the payment gateway company that processed the
             payment of the entry fees]
           </td>
         </tr>
     <% end %>
+    <% if @match.game.sport.sport_type == 4 %>
+      <tr>
+        <td colspan="2">To see the full leaderboard(what others predicted), click on the following
+          link: <%= link_to "Leaderboard", match_predictions_url(@match.link_code), target: '_blank', style: "color:#0180F4;" %></td>
+      </tr>
+      <% else %>
     <tr>
       <td colspan="2">To see the full leaderboard, click on the following
         link: <%= link_to "Leaderboard", match_predictions_url(@match.link_code), target: '_blank', style: "color:#0180F4;" %></td>
     </tr>
+      <% end %>
     <tr></tr>
     <tr>
       <td colspan="2">Did you know that you can create a competition of your own?</td>
