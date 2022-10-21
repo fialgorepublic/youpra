@@ -14,10 +14,10 @@
             <div class="<%= @match.game.sport.sport_type == 4 ? 'col-lg-8 col-sm-8' : 'col-lg-2 col-sm-12' %>">
             <% if @match.game.sport.sport_type == 4 %>
             <div class="score-time">
-              <% if !@match.match_end? || @match.match_result.actual_numbers.blank? %>
+              <% if !@match.match_end? || @match.match_result.actual_number.blank? %>
               <h3>Awaiting result to be captured by organizer</h3>
               <% else %>
-              <h3>The number is <%= @match.match_result.actual_numbers %></h3>
+              <h3>The number is <%= @match.match_result.actual_number %></h3>
               <% end %>
             </div>
             <% else %>

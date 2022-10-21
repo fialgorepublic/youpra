@@ -35,13 +35,12 @@ class Ranking
         prediction_hash[:"#{prediction.id}"] = {
           player: prediction.user.name,
           predicted_number: prediction.predicted_number,
-          difference: (match.match_result.actual_numbers - prediction.predicted_number).abs
+          difference: (match.match_result.actual_number - prediction.predicted_number).abs
         }
       end
       return {
         result: {
-          actual_result: match.match_result.actual_numbers
-          
+          actual_result: match.match_result.actual_number
         },
         predictions: prediction_hash.sort_by{|k,v| v[:difference].to_i}.to_h
       }
@@ -254,10 +253,13 @@ class Ranking
         mod_ranks[:display] << display_item
       end
     when 4
-      data[:predictions].each do |sorted_prediction|
-        prediction = Prediction.find(sorted_prediction[0].to_s)
-        if prediction.present?
-          debugger
+      set_ranks = data[:predictions].map { |e, c, value| c[:difference] }.sort.uniq
+      set_ranks.each_with_index do |rank, index|
+        data[:predictions].each do |pre|
+          if pre[1][:difference] == rank
+            prediction = Prediction.find(pre[0].to_s)
+            prediction.update(ranking: index + 1)
+          end
         end
       end
       

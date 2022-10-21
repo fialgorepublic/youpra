@@ -44,7 +44,7 @@
                   <% elsif @match.game.sport.sport_type == 4 %>
                   <div class="form-group">
                       <label for="exampleInputEmail1">Actual Number</label>
-                      <%= form.number_field :actual_numbers, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                      <%= form.number_field :actual_number, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                     </div>
                 <% else %>
                 

@@ -99,7 +99,7 @@ class Dashboard::ScoresController < Dashboard::BaseController
   end
 
   def score_params
-    params.require(:match_result).permit(:home_team, :away_team, :bat_first, :actual_numbers, match_attributes: [:id, :match_status, :match_time])
+    params.require(:match_result).permit(:home_team, :away_team, :bat_first, :actual_number, match_attributes: [:id, :match_status, :match_time])
   end
 
   def type_three_params
