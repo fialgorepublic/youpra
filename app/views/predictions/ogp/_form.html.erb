@@ -55,7 +55,7 @@
                       <h4><%= @match.instruction %></h4>
                     </div>
                     <div class="prediction-team-score">
-                      <%= f.number_field :predicted_number, placeholder: 'Number', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                      <%= f.number_field :predicted_number, placeholder: 'Number', min: 0, id: "predicted-number", onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                     </div>
                   </div>
                 <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
@@ -101,10 +101,9 @@
               <div class="match-detail">
                 <ul>
                 <% if @match.game.sport.sport_type == 4 %>
-                <li>Closing date & time</li>
-                <li> <%= local_time(@match.start_time, '%Y-%m-%d') || "N/A" %> </li>
-                <li><%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
-                <li class="ml-auto">Numbers></li>
+                  <li>Closing date & time &emsp; &emsp;<%= @match.start_time.strftime("%-d %B, %Y") || "N/A" %> </li>
+                    <li> &emsp;| &nbsp; <%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
+                <li class="ml-auto">Numbers</li>
                 <% else %>
                   <li> <%= local_time(@match.start_time, '%Y-%m-%d') || "N/A" %> </li>
                   <%# if @match.game.preload_game.present?%>
