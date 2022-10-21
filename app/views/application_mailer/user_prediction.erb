@@ -1,7 +1,11 @@
 <!DOCTYPE html>
 <html>
    <head>
-		 <title>Your OGP Prediction - <%= @prediction.match.title %></title>
+		 <% if @prediction.match.game.sport.sport_type == 4 %>>
+		 <title>Your OGP Prediction - <%= @prediction.match&.instruction %></title>
+		 <% else %>
+			 <title>Your OGP Prediction - <%= @prediction.match&.title %></title>
+		 <% end %>>
    </head>
    <body>
 <div class="wrapper" style="30px auto; font-family: sans-serif;">
@@ -24,6 +28,10 @@
 						<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.player_one.name %></td>
 						<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.player_two.name %></td>
 				</tr>
+		<% elsif @prediction.match.game.sport.sport_type == 4 %>
+			<tr>
+				<td><p style="color:#2281D0;font-size: 18px;font-weight: bold;margin-bottom: 0px;"><span style="color: red;">[</span><%= @predction&.predicted_number %><span style="color: red;">]</span></p></td>
+			</tr>
 			<% else %>
 				<tr>
 						<td  style=" font-size:18px; width: 300px;"><%= @prediction.match.home_team.title	%>:</td>

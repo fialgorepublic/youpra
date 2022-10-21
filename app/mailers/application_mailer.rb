@@ -17,7 +17,11 @@ class ApplicationMailer < ActionMailer::Base
     @password = code
     @game = game
     @organizer = game.organizer
-    subject = "Your OGP Competition – #{a_vs_b_subject_formatter(game.matches.first)} – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
+    if game&.sport&.sport_type == 4
+    subject = "Your OGP Competition – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
+    else
+      subject = "Your OGP Competition – #{a_vs_b_subject_formatter(game.matches.first)} – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
+    end
     mail(to: @organizer.email, from: 'organiser@youpra.com', subject: subject)
   end
 
@@ -54,7 +58,11 @@ class ApplicationMailer < ActionMailer::Base
     match_id = match.id
     @prediction = prediction
     predictor_email = prediction.user.email
-    subject = "Your Prediction for OGP Competition – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
+    if game&.sport&.sport_type == 4
+      subject = "Your Prediction for OGP Competition – #{match.start_date.strftime("%B %-d, %Y")}"
+    else
+      subject = "Your Prediction for OGP Competition – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
+    end
     mail(from: 'prediction@youpra.com', to: predictor_email, subject: subject)
   end
 

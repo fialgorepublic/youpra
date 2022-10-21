@@ -3,7 +3,9 @@
 <head>
   <% if @game.sport.sport_type == 3 %>
     <title>Your OGP Prediction - <%= @game.matches.first.title %></title>
-  <% else %>
+  <% elsif @game.sport.sport_type == 4 %>
+    <title>Your OGP Prediction - <%= @game.matches.first.instruction %></title>
+    <% else %>
     <title>Your OGP Prediction - <%= @game.matches.first.home_team.title %>
       vs <%= @game.matches.first.away_team.title %></title>
   <% end %>
@@ -24,14 +26,22 @@
     <tr>
       <% if @game.sport.sport_type == 3 %>
         <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.title %></td>
+        <% elsif @game.sport.sport_type == 4 %>
+        <td><p style="color:#2281D0;font-size: 18px;font-weight: bold;margin-bottom: 0px;"><span style="color: red;"></span><%= @game.matches.first.instruction %><span style="color: red;"></span></p>
       <% else %>
         <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.home_team.title %>
           vs <%= @game.matches.first.away_team.title %></td>
       <% end %>
     </tr>
+    <% if @game.sport.sport_type == 4 %>
+      <tr>
+        <td><p style="font-size: 14px;margin-bottom: 0px;">Closing date: <span style="color: red;"><%= @game.matches.first.start_time.strftime("%B %-d, %Y") %></span></p></td>
+      </tr>
+      <% else %>
     <tr>
       <td><%= @game.matches.first.start_date.strftime("%B %-d, %Y") %></td>
     </tr>
+      <% end %>
     <tr>
       <td><%= @game.sport.name %></td>
     </tr>
