@@ -10,7 +10,7 @@
           <% end %>
         </div>
         <div class="prediction-heading">
-          <h3>You've been invited to a <%= @match.game.sport.sport_type == 4 ?  'Number prediction' : 'score prediction' %> competition, organized by
+          <h3>You've been invited to a score prediction competition, organized by
             <span><%= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : @match.game.organizer_name %></span>
 <!--            <span><%#= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : organizer_full_name(@match.game.organizer) %></span>-->
           </h3>
