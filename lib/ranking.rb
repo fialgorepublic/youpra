@@ -29,6 +29,22 @@ class Ranking
         },
         predictions: predictions
       }
+    elsif match.game&.sport&.sport_type == 4
+      prediction_hash = {}
+      predictions.each do |prediction|
+        prediction_hash[:"#{prediction.id}"] = {
+          player: prediction.user.name,
+          predicted_number: prediction.predicted_number,
+          difference: (match.match_result.actual_numbers - prediction.predicted_number).abs
+        }
+      end
+      return {
+        result: {
+          actual_result: match.match_result.actual_numbers
+          
+        },
+        predictions: prediction_hash.sort_by{|k,v| v[:difference].to_i}.to_h
+      }
     elsif [1, 2].include?(match.game&.sport&.sport_type)
       prediction_hash = {}
       predictions.each do |prediction|
@@ -237,6 +253,14 @@ class Ranking
         display_item[:player].sort!
         mod_ranks[:display] << display_item
       end
+    when 4
+      data[:predictions].each do |sorted_prediction|
+        prediction = Prediction.find(sorted_prediction[0].to_s)
+        if prediction.present?
+          debugger
+        end
+      end
+      
     end
     mod_ranks
   end

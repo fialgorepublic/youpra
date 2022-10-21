@@ -10,7 +10,7 @@
           <% end %>
         </div>
         <div class="prediction-heading">
-          <h3>You've been invited to a score prediction competition, organized by
+          <h3>You've been invited to a <%= @match.game.sport.sport_type == 4 ?  'Number prediction' : 'score prediction' %> competition, organized by
             <span><%= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : @match.game.organizer_name %></span>
 <!--            <span><%#= @match.game&.organizer&.business_name.present? ? @match.game&.organizer&.business_name : organizer_full_name(@match.game.organizer) %></span>-->
           </h3>
@@ -47,6 +47,15 @@
                     </div>
                     <div class="prediction-team-score">
                       <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: { country_flag: player.country_flag&.url, player_image: player.player_image&.url }] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
+                    </div>
+                  </div>
+                <% elsif @match.game.sport.sport_type == 4 %>
+                  <div class="">
+                    <div class="prediction-team-title">
+                      <h4><%= @match.instruction %></h4>
+                    </div>
+                    <div class="prediction-team-score">
+                      <%= f.number_field :predicted_number, class: "form-control", placeholder: "Number", id: "predicted-number" %>
                     </div>
                   </div>
                 <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
@@ -91,6 +100,12 @@
               </div>
               <div class="match-detail">
                 <ul>
+                <% if @match.game.sport.sport_type == 4 %>
+                <li>Closing date & time</li>
+                <li> <%= local_time(@match.start_time, '%Y-%m-%d') || "N/A" %> </li>
+                <li><%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
+                <li class="ml-auto"><%= @match.game.sport.name %></li>
+                <% else %>
                   <li> <%= local_time(@match.start_time, '%Y-%m-%d') || "N/A" %> </li>
                   <%# if @match.game.preload_game.present?%>
                   <li><%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
@@ -98,7 +113,8 @@
                   <!--<li><%#= @match.start_time.strftime('%H:%M') || "N/A" %></li>-->
                   <%# end %>
                   <li><%= @match.vanue %></li>
-                  <li class="ml-auto"><%= @match.game.sport.name %></li>
+                  <li class="ml-auto">Numbers</li>
+                  <% end %>
                 </ul>
               </div>
               <div class="prediction-info">
@@ -110,6 +126,14 @@
                       </li>
                     </ul>
                   </div>
+                <% elsif @match.game.sport.sport_type == 4 %>
+                <div class="info-list">
+                <ul>
+                  <li>Type in the number you predict in the bluebox above. <br />For info on
+                    <b>how scoring works,</b> click on the info icon >
+                  </li>
+                </ul>
+              </div>
                 <% else %>
                   <div class="info-list">
                     <ul>
@@ -636,7 +660,6 @@
           event.stopPropagation();
 
           const submitButton = $(this);
-
           <% if @match.present? %>
           <% if @match.game.sport.sport_type == 3 %>
 
@@ -666,6 +689,14 @@
           }
           if (!away_score_input) {
               show_popup({message: "Please fill away team score input", data: {type: 2}});
+              return false;
+          }
+
+          <% elsif @match.game.sport.sport_type == 4  %>
+          const predicted_number = $("#predicted-number").val();
+
+          if (!predicted_number) {
+              show_popup({message: "Please fill predicted number input", data: {type: 2}});
               return false;
           }
           <% else %>
