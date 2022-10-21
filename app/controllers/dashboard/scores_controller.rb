@@ -62,6 +62,7 @@ class Dashboard::ScoresController < Dashboard::BaseController
         @score.update(score_params)
         flash[:success] = 'players updated successfully'
         redirect_to dashboard_scores_path
+
       else
         if @score.update(score_params)
           flash[:success] = 'Score updated successfully'
@@ -98,7 +99,7 @@ class Dashboard::ScoresController < Dashboard::BaseController
   end
 
   def score_params
-    params.require(:match_result).permit(:home_team, :away_team, :bat_first, match_attributes: [:id, :match_status, :match_time])
+    params.require(:match_result).permit(:home_team, :away_team, :bat_first, :actual_number, match_attributes: [:id, :match_status, :match_time])
   end
 
   def type_three_params
@@ -112,7 +113,7 @@ class Dashboard::ScoresController < Dashboard::BaseController
       if match.match_status.present?
         @data = Ranking.get_predictions_hash(@predictions, match)
         if @predictions.any?
-          if match.game.sport.sport_type == 3
+          if match.game.sport.sport_type == 3 ||  match.game.sport.sport_type == 4
             @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data)
           elsif (@data[:result][:score][:home_team] > 0 || @data[:result][:score][:away_team] > 0)
             @calculate = Ranking.calculate_prediction(match.game.sport.sport_type, @data)

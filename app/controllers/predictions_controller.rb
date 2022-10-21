@@ -35,7 +35,7 @@ class PredictionsController < ApplicationController
   end
 
   def new
-    unless @match.match_status.nil?
+    unless @match.match_start? || (@match.game.sport.sport_type == 4 && @match.start_time < Time.now)
       flash[:info] = 'The game has started. You can not predict anymore.'
       redirect_to match_predictions_path
     end
@@ -325,7 +325,7 @@ class PredictionsController < ApplicationController
   end
 
   def prediction_params
-    params.require(:prediction).permit(:home_score, :away_score, :player_one_id, :player_two_id, user_attributes: [:id, :name, :surname, :email, :password])
+    params.require(:prediction).permit(:home_score, :away_score, :player_one_id, :player_two_id, :predicted_number, user_attributes: [:id, :name, :surname, :email, :password])
   end
 
   def yoco_request_token
