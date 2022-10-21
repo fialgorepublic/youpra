@@ -386,8 +386,11 @@ module ApplicationHelper
 
   def get_match_display_detail(match)
     return "N/A" if match.blank?
-
-    "#{ ("%06d" % match.id)} - #{match.start_time&.strftime('%d.%m.%Y')} - #{match.game&.sport&.name} - #{match.title}"
+    if match.game.sport.sport_type == 4
+      "#{ ("%06d" % match.id)} - #{match.start_time&.strftime('%d.%m.%Y')} - #{match.game&.sport&.name}"
+    else
+      "#{ ("%06d" % match.id)} - #{match.start_time&.strftime('%d.%m.%Y')} - #{match.game&.sport&.name} - #{match.title}"
+    end
   end
 
   def background_image_path(sport)
