@@ -282,7 +282,7 @@
         </div>
         <%= form.fields_for :matches do |ff| %>
           <div class="create-own-game-header">
-            <div id="game-team-container" style="<%= @game&.sport&.sport_type != 3 ? 'display: block !important' : 'display: none !important' %>">
+            <div id="game-team-container" style="<%= @game&.sport&.sport_type.nil? || @game&.sport&.sport_type == 1 || @game&.sport&.sport_type == 2   ? 'display: block !important' : 'display: none !important' %>">
               <div class="row border-between" id="type-one">
                 <div class="col-lg-6 col-md-12 padding-right">
                   <div class="headding-div">
@@ -443,7 +443,7 @@
                 </div>
               </div>
             </div>
-            <div class="row border-between justify-content-center pb-3 pt-3" id="type-four">
+            <div class="row border-between justify-content-center pb-3 pt-3" id="type-four" style="<%= @game&.sport&.sport_type.nil? || @game&.sport&.sport_type == 4 ? 'display: block !important' : 'display: none !important' %>">
               <div class="col-lg-10 col-md-12 padding-right">
                   <div id="type-four-container" style="display: none">
                     <div class="container">
@@ -481,14 +481,14 @@
                       <i class="fal fa-clock" aria-hidden="true"></i>
                     </div>
                   </div>
-                  <div class="col-md-3" id='game_duration' style="<%= @game&.sport&.sport_type == 3 ? 'display:none' : 'display: block' %>">
+                  <div class="col-md-3" id='game_duration' style="<%= @game&.sport&.sport_type == 3 || @game&.sport&.sport_type == 4 ? 'display:none' : 'display: block' %>">
                     <label class="container-label">Duration</label>
                     <div class="duration-container input-container">
                       <%= ff.text_field :duration, class: "form-control required", id: 'duration-field', placeholder: "90 Minute", required: true %>
                       <i class="far fa-stopwatch"></i>
                     </div>
                   </div>
-                  <div class="col-md-3" id="game_venue">
+                  <div class="col-md-3" id="game_venue" style="<%= @game&.sport&.sport_type == 4 ? 'display:none' : 'display: block' %>">
                     <label class="container-label">Venue?</label>
                     <div class="vanue-container input-container">
                       <%= ff.text_field :vanue, cols: "", rows: "", class: "form-control required", id: "venue-field",  placeholder: "Enter Venue here", required: true %>
