@@ -443,9 +443,9 @@
                 </div>
               </div>
             </div>
-            <div class="row border-between justify-content-center pb-3 pt-3" id="type-four" style="<%= @game&.sport&.sport_type.nil? || @game&.sport&.sport_type == 4 ? 'display: block !important' : 'display: none !important' %>">
+            <div class="row border-between justify-content-center pb-3 pt-3" id="type-four" >
               <div class="col-lg-10 col-md-12 padding-right">
-                  <div id="type-four-container" style="display: none">
+                  <div id="type-four-container" style="<%= @game&.sport&.sport_type == 4 ? 'display: block !important' : 'display: none !important' %>">
                     <div class="container">
                       <div class="row" style="display: flex;align-items: center;">
                         <div class="col-md-10" >
