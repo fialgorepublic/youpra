@@ -55,7 +55,7 @@
                       <h4><%= @match.instruction %></h4>
                     </div>
                     <div class="prediction-team-score">
-                      <%= f.number_field :predicted_number, placeholder: 'Number', min: 0, id: "predicted-number", onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                      <%= f.number_field :predicted_number, placeholder: 'Number?', min: 0, id: "predicted-number", onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                     </div>
                   </div>
                 <% elsif [1, 2].include?(@match.game.sport.sport_type) %>

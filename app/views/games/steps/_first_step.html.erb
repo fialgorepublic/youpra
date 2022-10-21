@@ -468,14 +468,14 @@
               <div class="container">
                 <div class="row">
                   <div class="col-md-3">
-                    <label class="container-label">Date</label>
+                    <label class="container-label" id="game_date">Date</label>
                     <div class="date-container input-container">
                       <%= ff.date_field :start_date, class: 'required', id: 'date', required: true %>
                       <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
                     </div>
                   </div>
                   <div class="col-md-3">
-                    <label class="container-label">Start Time</label>
+                    <label class="container-label" id="game_time">Start Time</label>
                     <div class="time-container input-container">
                       <%= ff.time_field :start_time, class: "form-control required", placeholder: "hh:mm AM", required: true %>
                       <i class="fal fa-clock" aria-hidden="true"></i>
@@ -963,6 +963,8 @@
                   $('.type-one-required').removeClass('required')
                   $('#player-table :input').attr('disabled', false)
                   show_player_container();
+                  $("#game_date").text("Date");
+                  $("#game_time").text("Staring Time");
                   $('#game_duration').hide();
                   $("#game_venue").show();
                   $('#duration-field').removeClass('required')
@@ -972,6 +974,8 @@
                   toggle_upload_players_visibility(false);
                   $('.type-one-required').removeClass('required')
                   $("#type-four-container :input").addClass('required');
+                  $("#game_date").text("Closing Date");
+                  $("#game_time").text("Closing Time");
                   // $(".vanue-time-duration-section :input").removeClass('required');
                   // $('#create-own-game-header :input').attr('disabled', true)
                   // $('#type-four :input').attr('disabled', false)
@@ -984,6 +988,8 @@
                   $("#type-four-container :input").removeClass('required');
                   $('#player-table :input').attr('disabled', true)
                   show_team_container();
+                  $("#game_date").text("Date");
+                  $("#game_time").text("Staring Time");
                   $('#game_duration').show();
                   $("#game_venue").show();
                   $('#duration-field').addClass('required')
