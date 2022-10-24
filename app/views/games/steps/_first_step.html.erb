@@ -443,17 +443,18 @@
                 </div>
               </div>
             </div>
-            <div class="row border-between justify-content-center pb-3 pt-3" id="type-four">
+            <div class="row border-between justify-content-center pb-4 pt-4 px-3" id="type-four">
               <div class="col-lg-10 col-md-12 padding-right">
                   <div id="type-four-container" style="display: none">
                     <div class="container">
                       <div class="row" style="display: flex;align-items: center;">
                         <div class="col-md-10" >
                           <div class="form-group row">
-                            <label class="form-data-title-label col-sm-4" style="display: flex;align-items: center;">What will the instruction be?</label>
-                            <div class="col-md-7 p-0">
-                              <%= ff.text_area :instruction,  :rows => 5, class: "form-control type-one-required required", placeholder: "Enter Instruction", required: true %>
-                            </div>
+                            <label class="form-data-title-label mb-2" style="display: flex;align-items: center;">What will the instruction be?</label>
+                            <%= ff.text_area :instruction,  :rows => 5, class: "form-control type-one-required required", placeholder: "Enter Instruction", required: true %>
+<!--                            <div class="col-md-7 p-0">-->
+
+<!--                            </div>-->
                           </div>
                         </div>
                         <div class="col-1"></div>
