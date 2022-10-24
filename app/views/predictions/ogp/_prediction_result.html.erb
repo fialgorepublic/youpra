@@ -206,6 +206,7 @@
             </div>
           </div>
         <% end %>
+        <% unless @match.game.sport.sport_type == 4 %>
         <div class="leaderboard-heading">
           <div class="row leaderboard-row">
             <div class="col-lg-4 col-4">
@@ -229,6 +230,8 @@
             </div>
           </div>
         </div>
+        <% end %>
+        <% unless @match.game.sport.sport_type == 4 && !@match.match_end? %>
         <div class="leaderboard">
           <div class="match-leaderboard">
             <table class="table">
@@ -290,6 +293,7 @@
     </div>
   </div>
 </div>
+          <% end %>
 <% content_for :custom_javascript do %>
   <script type="text/javascript" charset="utf-8">
       function clickCount(advert_id) {
