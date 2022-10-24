@@ -22,8 +22,10 @@
                 <span>Step 1 <i class="far fa-chevron-right"></i></span>
                 <h4>What is your prediction?</h4>
               </div>
-              <div class="prediction-card-inner">
+<!--              <div class="prediction-card-inner">-->
                 <% if @match.game.sport.sport_type == 3 %>
+
+                  <div class="prediction-card-inner">
                   <div class="prediction-team-score">
                     <div class="prediction-team-title">
                       <h4>Player One</h4>
@@ -49,16 +51,28 @@
                       <%= f.select :player_two_id, options_for_select(@match.players.collect { |player| [player.name, player.id, data: { country_flag: player.country_flag&.url, player_image: player.player_image&.url }] }), { prompt: "Please select Player Two" }, id: "player-two-select-option", class: "form-control" %>
                     </div>
                   </div>
+                  </div>
+
                 <% elsif @match.game.sport.sport_type == 4 %>
-                  <div class="">
-                    <div class="prediction-team-title">
-                      <h4><%= @match.instruction %></h4>
+                  <div class="prediction-four">
+                    <div class="row">
+                      <div class="col-md-12">
+                        <div class="prediction-team-title ">
+                          <h4><%= @match.instruction %></h4>
+                        </div>
+                      </div>
                     </div>
-                    <div class="prediction-team-score">
-                      <%= f.number_field :predicted_number, placeholder: 'Number?', min: 0, id: "predicted-number", onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                    <div class="row justify-content-center">
+                      <div class="col-md-6">
+                        <div class="prediction-team-score">
+                          <%= f.number_field :predicted_number, placeholder: 'Number?', min: 0, id: "predicted-number", onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                        </div>
+                      </div>
                     </div>
                   </div>
+
                 <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
+                <div class="prediction-card-inner">
                   <div class="prediction-team-score">
                     <% if @match.home_team.logo.present? %>
                       <div class="player-team-img">
@@ -96,13 +110,14 @@
                       <%= f.number_field :away_score, placeholder: 'Score?', id: "away-score-input", min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
                     </div>
                   </div>
+                </div>
                 <% end %>
-              </div>
+<!--              </div>-->
               <div class="match-detail">
                 <ul>
                 <% if @match.game.sport.sport_type == 4 %>
                   <li>Closing date & time &emsp; &emsp;<%= @match.start_time.strftime("%-d %B, %Y") || "N/A" %> </li>
-                    <li> &emsp;| &nbsp; <%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
+                    <li>  <%= local_time(@match.start_time, '%H:%M') || "N/A" %></li>
                 <li class="ml-auto">Numbers</li>
                 <% else %>
                   <li> <%= local_time(@match.start_time, '%Y-%m-%d') || "N/A" %> </li>
