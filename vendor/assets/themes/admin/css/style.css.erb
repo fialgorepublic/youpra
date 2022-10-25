@@ -1,4 +1,4 @@
-/*------------------------------------------------------------------
+------------------------------------------------------------------
  [Master Stylesheet]
 
   Project:	Victory Admin
@@ -22348,6 +22348,7 @@ div.tagsinput {
    background-color: #0180f4;
     border: none;
     padding:10px 20px;
+    font-size: 16px;
 }
 
 .dashboard-wrapper .create-ogp .btn:focus{
@@ -22446,6 +22447,8 @@ div.tagsinput {
 
 .youpra-login-section .card h2{
   color:#444;
+  font-size: 18px;
+  text-align: center;
 }
 
 .youpra-login-section .card .forgot-link{
@@ -22513,9 +22516,10 @@ div.tagsinput {
    margin-bottom: 20px;
 }
 
-/*#games-datatable_wrapper {*/
-/*  overflow-x: scroll;*/
-/*}*/
+/*#games-datatable_wrapper {
+  overflow-x: scroll;
+}
+*/
 
 .modal-backdrop .show {
   z-index: -999 !Important;
@@ -22566,10 +22570,99 @@ input[type=number] {
 	}
 }
 
-
 #games-datatable_wrapper .row{
-    width: 100% ;
+  width: 100% ;
 }
 .export-btn-div{
-    padding-right: 20px;
+  padding-right: 20px;
+}
+
+
+/*--------------------------------------------------------*/
+/*--------------Responsive site media querry--------------*/
+/*/*------------------------------------------------------*/
+
+
+@media only screen and (max-width: 600px) {
+
+  .dashboard-wrapper .create-ogp .btn{
+    font-size: 14px;
+}
+
+ .forget-content-section{
+  display: block !important;
+  align-items: center;
+}
+.forget-content-section .col-row{
+  width: auto !important;
+}
+.card-padding{
+ padding: 3rem;
+}
+
+.forget-content-section .card-padding{
+ padding: 2rem 2rem !important;
+}
+.youpra-login-section .card h2{
+  color:#444;
+  font-size: 16px;
+  text-align: center;
+}
+.youpra-login-section .card .login-btn{
+  font-size: 14px !important;
+}
+
+.youpra-login-section .card .back-btn{
+  font-size: 14px !important;
+}
+
+}
+
+@media only screen and (max-width: 400px) {
+  .youpra-login-section .card .login-btn{
+  font-size: 10px !important;
+}
+
+  .dashboard-wrapper .create-ogp .btn{
+    font-size: 12px;
+}
+
+.youpra-login-section .card .back-btn{
+  font-size: 10px !important;
+}
+}
+
+@media only screen and (max-width: 350px) {
+  .youpra-login-section .card .login-btn{
+  font-size: 9px !important;
+}
+
+.youpra-login-section .card .back-btn{
+  font-size: 9px !important;
+}
+
+.dashboard-wrapper .create-ogp .btn {
+    font-size: 10px;
+}
+}
+
+/*------------- actual code---------------*/
+
+.forget-content-section{
+  display: flex;
+  align-items: center;
+}
+.forget-content-section .col-row{
+  width: 100%;
+}
+.forget-content-section .card-padding{
+    padding: 3rem 2rem
+}
+
+  .youpra-login-section .card .login-btn{
+  font-size: 16px ;
+}
+
+.youpra-login-section .card .back-btn{
+  font-size: 16px;
 }

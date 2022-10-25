@@ -3,22 +3,21 @@
       th, td {
           white-space: nowrap;
       }
-/*.table-responsive-admin{*/
-/*    display: block;*/
-/*    width: 100%;*/
-/*    overflow-x: auto;*/
-/*    max-height: 470px;*/
-/*}*/
+/*.table-responsive-admin{
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    max-height: 470px;
+}*/
 
   </style>
 <% end %>
 <div class="content-wrapper dashboard-wrapper dashboard-table">
   <% if current_user.role_super_admin? %>
-
-    <div class="export-btn-div">
-      <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
-    </div>
-    <div class="table-responsive-admin">
+    <div class="table-responsive-admins">
+      <div class="export-btn-div">
+         <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
+      </div>
       <table id="games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
         <thead>
         <tr>
@@ -49,9 +48,12 @@
     <div class="card">
       <div class="card-body">
         <div class="row">
-          <div class="create-ogp">
+          <div class="col">
+            <div class="create-ogp">
             <%= link_to '+ Create a NEW OGP Competition', new_game_path, class: 'btn btn-primary', target: '_blank' %>
           </div>
+          </div>
+          
         </div>
         <div class="row">
           <p class="subheading">OR view the details of your previously created One Game Prediction Competitions</p>
@@ -88,15 +90,16 @@
     $(document).ready(function () {
         $('#share-game').removeClass('active')
         $('#games-datatable').dataTable({
+
             "processing": true,
             "serverSide": true,
             "scrollY": 400,
             "scrollX":true,
             "scrollCollapse": true,
             "ajax": {
-                "url": $('#users-datatable').data('source')
+              "url": $('#users-datatable').data('source')
             },
-            order: [2, 'desc'],
+            order: [[2, 'desc']],
             "pagingType": "full_numbers",
             "columnDefs": [ {
                 "targets"  : 'no-sort',
