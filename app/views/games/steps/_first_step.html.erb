@@ -315,13 +315,13 @@
                         <div class="form-data-holder" id="home-file-data">
                           <div class="form-group row">
                             <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
-                            <div class="col-sm-4">
+                            <div class="col-sm-4 col-8 d-flex align-items-center">
                               <div class="right-inner-addon input-container">
                                 <%= fff.text_field :team_letters, class: "form-control home-team-letter-class type-one-required required", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true %>
                               </div>
                               <%= fff.hidden_field :team_color, id: 'home-team-color' %>
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-2 col-4">
                               <div class="home-name-holder home-color-holder">
                                 <h5 id="home-team-text-new">HT</h5>
                               </div>
@@ -376,13 +376,13 @@
                         <div class="form-data-holder" id="away-file-data">
                           <div class="form-group row">
                             <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
-                            <div class="col-sm-4">
+                            <div class="col-sm-4 col-8 d-flex align-items-center">
                               <div class="right-inner-addon input-container">
                                 <%= fff.text_field :team_letters, class: "form-control type-one-required required", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true %>
                                 <%= fff.hidden_field :team_color, id: 'away-team-color' %>
                               </div>
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-2 col-4">
                               <div class="name-holder away-color-holder">
                                 <h5 id="away-team-text">AT </h5>
                               </div>
