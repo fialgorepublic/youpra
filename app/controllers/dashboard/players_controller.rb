@@ -7,6 +7,7 @@ class Dashboard::PlayersController < Dashboard::BaseController
   end
 
   def edit
+    @prediction = Prediction.find(params[:id])
     unless policy(@player).edit?
       flash[:error] = "You are not authorized."
       redirect_back fallback_location: root_path
