@@ -146,10 +146,14 @@
           </tr>
         <% end %>
         <tr>
-          <td style="color: #0180F4; font-weight:100; font-style:italic">[Note: Please give us 24-48 hours to process
-            your payment, as we still must receive the mpredictiononies from the payment gateway company that processed the
-            payment of the entry fees]
-          </td>
+          <% if @match.game.playing_purpose_before_type_cast == "fun" %>
+            <td></td>
+            <% else %>
+            <td style="color: #0180F4; font-weight:100; font-style:italic">[Note: Please give us 24-48 hours to process
+              your payment, as we still must receive the monies from the payment gateway company that processed the
+              payment of the entry fees]
+            </td>
+            <% end %>
         </tr>
     <% end %>
     <% if @match.game.sport.sport_type == 4 %>
@@ -168,7 +172,7 @@
       <td colspan="2">Did you know that you can create a competition of your own?</td>
     </tr>
     <tr>
-      <td colspan="2">Simply go to <%= link_to 'YOUPRA.com', 'https://youpra.com', target: '_blank' %> and select
+      <td colspan="2">Simply go to <%= link_to 'YOUPRA.com', 'http://18.219.158.66', target: '_blank' %> and select
         ‘Start your own’.
       </td>
     </tr>

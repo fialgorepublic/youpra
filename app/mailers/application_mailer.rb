@@ -59,7 +59,7 @@ class ApplicationMailer < ActionMailer::Base
     @prediction = prediction
     predictor_email = prediction.user.email
     if match.game&.sport&.sport_type == 4
-      subject = "Your Prediction for OGP Competition – #{match.start_date.strftime("%B %-d, %Y")}"
+      subject = "Your Prediction has been submitted."
     else
       subject = "Your Prediction for OGP Competition – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
     end
@@ -81,7 +81,7 @@ class ApplicationMailer < ActionMailer::Base
     end
     match.update(winner_informed: true)
     if match.game&.sport&.sport_type == 4
-      subject = "Your number Prediction Competition is set."
+      subject = "Your prediction was the closest - #{match_instruction(match)}"
     else
       subject = "You were the closest – [#{a_vs_b_subject_formatter(match)}] – [#{match.start_date.strftime("%B %-d, %Y")}]"
     end
@@ -114,6 +114,10 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'adprove@youpra.com', to: game.organizer.email, bcc: 'ali.raza@algorepublic.com, asad@thoughtinc.co.za', subject: 'Your advert has been approved ....')
   end
 
+  def match_instruction(match)
+    return "" if match.blank?
+    subject = match.instruction
+  end
   def a_vs_b_subject_formatter(match)
     return "" if match.blank?
 
