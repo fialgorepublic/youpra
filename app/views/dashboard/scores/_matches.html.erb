@@ -53,8 +53,13 @@
           <td><%= match.match_result.present? ? "#{match.home_team.title}: #{match.match_result.home_team } - #{match.away_team.title}: #{match.match_result.away_team }" : '' %></td>
         <% end %>
         <td style="width: 0">
+          <% if match.game.sport.sport_type == 4 %>
           <%= link_to 'Edit', edit_dashboard_score_path(match), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
-          <%= link_to 'delete', dashboard_score_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+          <%#= link_to 'delete', dashboard_score_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+            <% else %>
+            <%= link_to 'Edit', edit_dashboard_score_path(match), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
+            <%= link_to 'delete', dashboard_score_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+            <% end %>
         </td>
       </tr>
     <% end %>

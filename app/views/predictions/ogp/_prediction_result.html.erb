@@ -194,7 +194,7 @@
                   <h5 style="color: #5687ED">Congratulations to our winners …</h5>
                 <% end %>
                 <% winners.each_with_index do |prediction, index| %>
-                  <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
+                  <div style="display: flex; justify-content: space-between;margin-left: 10px">
                     <div><%= prediction.user&.name&.titleize %></div>
                     <% if @match.game.player_contribution == "other" %>
                       <%= other_prize(@match) %>

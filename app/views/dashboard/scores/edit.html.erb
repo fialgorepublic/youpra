@@ -12,8 +12,13 @@
                     <div class="col-sm-4">
                       <div class="form-radio">
                         <label class="form-check-label">
-                          <%= ff.radio_button :match_status, Match.match_statuses.keys[1], class: 'form-check-input' %>
-                          Match End
+                          <% if @match.match_status == "match_end" %>
+                          <%#= ff.radio_button :match_status, Match.match_statuses.keys[1], class: 'form-check-input' %>
+                            Your Competition is Closed now.
+                            <% else %>
+                          <%= ff.check_box :match_status,{}, "#{Match.match_statuses.keys[1]}", "" %>
+                            Close your number prediction competition?
+                            <% end %>
                         </label>
                       </div>
                     </div>

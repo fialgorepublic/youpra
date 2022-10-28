@@ -58,21 +58,30 @@
         <ul>
           <li style="padding: 3px;">Manage players</li>
           <% if @game.sport.sport_type == 4 %>
-            <li style="padding: 3px;">Capture the actual number(after the closing time of course)
+            <li style="padding: 3px;">Capture the actual number (after the closing time of course).
             </li>
             <% else %>
           <li style="padding: 3px;">Update the score (if you created your own game for which there is no live score
             feed)
           </li>
             <% end %>
+          <% if @game.sport.sport_type == 4 %>
+            <li style="padding: 3px;">Manage the Advertising for your competition (purchase space & upload banner)</li>
+            <% else %>
           <li style="padding: 3px;">Manage the Advertising for your OGP (purchase space & upload banner)</li>
+            <% end %>
           <li style="padding: 3px;">& more</li>
         </ul>
       </td>
     </tr>
     <tr>
+      <% if @game.sport.sport_type == 4 %>
+        <td colspan="2">Your <b> password </b> will be the same as the password you used when you first created an competition (or
+          if changed there after).
+        <% else %>
       <td colspan="2">Your <b> password </b> will be the same as the password you used when you first created an OGP (or
-        if changed thereafter).
+        if changed there after).
+        <% end %>
       </td>
     </tr>
     <tr>
