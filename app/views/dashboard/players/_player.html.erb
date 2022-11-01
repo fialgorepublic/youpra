@@ -14,7 +14,7 @@
         <th style="width: 0">Number</th>
 <!--        <th></th>-->
 <!--        <th></th>-->
-<!--        <th></th>-->
+        <th style="width: 0">Payment</th>
         <th style="width: 0">Actions</th>
       <%else %>
       <th style="width: 0">Score</th>
@@ -43,7 +43,7 @@
         <% if prediction.match&.game&.sport&.sport_type == 4 %>
 <!--        <td style="width: 0"><%#= prediction.points&.round(4) %></td>-->
 <!--        <td style="width: 0"><%#= prediction.ranking %></td>-->
-<!--        <td style="width: 0"><%#= prediction.payment_status? ? 'Paid' : 'Not Paid' %></td>-->
+        <td style="width: 0"><%= prediction.payment_status? ? 'Paid' : 'Not Paid' %></td>
           <% else %>
           <td style="width: 0"><%= prediction.points&.round(4) %></td>
           <td style="width: 0"><%= prediction.ranking %></td>
