@@ -1,13 +1,14 @@
-<nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row navBar-style">
+<nav class="navbar col-lg-12 col-12 py-1 px-0 fixed-top d-flex flex-row navBar-style">
   <div class="text-center navbar-brand-wrapper d-flex align-items-top justify-content-center sideBar-top-header">
-     <%= link_to image_tag(asset_path("youpra/img/logo-white.png")), dashboard_games_path, class: 'navbar-brand topNav-Logo brand-logo', data: { turbolinks: false } %>
-    <a class="navbar-brand brand-logo-mini" href=""><img src="<%= asset_path("youpra/img/min-menu-icon.png") %>" alt="logo"/></a>
+     <%= link_to image_tag(asset_path("youpra/img/logo.svg")), dashboard_games_path, class: 'navbar-brand topNav-Logo brand-logo', data: { turbolinks: false } %>
+    <a class="navbar-brand brand-logo-mini" href=""><img src="<%= asset_path("youpra/img/logo.svg") %>" width="100%" alt="logo"/></a>
+       <!--  <a class="navbar-brand brand-logo-mini" href=""><img src="<%= asset_path("youpra/img/min-menu-icon.png") %>" alt="logo"/></a> -->
   </div>
   <div class="navbar-menu-wrapper d-flex align-items-center">
     <button class="navbar-toggler navbar-toggler align-self-center" type="button" data-toggle="minimize">
       <span class="icon-arrow-left" id="navbar-toggler-btn"></span>
     </button> 
-    <h3>Dashboard</h3>
+   <!--  <h3>Dashboard</h3> -->
   <!--  <ul class="navbar-nav navbar-nav-right">
        <li class="nav-item dropdown d-none d-lg-flex logout-btn">
         <%= link_to "Logout & Return  to Main Site", destroy_user_session_path, method: :delete, class: "nav-link" %>
@@ -16,6 +17,28 @@
     <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
       <span class="icon-menu"></span>
     </button>
+
+
+
+  
+    <ul class="navbar-nav ml-auto user-dropdown">
+        <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          <img src="https://s3.eu-central-1.amazonaws.com/bootstrapbaymisc/blog/24_days_bootstrap/fox.jpg" width="40" height="40" class="rounded-circle">
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+          <a class="dropdown-item" href="#">Edit Profile</a>
+         <div class="dropdown-divider"></div>
+          <a class="dropdown-item" href="#">Log Out</a>
+        </div>
+      </li>   
+    </ul>
+  
+
+
+
+
+
   </div>
 </nav>
 
