@@ -9,7 +9,7 @@
               <%= form_for @score, url: @score.new_record? ? dashboard_scores_path : dashboard_score_path(@score) do |form| %>
                 <%= form.fields_for :match do |ff| %>
                   <% if @match.game.sport.sport_type == 4 %>
-                    <div class="col-sm-4">
+                    <div class="col-sm-6">
                       <div class="form-radio">
                         <label class="form-check-label">
                           <% if @match.match_status == "match_end" %>
