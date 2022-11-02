@@ -1,8 +1,8 @@
 <% content_for :custom_style do %>
-  <style>
-      th, td {
-          white-space: nowrap;
-      }
+<style>
+  th, td {
+    white-space: nowrap;
+  }
 /*.table-responsive-admin{
     display: block;
     width: 100%;
@@ -10,120 +10,134 @@
     max-height: 470px;
 }*/
 
-  </style>
+</style>
 <% end %>
+
+
 <div class="content-wrapper dashboard-wrapper dashboard-table">
   <% if current_user.role_super_admin? %>
-    <div class="table-responsive-admins">
-      <div class="export-btn-div">
-         <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
-      </div>
-      <table id="games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
-        <thead>
-        <tr>
-          <th>View Game Detail</th>
-          <th>Date</th>
-          <th>Game ID</th>
-          <th>Sport</th>
-          <th>Game</th>
-          <th>Organizer Name</th>
-          <th>Organizer Surname</th>
-          <th>Organizer Email</th>
-          <th>Organizer Business Name</th>
-          <th>Playing For</th>
-          <th>Currency</th>
-          <th>Entry Fee</th>
-          <th class="no-sort">No Of Players</th>
-          <th>How Paid</th>
-          <th>Prize Split</th>
-          <th>If Tie</th>
-        </tr>
-        </thead>
-        <tbody>
+  <div class="table-responsive-admins">
+    <div class="export-btn-div">
+     <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
+   </div>
+   <table id="games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
+    <thead>
+      <tr>
+        <th>View Game Detail</th>
+        <th>Date</th>
+        <th>Game ID</th>
+        <th>Sport</th>
+        <th>Game</th>
+        <th>Organizer Name</th>
+        <th>Organizer Surname</th>
+        <th>Organizer Email</th>
+        <th>Organizer Business Name</th>
+        <th>Playing For</th>
+        <th>Currency</th>
+        <th>Entry Fee</th>
+        <th class="no-sort">No Of Players</th>
+        <th>How Paid</th>
+        <th>Prize Split</th>
+        <th>If Tie</th>
+      </tr>
+    </thead>
+    <tbody>
 
-        </tbody>
-      </table>
+    </tbody>
+  </table>
+</div>
+<% else %>
+
+
+
+<div class="top-header-content-div">
+  <span>NEW OGP Competition</span>
+</div>
+
+<div class="content-padding">
+  <div class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="col">
+        <div class="create-ogp">
+          <%= link_to '+ Create a NEW OGP Competition', new_game_path, class: 'btn btn-primary', target: '_blank' %>
+        </div>
+      </div>
+
     </div>
-  <% else %>
-    <div class="card">
-      <div class="card-body">
-        <div class="row">
-          <div class="col">
-            <div class="create-ogp">
-            <%= link_to '+ Create a NEW OGP Competition', new_game_path, class: 'btn btn-primary', target: '_blank' %>
-          </div>
-          </div>
-          
+    <div class="row">
+      <p class="subheading">OR view the details of your previously created One Game Prediction Competitions</p>
+    </div>
+    <div class="row">
+      <div class="form-row">
+        <div class="form-group col-10">
+          <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [get_match_display_detail(match.matches.first), match.id, data: { sport_type: match&.sport&.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "get_match" %>
         </div>
-        <div class="row">
-          <p class="subheading">OR view the details of your previously created One Game Prediction Competitions</p>
-        </div>
-        <div class="row">
-          <div class="form-row">
-            <div class="form-group col-10">
-              <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [get_match_display_detail(match.matches.first), match.id, data: { sport_type: match&.sport&.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "get_match" %>
-            </div>
-          </div>
-          <div class="col-12">
-            <div class="table-responsive" id="match-detail">
-            </div>
-          </div>
+      </div>
+      <div class="col-12">
+        <div class="table-responsive" id="match-detail">
         </div>
       </div>
     </div>
-  <% end %>
+  </div>
+</div>
+</div>
+  
+
+
+<% end %>
 </div>
 <% content_for :custom_javascript do %>
 <script type="text/javascript">
-    $('#get_match').on('change', function () {
-        $.ajax({
-            type: "GET",
-            url: `/dashboard/games/${this.value}/get_matches?match_detail=true`,
-            success: function (response) {
-                console.log(response);
-            },
-            error: function (error) {
-                console.log(error);
-            }
-        });
-    })
-    $(document).ready(function () {
-        $('#share-game').removeClass('active')
-        $('#games-datatable').dataTable({
+  $('#get_match').on('change', function () {
+    $.ajax({
+      type: "GET",
+      url: `/dashboard/games/${this.value}/get_matches?match_detail=true`,
+      success: function (response) {
+        console.log(response);
+      },
+      error: function (error) {
+        console.log(error);
+      }
+    });
+  })
+  $(document).ready(function () {
+    $('#share-game').removeClass('active')
+    $('#games-datatable').dataTable({
 
-            "processing": true,
-            "serverSide": true,
-            "scrollY": 400,
-            "scrollX":true,
-            "scrollCollapse": true,
-            "ajax": {
-              "url": $('#users-datatable').data('source')
-            },
-            order: [[2, 'desc']],
-            "pagingType": "full_numbers",
-            "columnDefs": [ {
-                "targets"  : 'no-sort',
-                "orderable": false,
-            }],
-            "columns": [
-                {"data": 'show'},
-                {"data": "date"},
-                {"data": 'id'},
-                {"data": 'sport'},
-                {"data": 'game'},
-                {"data": 'organizer_name'},
-                {"data": 'organizer_surname'},
-                {"data": 'organizer_email'},
-                {"data": 'organizer_business_name'},
-                {"data": 'playing_for'},
-                {"data": 'currency'},
-                {"data": 'entry_fee'},
-                {"data": 'no_of_players'},
-                {"data": 'how_paid'},
-                {"data": 'prize_split'},
-                {"data": 'if_tie'}
-            ]
-        });
-    })
+      "processing": true,
+      "serverSide": true,
+      "scrollY": 400,
+      "scrollX":true,
+      "scrollCollapse": true,
+      "ajax": {
+        "url": $('#users-datatable').data('source')
+      },
+      order: [[2, 'desc']],
+      "pagingType": "full_numbers",
+      "columnDefs": [ {
+        "targets"  : 'no-sort',
+        "orderable": false,
+      }],
+      "columns": [
+      {"data": 'show'},
+      {"data": "date"},
+      {"data": 'id'},
+      {"data": 'sport'},
+      {"data": 'game'},
+      {"data": 'organizer_name'},
+      {"data": 'organizer_surname'},
+      {"data": 'organizer_email'},
+      {"data": 'organizer_business_name'},
+      {"data": 'playing_for'},
+      {"data": 'currency'},
+      {"data": 'entry_fee'},
+      {"data": 'no_of_players'},
+      {"data": 'how_paid'},
+      {"data": 'prize_split'},
+      {"data": 'if_tie'}
+      ]
+    });
+  })
 </script>
 <% end %>

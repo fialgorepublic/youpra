@@ -8676,7 +8676,11 @@ pre {
     -webkit-overflow-scrolling: touch;
     -ms-overflow-style: -ms-autohiding-scrollbar; }
     .table-responsive-lg > .table-bordered {
-      border: 0; } }
+      border: 0; } 
+
+
+
+    }
 
 @media (max-width: 1199.98px) {
   .table-responsive-xl {
@@ -14495,7 +14499,7 @@ input:focus {
 
 /* Sidebar */
 .sidebar {
-  background: #ffffff;
+  background: #0180F4;
   font-family: "roboto-regular", sans-serif;
   min-height: 100%;
   padding: 0;
@@ -14520,7 +14524,7 @@ input:focus {
       height: 52px;
       color: #8d9498; }
       .sidebar .nav .nav-item .nav-link i {
-        color: #404852; }
+        color: #c2c2c2; }
         .sidebar .nav .nav-item .nav-link i.menu-icon {
           margin-right: 1.25rem;
           font-size: 0.9375rem;
@@ -14632,8 +14636,8 @@ input:focus {
       .sidebar .nav .nav-item.active > .nav-link i {
         color: inherit; }
     .sidebar .nav:not(.sub-menu) > .nav-item:hover:not(.nav-profile) > .nav-link {
-      background: #f6f6f6;
-      color: #8d9498; }
+      background: #0180f4;
+      color: #ffffff !important; }
     .sidebar .nav.sub-menu {
       margin-bottom: 0;
       padding: 0 0 0 4.25rem; }
@@ -15274,6 +15278,9 @@ html {
     margin-left: 0;
     width: 100%; }
 
+
+
+
 .container-scroller {
   overflow: hidden; }
 
@@ -15309,7 +15316,7 @@ code {
 
 /* Layouts */
 .navbar.fixed-top + .page-body-wrapper {
-  padding-top: 58px; }
+  padding-top: 70px; }
 
 @media (min-width: 992px) {
   .sidebar-mini .navbar .navbar-brand-wrapper {
@@ -22267,7 +22274,7 @@ div.tagsinput {
 /*****************************************************/
 
 .navBar-style{
-  background:#444;
+  background:#fff;
 }
 
 .navBar-style .navbar-toggler span.header-arrow{
@@ -22299,7 +22306,7 @@ div.tagsinput {
 
 
 .sideBar-top-header{
-  background: #017bef !important;
+  background: #fff !important;
 }
 
 .navbar .navbar-brand-wrapper .brand-logo-mini img{
@@ -22336,12 +22343,12 @@ div.tagsinput {
 }
 
 .sideBar-section .nav .nav-item{
-    background-color: #f9f9f9;
+    background-color: #0180F4;
     margin: 2px 0px;
 }
 
 .sideBar-section .nav .nav-item .nav-link{
-    color: #0180f4 !important;
+    color: #c2c2c2 !important;
 }
 
 .dashboard-wrapper .create-ogp .btn{
@@ -22547,7 +22554,7 @@ input[type=number] {
 
 
 .navbar .navbar-brand-wrapper .navbar-brand{
-  width:200px !important;
+  width:180px !important;
   margin:auto !important;
 }
 
@@ -22666,3 +22673,118 @@ input[type=number] {
 .youpra-login-section .card .back-btn{
   font-size: 16px;
 }
+
+.user-dropdown .dropdown-menu{
+  margin-left: auto !important;
+  position: absolute !important;
+  right: 0px !important;
+  border: none;
+  background-color: #E0E0E0;
+  box-shadow: 0px 3px 12px #0000002b !important;
+}
+
+.user-dropdown img.rounded-circle{
+  border-radius: 100% !important;
+  border: 1px solid #ccc !important;
+}
+
+
+.top-header-content-div{
+
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border-radius: 3px;
+ background-color: #0180f4;
+}
+
+.top-header-content-div span{
+  font-size: 15px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 0px;
+  text-transform: capitalize;
+}
+
+.sideBar-section .dropdown-divider{
+  border-color: #55aaf5 !important;
+  margin: 0px auto !important;
+  width: 75%;
+}
+
+.sideBar-section .sidebar .nav .nav-item .nav-link{
+  height: 45px;
+}
+
+
+@media screen and (max-width: 600px) {
+  .navbar .navbar-brand-wrapper .navbar-brand img {
+    width: 135px !important;
+}
+
+.navbar .navbar-brand-wrapper {
+    width: 120px;
+    margin-left: 15px;
+}
+.navbar .navbar-menu-wrapper .navbar-nav .nav-item{
+  margin-left: 0rem !important;
+  margin-right: 0rem !important;
+}
+
+.navbar .navbar-menu-wrapper .navbar-nav .nav-item .nav-link{
+      margin-left: 0rem !important;
+    margin-right: 0rem !important;
+}
+
+.user-dropdown .dropdown-menu{
+      right: 10px !important;
+          width: 150px;
+}
+
+.content-wrapper{
+  padding: 0rem 0rem;
+}
+
+.content-padding{
+  padding: 0.5rem 1.7rem;
+}
+
+.navbar .navbar-menu-wrapper .navbar-toggler{
+    position: absolute;
+    left: 0;
+    top: 77px;
+}
+
+.top-header-content-div{
+  text-align: right;
+}
+ 
+.sideBar-section .dropdown-divider{
+      margin: 0px 30px !important;
+    width: 65%;
+}
+.row-offcanvas.row-offcanvas-left.active .sidebar-offcanvas{
+      left: -47%;
+}
+
+.row-offcanvas .sidebar-offcanvas{
+  width: 100%  !important;
+  z-index: 99999;
+}
+
+}
+
+
+.row-offcanvas .sidebar-offcanvas{
+  z-index: 99999;
+}
+
+.cancel-icon{
+      color: #ffffff;
+    text-align: right;
+    position: absolute;
+    right: 10px;
+    padding: 10px;
+    top: 10px;
+    font-size: 20px;
+}
+
