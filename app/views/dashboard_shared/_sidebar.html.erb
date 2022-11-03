@@ -56,7 +56,7 @@
           </a>
         </li>
       <% end %>
-
+      <div class="dropdown-divider"></div>
       <li class="nav-item <%= (controller_name == 'share_games' && action_name == 'index') ? '' : '' %>" id='share-game'>
         <a class="nav-link" href="/dashboard/share_games" data-turbolinks='false'>
           <i class="icon-share menu-icon"></i>
@@ -72,7 +72,7 @@
           </a>
         </li>
       <% end %>
-
+      <div class="dropdown-divider"></div>
 
       <li class="nav-item">
         <%= link_to  destroy_user_session_path, method: :delete, class: "nav-link" do %>
