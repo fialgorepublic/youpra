@@ -50,7 +50,7 @@
         <% if match.game&.advertise.present? && policy(match.game&.advertise).change_payment_status? %>
           <% begin %>
             <% if match.game.advertise.payment.payment_request.request_source_eft? && match.game.advertise.payment.payment_status_unpaid? %>
-              <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false, confirm: 'Are you sure?' } %></td>
+              <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.game_id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false, confirm: 'Are you sure?' } %></td>
             <% else %>
               <td>Paid</td>
             <% end %>
