@@ -66,9 +66,12 @@
           
         </div>
         <div class="row">
+          <div class="col">
           <p class="subheading">OR view the details of your previously created One Game Prediction Competitions</p>
         </div>
+        </div>
         <div class="row">
+         <div class="col">
           <div class="form-row">
             <div class="form-group col-10">
               <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [get_match_display_detail(match.matches.first), match.id, data: { sport_type: match&.sport&.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "get_match" %>
@@ -78,6 +81,7 @@
             <div class="table-responsive" id="match-detail">
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>

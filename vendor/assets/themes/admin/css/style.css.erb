@@ -14505,6 +14505,7 @@ input:focus {
   padding: 0;
   position: absolute;
   width: 255px;
+  height: 100%;
   z-index: 11;
   margin-top: 30px;
   transition: width 0.25s ease, background 0.25s ease;
@@ -14547,7 +14548,7 @@ input:focus {
       .sidebar .nav .nav-item .nav-link .menu-title {
         color: inherit;
         display: inline-block;
-        font-size: 0.875rem;
+        font-size: 13px;
         line-height: 1;
         vertical-align: middle; }
       .sidebar .nav .nav-item .nav-link .badge {
@@ -14776,14 +14777,15 @@ input:focus {
     -moz-transition: width 0.25s ease, background 0.25s ease;
     -ms-transition: width 0.25s ease, background 0.25s ease;
     background: #ffffff;
-    width: 255px;
-    height: 58px; }
+    margin-left: 50px;
+ /*   width: 255px;
+    height: 58px; */}
     .sidebar-dark .navbar .navbar-brand-wrapper {
       background: #3a3f51; }
     .navbar .navbar-brand-wrapper .navbar-brand {
       color: #ffffff;
       font-size: 1.5rem;
-      line-height: 48px;
+      line-height: 40px;
       margin-right: 0;
       padding: .25rem 0; }
       .navbar .navbar-brand-wrapper .navbar-brand:active, .navbar .navbar-brand-wrapper .navbar-brand:focus, .navbar .navbar-brand-wrapper .navbar-brand:hover {
@@ -15387,16 +15389,16 @@ code {
         display: none; } }
 
 @media (min-width: 992px) {
-  .sidebar-icon-only .navbar .navbar-brand-wrapper {
-    width: 70px; }
+ /* .sidebar-icon-only .navbar .navbar-brand-wrapper {
+    width: 70px; }*/
     .sidebar-icon-only .navbar .navbar-brand-wrapper .brand-logo {
       display: none; }
     .sidebar-icon-only .navbar .navbar-brand-wrapper .brand-logo-mini {
       display: table;
-    width: 45px !important;
-    height: 45px !important; }
+/*    width: 45px !important;
+    height: 45px !important; */}
   .sidebar-icon-only .navbar .navbar-menu-wrapper {
-    width: calc(100% - 70px); }
+  /*  width: calc(100% - 70px);*/ }
   .sidebar-icon-only .sidebar {
     width: 70px; }
     .sidebar-icon-only .sidebar .nav {
@@ -22299,7 +22301,7 @@ div.tagsinput {
 
 .navBar-style .brand-logo-mini {
   height: 50px;
-  width: 50px;
+  /*width: 50px;*/
 }
 
 .navBar-style .brand-logo-mini img{
@@ -22556,10 +22558,9 @@ input[type=number] {
 
 
 
-.navbar .navbar-brand-wrapper .navbar-brand{
+/*.navbar .navbar-brand-wrapper .navbar-brand{
   width:180px !important;
-  margin:auto !important;
-}
+}*/
 
 .navbar .navbar-brand-wrapper .navbar-brand img{
   width:auto !important;
@@ -22698,6 +22699,11 @@ input[type=number] {
   background-color: #ccc;
 }
 
+.profile-icon-div h5{
+ padding: 10px 15px;
+ color: #444;
+}
+
 .profile-text-icon{
   padding: 7px 10px;
   color: #444;
@@ -22766,9 +22772,10 @@ input[type=number] {
 }
 
 .navbar .navbar-menu-wrapper .navbar-toggler{
-    position: absolute;
-    left: 0;
-    top: 110px;
+  position: absolute;
+  left: 0;
+  top: 110px;
+  color:  #fff !important;
 }
 
 .top-header-content-div{
@@ -22790,21 +22797,32 @@ input[type=number] {
 
 }
 
-
-.row-offcanvas .sidebar-offcanvas{
+.row-offcanvas-left{
+      background-color: #0180f5;
+      }
+/*.row-offcanvas .sidebar-offcanvas{
   z-index: 00000;
-}
+}*/
 
 .cancel-icon{
-      color: #ffffff;
-    text-align: right;
-    position: absolute;
-    right: 10px;
-    padding: 10px;
-    top: 10px;
-    font-size: 20px;
+  color: #ffffff;
+  text-align: right;
+  position: absolute;
+  right: 10px;
+  padding: 10px;
+  top: 10px;
+  font-size: 20px;
 }
 
 .content-padding{
 padding: 0px 1.7rem;
+z-index: -999;
+}
+
+.navbar .navbar-menu-wrapper .navbar-toggler{
+color: #0180f4;
+}
+
+.sideBar-section .nav .nav-item.sibling > .nav-link{
+    color: #c2c2c2 !important;
 }

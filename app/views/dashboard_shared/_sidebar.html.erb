@@ -22,13 +22,14 @@
     <% if current_user.role_organizer? || current_user.role_super_admin? %>
       <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/games/new" data-turbolinks='false'>
-          <%= image_tag asset_path('youpra/img/admin/Update-Score.png'), id: 'banner-placeholder' %>
+         <i class="icon-check menu-icon"></i>
+         <!--  <%= image_tag asset_path('youpra/img/admin/Update-Score.png'), id: 'banner-placeholder' %> -->
           <span class="menu-title">Create a New OGP Competition</span>
         </a>
       </li>
       <div class="dropdown-divider"></div>
-      <li class="nav-item <%= (controller_name == 'players' && action_name == 'index') ? 'active' : '' %>">
-        <a class="nav-link" href="/dashboard/players" data-turbolinks='false'>
+      <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
+        <a class="nav-link" href="/dashboard/games" data-turbolinks='false'>
           <i class="icon-shield menu-icon"></i>
           <span class="menu-title">Your Competitions</span>
         </a>
