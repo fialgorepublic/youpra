@@ -22,7 +22,7 @@
     <% if current_user.role_organizer? || current_user.role_super_admin? %>
       <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/games/new" data-turbolinks='false'>
-          <i class="icon-check menu-icon"></i>
+          <%= image_tag asset_path('youpra/img/admin/Update-Score.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Create a New OGP Competition</span>
         </a>
       </li>
