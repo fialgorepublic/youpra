@@ -21,9 +21,9 @@
 
     <% if current_user.role_organizer? || current_user.role_super_admin? %>
       <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
-        <a class="nav-link" href="/dashboard/games" data-turbolinks='false'>
+        <a class="nav-link" href="/games/new" data-turbolinks='false'>
           <i class="icon-check menu-icon"></i>
-          <span class="menu-title">Create a New Competition</span>
+          <span class="menu-title">Create a New OGP Competition</span>
         </a>
       </li>
       <div class="dropdown-divider"></div>
