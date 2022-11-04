@@ -44,7 +44,7 @@ class Match < ApplicationRecord
     amount = game.amount.to_f
     get_amount = ApplicationController.helpers.player_put_in_amount(amount)
     value =  get_amount * amount
-    if game.pay_option_before_type_cast == '1' || game.pay_option_before_type_cast == '2'
+    if game.pay_option_before_type_cast == '1' || game.pay_option_before_type_cast == '2' || game.pay_option_before_type_cast == '3'
       remaining_amount = amount
     else
       remaining_amount = amount - value
