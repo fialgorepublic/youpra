@@ -53,6 +53,7 @@
           <i class="icon-check menu-icon"></i>
           <span class="menu-title">Manage Advertising</span>
         </a>
+        <div class="dropdown-divider"></div>
       </li>
       <!-- <div class="dropdown-divider"></div> -->
       <% if current_user.role_super_admin? %>
@@ -62,13 +63,15 @@
             <span class="menu-title">Manage Banner</span>
           </a>
         </li>
+        <div class="dropdown-divider"></div>
       <% end %>
-      <div class="dropdown-divider"></div>
+
       <li class="nav-item <%= (controller_name == 'share_games' && action_name == 'index') ? '' : '' %>" id='share-game'>
         <a class="nav-link" href="/dashboard/share_games" data-turbolinks='false'>
           <i class="icon-share menu-icon"></i>
           <span class="menu-title">Invite User</span>
         </a>
+        <div class="dropdown-divider"></div>
       </li>
       <!-- <div class="dropdown-divider"></div> -->
       <% if current_user.role_super_admin? %>
@@ -78,8 +81,8 @@
             <span class="menu-title">How To</span>
           </a>
         </li>
+        <div class="dropdown-divider"></div>
       <% end %>
-      <div class="dropdown-divider"></div>
 
       <li class="nav-item">
         <%= link_to  destroy_user_session_path, method: :delete, class: "nav-link" do %>

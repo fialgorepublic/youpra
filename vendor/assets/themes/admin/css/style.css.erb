@@ -14506,6 +14506,7 @@ input:focus {
   position: absolute;
   width: 255px;
   z-index: 11;
+  margin-top: 30px;
   transition: width 0.25s ease, background 0.25s ease;
   -webkit-transition: width 0.25s ease, background 0.25s ease;
   -moz-transition: width 0.25s ease, background 0.25s ease;
@@ -14526,7 +14527,7 @@ input:focus {
       .sidebar .nav .nav-item .nav-link i {
         color: #c2c2c2; }
         .sidebar .nav .nav-item .nav-link i.menu-icon {
-          margin-right: 1.25rem;
+          margin-right: 0.6rem;
           font-size: 0.9375rem;
           line-height: 1; }
           .sidebar .nav .nav-item .nav-link i.menu-icon:before {
@@ -15267,7 +15268,8 @@ html {
   background: #F6F8FA;
   margin-left: 255px;
   min-height: 100vh;
-  padding: 1.5rem 1.7rem;
+  margin-top: 30px;
+ /* padding: 1.5rem 1.7rem;*/
   transition: width 0.25s ease, margin 0.25s ease;
   width: calc(100% - 255px); }
   @media (max-width: 991px) {
@@ -22275,6 +22277,7 @@ div.tagsinput {
 
 .navBar-style{
   background:#fff;
+  height: 100px;
 }
 
 .navBar-style .navbar-toggler span.header-arrow{
@@ -22703,10 +22706,11 @@ input[type=number] {
 
 .top-header-content-div{
 
-  padding: 10px 15px;
+  padding: 15px 15px;
   margin-bottom: 20px;
-  border-radius: 3px;
+  /*border-radius: 3px;*/
  background-color: #0180f4;
+ text-align: right;
 }
 
 .top-header-content-div span{
@@ -22714,6 +22718,7 @@ input[type=number] {
   font-weight: 400;
   color: #fff;
   margin-bottom: 0px;
+  margin-right: 1rem;
   text-transform: capitalize;
 }
 
@@ -22763,7 +22768,7 @@ input[type=number] {
 .navbar .navbar-menu-wrapper .navbar-toggler{
     position: absolute;
     left: 0;
-    top: 77px;
+    top: 110px;
 }
 
 .top-header-content-div{
@@ -22780,14 +22785,14 @@ input[type=number] {
 
 .row-offcanvas .sidebar-offcanvas{
   width: 100%  !important;
-  z-index: 99999;
+  z-index: 11111 !important;
 }
 
 }
 
 
 .row-offcanvas .sidebar-offcanvas{
-  z-index: 99999;
+  z-index: 00000;
 }
 
 .cancel-icon{
@@ -22800,3 +22805,6 @@ input[type=number] {
     font-size: 20px;
 }
 
+.content-padding{
+padding: 0px 1.7rem;
+}

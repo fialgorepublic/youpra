@@ -24,16 +24,17 @@
     <ul class="navbar-nav ml-auto user-dropdown">
         <li class="nav-item dropdown">
         <a class="nav-link dropdown-toggle profile-icon-div " href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-          <!-- <img src="https://s3.eu-central-1.amazonaws.com/bootstrapbaymisc/blog/24_days_bootstrap/fox.jpg" width="40" height="40" class="rounded-circle"> -->
-
-          <p class="profile-text-icon">AH</p>
-
+          <% if current_user.profile_pic.present?%>
+          <%= image_tag current_user&.profile_pic&.url, alt: 'Profile pic', width:"40", height: "40", class: "rounded-circle" %>
+          <% else %>
+          <h5 style='padding: 8px'><%= current_user&.name&.first&.capitalize %> <%= current_user&.surname&.first&.capitalize%></h5>
+          <% end %>
         </a>
         <!-- <div class="profile-icon-div"></div> -->
         <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-          <a class="dropdown-item" href="#">Edit Profile</a>
+          <a class="dropdown-item" href="/user/edit">Edit Profile</a>
          <div class="dropdown-divider"></div>
-          <a class="dropdown-item" href="#">Log Out</a>
+          <%= link_to 'Log Out', destroy_user_session_path, method: :delete, class: "dropdown-item" %>
         </div>
       </li>   
     </ul>
