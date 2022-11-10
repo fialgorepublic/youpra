@@ -18,7 +18,7 @@ class ApplicationMailer < ActionMailer::Base
     @game = game
     @organizer = game.organizer
     if game&.sport&.sport_type == 4
-      subject = "Your number Prediction Competition is set."
+      subject = "Your Number Prediction Competition is set."
     else
       subject = "Your OGP Competition – #{a_vs_b_subject_formatter(game.matches.first)} – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
     end

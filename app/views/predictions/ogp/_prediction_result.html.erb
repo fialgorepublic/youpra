@@ -243,7 +243,11 @@
                   Player
                 </th>
                 <th>
+                  <% if @match.game.sport.sport_type == 4 %>
+                  Number
+                  <% else %>
                   Score
+                  <% end %>
                 </th>
                 <% unless @match.game.sport.sport_type == 4 %>
                 <th>
