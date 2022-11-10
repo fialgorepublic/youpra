@@ -22,36 +22,40 @@
     <% if current_user.role_organizer? || current_user.role_super_admin? %>
       <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/games/new" data-turbolinks='false'>
-         <i class="icon-check menu-icon"></i>
-         <!--  <%= image_tag asset_path('youpra/img/admin/Update-Score.png'), id: 'banner-placeholder' %> -->
+         <!-- <i class="icon-check menu-icon"></i> -->
+         <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %> 
           <span class="menu-title">Create a New OGP Competition</span>
         </a>
       </li>
       <div class="dropdown-divider"></div>
       <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/games" data-turbolinks='false'>
-          <i class="icon-shield menu-icon"></i>
+          <!-- <i class="icon-shield menu-icon"></i> -->
+          <%= image_tag asset_path('youpra/img/admin/Your-Competition.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Your Competitions</span>
         </a>
       </li>
       <div class="dropdown-divider"></div>
       <li class="nav-item <%= (controller_name == 'players' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/players" data-turbolinks='false'>
-          <i class="icon-shield menu-icon"></i>
+          <!-- <i class="icon-shield menu-icon"></i> -->
+          <%= image_tag asset_path('youpra/img/admin/Manage-Player.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Manage Players</span>
         </a>
       </li>
       <div class="dropdown-divider"></div>  
       <li class="nav-item <%= (controller_name == 'scores' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/scores" data-turbolinks='false'>
-          <i class="icon-check menu-icon"></i>
+          <!-- <i class="icon-check menu-icon"></i> -->
+          <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Update Score</span>
         </a>
       </li>
       <div class="dropdown-divider"></div> 
       <li class="nav-item <%= (controller_name == 'manage_advertise' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
-          <i class="icon-check menu-icon"></i>
+          <!-- <i class="icon-check menu-icon"></i> -->
+          <%= image_tag asset_path('youpra/img/admin/Manage-Advertising.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Manage Advertising</span>
         </a>
         <div class="dropdown-divider"></div>
@@ -60,7 +64,9 @@
       <% if current_user.role_super_admin? %>
         <li class="nav-item <%= (controller_name == 'manage_banners' && action_name == 'index') ? 'active' : '' %>">
           <a class="nav-link" href="/dashboard/manage_banners" data-turbolinks='false'>
-            <i class="icon-check menu-icon"></i>
+            <!-- <i class="icon-check menu-icon"></i> -->
+            <!-- <i class="fa fa-images"></i> -->
+            <i class="fa fa-picture-o menu-icon" aria-hidden="true"></i>
             <span class="menu-title">Manage Banner</span>
           </a>
         </li>
@@ -69,7 +75,8 @@
 
       <li class="nav-item <%= (controller_name == 'share_games' && action_name == 'index') ? '' : '' %>" id='share-game'>
         <a class="nav-link" href="/dashboard/share_games" data-turbolinks='false'>
-          <i class="icon-share menu-icon"></i>
+          <!-- <i class="icon-share menu-icon"></i> -->
+          <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Invite User</span>
         </a>
         <div class="dropdown-divider"></div>
@@ -78,7 +85,8 @@
       <% if current_user.role_super_admin? %>
         <li class="nav-item <%= (controller_name == 'how_to' && action_name == 'index') ? 'active' : '' %>">
           <a class="nav-link" href="/dashboard/how_to" data-turbolinks='false'>
-            <i class="icon-check menu-icon"></i>
+            <!-- <i class="icon-check menu-icon"></i> -->
+            <i class="fa fa-exclamation-circle menu-icon" aria-hidden="true"></i>
             <span class="menu-title">How To</span>
           </a>
         </li>
@@ -127,4 +135,17 @@
 </nav>
 
 
-   
+   <style type="text/css">
+    .sideBar-section .nav .nav-item.active > .nav-link img{
+    background: #0180F4 !important;
+    color: #fff !important;
+    filter: brightness(1);
+}
+     .sideBar-section .nav .nav-item .nav-link img{
+          filter: contrast(0.5);
+     }
+
+     .sidebar .nav .nav-item .nav-link img:hover{
+          filter: brightness(1);
+     }
+   </style>
