@@ -35,3 +35,13 @@
 //  require admin/node_modules/datatables.net/js/jquery.dataTables.js
 //  require admin/node_modules/datatables.net-bs4/js/dataTables.bootstrap4.js
 //= require local-time
+
+$( document ).ready(function() {
+var window_width=$(window).width();
+    console.log("w", window_width)
+    if(window.location.pathname == '/dashboard/games'){
+    if(window_width<576){
+     $('.row-offcanvas').addClass('active')
+    }
+    }
+});
