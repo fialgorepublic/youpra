@@ -20,8 +20,8 @@
       
 
     <% if current_user.role_organizer? || current_user.role_super_admin? %>
-      <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
-        <a class="nav-link" href="/games/new" data-turbolinks='false'>
+      <li class="nav-item  <%#= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
+        <a class="nav-link first-category" href="/games/new" data-turbolinks='false'>
          <!-- <i class="icon-check menu-icon"></i> -->
          <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %> 
           <span class="menu-title">Create a New OGP Competition</span>
@@ -136,6 +136,9 @@
 
 
    <style type="text/css">
+    .first-category{
+      color: #fff!important;
+    }
     .sideBar-section .nav .nav-item.active > .nav-link img{
     background: #0180F4 !important;
     color: #fff !important;
