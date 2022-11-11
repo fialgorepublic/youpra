@@ -75,7 +75,7 @@
          <div class="col">
           <div class="form-row">
             <div class="form-group col-10">
-              <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [get_match_display_detail(match.matches.first), match.id, data: { sport_type: match&.sport&.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "get_match" %>
+              <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [get_match_display_detail(match.matches.first), match.id, data: { sport_type: match&.sport&.sport_type }] }), prompt: 'Please Select Competition', class: "form-control", id: "get_match" %>
             </div>
           </div>
           <div class="col-12">
