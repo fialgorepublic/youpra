@@ -24,11 +24,16 @@
   
     <ul class="navbar-nav ml-auto user-dropdown">
         <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle profile-icon-div " href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+        <a class="nav-link dropdown-toggle d-flex" href="#" id="navbarDropdownMenuLink" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
           <% if current_user.profile_pic.present?%>
+          <div class="profile-image-div">
           <%= image_tag current_user&.profile_pic&.url, alt: 'Profile pic', width:"40", height: "40", class: "rounded-circle" %>
+        </div>
           <% else %>
-          <h5><%= current_user&.name&.first&.capitalize %> <%= current_user&.surname&.first&.capitalize%></h5>
+          <div class="profile-initiols-div">
+            <h5><%= current_user&.name&.first&.capitalize %> <%= current_user&.surname&.first&.capitalize%></h5>
+          </div>
+          
           <% end %>
         </a>
         <!-- <div class="profile-icon-div"></div> -->

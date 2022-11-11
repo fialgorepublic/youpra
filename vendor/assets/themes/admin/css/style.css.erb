@@ -14748,6 +14748,7 @@ input:focus {
         display: block; } }
 
 @media screen and (max-width: 580px) {
+
   .row-offcanvas.row-offcanvas-right.active {
     right: 80%; }
     .row-offcanvas.row-offcanvas-right.active .sidebar-offcanvas {
@@ -14870,6 +14871,7 @@ input:focus {
             line-height: 1;
             -webkit-font-smoothing: antialiased;
             border: 0;
+            display: none;
             vertical-align: .1em; }
         .navbar .navbar-menu-wrapper .navbar-nav .nav-item.dropdown .count-indicator {
           position: relative;
@@ -22693,17 +22695,31 @@ input[type=number] {
   border: 1px solid #ccc !important;
 }
 
-.profile-icon-div{
-  width: 40px;
+.profile-image-div{
+    width: 40px;
   height: 40px;
   border-radius: 100%;
   background-color: #ccc;
 }
 
-.profile-icon-div h5{
- padding: 10px 15px;
- color: #444;
+.profile-initiols-div{
+  width: 40px;
+  height: 40px;
+  padding: 11px 11px;
+  border-radius: 100%;
+  background-color: #ccc;
 }
+
+.profile-initiols-div h5{
+   display: flex;
+    color: #444;
+  /*  width: 20px;*/
+    font-size:15px;
+    margin-bottom: 0px;
+    overflow: hidden;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
 
 .profile-text-icon{
   padding: 7px 10px;
