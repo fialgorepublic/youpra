@@ -93,6 +93,16 @@
         <div class="dropdown-divider"></div>
       <% end %>
 
+      <% if current_user.role_super_admin? %>
+        <li class="nav-item <%= (controller_name == 'preload_games' && action_name == 'index') ? 'active' : '' %>">
+          <a class="nav-link" href="/dashboard/preload_games" data-turbolinks='false'>
+            <i class="fa fa-exclamation-circle menu-icon" aria-hidden="true"></i>
+            <span class="menu-title">Create new public (pre-loaded) game</span>
+          </a>
+        </li>
+        <div class="dropdown-divider"></div>
+      <% end %>
+
       <li class="nav-item">
         <%= link_to  destroy_user_session_path, method: :delete, class: "nav-link" do %>
           <i class="icon-logout menu-icon"></i>
