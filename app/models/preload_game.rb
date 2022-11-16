@@ -19,12 +19,17 @@ class PreloadGame < ApplicationRecord
   end
 
   def update_title
-    title = nil
+    t = fetch_title
+    update_column(:title, t) if t.present?
+  end
+
+  def fetch_title
+    t = nil
     if (1..2).include?(self.sport&.sport_type)
-      title = "#{self.home_team} VS #{self.away_team}"
+      t = "#{self.home_team} VS #{self.away_team}"
     elsif self.sport&.sport_type == 3
-      title = self.title.present? ? self.title : self.league&.name
+      t = self.title.present? ? self.title : self.league&.name
     end
-    update_column(:title, title) if title.present?
+    t
   end
 end

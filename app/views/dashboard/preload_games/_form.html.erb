@@ -106,119 +106,119 @@
                   <div class="headding-div">
                     <h4>HOME TEAM</h4>
                   </div>
-                    <div class="container-fluid">
-                      <div class="teams-deatils-container">
-                        <div class="form-data-holder">
-                          <div class="form-group row">
-                            <label class="col-sm-4 form-data-title-label">Team Name</label>
-                            <div class="col-sm-8">
-                              <%= form.text_field :home_team, class: "form-control home-team-name type-one-required required", placeholder: "Alpha" %>
+                  <div class="container-fluid">
+                    <div class="teams-deatils-container">
+                      <div class="form-data-holder">
+                        <div class="form-group row">
+                          <label class="col-sm-4 form-data-title-label">Team Name</label>
+                          <div class="col-sm-8">
+                            <%= form.text_field :home_team, class: "form-control home-team-name type-one-required required", placeholder: "Alpha" %>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-data-holder">
+                        <div class="form-group team-logo row">
+                          <label class="col-sm-4 form-data-title-label">Team Logo</label>
+                          <div class="col-sm-8">
+                            <div class="file upload-btn btn btn-info">
+                              <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                              <%= form.file_field :home_team_logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo', data: { "ignore-validation": true } %>
+                            </div>
+                            <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("youpra/img/dummy-img.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                            <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-data-holder" id="home-file-data">
+                        <div class="form-group row">
+                          <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
+                          <div class="col-sm-4 col-8 d-flex align-items-center">
+                            <div class="right-inner-addon input-container">
+                              <%= form.text_field :home_team_letters, class: "form-control home-team-letter-class type-one-required required", id: 'home-team-letter', maxlength: '2', placeholder: "HT" %>
+                            </div>
+                            <%= form.hidden_field :home_team_color, id: 'home-team-color' %>
+                          </div>
+                          <div class="col-sm-2 col-4">
+                            <div class="home-name-holder home-color-holder">
+                              <h5 id="home-team-text-new">HT</h5>
                             </div>
                           </div>
                         </div>
                         <div class="form-data-holder">
-                          <div class="form-group team-logo row">
-                            <label class="col-sm-4 form-data-title-label">Team Logo</label>
-                            <div class="col-sm-8">
-                              <div class="file upload-btn btn btn-info">
-                                <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                                <%= form.file_field :home_team_logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo', data: { "ignore-validation": true } %>
-                              </div>
-                              <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("youpra/img/dummy-img.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
-                              <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="form-data-holder" id="home-file-data">
                           <div class="form-group row">
-                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
-                            <div class="col-sm-4 col-8 d-flex align-items-center">
-                              <div class="right-inner-addon input-container">
-                                <%= form.text_field :home_team_letters, class: "form-control home-team-letter-class type-one-required required", id: 'home-team-letter', maxlength: '2', placeholder: "HT" %>
-                              </div>
-                              <%= form.hidden_field :home_team_color, id: 'home-team-color' %>
-                            </div>
-                            <div class="col-sm-2 col-4">
-                              <div class="home-name-holder home-color-holder">
-                                <h5 id="home-team-text-new">HT</h5>
+                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
+                            <div class="col-sm-8">
+                              <div class="color-picker-section home-call-picker">
+                                <i class="fas fa-eye-dropper"></i>
+                                <div class="color-picker" id="home-color-picker" style="display: none"></div>
                               </div>
                             </div>
-                          </div>
-                          <div class="form-data-holder">
-                            <div class="form-group row">
-                              <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
-                              <div class="col-sm-8">
-                                <div class="color-picker-section home-call-picker">
-                                  <i class="fas fa-eye-dropper"></i>
-                                  <div class="color-picker" id="home-color-picker" style="display: none"></div>
-                                </div>
-                              </div>
-                              <div>
-                              </div>
+                            <div>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
+                  </div>
                 </div>
                 <div class="col-lg-6 col-md-12 padding-left">
                   <div class="headding-div">
                     <h4>AWAY TEAM</h4>
                   </div>
-                    <div class="container-fluid">
-                      <div class="teams-deatils-container">
-                        <div class="form-data-holder">
-                          <div class="form-group row">
-                            <label class="col-sm-4 form-data-title-label">Team Name</label>
-                            <div class="col-sm-8">
-                              <%= form.text_field :away_team, class: "form-control away-team-name type-one-required required", placeholder: "Beta" %>
+                  <div class="container-fluid">
+                    <div class="teams-deatils-container">
+                      <div class="form-data-holder">
+                        <div class="form-group row">
+                          <label class="col-sm-4 form-data-title-label">Team Name</label>
+                          <div class="col-sm-8">
+                            <%= form.text_field :away_team, class: "form-control away-team-name type-one-required required", placeholder: "Beta" %>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-data-holder">
+                        <div class="form-group team-logo row">
+                          <label class="col-sm-4 form-data-title-label">Team Logo</label>
+                          <div class="col-sm-8">
+                            <div class="file upload-btn btn btn-info">
+                              <i class="fa fa-upload" aria-hidden="true"></i> Upload
+                              <%= form.file_field :away_team_logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo', data: { "ignore-validation": true } %>
+                            </div>
+                            <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
+                            <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-data-holder" id="away-file-data">
+                        <div class="form-group row">
+                          <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
+                          <div class="col-sm-4 col-8 d-flex align-items-center">
+                            <div class="right-inner-addon input-container">
+                              <%= form.text_field :away_team_letters, class: "form-control type-one-required required", id: 'away-team-letter', maxlength: '2', placeholder: "AT" %>
+                              <%= form.hidden_field :away_team_color, id: 'away-team-color' %>
+                            </div>
+                          </div>
+                          <div class="col-sm-2 col-4">
+                            <div class="name-holder away-color-holder">
+                              <h5 id="away-team-text">AT </h5>
                             </div>
                           </div>
                         </div>
                         <div class="form-data-holder">
-                          <div class="form-group team-logo row">
-                            <label class="col-sm-4 form-data-title-label">Team Logo</label>
-                            <div class="col-sm-8">
-                              <div class="file upload-btn btn btn-info">
-                                <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                                <%= form.file_field :away_team_logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo', data: { "ignore-validation": true } %>
-                              </div>
-                              <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
-                              <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="form-data-holder" id="away-file-data">
                           <div class="form-group row">
-                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
-                            <div class="col-sm-4 col-8 d-flex align-items-center">
-                              <div class="right-inner-addon input-container">
-                                <%= form.text_field :away_team_letters, class: "form-control type-one-required required", id: 'away-team-letter', maxlength: '2', placeholder: "AT" %>
-                                <%= form.hidden_field :away_team_color, id: 'away-team-color' %>
+                            <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
+                            <div class="col-sm-8">
+                              <div class="color-picker-section away-call-picker">
+                                <i class="fas fa-eye-dropper"></i>
+                                <div class="color-picker" id="away-color-picker" style="display: none"></div>
                               </div>
                             </div>
-                            <div class="col-sm-2 col-4">
-                              <div class="name-holder away-color-holder">
-                                <h5 id="away-team-text">AT </h5>
-                              </div>
-                            </div>
-                          </div>
-                          <div class="form-data-holder">
-                            <div class="form-group row">
-                              <label for="staticEmail" class="col-sm-4 form-data-title-label">Choose Color</label>
-                              <div class="col-sm-8">
-                                <div class="color-picker-section away-call-picker">
-                                  <i class="fas fa-eye-dropper"></i>
-                                  <div class="color-picker" id="away-color-picker" style="display: none"></div>
-                                </div>
-                              </div>
-                              <div>
-                              </div>
+                            <div>
                             </div>
                           </div>
                         </div>
                       </div>
                     </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -316,7 +316,8 @@
             </div>
             <div class="row justify-content-center">
               <div class="col-md-4 text-center">
-                <%= form.submit "Preview & Publish Screen", name: "", class: "btn-option-save-notes save-and-next-btn", id: "save-and-next-step-one" %>
+                <%= form.submit "Preview & Publish Screen", class: "btn-option-save-notes save-and-next-btn", id: "submit-preview" %>
+                <%= form.submit "Approve & Publish", class: "btn-option-save-notes save-and-next-btn", id: "submit-approve", style: 'display: none;' %>
               </div>
             </div>
           </div>
@@ -342,6 +343,24 @@
             <a class="btn-payment btn btn-warning" id="ok-prediction-notification-popup-btn">Ok, got it!</a>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="preview-modal" tabindex="-1" role="dialog" aria-labelledby="previewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="previewModalLabel">Preload Game Preview</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div id="preview-modal-body" class="modal-body">
+
+      </div>
+      <div class="modal-footer">
+        <button id="preview-modal-approve-btn" type="button" class="btn btn-success">Approve & Publish</button>
       </div>
     </div>
   </div>
@@ -834,7 +853,11 @@
               }
           })
 
-          $(".step-one-save-and-next-btn").on("click", function (e) {
+          $("#preview-modal-approve-btn").on("click", function () {
+              $("#submit-approve").click();
+          });
+
+          /*$(".step-one-save-and-next-btn").on("click", function (e) {
               let sportShortName = $(".match-fixes-schdule-active:first").data("sport-short-name");
               let sportName = $(".match-fixes-schdule-active:first").data("sport-name");
 
@@ -847,15 +870,15 @@
                       $("#prediction-notification-popup").modal("show");
                   }
               }
-          });
+          });*/
 
-          $("#ok-prediction-notification-popup-btn").on("click", function (e) {
+          /*$("#ok-prediction-notification-popup-btn").on("click", function (e) {
               e.preventDefault();
 
               $("#prediction-notification-popup").data("once-clicked", "yes");
               $("#close-prediction-notification-popup-btn").click();
               $("#save-and-next-step-one").click();
-          });
+          });*/
 
           <% if @selected_sport_id.present? %>
           $('#sport-drop-down-options option[value="<%= @selected_sport_id %>"]').prop("selected", true).trigger("change");

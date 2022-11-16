@@ -30,11 +30,13 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
     # authorize HowTo
 
     @preload_game = PreloadGame.new(preload_params)
-    if @preload_game.save
+    @preload_game.is_admin_game = true
+    @preload_game.title = @preload_game.fetch_title
+    @preload_game.match_time = ActiveSupport::TimeZone[params[:preload_game][:local_time_zone_dmc]].parse("#{params[:preload_game][:match_date]} #{params[:preload_game][:match_time]}").utc
+
+    if params[:commit] == "Approve & Publish" && @preload_game.save
       flash[:notice] = "Admin preload game was successfully created."
-      render :js => "window.location = '#{dashboard_preload_games_path}'"
-    else
-      render :new, status: :unprocessable_entity
+      render js: "window.location = '#{dashboard_preload_games_path}'"
     end
   end
 
@@ -81,6 +83,7 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
       :match_time,
       :title,
       :venue,
+      :sport_id,
       players_attributes: [:id, :name, :country, :country_flag, :_delete],
       league_attributes: [:id, :name]
     )
