@@ -1,11 +1,16 @@
 class PreloadGame < ApplicationRecord
+  attr_accessor :local_time_zone_dmc # local time zone during match create.
   mount_uploader :home_team_logo, LogoUploader
   mount_uploader :away_team_logo, LogoUploader
   after_save :update_title
   belongs_to :league, optional: true
   belongs_to :sport, optional: true
   has_many :players, dependent: :destroy
-  has_many :games, dependent: :restrict_with_error 
+  has_many :games, dependent: :restrict_with_error
+
+  accepts_nested_attributes_for :league
+  accepts_nested_attributes_for :players
+
   scope :comming_matches_dates, -> { where("match_time >= ?", DateTime.current).distinct(:match_date).order(:match_date).limit(60).pluck(:match_date) }
   scope :comming_matches, -> { where(match_date: comming_matches_dates).where.not(sport_id: nil, league_id: nil).where("match_time >= ?", DateTime.current).order(:match_time) }
 

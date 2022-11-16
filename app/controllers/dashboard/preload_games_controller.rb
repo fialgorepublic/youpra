@@ -14,15 +14,11 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   def new
     # authorize HowTo
 
-    @game = Game.new
-    @game.matches.build
-    @game.matches.first.build_home_team
-    @game.matches.first.build_away_team
-    @game.matches.first.players.build
-    @game.matches.first.players.build
-    @game.matches.first.players.build
-    @game.build_league
-    @game.current_step = nil
+    @preload_game = PreloadGame.new
+    @preload_game.build_league
+    @preload_game.players.build
+    @preload_game.players.build
+    @preload_game.players.build
     @all_sports = Sport.ogp_cog_sports
   end
 
@@ -33,8 +29,8 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   def create
     # authorize HowTo
 
-    @game = Game.new(preload_params)
-    if @game.save
+    @preload_game = PreloadGame.new(preload_params)
+    if @preload_game.save
       flash[:notice] = "Admin preload game was successfully created."
       render :js => "window.location = '#{dashboard_preload_games_path}'"
     else
@@ -45,7 +41,7 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   def update
     # authorize HowTo
 
-    if @game.update(preload_params)
+    if @preload_game.update(preload_params)
       flash[:notice] = "Admin preload game was successfully created."
       render :js => "window.location = '#{dashboard_preload_games_path}'"
     else
@@ -56,27 +52,36 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   def destroy
     # authorize HowTo
 
-    @game.destroy
+    @preload_game.destroy
     redirect_to dashboard_preload_games_path, notice: "Admin preload game was successfully destroyed."
   end
 
   private
 
   def set_preload_game
-    @game = Game.find(params[:id])
+    @preload_game = PreloadGame.find(params[:id])
   end
 
   private
 
   def preload_params
-    params.require(:game).permit(
-      :title, :playing_purpose, :other_contribution, :player_contribution, :sponsor_detail_option, :amount, :how_to_pay, :entry_fee, :prize_split, :tie_prize, :advertise_brand, :sport_id, :currency_id,
-      matches_attributes: [
-        :id, :start_date, :category, :start_time, :vanue, :duration, :home_team_id, :away_team_id, :local_time_zone_dmc,
-        home_team_attributes: [:id, :title, :team_color, :logo, :team_letters],
-        away_team_attributes: [:id, :title, :team_color, :logo, :team_letters],
-        players_attributes: [:id, :name, :country, :country_flag, :_delete]
-      ],
+    params.require(:preload_game).permit(
+      :away_team,
+      :away_team_color,
+      :away_team_letters,
+      :away_team_logo,
+      :duration,
+      :home_team,
+      :home_team_color,
+      :home_team_letters,
+      :home_team_logo,
+      :instruction,
+      :match_date,
+      :match_id,
+      :match_time,
+      :title,
+      :venue,
+      players_attributes: [:id, :name, :country, :country_flag, :_delete],
       league_attributes: [:id, :name]
     )
   end
