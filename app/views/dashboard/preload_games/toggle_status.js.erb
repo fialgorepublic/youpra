@@ -1,0 +1,2 @@
+$(`a[data-row-id='<%= @preload_game.id %>']`).replaceWith(`<%= render partial: 'toggle_status', locals: { r: @preload_game } %>`);
+toastr.success(`Status of <%= @preload_game.id %> updated to <%= @preload_game.status.upcase %>`)

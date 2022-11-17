@@ -1,9 +1,13 @@
 class Dashboard::PreloadGamesController < Dashboard::BaseController
-  before_action :set_preload_game, only: %i[ show edit update destroy ]
+  before_action :set_preload_game, only: %i[ show edit update destroy toggle_status ]
 
   def index
     # authorize HowTo
 
+    respond_to do |format|
+      format.html
+      format.json { render json: PreloadGameDatatable.new(params, view_context: view_context) }
+    end
   end
 
   def show
@@ -56,6 +60,10 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
 
     @preload_game.destroy
     redirect_to dashboard_preload_games_path, notice: "Admin preload game was successfully destroyed."
+  end
+
+  def toggle_status
+    @preload_game.status_unpublished? ? @preload_game.status_published! : @preload_game.status_unpublished!
   end
 
   private
