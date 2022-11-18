@@ -17,7 +17,7 @@ class PreloadGameDatatable < AjaxDatatablesRails::ActiveRecord
       instruction: { source: 'PreloadGame.instruction', searchable: true },
       venue: { source: 'PreloadGame.venue', searchable: true },
       created_at: { source: 'PreloadGame.created_at', searchable: true },
-      status: { source: 'PreloadGame.status', searchable: true, formatter: -> (o) { PreloadGame.statuses[o.downcase] } },
+      status: { source: 'PreloadGame.status', searchable: true, cond: :string_eq, formatter: -> (o) { PreloadGame.statuses[o.downcase] } },
     }
   end
 
