@@ -12,7 +12,7 @@ class PreloadGame < ApplicationRecord
   accepts_nested_attributes_for :players
 
   scope :comming_matches_dates, -> { where(status: 0).where("match_time >= ?", DateTime.current).distinct(:match_date).order(:match_date).limit(60).pluck(:match_date) }
-  scope :comming_matches, -> { where(status: 0).where(match_date: comming_matches_dates).where.not(sport_id: nil, league_id: nil).where("match_time >= ?", DateTime.current).order(:match_time) }
+  scope :comming_matches, -> { where(status: 0).where(match_date: comming_matches_dates).where.not(sport_id: nil).where("match_time >= ?", DateTime.current).order(:match_time) }
 
   enum status: {
     published: 0,

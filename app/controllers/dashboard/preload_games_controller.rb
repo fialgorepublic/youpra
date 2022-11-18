@@ -23,7 +23,7 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
     @preload_game.players.build
     @preload_game.players.build
     @preload_game.players.build
-    @all_sports = Sport.ogp_cog_sports
+    @all_sports = Sport.sorted.where.not(short_name: nil)
   end
 
   def edit
