@@ -1,0 +1,74 @@
+<% content_for :custom_style do %>
+  <style>
+      th, td {
+          white-space: nowrap;
+      }
+  </style>
+<% end %>
+<div class="content-wrapper">
+  <div class="top-header-content-div">
+    <span>Admin Preload Games</span>
+  </div>
+  <div class="content-padding">
+    <div class="card">
+      <div class="card-body">
+        <div class="row justify-content-between mb-2">
+          <h4 class="card-title">Games</h4>
+          <div><%= link_to 'New', new_dashboard_preload_game_path, class: 'btn btn-outline-primary' %></div>
+        </div>
+        <table id="preload-games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_preload_games_path(format: :json) %>">
+          <thead>
+          <tr>
+            <th>id</th>
+            <th>Created Time</th>
+            <th>Match Time</th>
+            <th>Sport</th>
+            <th>Tournament</th>
+            <th>Home Team</th>
+            <th>Away Team</th>
+            <th>Instruction</th>
+            <th>Venue</th>
+            <th>Status</th>
+          </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<% content_for :custom_javascript do %>
+  <script type="text/javascript">
+      $(document).ready(function () {
+          $('#preload-games-datatable').dataTable({
+              "processing": true,
+              "serverSide": true,
+              "scrollY": 400,
+              "scrollX": true,
+              "scrollCollapse": true,
+              "ajax": {
+                  "url": $('#preload-games-datatable').data('source')
+              },
+              order: [[1, 'desc']],
+              "pagingType": "full_numbers",
+              // "columnDefs": [{
+              //     "targets": 'no-sort',
+              //     "orderable": false,
+              // }],
+              "columns": [
+                  {"data": 'id'},
+                  {"data": 'created_at'},
+                  {"data": 'match_time'},
+                  {"data": "sport"},
+                  {"data": 'league'},
+                  {"data": 'home_team'},
+                  {"data": 'away_team'},
+                  {"data": 'instruction'},
+                  {"data": 'venue'},
+                  {"data": 'status'},
+              ]
+          });
+      })
+  </script>
+<% end %>

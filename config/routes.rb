@@ -93,6 +93,11 @@ Rails.application.routes.draw do
     resources :share_games, only: :index
     resources :manage_banners
     resources :how_to
+    resources :preload_games do
+      collection do
+        post :toggle_status
+      end
+    end
   end
 
 end

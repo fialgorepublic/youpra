@@ -1,0 +1,119 @@
+<div id="preload-listing-container" class="match-preload-info-section">
+  <div id="match-time-list" style="display: none"></div>
+  <div id="paginate-match-time-list" style="display: none"></div>
+</div>
+<script>
+    <% preload_games.each do |game| %>
+    $("#match-time-list").append('<%= local_time(game.match_time, "%B %e, %Y --- %H:%M") %>')
+    $("#match-time-list time:last").attr('data-game-id', '<%= game.id %>')
+    <% end %>
+    $(document).ready(function () {
+        $("#match-time-list time").each(function () {
+            let game_header_id = `${$(this).text().split("---")[0].replace(/[^a-zA-Z0-9]/g, '')}`
+            if ($(`#${game_header_id}`).length === 0) {
+                $("#preload-listing-container").append(`
+              <div class="match-date-header" id="${game_header_id}">
+                  <div class="jumbotron" style="padding: 20px; !important;">
+                    <div class="row">
+                      <div class="col-lg-12">
+                        <div class="match-date-heading">
+                          <h5>${$(this).text().split("---")[0]}</h5>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+               `);
+            }
+        });
+
+        <% preload_games.each do |game| %>
+        var header_id = $('time[data-game-id="<%=game.id%>"]').text().split("---")[0].replace(/[^a-zA-Z0-9]/g, '')
+        if ($(`#${header_id}`).length !== 0) {
+            $(`#${header_id}`).append(`
+              <div class="match-fixes-schdule" data-preloaded-game-id="<%= game.id %>" data-sport-id="<%= game.sport.sport_type %>" data-sport-short-name="<%= game.sport.short_name %>" data-sport-name="<%= game.sport.name %>">
+        <div class="jumborton">
+          <div class="row">
+            <div class="col-lg-1 col-md-1 col-12">
+              <!-- <span>Time</span> -->
+              <div class="preloader-time">
+                <span data-spam-time-game-id="<%= game.id %>"></span>
+              </div>
+            </div>
+            <div class="col-lg-1 col-md-1 col-12">
+              <div class="game-icon ml-mr">
+                <% if File.file?("#{Rails.root}/app/assets/images/#{game.sport}.png") %>
+                  <%= image_tag "#{game.sport}.png", width: '100%' %>
+                <% end %>
+                <% if game.sport&.image&.file.present? %>
+                  <%= show_svg game.sport.image.current_path, 32 %>
+                <% end %>
+              </div>
+            </div>
+            <div class="col-lg-1 col-md-1 col-12"></div>
+            <div class="col-lg-5 col-md-5 col-12">
+              <% if game.sport.sport_type == 1 ||  game.sport.sport_type == 2%>
+              <div class="teams-name-section row">
+                <div class="teams-name-icon col-5">
+                  <div class="team-img-logo">
+                    <% if game.home_team_logo? %>
+                      <%= image_tag game.home_team_logo.url, width: '100%' %>
+                    <% else %>
+                      <div class="name-holder home-color-holders">
+                        <h5 id="home-team-text"><%= home_team_text(game)  %> </h5>
+                      </div>
+                    <% end %>
+                  </div>
+                  <span><%= game.home_team %></span>
+                </div>
+                <div class="custom-vs-text-div col-2">
+                  <span>vs</span>
+                </div>
+                <div class="teams-name-icon col-5">
+                  <div class="team-img-logo">
+                    <% if game.away_team_logo? %>
+                      <%= image_tag game.away_team_logo.url, width: '100%' %>
+                    <% else %>
+                      <div class="name-holder home-color-holders">
+                        <h5 id="home-team-text"><%= away_team_text(game) %> </h5>
+                      </div>
+                    <% end %>
+                  </div>
+                  <span><%= game.away_team %></span>
+                </div>
+              </div>
+              <% else %>
+                <div class="teams-name-section row">
+                  <div class="teams-name-icon col-10">
+                    <%= game.title %>
+                  </div>
+                </div>
+              <% end %>
+            </div>
+            <div class="col-lg-4 col-md-4 col-12">
+              <div class="time-vanue-section">
+                <p><%= game.venue || "N/A" %></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+        `)
+        }
+        <% end %>
+
+        $("#match-time-list time").each(function () {
+            $(`span[data-spam-time-game-id="${$(this).data("game-id")}"]`).text($(this).text().split("---")[1])
+        });
+
+        // $('.match-fixes-schdule').on('click', function () {
+        //     $('.match-fixes-schdule').removeClass('match-fixes-schdule-active');
+        //     $(this).addClass('match-fixes-schdule-active');
+        //     $('#sport_type').val($(this).attr('data-sport-id'))
+        //     $('#preload-game-val').val(true);
+        //     $('#preload-game-id-val').val($(this).data('preloaded-game-id'));
+        //     $('.save-and-next-btn').addClass('save-and-next-active')
+        //     $('#save-and-next-step-one').prop("disabled", false);
+        // })
+    });
+</script>
