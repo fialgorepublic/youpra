@@ -2,7 +2,7 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   before_action :set_preload_game, only: %i[ show edit update destroy toggle_status ]
 
   def index
-    # authorize HowTo
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
 
     respond_to do |format|
       format.html
@@ -11,12 +11,12 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   end
 
   def show
-    # authorize HowTo
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
 
   end
 
   def new
-    # authorize HowTo
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
 
     @preload_game = PreloadGame.new
     @preload_game.build_league
@@ -27,11 +27,11 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   end
 
   def edit
-    # authorize HowTo
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
   end
 
   def create
-    # authorize HowTo
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
 
     @preload_game = PreloadGame.new(preload_params)
     @preload_game.is_admin_game = true
@@ -45,7 +45,7 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   end
 
   def update
-    # authorize HowTo
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
 
     if @preload_game.update(preload_params)
       flash[:notice] = "Admin preload game was successfully created."
@@ -56,7 +56,7 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   end
 
   def destroy
-    # authorize HowTo
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
 
     @preload_game.destroy
     redirect_to dashboard_preload_games_path, notice: "Admin preload game was successfully destroyed."
