@@ -18,6 +18,7 @@ class PreloadGameDatatable < AjaxDatatablesRails::ActiveRecord
       venue: { source: 'PreloadGame.venue', searchable: true },
       created_at: { source: 'PreloadGame.created_at', searchable: true },
       status: { source: 'PreloadGame.status', searchable: true, cond: :string_eq, formatter: -> (o) { PreloadGame.statuses[o.downcase] } },
+      actions: { searchable: false, orderable: false }
     }
   end
 
@@ -33,7 +34,8 @@ class PreloadGameDatatable < AjaxDatatablesRails::ActiveRecord
         match_time: r.match_time&.strftime("%Y-%m-%d %H:%M"),
         venue: r.venue,
         created_at: r.created_at&.strftime("%Y-%m-%d %H:%M"),
-        status: toggle_status(r)
+        status: toggle_status(r),
+        actions: actions(r),
       }
     end
   end
@@ -46,5 +48,9 @@ class PreloadGameDatatable < AjaxDatatablesRails::ActiveRecord
 
   def toggle_status(r)
     @view.render partial: 'dashboard/preload_games/toggle_status', formats: "html", locals: { r: r }
+  end
+
+  def actions(r)
+    @view.link_to "Score", @view.score_dashboard_preload_games_path(id: r.id)
   end
 end
