@@ -165,6 +165,14 @@ module ApplicationHelper
     end
   end
 
+  def find_player_num_by_player_id(match_result, player)
+    get_player = Player.find_by(player_id: player)
+    actual_points = match_result.type_three_details.where(player_id: get_player.id).first
+    if actual_points.present?
+      actual_points.actual_points_awarded
+    end
+  end
+
   def player_put_in_amount(amount)
     if (amount <= 20)
       total_amount = 10.0/100.0

@@ -96,6 +96,8 @@ Rails.application.routes.draw do
     resources :preload_games do
       collection do
         post :toggle_status
+        get :score
+        post :save_score
       end
     end
   end
