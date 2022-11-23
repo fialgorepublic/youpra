@@ -63,15 +63,21 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   end
 
   def toggle_status
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
+
     @preload_game.status_unpublished? ? @preload_game.status_published! : @preload_game.status_unpublished!
   end
 
   def score
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
+
     @score = @preload_game&.games&.first&.matches&.first&.match_result
     @score = @preload_game.games.build.matches.build.build_match_result if @score.blank?
   end
 
   def save_score
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
+
     results = MatchResult.includes(match: :game).joins(match: :game).where("games.preload_game_id = ?", @preload_game.id).distinct
     results.each do |r|
       begin
