@@ -746,6 +746,7 @@
                   var codeHex = $(this).data('hex');
                   $('.home-color-holder').css('background-color', codeHex);
                   $('#home-team-color').val(codeHex)
+                  $('#home-team-color').trigger('change')
                   $('#pickcolor').val(codeHex);
               });
           });
@@ -757,6 +758,7 @@
                   var codeHex = $(this).data('hex');
                   $('.away-color-holder').css('background-color', codeHex);
                   $('#away-team-color').val(codeHex)
+                  $('#away-team-color').trigger('change')
                   $('#pickcolor').val(codeHex);
               });
           });
