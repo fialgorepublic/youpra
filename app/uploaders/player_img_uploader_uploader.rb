@@ -6,10 +6,10 @@ class PlayerImgUploaderUploader < CarrierWave::Uploader::Base
   # Choose what kind of storage to use for this uploader:
   storage :file
   # storage :fog
-  version :thumb do
-    process :resize_to_fit => [100, 100]
-    process :quality => 80
-  end
+  # version :thumb do
+  #   process :resize_to_fit => [100, 100]
+  #   process :quality => 80
+  # end
 
   # Override the directory where uploaded files will be stored.
   # This is a sensible default for uploaders that are meant to be mounted:
