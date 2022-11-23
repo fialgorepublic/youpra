@@ -136,7 +136,7 @@
                             <div class="right-inner-addon input-container">
                               <%= form.text_field :home_team_letters, class: "form-control home-team-letter-class type-one-required required", id: 'home-team-letter', maxlength: '2', placeholder: "HT" %>
                             </div>
-                            <%= form.hidden_field :home_team_color, id: 'home-team-color' %>
+                            <%= form.hidden_field :home_team_color, id: 'home-team-color', value: '#333399' %>
                           </div>
                           <div class="col-sm-2 col-4">
                             <div class="home-name-holder home-color-holder">
@@ -194,7 +194,7 @@
                           <div class="col-sm-4 col-8 d-flex align-items-center">
                             <div class="right-inner-addon input-container">
                               <%= form.text_field :away_team_letters, class: "form-control type-one-required required", id: 'away-team-letter', maxlength: '2', placeholder: "AT" %>
-                              <%= form.hidden_field :away_team_color, id: 'away-team-color' %>
+                              <%= form.hidden_field :away_team_color, id: 'away-team-color', value: '#D1324D' %>
                             </div>
                           </div>
                           <div class="col-sm-2 col-4">
