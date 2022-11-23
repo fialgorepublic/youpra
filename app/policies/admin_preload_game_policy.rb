@@ -38,6 +38,14 @@ class AdminPreloadGamePolicy < ApplicationPolicy
     super_admin?(@user)
   end
 
+  def score?
+    super_admin?(@user)
+  end
+
+  def save_score?
+    super_admin?(@user)
+  end
+
   private
 
   def super_admin?(user)
