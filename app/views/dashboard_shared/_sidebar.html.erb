@@ -47,7 +47,9 @@
       <li class="nav-item <%= (controller_name == 'scores' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/scores" data-turbolinks='false'>
           <!-- <i class="icon-check menu-icon"></i> -->
-          <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %>
+          <i class="fas fa-sync menu-icon"></i>
+          <!-- youpra/img/admin/Create-Competition.png -->
+          
           <span class="menu-title">Update Score</span>
         </a>
       </li>
@@ -75,8 +77,7 @@
 
       <li class="nav-item <%= (controller_name == 'share_games' && action_name == 'index') ? '' : '' %>" id='share-game'>
         <a class="nav-link" href="/dashboard/share_games" data-turbolinks='false'>
-          <!-- <i class="icon-share menu-icon"></i> -->
-          <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %>
+          <i class="fa fa-user-plus menu-icon" aria-hidden="true"></i>
           <span class="menu-title">Invite User</span>
         </a>
         <div class="dropdown-divider"></div>
