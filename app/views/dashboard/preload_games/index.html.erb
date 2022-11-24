@@ -16,7 +16,7 @@
     <div class="card">
       <div class="card-body">
         <div class="row justify-content-between mb-2">
-          <h4 class="card-title">Games</h4>
+          <h4 class="card-title">Admin Preload Games</h4>
           <div><%= link_to 'New', new_dashboard_preload_game_path, class: 'btn btn-outline-primary' %></div>
         </div>
         <table id="preload-games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_preload_games_path(format: :json) %>">
@@ -29,7 +29,7 @@
             <th>Tournament</th>
             <th>Home Team</th>
             <th>Away Team</th>
-            <th>Instruction</th>
+            <!--<th>Instruction</th>-->
             <th>Venue</th>
             <th>Status</th>
             <th>Actions</th>
@@ -68,7 +68,7 @@
                   {"data": 'league'},
                   {"data": 'home_team'},
                   {"data": 'away_team'},
-                  {"data": 'instruction'},
+                  /*{"data": 'instruction'},*/
                   {"data": 'venue'},
                   {"data": 'status'},
                   {"data": 'actions'},
