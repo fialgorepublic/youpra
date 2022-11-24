@@ -10,23 +10,23 @@
 <% end %>
 <div class="content-wrapper">
   <div class="top-header-content-div">
-    <span>Admin Preload Games</span>
+    <span>Admin Preloaded Competitions</span>
   </div>
   <div class="content-padding">
     <div class="card">
       <div class="card-body">
         <div class="row justify-content-between mb-2">
-          <h4 class="card-title">Admin Preload Games</h4>
+          <h4 class="card-title">Admin Preloaded Competitions</h4>
           <div><%= link_to 'New', new_dashboard_preload_game_path, class: 'btn btn-outline-primary' %></div>
         </div>
         <table id="preload-games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_preload_games_path(format: :json) %>">
           <thead>
           <tr>
-            <th>id</th>
+            <th>ID</th> 
             <th>Created Time</th>
             <th>Match Time</th>
             <th>Sport</th>
-            <th>Tournament</th>
+            <!-- <th>Tournament</th> -->
             <th>Home Team</th>
             <th>Away Team</th>
             <!--<th>Instruction</th>-->
@@ -65,7 +65,7 @@
                   {"data": 'created_at'},
                   {"data": 'match_time'},
                   {"data": "sport"},
-                  {"data": 'league'},
+                  // {"data": 'league'},
                   {"data": 'home_team'},
                   {"data": 'away_team'},
                   /*{"data": 'instruction'},*/

@@ -47,7 +47,9 @@
       <li class="nav-item <%= (controller_name == 'scores' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/scores" data-turbolinks='false'>
           <!-- <i class="icon-check menu-icon"></i> -->
-          <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %>
+          <i class="fas fa-sync menu-icon"></i>
+          <!-- youpra/img/admin/Create-Competition.png -->
+          
           <span class="menu-title">Update Score</span>
         </a>
       </li>
@@ -75,8 +77,7 @@
 
       <li class="nav-item <%= (controller_name == 'share_games' && action_name == 'index') ? '' : '' %>" id='share-game'>
         <a class="nav-link" href="/dashboard/share_games" data-turbolinks='false'>
-          <!-- <i class="icon-share menu-icon"></i> -->
-          <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %>
+          <i class="fa fa-user-plus menu-icon" aria-hidden="true"></i>
           <span class="menu-title">Invite User</span>
         </a>
         <div class="dropdown-divider"></div>
@@ -86,7 +87,8 @@
         <li class="nav-item <%= (controller_name == 'how_to' && action_name == 'index') ? 'active' : '' %>">
           <a class="nav-link" href="/dashboard/how_to" data-turbolinks='false'>
             <!-- <i class="icon-check menu-icon"></i> -->
-            <i class="fa fa-exclamation-circle menu-icon" aria-hidden="true"></i>
+            <i class="fa fa-question-circle menu-icon" aria-hidden="true"></i>
+            <!-- <i class="fa fa-exclamation-circle " aria-hidden="true"></i> -->
             <span class="menu-title">How To</span>
           </a>
         </li>
@@ -96,7 +98,9 @@
       <% if current_user.role_super_admin? %>
         <li class="nav-item <%= (controller_name == 'preload_games' && action_name == 'index') ? 'active' : '' %>">
           <a class="nav-link" href="/dashboard/preload_games" data-turbolinks='false'>
-            <i class="fa fa-exclamation-circle menu-icon" aria-hidden="true"></i>
+            <!-- <i class="fa fa-exclamation-circle menu-icon" aria-hidden="true"></i> -->
+            <!-- <i class="fa fa-arrows-repeat menu-icon"></i> -->
+            <i class="fa fa-spinner menu-icon" aria-hidden="true"></i>
             <span class="menu-title">Admin Preloaded Competitions</span>
           </a>
         </li>
