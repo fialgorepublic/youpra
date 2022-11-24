@@ -87,7 +87,8 @@
         <li class="nav-item <%= (controller_name == 'how_to' && action_name == 'index') ? 'active' : '' %>">
           <a class="nav-link" href="/dashboard/how_to" data-turbolinks='false'>
             <!-- <i class="icon-check menu-icon"></i> -->
-            <i class="fa fa-exclamation-circle menu-icon" aria-hidden="true"></i>
+            <i class="fa fa-question-circle menu-icon" aria-hidden="true"></i>
+            <!-- <i class="fa fa-exclamation-circle " aria-hidden="true"></i> -->
             <span class="menu-title">How To</span>
           </a>
         </li>
@@ -97,7 +98,9 @@
       <% if current_user.role_super_admin? %>
         <li class="nav-item <%= (controller_name == 'preload_games' && action_name == 'index') ? 'active' : '' %>">
           <a class="nav-link" href="/dashboard/preload_games" data-turbolinks='false'>
-            <i class="fa fa-exclamation-circle menu-icon" aria-hidden="true"></i>
+            <!-- <i class="fa fa-exclamation-circle menu-icon" aria-hidden="true"></i> -->
+            <!-- <i class="fa fa-arrows-repeat menu-icon"></i> -->
+            <i class="fa fa-spinner menu-icon" aria-hidden="true"></i>
             <span class="menu-title">Admin Preloaded Competitions</span>
           </a>
         </li>
