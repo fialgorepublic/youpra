@@ -122,7 +122,7 @@
                           <div class="col-sm-8">
                             <div class="file upload-btn btn btn-info">
                               <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                              <%= form.file_field :home_team_logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo', data: { "ignore-validation": true } %>
+                              <%= form.file_field :home_team_logo, onchange: "loadLogo(event, 'home')", id: 'home-team-logo' %>
                             </div>
                             <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("youpra/img/dummy-img.png") %>" id="homeLogoPreview" width="100%" class="upload-image-holder-section"></a>
                             <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'home')"><i class="fa fa-times"></i></a>
@@ -181,7 +181,7 @@
                           <div class="col-sm-8">
                             <div class="file upload-btn btn btn-info">
                               <i class="fa fa-upload" aria-hidden="true"></i> Upload
-                              <%= form.file_field :away_team_logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo', data: { "ignore-validation": true } %>
+                              <%= form.file_field :away_team_logo, onchange: "loadLogo(event, 'away')", id: 'away-team-logo' %>
                             </div>
                             <a href="javascript:void(0)" class="uploat-image-link"><img src="<%= asset_path("youpra/img/dummy-img.png") %>" id="awayLogoPreview" width="100%" class="upload-image-holder-section"></a>
                             <a href="javascript:void(0)" class="uploat-image-link" onclick="removeLogo(this, 'away')"><i class="fa fa-times"></i></a>
@@ -381,20 +381,67 @@
           away_picker.append('<li class="color-item" id= home-picker data-hex="' + '#' + colorList[i] + '" style="background-color:' + '#' + colorList[i] + ';"></li>');
       }
 
+      function checkValidation() {
+          let Disabled = true;
+          $(".required").each(function () {
+              let value = $(this).val();
+              console.log($(this).prop("name"))
+              console.log("value", value)
+
+              if ((value) && (value.trim() !== "")) {
+                  Disabled = false
+              } else {
+                  Disabled = true
+                  return false
+              }
+          });
+
+          if (Disabled) {
+              $('.save-and-next-btn').prop("disabled", true);
+              $('.save-and-next-btn').removeClass('save-and-next-active')
+          } else {
+              $('.save-and-next-btn').prop("disabled", false);
+              $('.save-and-next-btn').addClass('save-and-next-active')
+          }
+      }
+
       function removeLogo(event, team) {
-          if ($(`#game_${team}_logo`).val() == "") {
+          /*if ($(`#game_${team}_logo`).val() == "") {
               return
           } else {
               $(`#game_${team}_logo`).val('')
               var output = document.getElementById(`${team}LogoPreview`);
               if (team == 'home') {
-                  output.src = "<%= asset_path("youpra/img/dummy-img.png") %>"
+                  output.src = "<%#= asset_path("youpra/img/dummy-img.png") %>"
               } else {
-                  output.src = "<%= asset_path("youpra/img/dummy-img.png") %>"
+                  output.src = "<%#= asset_path("youpra/img/dummy-img.png") %>"
               }
               $(`#${team}-file-data`).show()
               $(`#${team}-file-data :input`).removeAttr('required');
+          }*/
+          $(`#${team}-team-logo`).val('')
+          var output = document.getElementById(`${team}LogoPreview`);
+          if (team === 'home') {
+              output.src = "<%= asset_path("youpra/img/dummy-img.png") %>"
+          } else {
+              output.src = "<%= asset_path("youpra/img/dummy-img.png") %>"
           }
+          if ($("#home-team-logo").get(0).files.length > 0 || $("#away-team-logo").get(0).files.length > 0) {
+              $('#away-team-logo #home-team-logo').addClass("required")
+          }
+
+          if ($("#home-team-logo").get(0).files.length === 0 && $("#away-team-logo").get(0).files.length === 0) {
+              $(`#home-file-data`).show();
+              $(`#home-file-data :input`).addClass('required');
+              $(`#home-file-data :input`).prop('disabled', false);
+              $(`#away-file-data`).show();
+              $(`#away-file-data :input`).addClass('required');
+              $(`#away-file-data :input`).prop('disabled', false);
+
+              $('#away-team-logo').removeClass("required")
+              $('#home-team-logo').removeClass("required")
+          }
+          checkValidation();
       }
 
       var loadLogo = function (event, team) {
@@ -405,26 +452,35 @@
               reader.onload = function () {
                   var output = document.getElementById(`${team}LogoPreview`);
                   output.src = reader.result;
-                  $(`#${team}-file-data`).hide()
-                  $(`#${team}-file-data :input`).removeAttr('required');
+                  // $(`#${team}-file-data`).hide()
+                  // $(`#${team}-file-data :input`).removeAttr('required');
               };
+              $(`#home-file-data :input`).removeClass('required');
+              $(`#home-file-data :input`).prop('disabled', true);
+              $(`#away-file-data :input`).removeClass('required');
+              $(`#away-file-data :input`).prop('disabled', true);
+              $(`#home-file-data`).hide();
+              $(`#away-file-data`).hide();
+              $('#home-team-logo').addClass("required")
+              $('#away-team-logo').addClass("required")
           } else {
               alert('please upload image')
               event.target.value = ''
               return
           }
           reader.readAsDataURL(event.target.files[0]);
+          checkValidation();
       };
 
       function show_league_container() {
           $("#cyog-tournament-name-container").show();
-          $("#cyog-tournament-name-container :input").attr("disabled", false);
+          $("#cyog-tournament-name-container :input").prop("disabled", false);
           $("#cyog-tournament-name-container :input").addClass("required");
       }
 
       function hide_league_container() {
           $("#cyog-tournament-name-container").hide();
-          $("#cyog-tournament-name-container :input").attr("disabled", true);
+          $("#cyog-tournament-name-container :input").prop("disabled", true);
           $("#cyog-tournament-name-container :input").removeClass("required");
       }
 
@@ -436,7 +492,8 @@
 
           $("#game-team-container").show();
           $("#game-team-container :input").addClass("required");
-          // $('#away-team-logo, #home-team-logo').removeClass("required")
+          $('#away-team-logo, #home-team-logo').removeClass("required");
+          // $('#away-team-logo, #home-team-logo').prop('disabled', true);
           $("#game-team-container :input").prop("disabled", false);
 
           $("#game_duration").show();
@@ -590,7 +647,7 @@
               $('#preloaded-games-list').scroll(function () {
                   if (!isBusyToLoad) {
                       var url;
-                      url = $('.pagination .next_page').attr('href');
+                      url = $('.pagination .next_page').prop('href');
                       if (url && $('#preloaded-games-list').scrollTop() + $('#preloaded-games-list').innerHeight() >= $('#preloaded-games-list')[0].scrollHeight) {
                           url = new URL(`<%= request.base_url %>${url}`)
                           isBusyToLoad = true;
@@ -635,8 +692,8 @@
               $('.type-two-required').removeClass('required')
               $('.save-and-next-btn').prop("disabled", true);
               $('.save-and-next-btn').removeClass('save-and-next-active')
-              $('#away-team-logo, #home-team-logo').attr('required', false)
-              $('.player-remove-btn').attr('required', false)
+              $('#away-team-logo, #home-team-logo').prop('required', false)
+              $('.player-remove-btn').prop('required', false)
               $('#btn-select-preaload').removeClass('active-which-games-tabs');
               $('#btn-create-game').addClass('active-which-games-tabs');
               $('#game_matches_attributes_0_start_time').val('')
@@ -832,27 +889,7 @@
           });
 
           $(document).on('change keyup', '.required', function (e) {
-              let Disabled = true;
-              $(".required").each(function () {
-                  let value = this.value
-                  if ($(this).data("ignore-validation") !== true) {
-                      if ((value) && (value.trim() !== "")) {
-                          Disabled = false
-                      } else {
-                          Disabled = true
-                          console.log($(this).attr("name"))
-                          return false
-                      }
-                  }
-              });
-
-              if (Disabled) {
-                  $('.save-and-next-btn').prop("disabled", true);
-                  $('.save-and-next-btn').removeClass('save-and-next-active')
-              } else {
-                  $('.save-and-next-btn').prop("disabled", false);
-                  $('.save-and-next-btn').addClass('save-and-next-active')
-              }
+              checkValidation();
           })
 
           $("#preview-modal-approve-btn").on("click", function () {
