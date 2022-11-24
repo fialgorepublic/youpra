@@ -1,18 +1,18 @@
 <%= form_for score, url: save_score_dashboard_preload_games_path(id: score.match.game.preload_game_id), method: :post do |form| %>
   <%= form.fields_for :match do |ff| %>
     <div class="row">
-      <div class="col-sm-4">
+      <!--<div class="col-sm-4">
         <div class="form-radio">
           <label class="form-check-label">
-            <%= ff.radio_button :match_status, Match.match_statuses.keys[0], class: 'form-check-input' %>
+            <%#= ff.radio_button :match_status, Match.match_statuses.keys[0], class: 'form-check-input' %>
             Match Start
           </label>
         </div>
-      </div>
+      </div>-->
       <div class="col-sm-4">
         <div class="form-radio">
           <label class="form-check-label">
-            <%= ff.radio_button :match_status, Match.match_statuses.keys[1], class: 'form-check-input' %>
+            <%= ff.check_box :match_status, { class: 'form-check-input' }, "match_end", "" %>
             Match End
           </label>
         </div>
