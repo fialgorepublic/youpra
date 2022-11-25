@@ -95,6 +95,21 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
     redirect_to dashboard_preload_games_path, notice: "Score updated successfully"
   end
 
+  def upload_players
+    @preload_game = PreloadGame.new
+
+    xlsx = Roo::Spreadsheet.open(params[:file])
+    return json_response(false, "Oops, Maximum Player allowed is 200") unless (3..200).include?(xlsx.count)
+
+    xlsx.each_with_index do |value, index|
+      if index != 0
+        player = @preload_game.players.build
+        player.name = value[0]
+        player.country = value[1]
+      end
+    end
+  end
+
   private
 
   def set_preload_game

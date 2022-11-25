@@ -754,7 +754,7 @@
                   form_data.append('authenticity_token', Rails.csrfToken());
                   form_data.append('file', files[0]);
                   $.ajax({
-                      url: "<%= upload_players_games_path(format: :js) %>",
+                      url: "<%= upload_players_dashboard_preload_games_path(format: :js) %>",
                       type: "POST",
                       processData: false,
                       contentType: false,

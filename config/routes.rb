@@ -98,6 +98,7 @@ Rails.application.routes.draw do
         post :toggle_status
         get :score
         post :save_score
+        post :upload_players
       end
     end
   end

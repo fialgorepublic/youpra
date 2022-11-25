@@ -1,0 +1,5 @@
+<%= form_for([:dashboard, @preload_game], url: { controller: :preload_games }, remote: true) do |form| %>
+  <%= form.fields_for :players, form.object.players do |f| %>
+    <%= render partial: 'games/player_row', locals: { player_form: f } %>
+  <% end %>
+<% end %>
