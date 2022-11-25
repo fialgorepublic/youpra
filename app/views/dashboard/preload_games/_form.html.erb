@@ -385,8 +385,6 @@
           let Disabled = true;
           $(".required").each(function () {
               let value = $(this).val();
-              console.log($(this).prop("name"))
-              console.log("value", value)
 
               if ((value) && (value.trim() !== "")) {
                   Disabled = false
@@ -520,6 +518,8 @@
 
           $("#game-player-container").show();
           $("#game-player-container :input").addClass("required");
+          $("#game-player-container :input[type='file']").removeClass("required");
+          $("#game-player-container :input.player-remove-btn").removeClass("required");
           $("#game-player-container :input").prop("disabled", false);
 
           $("#game_duration").hide();
@@ -640,6 +640,9 @@
       }
 
       $(document).ready(function () {
+
+
+          let overlay = document.getElementsByClassName('loading-overlay')[0]
 
           var isBusyToLoad = false;
 
@@ -871,6 +874,7 @@
               time = new Date().getTime();
               regexp = new RegExp($(this).data('id'), 'g');
               $('.player_fields').append($(this).data('dummy-player-row').replace(regexp, time));
+              checkValidation();
               return event.preventDefault();
           });
 
@@ -885,6 +889,7 @@
               } else {
                   toastr.error('At-least two players required.')
               }
+              checkValidation();
               return false;
           });
 
