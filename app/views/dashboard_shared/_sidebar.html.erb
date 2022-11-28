@@ -23,7 +23,7 @@
   <ul class="nav">
     <i class="fa fa-light fa-times cancel-icon d-lg-none" data-toggle="offcanvas"></i>
     <% if current_user.role_organizer? || current_user.role_super_admin? %>
-      <li class="nav-item  <%#= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
+      <li class="nav-item active">
         <a class="nav-link first-category" href="/games/new" data-turbolinks='false'>
           <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Create a New OGP Competition</span>
