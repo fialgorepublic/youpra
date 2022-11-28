@@ -7,7 +7,7 @@ class AdminPreloadGamePolicy < ApplicationPolicy
   end
 
   def index?
-    super_admin?(@user)
+    super_admin?(@user) || preload_game_admin?(@user)
   end
 
   def show?
@@ -39,10 +39,14 @@ class AdminPreloadGamePolicy < ApplicationPolicy
   end
 
   def score?
-    super_admin?(@user)
+    super_admin?(@user) || preload_game_admin?(@user)
   end
 
   def save_score?
+    super_admin?(@user) || preload_game_admin?(@user)
+  end
+
+  def upload_players?
     super_admin?(@user)
   end
 
@@ -52,6 +56,12 @@ class AdminPreloadGamePolicy < ApplicationPolicy
     return false if user.blank?
 
     user.role_super_admin?
+  end
+
+  def preload_game_admin?(user)
+    return false if user.blank?
+
+    user.role_preload_game_admin?
   end
 
 end

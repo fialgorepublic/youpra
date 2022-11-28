@@ -2,6 +2,7 @@ class Dashboard::GamesController < Dashboard::BaseController
   before_action :get_match, only: %i[show]
   def index
     # @matches =  current_user.organizer_games.joins(:matches)
+    authorize Game
     @matches = policy_scope(Game)
     respond_to do |format|
       format.html

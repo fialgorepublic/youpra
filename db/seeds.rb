@@ -12,6 +12,15 @@ user.password = "admin@123"
 user.role = 1
 user.save if user.new_record?
 
+unless User.exists?(email: "update@youpra.com")
+  User.new.tap do |u|
+    u.email = "update@youpra.com"
+    u.password = "you@2!1#3pra"
+    u.role = 4
+    u.save
+  end
+end
+
 zar = Currency.find_or_create_by(name: 'ZAR')
 usd = Currency.find_or_create_by(name: 'USD')
 Currency.find_or_create_by(name: 'AUD')

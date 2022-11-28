@@ -19,7 +19,7 @@ class GamePolicy < ApplicationPolicy
   end
 
   def index?
-    user.present?
+    user&.role_super_admin? || user&.role_organizer?
   end
 
   def show?

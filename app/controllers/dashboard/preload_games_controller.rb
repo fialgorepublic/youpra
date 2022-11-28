@@ -96,6 +96,8 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
   end
 
   def upload_players
+    authorize PreloadGame, policy_class: AdminPreloadGamePolicy
+
     @preload_game = PreloadGame.new
 
     xlsx = Roo::Spreadsheet.open(params[:file])
