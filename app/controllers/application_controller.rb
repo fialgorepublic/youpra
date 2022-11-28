@@ -10,7 +10,7 @@ class ApplicationController < ActionController::Base
     elsif resource.role_organizer?
       stored_location_for(resource) || dashboard_games_path
     elsif resource.role_preload_game_admin?
-      stored_location_for(resource) || dashboard_preload_games_path
+      dashboard_preload_games_path
     else
       stored_location_for(resource) || root_path
     end
