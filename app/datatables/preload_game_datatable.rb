@@ -47,7 +47,7 @@ class PreloadGameDatatable < AjaxDatatablesRails::ActiveRecord
   private
 
   def toggle_status(r)
-    @view.render partial: 'dashboard/preload_games/toggle_status', formats: "html", locals: { r: r }
+    AdminPreloadGamePolicy.new(@view.current_user, nil).toggle_status? ? (@view.render partial: 'dashboard/preload_games/toggle_status', formats: "html", locals: { r: r }) : r.status&.upcase
   end
 
   def actions(r)

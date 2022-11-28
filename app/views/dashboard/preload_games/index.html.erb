@@ -17,7 +17,9 @@
       <div class="card-body">
         <div class="row justify-content-between mb-2">
           <h4 class="card-title">Admin Preloaded Competitions</h4>
-          <div><%= link_to 'New', new_dashboard_preload_game_path, class: 'btn btn-outline-primary' %></div>
+          <% if AdminPreloadGamePolicy.new(current_user, nil).new? %>
+            <div><%= link_to 'New', new_dashboard_preload_game_path, class: 'btn btn-outline-primary' %></div>
+          <% end %>
         </div>
         <table id="preload-games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_preload_games_path(format: :json) %>">
           <thead>
