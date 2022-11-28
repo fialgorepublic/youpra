@@ -101,6 +101,7 @@ Rails.application.routes.draw do
         post :upload_players
       end
     end
+    resource :profiles, only: [:edit, :update]
   end
 
 end
