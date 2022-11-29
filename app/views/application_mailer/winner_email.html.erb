@@ -26,12 +26,12 @@
     <tr>
       <% if @match.game.playing_purpose_before_type_cast == "fun" %>
         <td colspan="2" style="color: #0180F4; font-weight:600;">Bragging Rights (you were playing for fun)</td>
-      <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.player_contribution_before_type_cast == "2" %>
-        <% if @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "2" %>
+      <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "2" %>
         <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.predictions.count > 0 ? @match.predictions.count - 1 : 0}x #{@match.game.other_contribution}" %></td>
       <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "2" %>
         <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.game.other_contribution}" %></td>
-      <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "1" && @match.game.sponsor_pay_option_before_type_cast == "2" %>
+        <%# elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "1" && @match.game.sponsor_pay_option_before_type_cast == "2" %>
+      <% else %>
         <% if @winners && @winners.any? %>
           <% if @match.game.prize.present? && (@match.game.prize.split_type == 'equally split' || @match.game.prize.split_type == 'custom split') %>
             <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
@@ -44,7 +44,6 @@
           <!--<td colspan="2" style="color: #0180F4; font-weight:600;"><%#= calculate_equally_split(@match, @split_percent) %> </td>-->
           <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
         <% end %>
-      <% end %>
       <% end %>
     </tr>
     <tr></tr>
