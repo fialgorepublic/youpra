@@ -1,1 +1,1 @@
-<%= link_to r.status.upcase, toggle_status_dashboard_preload_games_path(id: r.id), method: :post, remote: true, data: { row_id: r.id, status: r.status, disable_with: "PLEASE WAIT...", confirm: "Are you sure you want to #{r.status_published? ? "unpublish" : "publish" }  this game?" } %>
+<%= link_to r.status.upcase, toggle_status_dashboard_preload_games_path(id: r.id), method: :post, remote: true, data: { row_id: r.id, status: r.status, disable_with: "PLEASE WAIT...", confirm: "Are you sure you want to #{r.status_published? ? "unpublish" : "publish" } this game?" } %>

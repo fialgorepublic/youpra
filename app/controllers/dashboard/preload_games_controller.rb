@@ -84,7 +84,7 @@ class Dashboard::PreloadGamesController < Dashboard::BaseController
         r.update(score_params(r.id))
         players_score.each { |p| r.type_three_details.find_or_initialize_by(player_id: r.match.players.where(player_id: p[:player_id]).first.id).update!(actual_points_awarded: p[:actual_points_awarded]) } if @preload_game.sport&.sport_type == 3
         predictions = r.match.predictions.where(payment_status: true).order(:ranking)
-        if r.match.match_status.present? && predictions.any?
+        if predictions.present?
           Ranking.calculate_prediction(r.match.game.sport.sport_type, Ranking.get_predictions_hash(predictions, r.match))
           Ranking.inform_winner(r) if r.match.match_status == 'match_end'
         end
