@@ -123,6 +123,8 @@ class ApplicationMailer < ActionMailer::Base
 
     if match.game&.sport&.sport_type == 3
       subject = "#{match.game&.league&.name}"
+    elsif match.game&.sport&.sport_type == 4
+      subject = match.instruction || ""
     else
       subject = "#{match.home_team&.title} vs #{match.away_team&.title}"
     end
