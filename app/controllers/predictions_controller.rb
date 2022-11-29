@@ -24,13 +24,13 @@ class PredictionsController < ApplicationController
               @update_time = false
               @timer = @match.match_time || 0
             else
-              @update_time = true
+              @update_time = false
               @timer = @match.started_time_in_min || 0
             end
           end
         else
           @status = 'LIVE'
-          @update_time = true
+          @update_time = false
           @timer = @match.match_time || @match.started_time_in_min || 0
         end
       else
