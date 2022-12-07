@@ -31,7 +31,7 @@
       </li>
       <div class="dropdown-divider"></div>
       <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
-        <a class="nav-link" href="/dashboard/games" data-turbolinks='false'>
+        <a class="nav-link" href="/dashboard/games?sidebar=close" data-turbolinks='false'>
           <%= image_tag asset_path('youpra/img/admin/Your-Competition.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Your Competitions</span>
         </a>
