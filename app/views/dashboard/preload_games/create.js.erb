@@ -1,0 +1,6 @@
+<% if @preload_game.valid? %>
+$('#preview-modal-body').html("<%= j render :partial => "preview_game", :locals => { preload_games: [@preload_game] } %>");
+$('#preview-modal').modal("show");
+<% else %>
+toastr.error("Invalid params!")
+<% end %>

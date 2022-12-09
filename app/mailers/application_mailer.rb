@@ -17,7 +17,11 @@ class ApplicationMailer < ActionMailer::Base
     @password = code
     @game = game
     @organizer = game.organizer
-    subject = "Your OGP Competition – #{a_vs_b_subject_formatter(game.matches.first)} – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
+    if game&.sport&.sport_type == 4
+      subject = "Your Number Prediction Competition is set."
+    else
+      subject = "Your OGP Competition – #{a_vs_b_subject_formatter(game.matches.first)} – #{game.matches.first.start_date.strftime("%B %-d, %Y")}"
+    end
     mail(to: @organizer.email, from: 'organiser@youpra.com', subject: subject)
   end
 
@@ -54,7 +58,11 @@ class ApplicationMailer < ActionMailer::Base
     match_id = match.id
     @prediction = prediction
     predictor_email = prediction.user.email
-    subject = "Your Prediction for OGP Competition – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
+    if match.game&.sport&.sport_type == 4
+      subject = "Your Prediction has been submitted."
+    else
+      subject = "Your Prediction for OGP Competition – #{a_vs_b_subject_formatter(match)} – #{match.start_date.strftime("%B %-d, %Y")}"
+    end
     mail(from: 'prediction@youpra.com', to: predictor_email, subject: subject)
   end
 
@@ -72,7 +80,11 @@ class ApplicationMailer < ActionMailer::Base
       @code = code
     end
     match.update(winner_informed: true)
-    subject = "You were the closest – [#{a_vs_b_subject_formatter(match)}] – [#{match.start_date.strftime("%B %-d, %Y")}]"
+    if match.game&.sport&.sport_type == 4
+      subject = "Your prediction was the closest - #{match_instruction(match)}"
+    else
+      subject = "You were the closest – [#{a_vs_b_subject_formatter(match)}] – [#{match.start_date.strftime("%B %-d, %Y")}]"
+    end
     mail(from: 'results@youpra.com', to: email, subject: subject)
   end
 
@@ -102,11 +114,17 @@ class ApplicationMailer < ActionMailer::Base
     mail(from: 'adprove@youpra.com', to: game.organizer.email, bcc: 'ali.raza@algorepublic.com, asad@thoughtinc.co.za', subject: 'Your advert has been approved ....')
   end
 
+  def match_instruction(match)
+    return "" if match.blank?
+    subject = match.instruction
+  end
   def a_vs_b_subject_formatter(match)
     return "" if match.blank?
 
     if match.game&.sport&.sport_type == 3
       subject = "#{match.game&.league&.name}"
+    elsif match.game&.sport&.sport_type == 4
+      subject = match.instruction || ""
     else
       subject = "#{match.home_team&.title} vs #{match.away_team&.title}"
     end

@@ -38,7 +38,7 @@ class GameDatatable < AjaxDatatablesRails::ActiveRecord
         date: record.matches&.first&.start_date,
         id: record.matches&.first&.id,
         sport: record.sport&.name,
-        game: record.sport&.sport_type == 3 ? record.league&.name : "#{record.matches&.first&.home_team&.title} vs #{record.matches&.first&.away_team&.title}",
+        game: record.sport&.sport_type == 3 ? record.league&.name : record.sport&.sport_type == 4 ? '' : "#{record.matches&.first&.home_team&.title} vs #{record.matches&.first&.away_team&.title}",
         organizer_name: record.organizer&.name,
         organizer_surname: record.organizer&.surname,
         organizer_email: record.organizer&.email,

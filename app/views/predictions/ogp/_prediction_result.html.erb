@@ -9,9 +9,23 @@
             <%= image_tag @advertise_banner.banner.url, alt: "Advertise Banner" %>
           <% end %>
         </div>
+        <% if @match.game.sport.sport_type == 4 %>
+        <div class="score-leaderboard my-3">
+          <h5><%= @match.instruction %></h5>
+        </div>
+          <% end %>
         <div class="score-leaderboard">
           <div class="row">
-            <div class="col-lg-2 col-sm-12">
+            <div class="<%= @match.game.sport.sport_type == 4 ? 'col-lg-8 col-sm-8' : 'col-lg-2 col-sm-12' %>">
+            <% if @match.game.sport.sport_type == 4 %>
+            <div class="score-time">
+              <% if !@match.match_end? || @match.match_result.actual_number.blank? %>
+              <h3>Awaiting result to be captured by organizer</h3>
+              <% else %>
+              <h3>The number is <%= @match.match_result.actual_number %></h3>
+              <% end %>
+            </div>
+            <% else %>
               <div class="score-time">
                 <% if @status.present? %>
                   <% if @status.downcase == 'ft' %>
@@ -50,7 +64,10 @@
                   <% end %>
                 <% end %>
               </div>
+              <% end %>
             </div>
+            
+            <% unless @match.game.sport.sport_type == 4 %>
             <div class="col-lg-3 col-sm-12">
               <div class="team-info">
                 <% if @match.game.sport.sport_type == 1 || @match.game.sport.sport_type == 2 %>
@@ -75,7 +92,11 @@
                   </div>
                 <% end %>
               </div>
+              
             </div>
+            <% end %>
+           
+            <% unless @match.game.sport.sport_type == 4 %>
             <div class="col-lg-3 col-sm-12">
               <div class="team-info info-team-mobile-view">
                 <% if @match.game.sport.sport_type == 1 || @match.game.sport.sport_type == 2 %>
@@ -96,7 +117,9 @@
                   <% end %>
                 <% end %>
               </div>
+              
             </div>
+            <% end %>
             <div class="col-lg-4 col-sm-12">
               <div class="match-detail">
                 <ul>
@@ -171,7 +194,7 @@
                   <h5 style="color: #5687ED">Congratulations to our winners …</h5>
                 <% end %>
                 <% winners.each_with_index do |prediction, index| %>
-                  <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
+                  <div style="display: flex; justify-content: space-between;margin-left: 10px">
                     <div><%= prediction.user&.name&.titleize %></div>
                     <% if @match.game.player_contribution == "other" %>
                       <%= other_prize(@match) %>
@@ -220,11 +243,17 @@
                   Player
                 </th>
                 <th>
+                  <% if @match.game.sport.sport_type == 4 %>
+                  Number
+                  <% else %>
                   Score
+                  <% end %>
                 </th>
+                <% unless @match.game.sport.sport_type == 4 %>
                 <th>
                   Points
                 </th>
+                <% end %>
                 <th>
                   Rank
                 </th>
@@ -239,13 +268,17 @@
                   <td>
                     <% if @match.game.sport.sport_type == 3 %>
                       <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
+                    <% elsif @match.game.sport.sport_type == 4 %>
+                      <%= prediction.predicted_number %>
                     <% elsif [1, 2].include?(@match.game.sport.sport_type) %>
                       <%= prediction.home_score %> - <%= prediction.away_score %>
                     <% end %>
                   </td>
+                  <% unless @match.game.sport.sport_type == 4 %>
                   <td>
                     <%= round_number(nan_handler(prediction.points)) %>
                   </td>
+                  <% end %>
                   <td>
                     <%= prediction.ranking %>
                   </td>

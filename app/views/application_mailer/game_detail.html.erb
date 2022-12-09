@@ -3,7 +3,9 @@
 <head>
   <% if @game.sport.sport_type == 3 %>
     <title>Your OGP Prediction - <%= @game.matches.first.title %></title>
-  <% else %>
+  <% elsif @game.sport.sport_type == 4 %>
+    <title>Your OGP Prediction - <%= @game.matches.first.instruction %></title>
+    <% else %>
     <title>Your OGP Prediction - <%= @game.matches.first.home_team.title %>
       vs <%= @game.matches.first.away_team.title %></title>
   <% end %>
@@ -24,18 +26,27 @@
     <tr>
       <% if @game.sport.sport_type == 3 %>
         <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.title %></td>
+        <% elsif @game.sport.sport_type == 4 %>
+        <td><p style="color:#2281D0;font-size: 18px;font-weight: bold;margin-bottom: 0px;"><span style="color: #0180F4;"></span><%= @game.matches.first.instruction %><span style="color: red;"></span></p>
       <% else %>
         <td colspan="2" style="color: #0180F4; font-weight:600; font-size: 18px;"><%= @game.matches.first.home_team.title %>
           vs <%= @game.matches.first.away_team.title %></td>
       <% end %>
     </tr>
+    <% if @game.sport.sport_type == 4 %>
+      <tr>
+        <td><p style="font-size: 14px;margin-bottom: 0px;">Closing date: <span style="color: #0180F4;"><%= @game.matches.first.start_time.strftime("%B %-d, %Y") %></span></p></td>
+      </tr>
+      <% else %>
     <tr>
       <td><%= @game.matches.first.start_date.strftime("%B %-d, %Y") %></td>
     </tr>
+      <% end %>
+      <% if @game.sport.sport_type != 4 %>
     <tr>
       <td><%= @game.sport.name %></td>
     </tr>
-
+    <% end %>
     <tr>
       <td colspan="2">From your Dashboard (once logged
         into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank', style: 'color:#0180F4;' %>) you will be
@@ -46,17 +57,31 @@
       <td colspan="2">
         <ul>
           <li style="padding: 3px;">Manage players</li>
+          <% if @game.sport.sport_type == 4 %>
+            <li style="padding: 3px;">Capture the actual number (after the closing time of course).
+            </li>
+            <% else %>
           <li style="padding: 3px;">Update the score (if you created your own game for which there is no live score
             feed)
           </li>
+            <% end %>
+          <% if @game.sport.sport_type == 4 %>
+            <li style="padding: 3px;">Manage the Advertising for your competition (purchase space & upload banner)</li>
+            <% else %>
           <li style="padding: 3px;">Manage the Advertising for your OGP (purchase space & upload banner)</li>
+            <% end %>
           <li style="padding: 3px;">& more</li>
         </ul>
       </td>
     </tr>
     <tr>
+      <% if @game.sport.sport_type == 4 %>
+        <td colspan="2">Your <b> password </b> will be the same as the password you used when you first created an competition (or
+          if changed there after).
+        <% else %>
       <td colspan="2">Your <b> password </b> will be the same as the password you used when you first created an OGP (or
-        if changed thereafter).
+        if changed there after).
+        <% end %>
       </td>
     </tr>
     <tr>
@@ -65,10 +90,15 @@
       </td>
     </tr>
     <tr>
-      <td colspan="2">You & all the players can follow the score & the live leaderboard from the <b> same link.</b> You
-        will only see everyone’s prediction once the game has started.
-      </td>
+      <% if @game.sport.sport_type == 4 %>
+        <td colspan="2">You & all the players can see what others predicted, and whose prediction was the closest, from the <b> same link </b>(after the closing time has been reached).</td>
+        <% else %>
+        <td colspan="2">You & all the players can follow the score & the live leaderboard from the <b> same link.</b> You
+          will only see everyone’s prediction once the game has started.
+        </td>
+        <% end %>
     </tr>
+    <% if @game.sport.sport_type != 4 %>
     <tr>
       <td colspan="2">Remember to make your own prediction if you are also competing.</td>
     </tr>
@@ -77,6 +107,7 @@
         started.
       </td>
     </tr>
+      <% end %>
     <tr>
       <td colspan="2" style="color: #0180F4; padding: 10px 5px; font-size: 14px; font-weight: 600;">Enjoy the game!</td>
     </tr>

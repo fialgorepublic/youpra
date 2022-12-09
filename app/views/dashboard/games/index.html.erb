@@ -3,63 +3,79 @@
       th, td {
           white-space: nowrap;
       }
-/*.table-responsive-admin{*/
-/*    display: block;*/
-/*    width: 100%;*/
-/*    overflow-x: auto;*/
-/*    max-height: 470px;*/
-/*}*/
+/*.table-responsive-admin{
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    max-height: 470px;
+}*/
 
   </style>
 <% end %>
 <div class="content-wrapper dashboard-wrapper dashboard-table">
+  <div class="top-header-content-div">
+    <span>Your OGP Competitions</span>
+  </div>
   <% if current_user.role_super_admin? %>
-
-    <div class="export-btn-div">
-      <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
-    </div>
-    <div class="table-responsive-admin">
-      <table id="games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
-        <thead>
-        <tr>
-          <th>View Game Detail</th>
-          <th>Date</th>
-          <th>Game ID</th>
-          <th>Sport</th>
-          <th>Game</th>
-          <th>Organizer Name</th>
-          <th>Organizer Surname</th>
-          <th>Organizer Email</th>
-          <th>Organizer Business Name</th>
-          <th>Playing For</th>
-          <th>Currency</th>
-          <th>Entry Fee</th>
-          <th>No Of Players</th>
-          <th>How Paid</th>
-          <th>Prize Split</th>
-          <th>If Tie</th>
-        </tr>
-        </thead>
-        <tbody>
-
-        </tbody>
-      </table>
+    <div class="table-responsive-admins">
+      <div class="content-padding">
+        <div class="card">
+          <div class="card-body">
+           
+            <div class="row justify-content-between mb-2">
+              <h4 class="card-title">Your Competitions</h4>
+            <div>
+            <a href='/dashboard/export_csv.csv' class='btn btn-primary export-btn'>Export CSV</a>
+          </div>
+        </div>
+        <table id="games-datatable" class="table table-hover table-bordered" data-source="<%= dashboard_games_path(format: :json) %>">
+          <thead>
+            <tr>
+              <th>View Game Detail</th>
+              <th>Date</th>
+              <th>Game ID</th>
+              <th>Sport</th>
+              <th>Game</th>
+              <th>Organizer Name</th>
+              <th>Organizer Surname</th>
+              <th>Organizer Email</th>
+              <th>Organizer Business Name</th>
+              <th>Playing For</th>
+              <th>Currency</th>
+              <th>Entry Fee</th>
+              <th class="no-sort">No Of Players</th>
+              <th>How Paid</th>
+              <th>Prize Split</th>
+              <th>If Tie</th>
+            </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
     </div>
   <% else %>
+  <div class="content-padding">
     <div class="card">
       <div class="card-body">
         <div class="row">
-          <div class="create-ogp">
+          <div class="col">
+            <div class="create-ogp">
             <%= link_to '+ Create a NEW OGP Competition', new_game_path, class: 'btn btn-primary', target: '_blank' %>
           </div>
+          </div>
+          
         </div>
         <div class="row">
+          <div class="col">
           <p class="subheading">OR view the details of your previously created One Game Prediction Competitions</p>
         </div>
+        </div>
         <div class="row">
+         <div class="col">
           <div class="form-row">
             <div class="form-group col-10">
-              <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [get_match_display_detail(match.matches.first), match.id, data: { sport_type: match&.sport&.sport_type }] }), prompt: 'Please Select Match', class: "form-control", id: "get_match" %>
+              <%= select_tag :sport_id, options_for_select(@matches.collect { |match| [get_match_display_detail(match.matches.first), match.id, data: { sport_type: match&.sport&.sport_type }] }), prompt: 'Please Select Competition', class: "form-control", id: "get_match" %>
             </div>
           </div>
           <div class="col-12">
@@ -67,7 +83,9 @@
             </div>
           </div>
         </div>
+        </div>
       </div>
+    </div>
     </div>
   <% end %>
 </div>
@@ -88,16 +106,21 @@
     $(document).ready(function () {
         $('#share-game').removeClass('active')
         $('#games-datatable').dataTable({
+
             "processing": true,
             "serverSide": true,
             "scrollY": 400,
             "scrollX":true,
             "scrollCollapse": true,
             "ajax": {
-                "url": $('#users-datatable').data('source')
+              "url": $('#users-datatable').data('source')
             },
             order: [[2, 'desc']],
             "pagingType": "full_numbers",
+            "columnDefs": [ {
+                "targets"  : 'no-sort',
+                "orderable": false,
+            }],
             "columns": [
                 {"data": 'show'},
                 {"data": "date"},

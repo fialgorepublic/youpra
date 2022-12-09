@@ -7,6 +7,16 @@
             <div class="card-body">
               <h4 class="card-title"><%= @player.user.name%></h4>
                 <%= form_for @player, url: dashboard_player_path(@player) do |form| %>
+                <% if @prediction.match&.game&.sport&.sport_type == 4 %>
+                <div class="form-group">
+                  <label for="exampleInputEmail1">Number</label>
+                  <%= form.text_field :predicted_number, disabled: true , class: 'form-control' %>
+                </div>
+                  <div class="icheck">
+                    <%= form.check_box :payment_status%>
+                    <label for="minimal-checkbox-1">Paid</label>
+                  </div>
+                <% else %>
                 <div class="form-group">
                   <label for="exampleInputEmail1">Home Score</label>
                   <%= form.text_field :home_score, disabled: true , class: 'form-control' %>
@@ -19,6 +29,7 @@
                   <%= form.check_box :payment_status%>
                   <label for="minimal-checkbox-1">Paid</label>
                 </div>
+                <% end %>
                 <%= form.submit 'Save', class: 'btn btn-success mr-2' %>
               <% end %>
             </div>

@@ -12,6 +12,15 @@ user.password = "admin@123"
 user.role = 1
 user.save if user.new_record?
 
+unless User.exists?(email: "update@youpra.com")
+  User.new.tap do |u|
+    u.email = "update@youpra.com"
+    u.password = "you@2!1#3pra"
+    u.role = 4
+    u.save
+  end
+end
+
 zar = Currency.find_or_create_by(name: 'ZAR')
 usd = Currency.find_or_create_by(name: 'USD')
 Currency.find_or_create_by(name: 'AUD')
@@ -208,6 +217,14 @@ sport = Sport.find_or_create_by(
   sport_type: 3
 )
 sport.sort_order = 101
+sport.save!
+
+sport = Sport.find_or_create_by(
+  name: "Other (Number prediction)",
+  short_name: nil,
+  sport_type: 4
+)
+sport.sort_order = 100
 sport.save!
 
 advertises = %w(YOUPRA_Advertising YOUPRA_Competition YOUPRA_Multisport_Banner YOUPRA_School_Games YOUPRA_Venue_Owner)

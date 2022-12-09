@@ -19,7 +19,8 @@ class User < ApplicationRecord
     unknown: 0,
     super_admin: 1,
     advertiser: 2,
-    organizer: 3
+    organizer: 3,
+    preload_game_admin: 4
   }, _prefix: true
 
   def organizer_bank_detail(game)

@@ -1,69 +1,115 @@
+<% content_for :custom_style do %>
+  <style>
+      .first-category {
+          color: #fff !important;
+      }
+
+      .sideBar-section .nav .nav-item.active > .nav-link img {
+          background: #0180F4 !important;
+          color: #fff !important;
+          filter: brightness(1);
+      }
+
+      .sideBar-section .nav .nav-item .nav-link img {
+          filter: contrast(0.5);
+      }
+
+      .sidebar .nav .nav-item .nav-link img:hover {
+          filter: brightness(1);
+      }
+  </style>
+<% end %>
 <nav class="sidebar sidebar-offcanvas sideBar-section" id="sidebar">
   <ul class="nav">
-    <li class="nav-item nav-profile">
-      <div class="nav-link">
-        <!-- <div class="profile-image">
-          <%#= image_tag current_user.profile_pic.present? ? current_user.profile_pic.url : "http://via.placeholder.com/100x100/f4f4f4/000000", alt: "image" %>
-          <span class="online-status online"></span>
-        </div>-->
-        <div class="profile-name">
-          <p class="name">
-            <%= current_user.present? ? full_name(current_user) : '' %>
-          </p>
-          <p class="designation">
-          </p>
-        </div>
-      </div>
-    </li>
+    <i class="fa fa-light fa-times cancel-icon d-lg-none" data-toggle="offcanvas"></i>
     <% if current_user.role_organizer? || current_user.role_super_admin? %>
-      <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
-        <a class="nav-link" href="/dashboard/games" data-turbolinks='false'>
-          <i class="icon-check menu-icon"></i>
-          <span class="menu-title">Your OGP Competitions</span>
+      <li class="nav-item active">
+        <a class="nav-link first-category" href="/games/new" data-turbolinks='false'>
+          <%= image_tag asset_path('youpra/img/admin/Create-Competition.png'), id: 'banner-placeholder' %>
+          <span class="menu-title">Create a New OGP Competition</span>
         </a>
       </li>
+      <div class="dropdown-divider"></div>
+      <li class="nav-item <%= (controller_name == 'games' && action_name == 'index') ? 'active' : '' %>">
+        <a class="nav-link" href="/dashboard/games?sidebar=close" data-turbolinks='false'>
+          <%= image_tag asset_path('youpra/img/admin/Your-Competition.png'), id: 'banner-placeholder' %>
+          <span class="menu-title">Your Competitions</span>
+        </a>
+      </li>
+      <div class="dropdown-divider"></div>
       <li class="nav-item <%= (controller_name == 'players' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/players" data-turbolinks='false'>
-          <i class="icon-shield menu-icon"></i>
+          <%= image_tag asset_path('youpra/img/admin/Manage-Player.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Manage Players</span>
         </a>
       </li>
+      <div class="dropdown-divider"></div>
       <li class="nav-item <%= (controller_name == 'scores' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/scores" data-turbolinks='false'>
-          <i class="icon-check menu-icon"></i>
+          <i class="fas fa-sync menu-icon"></i>
           <span class="menu-title">Update Score</span>
         </a>
       </li>
+      <div class="dropdown-divider"></div>
       <li class="nav-item <%= (controller_name == 'manage_advertise' && action_name == 'index') ? 'active' : '' %>">
         <a class="nav-link" href="/dashboard/manage_advertise" data-turbolinks='false'>
-          <i class="icon-check menu-icon"></i>
+          <%= image_tag asset_path('youpra/img/admin/Manage-Advertising.png'), id: 'banner-placeholder' %>
           <span class="menu-title">Manage Advertising</span>
         </a>
+        <div class="dropdown-divider"></div>
       </li>
       <% if current_user.role_super_admin? %>
         <li class="nav-item <%= (controller_name == 'manage_banners' && action_name == 'index') ? 'active' : '' %>">
           <a class="nav-link" href="/dashboard/manage_banners" data-turbolinks='false'>
-            <i class="icon-check menu-icon"></i>
+            <i class="fa fa-picture-o menu-icon" aria-hidden="true"></i>
             <span class="menu-title">Manage Banner</span>
           </a>
         </li>
+        <div class="dropdown-divider"></div>
       <% end %>
       <li class="nav-item <%= (controller_name == 'share_games' && action_name == 'index') ? '' : '' %>" id='share-game'>
         <a class="nav-link" href="/dashboard/share_games" data-turbolinks='false'>
-          <i class="icon-share menu-icon"></i>
+          <i class="fa fa-user-plus menu-icon" aria-hidden="true"></i>
           <span class="menu-title">Invite User</span>
         </a>
+        <div class="dropdown-divider"></div>
       </li>
       <% if current_user.role_super_admin? %>
         <li class="nav-item <%= (controller_name == 'how_to' && action_name == 'index') ? 'active' : '' %>">
           <a class="nav-link" href="/dashboard/how_to" data-turbolinks='false'>
-            <i class="icon-check menu-icon"></i>
+            <!-- <i class="icon-check menu-icon"></i> -->
+            <i class="fa fa-question-circle menu-icon" aria-hidden="true"></i>
+            <!-- <i class="fa fa-exclamation-circle " aria-hidden="true"></i> -->
             <span class="menu-title">How To</span>
           </a>
         </li>
+        <div class="dropdown-divider"></div>
+      <% end %>
+      <% if current_user.role_super_admin? || current_user.role_preload_game_admin? %>
+        <li class="nav-item <%= (controller_name == 'preload_games' && action_name == 'index') ? 'active' : '' %>">
+          <a class="nav-link" href="/dashboard/preload_games" data-turbolinks='false'>
+            <i class="fa fa-spinner menu-icon" aria-hidden="true"></i>
+            <span class="menu-title">Admin Preloaded Competitions</span>
+          </a>
+        </li>
+        <div class="dropdown-divider"></div>
       <% end %>
       <li class="nav-item">
-        <%= link_to  destroy_user_session_path, method: :delete, class: "nav-link" do %>
+        <%= link_to destroy_user_session_path, method: :delete, class: "nav-link" do %>
+          <i class="icon-logout menu-icon"></i>
+          <span class="menu-title">Logout</span>
+        <% end %>
+      </li>
+    <% elsif current_user.role_preload_game_admin? %>
+      <li class="nav-item <%= (controller_name == 'preload_games' && action_name == 'index') ? 'active' : '' %>">
+        <a class="nav-link" href="/dashboard/preload_games" data-turbolinks='false'>
+          <i class="fa fa-spinner menu-icon" aria-hidden="true"></i>
+          <span class="menu-title">Admin Preloaded Competitions</span>
+        </a>
+      </li>
+      <div class="dropdown-divider"></div>
+      <li class="nav-item">
+        <%= link_to destroy_user_session_path, method: :delete, class: "nav-link" do %>
           <i class="icon-logout menu-icon"></i>
           <span class="menu-title">Logout</span>
         <% end %>
@@ -75,22 +121,13 @@
           <span class="menu-title">Manage Advertising</span>
         </a>
       </li>
+      <div class="dropdown-divider"></div>
       <li class="nav-item <%= (controller_name == "manage_advertise" && action_name == "my_advertises") ? "active" : "" %>" id='my-advertises'>
         <a class="nav-link" href="/dashboard/manage_advertise/my_advertises" data-turbolinks='false'>
           <i class="icon-check menu-icon"></i>
           <span class="menu-title">My Adverts</span>
         </a>
       </li>
-      <li class="nav-item <%= (controller_name == "registration" && action_name == "edit") ? "active" : "" %>" id='my-advertises'>
-        <a class="nav-link" href="/user/edit" data-turbolinks='false'>
-          <i class="icon-check menu-icon"></i>
-          <span class="menu-title">Edit Profile</span>
-        </a>
-      </li>
-
     <% end %>
   </ul>
 </nav>
-
-
-   

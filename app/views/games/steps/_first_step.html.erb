@@ -1,9 +1,8 @@
 <div class="loading-overlay">
-  <div class="loading-content-div">
+  <div class="loading-content-div d-none">
     <p class="fas fa-spinner fa-3x fa-spin"></p>
     <p>Loading...</p>
   </div>
-
 </div>
 <% set_page_title("YOUPRA - Create Own Game Step 1") %>
 <div class="col-lg-10 col-md-12">
@@ -283,7 +282,7 @@
         </div>
         <%= form.fields_for :matches do |ff| %>
           <div class="create-own-game-header">
-            <div id="game-team-container" style="<%= @game&.sport&.sport_type != 3 ? 'display: block !important' : 'display: none !important' %>">
+            <div id="game-team-container" style="<%= @game&.sport&.sport_type.nil? || @game&.sport&.sport_type == 1 || @game&.sport&.sport_type == 2   ? 'display: block !important' : 'display: none !important' %>">
               <div class="row border-between" id="type-one">
                 <div class="col-lg-6 col-md-12 padding-right">
                   <div class="headding-div">
@@ -316,13 +315,13 @@
                         <div class="form-data-holder" id="home-file-data">
                           <div class="form-group row">
                             <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
-                            <div class="col-sm-4">
+                            <div class="col-sm-4 col-8 d-flex align-items-center">
                               <div class="right-inner-addon input-container">
                                 <%= fff.text_field :team_letters, class: "form-control home-team-letter-class type-one-required required", id: 'home-team-letter', maxlength: '2', placeholder: "HT", required: true %>
                               </div>
                               <%= fff.hidden_field :team_color, id: 'home-team-color' %>
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-2 col-4">
                               <div class="home-name-holder home-color-holder">
                                 <h5 id="home-team-text-new">HT</h5>
                               </div>
@@ -377,13 +376,13 @@
                         <div class="form-data-holder" id="away-file-data">
                           <div class="form-group row">
                             <label for="staticEmail" class="col-sm-4 form-data-title-label">Team Initials</label>
-                            <div class="col-sm-4">
+                            <div class="col-sm-4 col-8 d-flex align-items-center">
                               <div class="right-inner-addon input-container">
                                 <%= fff.text_field :team_letters, class: "form-control type-one-required required", id: 'away-team-letter', maxlength: '2', placeholder: "AT", required: true %>
                                 <%= fff.hidden_field :team_color, id: 'away-team-color' %>
                               </div>
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-sm-2 col-4">
                               <div class="name-holder away-color-holder">
                                 <h5 id="away-team-text">AT </h5>
                               </div>
@@ -438,36 +437,63 @@
                 </div>
               </div>
             </div>
+            <div class="row">
+              <div class="col-12">
+                <div class="headding-div" style="background-color: #e9e9e9;padding: 18px 0px;margin-bottom: 20px;">
+                </div>
+              </div>
+            </div>
+            <div class="row border-between justify-content-center pb-3 pt-3" id="type-four" >
+            <div class="row border-between justify-content-center pb-4 pt-4 px-3" id="type-four">
+              <div class="col-lg-10 col-md-12 padding-right">
+                  <div id="type-four-container" style="<%= @game&.sport&.sport_type == 4 ? 'display: block !important' : 'display: none !important' %>">
+                    <div class="container">
+                      <div class="row type-four-class" style="display: flex;align-items: center;">
+                        <div class="col-md-10" >
+                          <div class="form-group row">
+                            <label class="form-data-title-label mb-2" style="display: flex;align-items: center;">What will the instruction be?</label>
+                            <%= ff.text_area :instruction,  :rows => 5, class: "form-control type-one-required required", placeholder: "Enter Instruction", required: true %>
+<!--                            <div class="col-md-7 p-0">-->
+
+<!--                            </div>-->
+                          </div>
+                        </div>
+                        <div class="col-1"></div>
+                      </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
           </div>
           <div class="create-game-form-section">
             <div class="vanue-time-duration-section">
               <div class="container">
                 <div class="row">
                   <div class="col-md-3">
-                    <label class="container-label">Date</label>
+                    <label class="container-label" id="game_date">Date</label>
                     <div class="date-container input-container">
                       <%= ff.date_field :start_date, class: 'required', id: 'date', required: true %>
                       <i class="date-icon fal fa-calendar-alt" aria-hidden="true"></i>
                     </div>
                   </div>
                   <div class="col-md-3">
-                    <label class="container-label">Start Time</label>
+                    <label class="container-label" id="game_time">Start Time</label>
                     <div class="time-container input-container">
                       <%= ff.time_field :start_time, class: "form-control required", placeholder: "hh:mm AM", required: true %>
                       <i class="fal fa-clock" aria-hidden="true"></i>
                     </div>
                   </div>
-                  <div class="col-md-3" id='game_duration' style="<%= @game&.sport&.sport_type == 3 ? 'display:none' : 'display: block' %>">
+                  <div class="col-md-3" id='game_duration' style="<%= @game&.sport&.sport_type == 3 || @game&.sport&.sport_type == 4 ? 'display:none' : 'display: block' %>">
                     <label class="container-label">Duration</label>
                     <div class="duration-container input-container">
                       <%= ff.text_field :duration, class: "form-control required", id: 'duration-field', placeholder: "90 Minute", required: true %>
                       <i class="far fa-stopwatch"></i>
                     </div>
                   </div>
-                  <div class="col-md-3">
+                  <div class="col-md-3" id="game_venue" style="<%= @game&.sport&.sport_type == 4 ? 'display:none' : 'display: block' %>">
                     <label class="container-label">Venue?</label>
                     <div class="vanue-container input-container">
-                      <%= ff.text_field :vanue, cols: "", rows: "", class: "form-control required", placeholder: "Enter Venue here", required: true %>
+                      <%= ff.text_field :vanue, cols: "", rows: "", class: "form-control required", id: "venue-field",  placeholder: "Enter Venue here", required: true %>
                       <i class="fa fa-map-marker-alt" aria-hidden="true"></i>
                     </div>
                   </div>
@@ -588,17 +614,32 @@
       function show_team_container() {
           $('#away-team-logo, #home-team-logo').attr('required', false)
           $("#game-player-container").hide();
+          $("#type-four-container").hide();
           $("#game-team-container").show();
           $("#game-player-container :input").prop("disabled", true);
+          $("#type-four-container :input").prop("disabled", true);
           $("#game-team-container :input").prop("disabled", false);
       }
 
       function show_player_container() {
           $("#game-team-container").hide();
+          $("#type-four-container").hide();
           $("#game-player-container").show();
           $('.save-and-next-btn').removeClass('save-and-next-active')
           $("#game-team-container :input").prop("disabled", true);
+          $("#type-four-container :input").prop("disabled", true);
           $("#game-player-container :input").prop("disabled", false);
+      }
+
+      function show_type_four_container() {
+          $("#game-team-container").hide();
+          $("#game-player-container").hide();
+          $("#type-four-container").show();
+          // $('.save-and-next-btn').removeClass('save-and-next-active')
+          $("#game-team-container :input").prop("disabled", true);
+          $("#game-player-container :input").prop("disabled", true);
+          $("#type-four-container :input").prop("disabled", false);
+          $(".vanue-time-duration-section :input").prop("disabled", false);
       }
 
       function league_dropdown_item_click_handler(obj) {
@@ -808,6 +849,7 @@
             $(this).val('');
           });
           $("#upload-player-input").change(function (e) {
+              $('.loading-content-div').removeClass('d-none')
               overlay.classList.toggle('is-active');
               var files = $(this).prop("files");
               if (files.length > 0) {
@@ -822,20 +864,24 @@
                       data: form_data,
                       success: function (response) {
                           if (response?.success === false) {
+                              $('.loading-content-div').addClass('d-none')
                               overlay.classList.toggle('is-active')
                               toastr.error(response?.message)
                           } else {
                               $(".player_fields").html(response);
+                              $('.loading-content-div').addClass('d-none')
                               overlay.classList.toggle('is-active')
                               toastr.success("Operation successful.")
                           }
                       },
                       error: function (data) {
+                          $('.loading-content-div').addClass('d-none')
                           overlay.classList.toggle('is-active')
                           toastr.error("Oop, something went wrong.")
                       }
                   });
               } else {
+                  $('.loading-content-div').addClass('d-none')
                   overlay.classList.toggle('is-active')
                   toastr.error("Please select a file.")
               }
@@ -919,14 +965,35 @@
                   $('.type-one-required').removeClass('required')
                   $('#player-table :input').attr('disabled', false)
                   show_player_container();
+                  $("#game_date").text("Date");
+                  $("#game_time").text("Staring Time");
                   $('#game_duration').hide();
+                  $("#game_venue").show();
                   $('#duration-field').removeClass('required')
                   toggle_upload_players_visibility(true);
+              } else if(selected_sport && selected_sport === 4){
+                  show_type_four_container();
+                  toggle_upload_players_visibility(false);
+                  $('.type-one-required').removeClass('required')
+                  $("#type-four-container :input").addClass('required');
+                  $("#game_date").text("Closing Date");
+                  $("#game_time").text("Closing Time");
+                  // $(".vanue-time-duration-section :input").removeClass('required');
+                  // $('#create-own-game-header :input').attr('disabled', true)
+                  // $('#type-four :input').attr('disabled', false)
+                  $('#game_duration').hide();
+                  $('#duration-field').removeClass('required')
+                  $('#game_venue').hide();
+                  $('#venue-field').removeClass('required')
               } else {
                   $('.type-one-required').addClass('required')
+                  $("#type-four-container :input").removeClass('required');
                   $('#player-table :input').attr('disabled', true)
                   show_team_container();
+                  $("#game_date").text("Date");
+                  $("#game_time").text("Staring Time");
                   $('#game_duration').show();
+                  $("#game_venue").show();
                   $('#duration-field').addClass('required')
                   toggle_upload_players_visibility(false);
               }
@@ -976,6 +1043,7 @@
           $(document).on('change keyup', '.required', function (e) {
               let Disabled = true;
               $(".required").each(function () {
+                  console.log($(this).attr("name"))
                   let value = this.value
                   if ((value) && (value.trim() != '')) {
                       Disabled = false

@@ -11,33 +11,38 @@
       <td colspan="2" style="color: #0180F4; font-weight:600;">Congratulations!</td>
     </tr>
     <tr></tr>
-    <tr>
-      <td colspan="2">You are a winner … as your prediction in the above mentioned game was the closest.</td>
-    </tr>
+    <% if @match.game.sport.sport_type == 4 %>
+      <tr>
+        <td colspan="2">You are a winner … as your prediction in the above mentioned competition was the closest.</td>
+      </tr>
+    <% else %>
+      <tr>
+        <td colspan="2">You are a winner … as your prediction in the above mentioned game was the closest.</td>
+      </tr>
+    <% end %>
     <tr>
       <td colspan="2">This is what you won:</td>
     </tr>
     <tr>
       <% if @match.game.playing_purpose_before_type_cast == "fun" %>
         <td colspan="2" style="color: #0180F4; font-weight:600;">Bragging Rights (you were playing for fun)</td>
-      <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" || @match.game.player_contribution_before_type_cast == "2" %>
-        <% if @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "2" %>
-          <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.predictions.count > 0 ? @match.predictions.count - 1 : 0}x #{@match.game.other_contribution}" %></td>
-        <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "2" %>
-          <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.game.other_contribution}" %></td>
-        <% else %>
-          <% if @winners && @winners.any? %>
-            <% if @match.game.prize.present? && (@match.game.prize.split_type == 'equally split' || @match.game.prize.split_type == 'custom split') %>
-              <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
-            <% else %>
-              <% calculate_winners = calculate_equally_split(@match, '').split(" ")[1].to_f %>
-              <!--<td colspan="2" style="color: #0180F4; font-weight:600;">R <%#= calculate_winners/@winners.count %> </td>-->
-              <td colspan="2" style="color: #0180F4; font-weight:600;"><%= format_amount(@match, calculate_winners / @winners.count) %></td>
-            <% end %>
-          <% elsif @match.game.prize.present? %>
-            <!--<td colspan="2" style="color: #0180F4; font-weight:600;"><%#= calculate_equally_split(@match, @split_percent) %> </td>-->
+      <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "2" %>
+        <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.predictions.count > 0 ? @match.predictions.count - 1 : 0}x #{@match.game.other_contribution}" %></td>
+      <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "2" %>
+        <td colspan="2" style="color: #0180F4; font-weight:600;"><%= "#{@match.game.other_contribution}" %></td>
+        <%# elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "1" && @match.game.sponsor_pay_option_before_type_cast == "2" %>
+      <% else %>
+        <% if @winners && @winners.any? %>
+          <% if @match.game.prize.present? && (@match.game.prize.split_type == 'equally split' || @match.game.prize.split_type == 'custom split') %>
             <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
+          <% else %>
+            <% calculate_winners = calculate_equally_split(@match, '').split(" ")[1].to_f %>
+            <!--<td colspan="2" style="color: #0180F4; font-weight:600;">R <%#= calculate_winners/@winners.count %> </td>-->
+            <td colspan="2" style="color: #0180F4; font-weight:600;"><%= format_amount(@match, calculate_winners / @winners.count) %></td>
           <% end %>
+        <% elsif @match.game.prize.present? %>
+          <!--<td colspan="2" style="color: #0180F4; font-weight:600;"><%#= calculate_equally_split(@match, @split_percent) %> </td>-->
+          <td colspan="2" style="color: #0180F4; font-weight:600;"><%= calculate_equally_split(@match, @split_percent) %> </td>
         <% end %>
       <% end %>
     </tr>
@@ -72,7 +77,8 @@
           </p>
         </td>
       </tr>
-    <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "2" %>
+      <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "2" %>
+    <%# elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "1" && @match.game.sponsor_pay_option_before_type_cast == "2" %>
       <tr>
         <td colspan="2">This is how you claim the prize:</td>
       </tr>
@@ -113,7 +119,7 @@
           </td>
         <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.pay_option_before_type_cast == "3" %>
           <td colspan="2" style="color: #0180F4; font-weight:600;">The organiser of the competition requested that
-            everyone pays their entry fees into his/her bank account. Therefor you need to claim your prize from the
+            everyone pays their entry fees into his/her bank account. Therefore you need to claim your prize from the
             organiser. You can send this email as a reminder if you wish :)
           </td>
         <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.pay_option_before_type_cast == "4" %>
@@ -140,22 +146,39 @@
           </tr>
         <% end %>
         <tr>
-          <td style="color: #0180F4; font-weight:100; font-style:italic">[Note: Please give us 24-48 hours to process
-            your payment, as we still must receive the monies from the payment gateway company that processed the
-            payment of the entry fees]
-          </td>
+          <% if @match.game.playing_purpose_before_type_cast == "fun" %>
+            <td></td>
+          <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "1" && ["1", "2", "3", "4"].any? { |num| @match.game.pay_option_before_type_cast.include? num } %>
+            <td></td>
+          <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "2" && ["1","2"].any? {|num| @match.game.pay_option_before_type_cast.include? num} %>
+            <td></td>
+          <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "1" && @match.game.sponsor_pay_option_before_type_cast == "2" %>
+            <td></td>
+          <% else %>
+            <td style="color: #0180F4; font-weight:100; font-style:italic">[Note: Please give us 24-48 hours to process
+              your payment, as we still must receive the monies from the payment gateway company that processed the
+              payment of the entry fees]
+            </td>
+          <% end %>
         </tr>
     <% end %>
-    <tr>
-      <td colspan="2">To see the full leaderboard, click on the following
-        link: <%= link_to "Leaderboard", match_predictions_url(@match.link_code), target: '_blank', style: "color:#0180F4;" %></td>
-    </tr>
+    <% if @match.game.sport.sport_type == 4 %>
+      <tr>
+        <td colspan="2">To see the full leaderboard(what others predicted), click on the following
+          link: <%= link_to "Leaderboard", match_predictions_url(@match.link_code), target: '_blank', style: "color:#0180F4;" %></td>
+      </tr>
+    <% else %>
+      <tr>
+        <td colspan="2">To see the full leaderboard, click on the following
+          link: <%= link_to "Leaderboard", match_predictions_url(@match.link_code), target: '_blank', style: "color:#0180F4;" %></td>
+      </tr>
+    <% end %>
     <tr></tr>
     <tr>
       <td colspan="2">Did you know that you can create a competition of your own?</td>
     </tr>
     <tr>
-      <td colspan="2">Simply go to <%= link_to 'YOUPRA.com', 'https://youpra.com', target: '_blank' %> and select
+      <td colspan="2">Simply go to <%= link_to 'YOUPRA.com', 'http://18.219.158.66', target: '_blank' %> and select
         ‘Start your own’.
       </td>
     </tr>

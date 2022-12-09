@@ -17,6 +17,7 @@
     <%= render partial: 'shared/google_analytics' %>
     <%#= analytics_init if GoogleAnalytics.valid_tracker? %>
     <%= yield :custom_style %>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
   </head>
   <body>
     <%= toastr_flash %>
@@ -26,7 +27,7 @@
     <div class="container-scroller">
       <%= render partial: 'dashboard_shared/header' %>
       <div class="container-fluid page-body-wrapper">
-        <div class="row row-offcanvas row-offcanvas-right">
+        <div class="row row-offcanvas row-offcanvas-left">
           <%= render partial: 'dashboard_shared/sidebar' %>
           <%= yield %>
           <%= render partial: 'dashboard_shared/footer' %>

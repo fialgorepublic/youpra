@@ -20,12 +20,17 @@ class PredictionsController < ApplicationController
             @timer = @match.match_timer
           else
             @status = 'LIVE'
-            @update_time = true
-            @timer = @match.started_time_in_min || 0
+            if @match&.game&.preload_game&.is_admin_game
+              @update_time = false
+              @timer = @match.match_time || 0
+            else
+              @update_time = false
+              @timer = @match.started_time_in_min || 0
+            end
           end
         else
           @status = 'LIVE'
-          @update_time = true
+          @update_time = false
           @timer = @match.match_time || @match.started_time_in_min || 0
         end
       else
@@ -35,7 +40,7 @@ class PredictionsController < ApplicationController
   end
 
   def new
-    unless @match.match_status.nil?
+    unless @match.match_start? || (@match.game.sport.sport_type == 4 && @match.start_time < Time.now)
       flash[:info] = 'The game has started. You can not predict anymore.'
       redirect_to match_predictions_path
     end
@@ -325,7 +330,7 @@ class PredictionsController < ApplicationController
   end
 
   def prediction_params
-    params.require(:prediction).permit(:home_score, :away_score, :player_one_id, :player_two_id, user_attributes: [:id, :name, :surname, :email, :password])
+    params.require(:prediction).permit(:home_score, :away_score, :player_one_id, :player_two_id, :predicted_number, user_attributes: [:id, :name, :surname, :email, :password])
   end
 
   def yoco_request_token
