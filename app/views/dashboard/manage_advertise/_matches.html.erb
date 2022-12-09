@@ -9,10 +9,18 @@
     <tr>
       <% matches.each_with_index do |match, index| %>
         <th>#</th>
+        <% if match.game.sport.sport_type == 4 %>
+        <th>Competition</th>
+          <% else %>
         <th>Home Team</th>
         <th>Away Team</th>
+          <% end %>
         <th>Match Date</th>
+        <% if match.game.sport.sport_type == 4 %>
+        <th> Closing Time </th>
+          <% else %>
         <th>Start Time</th>
+          <% end %>
         <th>Advertise</th>
         <th>Payment</th>
         <th>Approve Ad</th>
@@ -29,10 +37,12 @@
       <tr>
         <td><%= index + 1 %></td>
         <% if match.game&.sport&.sport_type == 3 %>
-          <td colspan="2"><%= match.title %></td>
+          <td colspan="2"><%= match&.title %></td>
+          <% elsif match.game&.sport&.sport_type == 4 %>
+          <td><%= match&.instruction.truncate(30) %></td>
         <% else %>
-          <td><%= match.home_team.title %></td>
-          <td><%= match.away_team.title %></td>
+          <td><%= match.home_team&.title %></td>
+          <td><%= match.away_team&.title %></td>
         <% end %>
         <td><%= match.start_date %></td>
         <td><%= local_time(match.start_time, '%H:%M') || "N/A" %></td>
@@ -40,7 +50,7 @@
         <% if match.game&.advertise.present? && policy(match.game&.advertise).change_payment_status? %>
           <% begin %>
             <% if match.game.advertise.payment.payment_request.request_source_eft? && match.game.advertise.payment.payment_status_unpaid? %>
-              <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false, confirm: 'Are you sure?' } %></td>
+              <td><%= link_to 'Mark Paid', change_payment_status_dashboard_manage_advertise_index_path(id: match.game_id), method: :post, class: 'btn btn-outline-primary', data: { turbolinks: false, confirm: 'Are you sure?' } %></td>
             <% else %>
               <td>Paid</td>
             <% end %>

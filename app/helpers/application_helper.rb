@@ -115,7 +115,7 @@ module ApplicationHelper
     elsif match.game.playing_purpose == 'Each Player Put in'
       predictions_count = match.predictions.count
       value = get_amount * amount
-      if match.game.pay_option_before_type_cast == '1' || match.game.pay_option_before_type_cast == '2'
+      if match.game.pay_option_before_type_cast == '1' || match.game.pay_option_before_type_cast == '2' || match.game.pay_option_before_type_cast == '3'
         total_value = amount
       else
         total_value = amount - value
@@ -159,6 +159,14 @@ module ApplicationHelper
 
   def find_player_num(match_result, player)
     get_player = Player.find player
+    actual_points = match_result.type_three_details.where(player_id: get_player.id).first
+    if actual_points.present?
+      actual_points.actual_points_awarded
+    end
+  end
+
+  def find_player_num_by_player_id(match_result, player)
+    get_player = Player.find_by(player_id: player)
     actual_points = match_result.type_three_details.where(player_id: get_player.id).first
     if actual_points.present?
       actual_points.actual_points_awarded
@@ -386,8 +394,11 @@ module ApplicationHelper
 
   def get_match_display_detail(match)
     return "N/A" if match.blank?
-
-    "#{ ("%06d" % match.id)} - #{match.start_time&.strftime('%d.%m.%Y')} - #{match.game&.sport&.name} - #{match.title}"
+    if match.game.sport.sport_type == 4
+      "#{ ("%06d" % match.game_id)} - #{match.start_time&.strftime('%d.%m.%Y')} - #{match.game&.sport&.name} - #{match&.instruction&.truncate(25)}"
+    else
+      "#{ ("%06d" % match.game_id)} - #{match.start_time&.strftime('%d.%m.%Y')} - #{match.game&.sport&.name} - #{match.title}"
+    end
   end
 
   def background_image_path(sport)

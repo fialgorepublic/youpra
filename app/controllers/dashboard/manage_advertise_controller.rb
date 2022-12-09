@@ -20,8 +20,11 @@ class Dashboard::ManageAdvertiseController < Dashboard::BaseController
       flash[:error] = "Oops, this game is already advertised."
       return redirect_to dashboard_manage_advertise_index_path(pre_selected: @game.id)
     end
-    if @game.first_match_start_time_passed?
+    if [1,2,3].include?(@game.sport.sport_type) && @game.first_match_start_time_passed?
       flash[:error] = "Oops, This match is already started."
+      redirect_to dashboard_manage_advertise_index_path(pre_selected: @game.id)
+    elsif  @game.sport.sport_type == 4 && @game.matches.first.match_end?
+      flash[:error] = "Oops, This competition is ended."
       redirect_to dashboard_manage_advertise_index_path(pre_selected: @game.id)
     end
   end

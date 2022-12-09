@@ -9,6 +9,11 @@
             <%= image_tag @advertise_banner.banner.url, alt: "Advertise Banner" %>
           <% end %>
         </div>
+        <% if @match.game.sport.sport_type == 4 %>
+        <div class="score-leaderboard my-3">
+          <h5><%= @match.instruction %></h5>
+        </div>
+          <% end %>
         <div class="score-leaderboard">
           <div class="row">
             <div class="<%= @match.game.sport.sport_type == 4 ? 'col-lg-8 col-sm-8' : 'col-lg-2 col-sm-12' %>">
@@ -189,7 +194,7 @@
                   <h5 style="color: #5687ED">Congratulations to our winners …</h5>
                 <% end %>
                 <% winners.each_with_index do |prediction, index| %>
-                  <div style="display: flex; width: 500px; justify-content: space-between;margin-left: 10px">
+                  <div style="display: flex; justify-content: space-between;margin-left: 10px">
                     <div><%= prediction.user&.name&.titleize %></div>
                     <% if @match.game.player_contribution == "other" %>
                       <%= other_prize(@match) %>
@@ -238,7 +243,11 @@
                   Player
                 </th>
                 <th>
+                  <% if @match.game.sport.sport_type == 4 %>
+                  Number
+                  <% else %>
                   Score
+                  <% end %>
                 </th>
                 <% unless @match.game.sport.sport_type == 4 %>
                 <th>

@@ -10,11 +10,19 @@
       <th>#</th>
       <th>Player</th>
       <th>Email</th>
+      <% if @game.sport.sport_type == 4 %>
+        <th style="width: 0">Number</th>
+<!--        <th></th>-->
+<!--        <th></th>-->
+        <th style="width: 0">Payment</th>
+        <th style="width: 0">Actions</th>
+      <%else %>
       <th style="width: 0">Score</th>
       <th style="width: 0">Points to</th>
       <th style="width: 0">Ranking</th>
       <th style="width: 0">Payment</th>
       <th style="width: 0">Actions</th>
+      <% end %>
     </tr>
     </thead>
     <tbody>
@@ -23,15 +31,24 @@
         <td><%= index + 1 %></td>
         <td><%= prediction.user&.name %></td>
         <td><%= prediction.user&.email %></td>
+
         <td style="width: 0">
           <% if prediction.match&.game&.sport&.sport_type == 3 %>
             <%= prediction.player_one&.name %> - <%= prediction.player_two&.name %>
           <% elsif [1, 2].include?(prediction.match.game.sport.sport_type) %>
             <%= prediction.home_score %> - <%= prediction.away_score %>
+            <% else prediction.match&.game&.sport&.sport_type == 4 %>
+            <%= prediction&.predicted_number %>
           <% end %></td>
-        <td style="width: 0"><%= prediction.points&.round(4) %></td>
-        <td style="width: 0"><%= prediction.ranking %></td>
+        <% if prediction.match&.game&.sport&.sport_type == 4 %>
+<!--        <td style="width: 0"><%#= prediction.points&.round(4) %></td>-->
+<!--        <td style="width: 0"><%#= prediction.ranking %></td>-->
         <td style="width: 0"><%= prediction.payment_status? ? 'Paid' : 'Not Paid' %></td>
+          <% else %>
+          <td style="width: 0"><%= prediction.points&.round(4) %></td>
+          <td style="width: 0"><%= prediction.ranking %></td>
+          <td style="width: 0"><%= prediction.payment_status? ? 'Paid' : 'Not Paid' %></td>
+          <%end %>
         <td style="width: 0">
           <%= link_to 'Edit', edit_dashboard_player_path(prediction.id), class: 'btn btn-outline-primary' %>
           <%= link_to 'delete', dashboard_player_path(prediction.id), method: :delete, class: 'btn btn-outline-danger' %>

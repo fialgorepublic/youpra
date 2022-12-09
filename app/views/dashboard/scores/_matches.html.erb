@@ -6,15 +6,29 @@
 <% if matches.any? %>
   <table id="scores-datatable" class="table table-bordered">
     <thead>
+    <% matches.each_with_index do |match| %>
+    <% if match.game.sport.sport_type == 4 %>
     <tr>
       <th>#</th>
-      <th>Home Team</th>
-      <th>Away Team</th>
-      <th>Match Date</th>
-      <th>Start Time</th>
-      <th>Score</th>
+<!--      <th></th>-->
+<!--      <th></th>-->
+      <th>Closing Date</th>
+      <th>Closing Time</th>
+      <th>Number</th>
       <th style="width: 0">Actions</th>
     </tr>
+      <% else %>
+      <tr>
+        <th>#</th>
+        <th>Home Team</th>
+        <th>Away Team</th>
+        <th>Match Date</th>
+        <th>Start Time</th>
+        <th>Score</th>
+        <th style="width: 0">Actions</th>
+      </tr>
+      <% end %>
+      <% end %>
     </thead>
     <tbody>
     <% matches.each_with_index do |match, index| %>
@@ -23,24 +37,29 @@
         <% if match.game&.sport&.sport_type == 3 %>
           <td colspan="2"><%= match.title %></td>
           <% elsif match.game&.sport&.sport_type == 4 %>
-          <td></td>
-          <td></td>
+<!--          <td></td>-->
+<!--          <td></td>-->
         <% else %>
           <td><%= match.home_team.title %></td>
           <td><%= match.away_team.title %></td>
         <% end %>
         <td><%= match.game&.sport&.sport_type == 4 ? match.created_at.strftime('%Y-%m-%d') : match.start_date %></td>
-        <td><%= match.game&.sport&.sport_type == 4 ?  local_time(match.created_at.to_time, '%H:%M') : local_time(match.start_time, '%H:%M') || "N/A" %>
+        <td><%= match.game&.sport&.sport_type == 4 ?  local_time(match.start_time.to_time, '%H:%M') : local_time(match.start_time, '%H:%M') || "N/A" %>
           <% if match.game&.sport&.sport_type == 3 %>
           <td></td>
           <% elsif match.game&.sport&.sport_type == 4 %>
-          <td></td>
+          <td><%= match.match_result.actual_number.present? ? match.match_result.actual_number : "" %></td>
         <% else %>
           <td><%= match.match_result.present? ? "#{match.home_team.title}: #{match.match_result.home_team } - #{match.away_team.title}: #{match.match_result.away_team }" : '' %></td>
         <% end %>
         <td style="width: 0">
+          <% if match.game.sport.sport_type == 4 %>
           <%= link_to 'Edit', edit_dashboard_score_path(match), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
-          <%= link_to 'delete', dashboard_score_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+          <%#= link_to 'delete', dashboard_score_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+            <% else %>
+            <%= link_to 'Edit', edit_dashboard_score_path(match), class: 'btn btn-outline-primary', data: { turbolinks: false } %>
+            <%#= link_to 'delete', dashboard_score_path(match), method: :delete, class: 'btn btn-outline-danger' %>
+            <% end %>
         </td>
       </tr>
     <% end %>

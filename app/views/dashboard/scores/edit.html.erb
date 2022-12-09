@@ -8,6 +8,22 @@
               <h4 class="card-title"><%= @match.title %></h4>
               <%= form_for @score, url: @score.new_record? ? dashboard_scores_path : dashboard_score_path(@score) do |form| %>
                 <%= form.fields_for :match do |ff| %>
+                  <% if @match.game.sport.sport_type == 4 %>
+                    <div class="col-sm-6">
+                      <div class="form-radio">
+                        <label class="form-check-label">
+                          <% if @match.match_status == "match_end" %>
+                          <%#= ff.radio_button :match_status, Match.match_statuses.keys[1], class: 'form-check-input' %>
+                            Your Competition is Closed now.
+                            <% else %>
+                          <%= ff.check_box :match_status,{}, "#{Match.match_statuses.keys[1]}", "" %>
+                            Close your number prediction competition?
+                            <% end %>
+                        </label>
+                      </div>
+                    </div>
+                    </div>
+                    <% else %>
                   <div class="row">
                     <div class="col-sm-4">
                       <div class="form-radio">
@@ -25,6 +41,7 @@
                         </label>
                       </div>
                     </div>
+                    <% end %>
                   </div>
                   <% unless @match.game.sport.sport_type == 4 %>
                   <div class="form-group">
@@ -44,7 +61,7 @@
                   <% elsif @match.game.sport.sport_type == 4 %>
                   <div class="form-group">
                       <label for="exampleInputEmail1">Actual Number</label>
-                      <%= form.number_field :actual_number, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+                      <%= form.number_field :actual_number, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57", required: true %>
                     </div>
                 <% else %>
                 

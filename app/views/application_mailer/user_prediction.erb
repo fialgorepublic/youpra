@@ -1,11 +1,7 @@
 <!DOCTYPE html>
 <html>
    <head>
-		 <% if @prediction.match.game.sport.sport_type == 4 %>>
-		 <title>Your OGP Prediction - <%= @prediction.match&.instruction %></title>
-		 <% else %>
 			 <title>Your OGP Prediction - <%= @prediction.match&.title %></title>
-		 <% end %>>
    </head>
    <body>
 <div class="wrapper" style="30px auto; font-family: sans-serif;">
@@ -13,12 +9,18 @@
     <tbody>
 			<tr>
 					<td colspan="2"  style="color: #0180F4;  font-size: 14px; font-weight: 600;">
-					You’re in the game … 
+					You’re in the game ….
 					</td>
 			</tr>
+			<% if @prediction.match.game.sport.sport_type == 4 %>
+			<tr>
+				<td colspan="2" >You have successfully captured your predicted number as:</td>
+			</tr>
+		<%	else %>
 			<tr>
 					<td colspan="2" >You have successfully captured your predicted scores as:</td>
 			</tr>
+			<% end %>
 			<% if @prediction.match.game.sport.sport_type == 3 %>
 				<tr>
 					<td  style=" font-size:18px; width: 300px;">Player One:</td>
@@ -30,7 +32,7 @@
 				</tr>
 		<% elsif @prediction.match.game.sport.sport_type == 4 %>
 			<tr>
-				<td><p style="color:#2281D0;font-size: 18px;font-weight: bold;margin-bottom: 0px;"><span style="color: red;">[</span><%= @predction&.predicted_number %><span style="color: red;">]</span></p></td>
+				<td><p style="color:#2281D0;font-size: 18px;font-weight: bold;margin-bottom: 0px;"><span style="color: red;"></span><%= @prediction&.predicted_number %><span style="color: red;"></span></p></td>
 			</tr>
 			<% else %>
 				<tr>
@@ -42,13 +44,26 @@
 						<td style="color: #0180F4; font-size:18px; width: 300px;"><%= @prediction.away_score	%></td>
 				</tr>
 			<% end %>
+			<% if @prediction.match.game.sport.sport_type == 4 %>
+			<tr>
+				<td colspan="2">You can change your prediction from your Dashboard once you’ve logged into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %></td>
+			</tr>
+		<% else %>
 			<tr>
 					<td colspan="2">You can change your score from your Dashboard once you’ve logged into <%= link_to 'YOUPRA.com', dashboard_games_url, target: '_blank' %></td>
 			</tr>
+			<% end %>
+			<% if @prediction.match.game.sport.sport_type == 4 %>
+			<tr>
+				<td colspan="2">To see what others predicted, and to see who was the closest, you can click on the <b> same link </b> that was sent on the invite.
+					or simply click here: <%= link_to 'Leaderboard', match_predictions_url(@prediction.match.link_code) , target: '_blank' %></td>
+			</tr>
+		<% else %>
 			<tr>
 					<td colspan="2">Follow the score + your progress on the leaderboard from the <b> same link </b> that was sent on the invite.
 					or simply click here: <%= link_to 'Leaderboard', match_predictions_url(@prediction.match.link_code) , target: '_blank' %></td>
 			</tr>
+			<% end %>
 			<tr>
 					<td colspan="2">You will only see everyone else’s predictions (& the live leaderboard) once the game has started.</td>
 			</tr>

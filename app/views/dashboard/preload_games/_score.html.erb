@@ -1,0 +1,52 @@
+<%= form_for score, url: save_score_dashboard_preload_games_path(id: score.match.game.preload_game_id), method: :post do |form| %>
+  <%= form.fields_for :match do |ff| %>
+    <div class="row">
+      <!--<div class="col-sm-4">
+        <div class="form-radio">
+          <label class="form-check-label">
+            <%#= ff.radio_button :match_status, Match.match_statuses.keys[0], class: 'form-check-input' %>
+            Match Start
+          </label>
+        </div>
+      </div>-->
+      <div class="col-sm-4">
+        <div class="form-radio">
+          <label class="form-check-label">
+            <%= ff.check_box :match_status, { class: 'form-check-input' }, "match_end", "" %>
+            Match End
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="exampleInputEmail1">Match Time</label>
+      <%= ff.number_field :match_time, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+    </div>
+  <% end %>
+  <% if score.match.game.preload_game.sport.sport_type == 3 %>
+    <% score.match.game.preload_game.players.each_with_index do |player| %>
+      <div class="form-group">
+        <label for="exampleInputEmail1"><%= player.name %></label>
+        <%= number_field_tag "player[#{player.id}]", '', class: 'form-control', value: (find_player_num_by_player_id(score, player.id) || 0), min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57", required: true %>
+      </div>
+    <% end %>
+  <% else %>
+    <div class="form-group">
+      <label for="exampleInputEmail1">Home Score</label>
+      <%= form.number_field :home_team, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+    </div>
+    <div class="form-group">
+      <label for="exampleInputEmail1">Away Score</label>
+      <%= form.number_field :away_team, class: 'form-control', min: 0, onkeypress: "return (event.charCode == 8 || event.charCode == 0) ? null : event.charCode >= 48 && event.charCode <= 57" %>
+    </div>
+  <% end %>
+  <%= form.hidden_field :match_id, value: score.match.game.id %>
+  <% if score.match.game.preload_game.sport.sport_type == 2 %>
+    <div class="form-group">
+      <label for="exampleInputEmail1">Bat First</label>
+      <%= form.select :bat_first, options_for_select([[score.match.game.preload_game.home_team, MatchResult.bat_firsts.keys[0]], [score.match.game.preload_game.away_team, MatchResult.bat_firsts.keys[1]]]), { prompt: 'select team' }, :class => 'form-control' %>
+    </div>
+  <% end %>
+  <%= form.submit 'Save', class: 'btn btn-success mr-2' %>
+  <%= link_to "Cancel", dashboard_preload_games_path, class: "btn btn-light" %>
+<% end %>

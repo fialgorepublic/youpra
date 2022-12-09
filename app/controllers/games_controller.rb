@@ -207,7 +207,7 @@ class GamesController < ApplicationController
     @game = Game.new
     @game.matches.build
     xlsx = Roo::Spreadsheet.open(params[:file])
-    return json_response(false, "Oops, Maximum Player allowed is 200") unless (3..201).include?(xlsx.count)
+    return json_response(false, "Oops, Maximum Player allowed is 200") unless (3..200).include?(xlsx.count)
 
     xlsx.each_with_index do |value, index|
       if index != 0
@@ -742,15 +742,18 @@ class GamesController < ApplicationController
       else
         params[:game]&.[](:matches_attributes)&.[](:"0")&.delete(:players_attributes)
         params[:game][:matches_attributes][:"0"][:home_team_attributes][:title] = preload_game.home_team
-        params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team[0..1].upcase
+        params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_letters] = preload_game.home_team_letters.present? ? preload_game.home_team_letters : preload_game.home_team[0..1].upcase
+        params[:game][:matches_attributes][:"0"][:home_team_attributes][:team_color] = preload_game.home_team_color
         params[:game][:matches_attributes][:"0"][:home_team_attributes][:logo] = preload_game.home_team_logo
         params[:game][:matches_attributes][:"0"][:away_team_attributes][:logo] = preload_game.away_team_logo
         params[:game][:matches_attributes][:"0"][:away_team_attributes][:title] = preload_game.away_team
-        params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team[0..1].upcase
+        params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_letters] = preload_game.away_team_letters.present? ? preload_game.away_team_letters : preload_game.away_team[0..1].upcase
+        params[:game][:matches_attributes][:"0"][:away_team_attributes][:team_color] = preload_game.away_team_color
       end
       params[:game][:matches_attributes][:"0"][:start_time] = preload_game.match_time
       params[:game][:matches_attributes][:"0"][:start_date] = preload_game.match_date
-      params[:game][:matches_attributes][:"0"][:duration] = nil
+      params[:game][:matches_attributes][:"0"][:duration] = preload_game.duration
+      params[:game][:matches_attributes][:"0"][:instruction] = preload_game.instruction
       params[:game][:matches_attributes][:"0"][:vanue] = preload_game.venue
       params[:game][:sport_id] = preload_game.sport.id if preload_game.sport&.id.present?
     else
@@ -801,7 +804,7 @@ class GamesController < ApplicationController
       players = game.preload_game&.players
       if players.present?
         players.each_with_index do |player|
-          player_param = { name: player.name, player_id: player.player_id }
+          player_param = { name: player.name, player_id: game.preload_game&.is_admin_game ? player.id : player.player_id }
           new_player = game.matches.first&.players&.create(player_param)
           if !player.player_image.file.nil?
             new_player.player_image = player.player_image
