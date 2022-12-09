@@ -54,16 +54,23 @@ Rails.application.configure do
   # Use the lowest log level to ensure availability of diagnostic information
   # when problems arise.
   config.log_level = :debug
-  config.action_mailer.default_url_options = { host: 'http://18.219.158.66/' }
-  config.action_mailer.smtp_settings = { 
-    address: 'in-v3.mailjet.com',
-    port: 587,
-    user_name: '43a06e35ad2587b47f2d319e5c5b9ace',
-    password: '668619dfaf0535f6b49c39b39ace72d5',
-    authentication: :login,
-    enable_starttls_auto: true
+  config.action_mailer.default_url_options = { host: 'https://youpra.com/' }
+  #config.action_mailer.smtp_settings = { 
+  #  address: 'in-v3.mailjet.com',
+  #  port: 587,
+  #  user_name: '43a06e35ad2587b47f2d319e5c5b9ace',
+  #  password: 'bed9f68e87d3804bfb26c78993ad75b6',
+  #  authentication: :login,
+  #  enable_starttls_auto: true
+  #}
+  config.action_mailer.smtp_settings = {
+    :user_name => 'apikey',
+    :password => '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',
+    :address => 'smtp.sendgrid.net',
+    :port => 587,
+    :authentication => :plain,
+    :enable_starttls_auto => false
   }
-
 
   # Prepend all log lines with the following tags.
   config.log_tags = [ :request_id ]

@@ -7,7 +7,7 @@ namespace :gs_cricket do
     base_url = "https://www.goalserve.com/getfeed/#{ENV['GOAL_SERVE_API_KEY']}"
     schedule_url = "#{base_url}/cricket/schedule"
     # white_listed_leagues = [1019, 1147, 1026, 3200]
-    white_listed_leagues = [1019, 1147, 5591, 3128, 1019, 1026, 3200, 1312, 1040, 3362, 1181, 1015, 1112, 2588, 3691, 5734, 1259, 5731, 3311, 1199, 1053, 5754, 1114, 5757]
+    white_listed_leagues = [1019, 1147, 5591, 3128, 1019, 1026, 3200, 1312, 1040, 3362, 1181, 1015, 1112, 2588, 3691, 5734, 1259, 5731, 3311, 1199, 1053, 5754, 1114, 5757, 5667]
     puts "debug: info => schedule_url: #{schedule_url}"
     sports = Sport.find_by(short_name: 'cricket')
     schedule_response = HTTParty.get(schedule_url)
