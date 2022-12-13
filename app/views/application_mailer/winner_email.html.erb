@@ -153,7 +153,7 @@
           <% elsif @match.game.playing_purpose_before_type_cast == "each_player_contribute" && @match.game.player_contribution_before_type_cast == "2" && ["1","2"].any? {|num| @match.game.pay_option_before_type_cast.include? num} %>
             <td></td>
           <% elsif @match.game.playing_purpose_before_type_cast == "sponsor_prize" && @match.game.player_contribution_before_type_cast == "1" && @match.game.sponsor_pay_option_before_type_cast == "2" %>
-            <td></td>
+            <td><%= @match.game.collect_from_sponsor %></td>
           <% else %>
             <td style="color: #0180F4; font-weight:100; font-style:italic">[Note: Please give us 24-48 hours to process
               your payment, as we still must receive the monies from the payment gateway company that processed the
