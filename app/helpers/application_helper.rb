@@ -196,7 +196,7 @@ module ApplicationHelper
         # value =  get_amount * amount
         # total_value = amount - value
         # total_amount = total_value
-        amount
+        total_amount = amount
       elsif match.game.playing_purpose == 'Each Player Put in'
         predictions_count = match.predictions.count
         value = get_amount * amount
