@@ -81,7 +81,7 @@ class ApplicationMailer < ActionMailer::Base
     end
     match.update(winner_informed: true)
     if match.game&.sport&.sport_type == 4
-      subject = "Your Number Prediction Competition is set."
+      subject = "You were the closest."
     else
       subject = "You were the closest – [#{a_vs_b_subject_formatter(match)}] – [#{match.start_date.strftime("%B %-d, %Y")}]"
     end
